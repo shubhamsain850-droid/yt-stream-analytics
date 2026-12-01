@@ -4104,309 +4104,200 @@
 
 
 
-    for (let i = 0; i < vids.length; i++) {
+    const CHATS_BATCH_CONCURRENCY = Math.min(3, Math.max(1, vids.length));
+    let nextQueueIdx = 0;
+    let pausedByCredits = false;
+    let claimLock = Promise.resolve();
+    const completedSet = new Set(completedVids);
 
-      if (activeChatPauseRequested) {
-
-        remainingVids = vids.slice(i);
-
-        pauseReason = 'manual';
-
-        break;
-
-      }
-
-
-
-      if (paidByCredits && window.TubeMetrixAuth?.authorizeRun) {
-
-        const streamOk = await window.TubeMetrixAuth.authorizeRun(1, {
-
-          mode,
-
-          credits: 1,
-
-          silent: true,
-
-        });
-
-        updateChatLiveCreditBar(true, `Stream ${completedVids.length + 1} of ${totalPlanned}`);
-
-        if (!streamOk) {
-
-          remainingVids = vids.slice(i);
-
-          pauseReason = 'credits_exhausted';
-
-          break;
-
+    function claimNextBatchStream() {
+      const p = claimLock.then(async () => {
+        if (activeChatPauseRequested) {
+          pauseReason = pauseReason || 'manual';
+          return null;
         }
+        if (pausedByCredits || nextQueueIdx >= vids.length) {
+          return null;
+        }
+        if (paidByCredits && window.TubeMetrixAuth?.authorizeRun) {
+          const streamOk = await window.TubeMetrixAuth.authorizeRun(1, {
+            mode,
+            credits: 1,
+            silent: true,
+          });
+          updateChatLiveCreditBar(true, `Processing ${Math.min(completedSet.size + CHATS_BATCH_CONCURRENCY, totalPlanned)} of ${totalPlanned} (${CHATS_BATCH_CONCURRENCY}x parallel)`);
+          if (!streamOk) {
+            pausedByCredits = true;
+            pauseReason = 'credits_exhausted';
+            return null;
+          }
+        }
+        const idx = nextQueueIdx++;
+        return { idx, vid: vids[idx] };
+      });
+      claimLock = p.catch(() => null);
+      return p;
+    }
 
+    const startPct = Math.min(95, Math.round((completedSet.size / totalPlanned) * 100));
+    startChatProgressHeartbeat(startPct, 97, [
+      `Extracting up to ${CHATS_BATCH_CONCURRENCY} streams in parallel...`,
+      `Parsing contributors, timestamps & donation events...`
+    ]);
+
+    const saveIncrementalCheckpoint = () => {
+      const remAfterStream = vids.filter((v) => !completedSet.has(v));
+      if (remAfterStream.length > 0 && (paidByCredits || window.TubeMetrixBackups?.isEligible?.())) {
+        const incCkpt = {
+          kind: mode === 'channel' ? 'channel' : 'batch',
+          mode,
+          cloudBackupId: runBackupId,
+          title,
+          streamId: `batch_${totalPlanned}`,
+          unlockedMessages: [...allMessages],
+          lockedTail: [],
+          continuationToken: '',
+          hasMoreOnServer: false,
+          lockedStreamTotal: null,
+          unlockedOnStream: 0,
+          remainingVids: remAfterStream,
+          completedVids: [...completedVids],
+          totalPlannedStreams: totalPlanned,
+          pauseReason: 'interrupted',
+        };
+        if (paidByCredits && window.TubeMetrixAuth?.checkpoints) {
+          window.TubeMetrixAuth.checkpoints.save(CHAT_PAUSE_CKPT_KEY, incCkpt, { allowGuest: false });
+        }
+        if (window.TubeMetrixBackups?.isEligible?.()) {
+          window.TubeMetrixBackups.queueBackupSave({
+            id: runBackupId,
+            toolKind: 'chats',
+            mode,
+            title,
+            status: 'in_progress',
+            completedCount: completedVids.length,
+            totalCount: totalPlanned,
+            itemsCount: allMessages.length,
+            streamKeys: allPlannedStreamKeys,
+            resumePayload: incCkpt,
+          });
+        }
       }
+    };
 
-
-
-      const vid = vids[i];
-
-      const overallIdx = completedVids.length + 1;
-
-      const pct = Math.min(99, Math.round((overallIdx / totalPlanned) * 100));
-
-      const previewStats = aggregateMessagesIntoStats(allMessages, `batch_${totalPlanned}`);
-
-      setProgress(
-
-        pct,
-
-        `Processing Streams: ${overallIdx} of ${totalPlanned} (${pct}%)`,
-
-        `[Stream ${overallIdx}/${totalPlanned}] Extracting live chat for ${vid}...`,
-
-        previewStats.total_messages,
-
-        previewStats.unique_chatters,
-
-        previewStats.events_count
-
-      );
-
-
-
-      try {
-
-        const remBalAfterBase = window.TubeMetrixAuth?.getCreditsBalance
-
-          ? window.TubeMetrixAuth.getCreditsBalance()
-
-          : 0;
-
+    async function runChatWorker() {
+      while (true) {
+        const work = await claimNextBatchStream();
+        if (!work) break;
+        const { vid } = work;
         const streamCap = paidByCredits ? 3000 : 1000; // 1 Credit = Up to 3,000 Live Chats per stream
 
-        const maxStreamPct = Math.min(98, Math.round(((overallIdx + 0.85) / totalPlanned) * 100));
-
-        startChatProgressHeartbeat(pct, maxStreamPct, [
-
-          `[Stream ${overallIdx}/${totalPlanned}] Fetching chat chunks for ${vid}...`,
-
-          `[Stream ${overallIdx}/${totalPlanned}] Parsing contributors & donation events...`
-
-        ]);
-
-        const res = await fetchJsonWithRetry(`${API_BASE}/fetch-chat`, {
-
-          url: vid,
-
-          max_messages: streamCap,
-
-        });
-
-        stopChatProgressHeartbeat();
-
-
-
-        if (res.success && res.data && res.data.messages) {
-
-          const rawMsgs = res.data.messages.map((m) => ({
-
-            ...m,
-
-            stream_id: m.stream_id || vid,
-
-          }));
-
-
-
-          let allowedForStream = Math.min(rawMsgs.length, streamCap);
-
-
-
-          const unlockedSlice = rawMsgs.slice(0, allowedForStream);
-
-          unlockedSlice.forEach((m) => allMessages.push(m));
-
-          completedVids.push(vid);
-
-          chatStreamMetrics.processed++;
-
-          updateChatStreamMetricsUI();
-
-          recordChatStreamAuditItem({
-            vid,
-            url: `https://www.youtube.com/watch?v=${vid}`,
-            title: res.data?.title || res.title || `Live Stream [${vid}]`,
-            date: res.data?.upload_date || res.upload_date || '',
-            status: 'processed',
-            info: `${rawMsgs.length.toLocaleString()} messages extracted`
+        try {
+          const res = await fetchJsonWithRetry(`${API_BASE}/fetch-chat`, {
+            url: vid,
+            max_messages: streamCap,
           });
 
+          if (res.success && res.data && res.data.messages) {
+            const rawMsgs = res.data.messages.map((m) => ({
+              ...m,
+              stream_id: m.stream_id || vid,
+            }));
 
+            const allowedForStream = Math.min(rawMsgs.length, streamCap);
+            const unlockedSlice = rawMsgs.slice(0, allowedForStream);
+            unlockedSlice.forEach((m) => allMessages.push(m));
+            completedSet.add(vid);
+            completedVids.push(vid);
+            chatStreamMetrics.processed++;
+            updateChatStreamMetricsUI();
 
-          // In multi-stream batch / channel runs: 1 Credit covers up to 3,000 chats per stream.
-          // Smoothly continue to the next stream in queue without interrupting or breaking early!
-          const hasStreamOverflow = Boolean(rawMsgs.length > allowedForStream || (res.has_more && res.continuation_token));
-          if (hasStreamOverflow) {
+            const hasStreamOverflow = Boolean(rawMsgs.length > allowedForStream || (res.has_more && res.continuation_token));
             recordChatStreamAuditItem({
               vid,
               url: `https://www.youtube.com/watch?v=${vid}`,
               title: res.data?.title || res.title || `Live Stream [${vid}]`,
               date: res.data?.upload_date || res.upload_date || '',
               status: 'processed',
-              info: `${allowedForStream.toLocaleString()} messages extracted (1 Cr batch unit)`
+              info: hasStreamOverflow
+                ? `${allowedForStream.toLocaleString()} messages extracted (1 Cr batch unit)`
+                : `${rawMsgs.length.toLocaleString()} messages extracted`
+            });
+          } else if (res.error === "MEMBERS_ONLY" || res.is_members_only || res.error === "PRIVATE_STREAM" || res.is_private) {
+            chatStreamMetrics.membersOnly++;
+            completedSet.add(vid);
+            completedVids.push(vid);
+            updateChatStreamMetricsUI();
+
+            const isPvt = res.error === "PRIVATE_STREAM" || res.is_private;
+            recordChatStreamAuditItem({
+              vid,
+              url: `https://www.youtube.com/watch?v=${vid}`,
+              title: res.title || `Live Stream [${vid}]`,
+              status: isPvt ? 'private' : 'members_only',
+              reason: res.message || (isPvt ? 'Private restricted stream' : 'Channel membership required (level locked)')
+            });
+          } else if (res.error === "NO_CHAT_AVAILABLE") {
+            chatStreamMetrics.noChat++;
+            completedSet.add(vid);
+            completedVids.push(vid);
+            updateChatStreamMetricsUI();
+
+            recordChatStreamAuditItem({
+              vid,
+              url: `https://www.youtube.com/watch?v=${vid}`,
+              title: res.title || `Live Stream [${vid}]`,
+              status: 'no_chat',
+              reason: 'Live chat replay was disabled by streamer'
+            });
+          } else {
+            chatStreamMetrics.failed++;
+            completedSet.add(vid);
+            completedVids.push(vid);
+            updateChatStreamMetricsUI();
+
+            recordChatStreamAuditItem({
+              vid,
+              url: `https://www.youtube.com/watch?v=${vid}`,
+              title: res.title || `Live Stream [${vid}]`,
+              status: 'failed',
+              reason: res.message || 'Stream unavailable or restricted'
             });
           }
-
-        } else if (res.error === "MEMBERS_ONLY" || res.is_members_only || res.error === "PRIVATE_STREAM" || res.is_private) {
-
-          chatStreamMetrics.membersOnly++;
-
-          completedVids.push(vid);
-
-          updateChatStreamMetricsUI();
-
-          const isPvt = res.error === "PRIVATE_STREAM" || res.is_private;
-          recordChatStreamAuditItem({
-            vid,
-            url: `https://www.youtube.com/watch?v=${vid}`,
-            title: res.title || `Live Stream [${vid}]`,
-            status: isPvt ? 'private' : 'members_only',
-            reason: res.message || (isPvt ? 'Private restricted stream' : 'Channel membership required (level locked)')
-          });
-
-        } else if (res.error === "NO_CHAT_AVAILABLE") {
-
-          chatStreamMetrics.noChat++;
-
-          completedVids.push(vid);
-
-          updateChatStreamMetricsUI();
-
-          recordChatStreamAuditItem({
-            vid,
-            url: `https://www.youtube.com/watch?v=${vid}`,
-            title: res.title || `Live Stream [${vid}]`,
-            status: 'no_chat',
-            reason: 'Live chat replay was disabled by streamer'
-          });
-
-        } else {
-
+        } catch (e) {
+          console.warn(`Failed to process stream ${vid}:`, e);
           chatStreamMetrics.failed++;
-
+          completedSet.add(vid);
           completedVids.push(vid);
-
           updateChatStreamMetricsUI();
 
           recordChatStreamAuditItem({
             vid,
             url: `https://www.youtube.com/watch?v=${vid}`,
-            title: res.title || `Live Stream [${vid}]`,
+            title: `Live Stream [${vid}]`,
             status: 'failed',
-            reason: res.message || 'Stream unavailable or restricted'
+            reason: e?.message ? `Network error: ${e.message}` : 'Network timeout / server busy'
           });
-
         }
 
-      } catch (e) {
-
-        stopChatProgressHeartbeat();
-
-        console.warn(`Failed to process stream ${vid}:`, e);
-
-        chatStreamMetrics.failed++;
-
-        completedVids.push(vid);
-
-        updateChatStreamMetricsUI();
-
-        recordChatStreamAuditItem({
-          vid,
-          url: `https://www.youtube.com/watch?v=${vid}`,
-          title: `Live Stream [${vid}]`,
-          status: 'failed',
-          reason: e?.message ? `Network error: ${e.message}` : 'Network timeout / server busy'
-        });
-
+        const doneNow = completedSet.size;
+        const pctNow = Math.min(99, Math.round((doneNow / totalPlanned) * 100));
+        const previewStats = aggregateMessagesIntoStats(allMessages, `batch_${totalPlanned}`);
+        setProgress(
+          pctNow,
+          `Processed ${doneNow} of ${totalPlanned} Streams (${pctNow}%)`,
+          `Completed ${vid} • Running up to ${CHATS_BATCH_CONCURRENCY} streams concurrently...`,
+          previewStats.total_messages,
+          previewStats.unique_chatters,
+          previewStats.events_count
+        );
+        saveIncrementalCheckpoint();
       }
-
-
-
-      // Incremental power-cut protection after every stream in batch
-
-      const remAfterStream = vids.slice(i + 1);
-
-      if (remAfterStream.length > 0 && (paidByCredits || window.TubeMetrixBackups?.isEligible?.())) {
-
-        const incCkpt = {
-
-          kind: mode === 'channel' ? 'channel' : 'batch',
-
-          mode,
-
-          cloudBackupId: runBackupId,
-
-          title,
-
-          streamId: `batch_${totalPlanned}`,
-
-          unlockedMessages: [...allMessages],
-
-          lockedTail: [],
-
-          continuationToken: '',
-
-          hasMoreOnServer: false,
-
-          lockedStreamTotal: null,
-
-          unlockedOnStream: 0,
-
-          remainingVids: remAfterStream,
-
-          completedVids: [...completedVids],
-
-          totalPlannedStreams: totalPlanned,
-
-          pauseReason: 'interrupted',
-
-        };
-
-        if (paidByCredits && window.TubeMetrixAuth?.checkpoints) {
-
-          window.TubeMetrixAuth.checkpoints.save(CHAT_PAUSE_CKPT_KEY, incCkpt, { allowGuest: false });
-
-        }
-
-        if (window.TubeMetrixBackups?.isEligible?.()) {
-
-          window.TubeMetrixBackups.queueBackupSave({
-
-            id: runBackupId,
-
-            toolKind: 'chats',
-
-            mode,
-
-            title,
-
-            status: 'in_progress',
-
-            completedCount: completedVids.length,
-
-            totalCount: totalPlanned,
-
-            itemsCount: allMessages.length,
-
-            streamKeys: allPlannedStreamKeys,
-
-            resumePayload: incCkpt,
-
-          });
-
-        }
-
-      }
-
     }
+
+    await Promise.all(Array.from({ length: CHATS_BATCH_CONCURRENCY }, () => runChatWorker()));
+    stopChatProgressHeartbeat();
+    remainingVids = vids.filter((v) => !completedSet.has(v));
 
 
 
