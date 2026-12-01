@@ -1,11 +1,16 @@
-/youtube-comments-downloader /alternatives/youtube-comments-downloader 301
+/youtube-comments-downloader /chats 301
 /socialblade-alternative /revenue 301
-/download/live /download-youtube-live-chat 301
-/download/short /download-youtube-shorts-comments 301
-/download/shorts /download-youtube-shorts-comments 301
-/download/bulk /bulk-youtube-comment-downloader 301
-/download/channel /channel-comments-downloader 301
-/download-live-chat /download-youtube-live-chat 301
-/download/excel /export-youtube-comments-to-excel 301
+/download/live /chats 301
+/download/short /chats 301
+/download/shorts /chats 301
+/download/bulk /chats 301
+/download/channel /chats 301
+/download-live-chat /chats 301
+/download/excel /chats 301
+/download-youtube-live-chat /chats 301
+/download-youtube-shorts-comments /chats 301
+/bulk-youtube-comment-downloader /chats 301
+/channel-comments-downloader /chats 301
+/export-youtube-comments-to-excel /chats 301
 
 
