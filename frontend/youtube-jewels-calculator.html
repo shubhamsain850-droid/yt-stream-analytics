@@ -152,7 +152,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=9.9">
+  <link rel="stylesheet" href="styles.css?v=10.4">
   <style>
     /* Free tool styles */
     .auth-guest-group .guest-quota-pill {
@@ -369,36 +369,27 @@
 
   <main class="main-content">
     <!-- Hero Header: Ultra clean & punchy -->
-    <section class="hero-section" style="max-width: 760px; margin: 0 auto 28px auto; text-align: center;">
-      <div class="hero-badge" style="margin-bottom: 10px;">
+    <section class="hero-section hero-compact">
+      <div class="hero-badge">
         <span class="pulse-dot"></span>
-        <span>LIVE STREAM GIFTS &amp; STICKERS CALCULATOR</span>
+        <span>YouTube Jewels &amp; Gifts Calculator</span>
       </div>
-      <h1 class="hero-title" style="margin-bottom: 8px;">YouTube Live Stream Gifts &amp; Jewels Calculator</h1>
-      <p class="hero-subtitle" style="font-size: 0.98rem; color: var(--text-secondary); max-width: 620px; margin: 0 auto; line-height: 1.5;">
-        Convert YouTube live gifts, stickers &amp; Jewels into real money (₹ INR &amp; $ USD). See exact Creator Net Take vs Fan Purchase Cost.
+      <h1 class="hero-title">YouTube Live Stream <span>Jewels Calculator</span></h1>
+      <p class="hero-sub">
+        Paste a live stream URL to audit Jewels &amp; gifts in INR / USD, or convert counts below.
       </p>
     </section>
 
     <!-- 1. Live Stream Auditor Card -->
-    <section class="config-card" id="streamAuditorCard" style="max-width: 860px; margin: 0 auto 32px auto; padding: 26px 28px; border-radius: 18px; box-shadow: 0 4px 24px rgba(0,0,0,0.04);">
-      <!-- Header row: Clean & straight -->
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
-        <div>
-          <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--text-primary); margin: 0 0 4px 0; display: flex; align-items: center; gap: 8px;">
-            <span>⚡</span> Audit Live Stream Gifts
-          </h2>
-          <p style="color: var(--text-secondary); font-size: 0.88rem; margin: 0;">
-            Paste any live stream URL to scan gifts, total Jewels, and creator earnings.
-          </p>
-        </div>
-        <span class="pill-badge pill-green" style="font-weight: 700; font-size: 0.76rem; padding: 5px 12px; border-radius: 9999px;">
+    <section class="config-card spotlight-tool-card" id="streamAuditorCard" style="max-width: 860px; margin: 0 auto 24px auto; border-radius: 18px;">
+      <!-- Main Input Box & Action Buttons (Top Spotlight) -->
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px;">
+        <label class="input-label" for="auditStreamUrlInput" style="margin: 0;">Paste Live Stream URL to Calculate Jewels</label>
+        <span class="pill-badge pill-green" style="font-weight: 700; font-size: 0.72rem; padding: 3px 10px; border-radius: 9999px;">
           100% Free
         </span>
       </div>
-
-      <!-- Main Input Box & Action Buttons -->
-      <div class="input-row" style="margin-bottom: 12px;">
+      <div class="input-row" style="margin-bottom: 10px;">
         <div class="input-wrapper" style="flex: 1;">
           <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
@@ -410,16 +401,14 @@
             style="font-size: 0.95rem;">
           <button type="button" class="input-paste-btn" id="pasteAuditUrlBtn" title="Paste link from clipboard">Paste</button>
         </div>
-        <button type="button" class="btn-primary" id="startJewelsAuditBtn" style="white-space: nowrap; padding: 12px 24px; font-weight: 700; font-size: 0.92rem; border-radius: 10px;">
+        <button type="button" class="btn-primary" id="startJewelsAuditBtn">
           <span>Calculate Jewels</span> ➔
         </button>
       </div>
 
-      <!-- Quick helper and demo button -->
-      <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: var(--text-muted); flex-wrap: wrap; gap: 8px;">
-        <div>
-          <span>💡 Supports vertical Shorts live &amp; past stream archives.</span>
-        </div>
+      <!-- Quick helper and demo button (Below Input) -->
+      <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--text-muted); flex-wrap: wrap; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border-color);">
+        <span>Supports vertical live &amp; VOD streams.</span>
         <button type="button" class="btn-demo-pill" id="loadSampleStreamBtn" title="Test with a sample vertical live stream">
           <span>✨ Try Demo Stream</span>
         </button>
@@ -552,8 +541,8 @@
           <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--text-primary); margin: 0 0 4px 0;">
             💎 Instant Jewels &amp; Gifts Payout Calculator
           </h2>
-          <p style="color: var(--text-secondary); font-size: 0.88rem; margin: 0;">
-            Enter any Jewels count or pick an official pack preset to see your real take-home cash.
+          <p style="color: var(--text-secondary); font-size: 0.86rem; margin: 0;">
+            Enter Jewels or pick a preset pack.
           </p>
         </div>
         <span class="pill-badge pill-green" id="forexRateBadge" style="font-size: 0.76rem; padding: 5px 12px; border-radius: 9999px;">$1 USD = ₹86.85 INR</span>

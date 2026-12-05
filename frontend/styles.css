@@ -12149,3 +12149,187 @@ body {
   }
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   INPUT-FIRST SPOTLIGHT LAYOUT & COMPACT HERO (Desktop + Mobile)
+   ═══════════════════════════════════════════════════════════════ */
+.main-content:has(.spotlight-tool-card) {
+  padding-top: 22px;
+}
+
+.hero-section.hero-compact {
+  margin: 0 auto 18px;
+  padding: 0;
+  max-width: 780px;
+}
+
+.hero-section.hero-compact .hero-badge {
+  margin-bottom: 10px;
+  padding: 4px 12px;
+  font-size: 0.76rem;
+}
+
+.hero-section.hero-compact .hero-title {
+  font-size: clamp(1.68rem, 3vw, 2.3rem);
+  margin-bottom: 6px;
+  line-height: 1.18;
+}
+
+.hero-section.hero-compact .hero-sub,
+.hero-section.hero-compact .hero-subtitle {
+  font-size: 0.95rem;
+  line-height: 1.4;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.spotlight-tool-card {
+  border: 1px solid rgba(255, 0, 51, 0.24) !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 0, 51, 0.08) !important;
+  padding: 20px 24px 18px !important;
+}
+
+[data-theme="light"] .spotlight-tool-card,
+body.light-mode .spotlight-tool-card {
+  background: #ffffff !important;
+  border: 1.5px solid rgba(220, 38, 38, 0.22) !important;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.07), 0 0 0 3px rgba(255, 0, 51, 0.04) !important;
+}
+
+.spotlight-tool-card .input-label {
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 0.88rem;
+  margin-bottom: 8px;
+}
+
+.spotlight-tool-card .input-wrapper input {
+  min-height: 52px;
+  border: 1.5px solid rgba(255, 0, 51, 0.42) !important;
+  box-shadow: 0 0 0 3px rgba(255, 0, 51, 0.08), 0 6px 18px rgba(0, 0, 0, 0.14);
+  font-size: 0.96rem;
+}
+
+.spotlight-tool-card .input-wrapper input:focus {
+  border-color: #ff1744 !important;
+  box-shadow: 0 0 0 4px rgba(255, 0, 51, 0.2), 0 8px 24px rgba(255, 0, 51, 0.16) !important;
+}
+
+[data-theme="light"] .spotlight-tool-card .input-wrapper input,
+body.light-mode .spotlight-tool-card .input-wrapper input {
+  background: #fffafb !important;
+  border: 1.5px solid rgba(220, 38, 38, 0.45) !important;
+  box-shadow: 0 0 0 3px rgba(255, 0, 51, 0.06), 0 4px 12px rgba(15, 23, 42, 0.05);
+  color: #0f172a;
+}
+
+.spotlight-tool-card .btn-paste,
+.spotlight-tool-card .input-paste-btn {
+  background: rgba(255, 0, 51, 0.12);
+  border: 1px solid rgba(255, 0, 51, 0.28);
+  color: #ff6680;
+}
+
+[data-theme="light"] .spotlight-tool-card .btn-paste,
+[data-theme="light"] .spotlight-tool-card .input-paste-btn,
+body.light-mode .spotlight-tool-card .btn-paste,
+body.light-mode .spotlight-tool-card .input-paste-btn {
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: #dc2626;
+}
+
+.spotlight-tool-card .btn-primary {
+  min-height: 52px;
+  padding: 13px 26px;
+}
+
+.spotlight-tool-card .mode-tabs-footer {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-color);
+}
+
+.mode-footer-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.spotlight-tool-card .mode-tabs-footer .mode-tabs-wrapper,
+.spotlight-tool-card .mode-tabs-footer .mode-tabs,
+.spotlight-tool-card .mode-tabs-footer .revenue-mode-tabs {
+  margin-bottom: 0 !important;
+}
+
+@media (max-width: 768px) {
+  .main-content:has(.spotlight-tool-card) {
+    padding-top: 10px !important;
+  }
+
+  .hero-section.hero-compact {
+    padding: 4px 6px 8px !important;
+    margin: 0 auto 10px !important;
+  }
+
+  .hero-section.hero-compact .hero-badge {
+    margin-bottom: 6px !important;
+    padding: 3px 10px !important;
+    font-size: 0.68rem !important;
+  }
+
+  .hero-section.hero-compact .hero-title {
+    font-size: clamp(1.24rem, 4.9vw, 1.56rem) !important;
+    margin-bottom: 4px !important;
+    line-height: 1.2 !important;
+  }
+
+  .hero-section.hero-compact .hero-sub,
+  .hero-section.hero-compact .hero-subtitle {
+    font-size: 0.81rem !important;
+    line-height: 1.35 !important;
+    margin-top: 0 !important;
+  }
+
+  .spotlight-tool-card {
+    padding: 14px 12px 12px !important;
+    margin-bottom: 18px !important;
+  }
+
+  .spotlight-tool-card .input-label {
+    font-size: 0.8rem !important;
+    margin-bottom: 6px !important;
+  }
+
+  .spotlight-tool-card .input-wrapper input {
+    min-height: 46px !important;
+    font-size: 0.9rem !important;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+  }
+
+  .spotlight-tool-card .btn-primary {
+    min-height: 46px !important;
+    padding: 11px 18px !important;
+  }
+
+  .spotlight-tool-card .mode-tabs-footer {
+    margin-top: 12px !important;
+    padding-top: 10px !important;
+  }
+
+  .mode-footer-label {
+    font-size: 0.66rem !important;
+    margin-bottom: 6px !important;
+  }
+
+  .spotlight-tool-card .mode-tabs .tab-btn {
+    min-height: 36px !important;
+    padding: 6px 6px !important;
+    font-size: 0.72rem !important;
+  }
+}
+

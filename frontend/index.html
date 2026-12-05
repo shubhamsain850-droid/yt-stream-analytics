@@ -90,7 +90,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=9.9">
+  <link rel="stylesheet" href="styles.css?v=10.4">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 
@@ -205,227 +205,216 @@
 
   <main class="main-content">
     <!-- Hero Header -->
-    <section class="hero-section">
+    <section class="hero-section hero-compact">
       <div class="hero-badge">
         <span class="pulse-dot"></span>
-        YouTube Super Chat, Jewels &amp; Stream Earnings Auditor
+        Super Chat &amp; Live Earnings Auditor
       </div>
-      <h1 class="hero-title">YouTube Super Chat Calculator &amp; Live Stream <span>Revenue Auditor</span></h1>
+      <h1 class="hero-title">YouTube Super Chat <span>Earnings Calculator</span></h1>
       <p class="hero-sub">
-        Audit live stream revenue, filter Super Chats (70% net payout), convert YouTube Jewels to INR/USD, and export clean CSV &amp; Excel reports in seconds.
+        Check Super Chats (70% net payout), Memberships &amp; Jewels earnings — export CSV &amp; Excel.
       </p>
-      <div class="hero-suite-nav" style="margin-top: 14px; display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 12px; font-size: 0.88rem; color: var(--text-secondary);">
-        <span style="font-weight: 600; color: var(--text-primary); display: inline-flex; align-items: center; gap: 6px;">
-          <span style="width: 6px; height: 6px; border-radius: 50%; background: var(--accent-red, #ff0033);"></span>
-          TubeMetrix Suite:
-        </span>
-        <span style="color: var(--accent-red, #ff0033); font-weight: 600; background: rgba(255, 0, 51, 0.08); padding: 2px 8px; border-radius: 6px; border: 1px solid rgba(255, 0, 51, 0.2);">🔴 Live Stream Earnings</span>
-        <span style="color: var(--text-muted, #64748b);">•</span>
-        <a href="/chats" style="color: var(--text-primary); text-decoration: none; font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='#ff0033'" onmouseout="this.style.color='var(--text-primary)'">💬 Live Chat &amp; Comments ➔</a>
-        <span style="color: var(--text-muted, #64748b);">•</span>
-        <a href="/revenue" style="color: var(--text-primary); text-decoration: none; font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='#ff0033'" onmouseout="this.style.color='var(--text-primary)'">📊 Channel Stats ➔</a>
-      </div>
     </section>
 
-    <!-- Main Tool Container -->
-    <div class="tool-card">
-      <!-- Input Mode Switcher (Option A, B, C) -->
-      <div class="mode-tabs-wrapper">
-        <div class="mode-tabs" id="toolModeTabs">
-          <button class="tab-btn active" data-mode="single">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+    <!-- Main Tool Container (Input First -> Mode Switcher Below) -->
+    <div class="tool-card spotlight-tool-card">
+      <!-- Mode A: Single Stream Input (Default Spotlight) -->
+      <div class="mode-panel active" id="panel-single">
+        <label class="input-label" for="singleUrlInput">Paste YouTube Live Stream URL or Video ID</label>
+        <div class="input-row">
+          <div class="input-wrapper">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z">
+              </path>
+              <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
             </svg>
-            <span>Single Stream</span>
-          </button>
-          <button class="tab-btn" data-mode="channel">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-              <line x1="16" y1="2" x2="16" y2="6"></line>
-              <line x1="8" y1="2" x2="8" y2="6"></line>
-              <line x1="3" y1="10" x2="21" y2="10"></line>
-            </svg>
-            <span>Channel &amp; Date Range</span>
-            <span class="tab-pro-pill" id="channelTabProPill">💎 CREDITS</span>
-          </button>
-          <button class="tab-btn" data-mode="multi">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="8" y1="6" x2="21" y2="6"></line>
-              <line x1="8" y1="12" x2="21" y2="12"></line>
-              <line x1="8" y1="18" x2="21" y2="18"></line>
-              <line x1="3" y1="6" x2="3.01" y2="6"></line>
-              <line x1="3" y1="12" x2="3.01" y2="12"></line>
-              <line x1="3" y1="18" x2="3.01" y2="18"></line>
-            </svg>
-            <span>Custom URL Batch</span>
-            <span class="tab-counter-badge" id="multiTabBadge">0 Added</span>
-          </button>
-        </div>
-        <div class="scroll-edge-hint" id="modeTabsHint" title="Slide for more modes" role="button"
-          aria-label="Slide for more modes">
-          <div class="glass-cue-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
-              stroke-linejoin="round" class="cue-chevron">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
+            <input type="text" id="singleUrlInput" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off">
+            <button class="btn-paste" id="pasteSingleBtn" type="button">Paste</button>
           </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Mode A: Single Stream Input -->
-    <div class="mode-panel active" id="panel-single">
-      <label class="input-label" for="singleUrlInput">Paste YouTube Live Stream URL or Video ID</label>
-      <div class="input-row">
-        <div class="input-wrapper">
-          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path
-              d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z">
-            </path>
-            <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
-          </svg>
-          <input type="text" id="singleUrlInput" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off">
-          <button class="btn-paste" id="pasteSingleBtn" type="button">Paste</button>
-        </div>
-        <button class="btn-primary" id="startSingleBtn">
-          <span>Analyze Earning</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mode B: Bulk Channel & Date Range Input -->
-    <div class="mode-panel" id="panel-channel">
-      <!-- Credits Feature Lock Banner -->
-      <div class="pro-panel-lock-banner" id="channelProLock">
-        <div class="pro-lock-content">
-          <div class="pro-lock-icon-wrap">
-            <span class="pro-lock-crown">💎</span>
-            <span class="pro-lock-badge">PAY-AS-YOU-GO CREDITS</span>
-          </div>
-          <h3 class="pro-lock-title">Bulk Channel &amp; Date Range Auditing</h3>
-          <p class="pro-lock-desc">
-            Audit all streams across any channel date window with consolidated Super Chat &amp; Jewels reports. Never-expiring prepaid credits (1 Credit = 1 Full Stream Audit • Unlimited Superchats &amp; Jewels).
-          </p>
-          <div class="pro-lock-perks">
-            <span class="pro-perk-item">✓ 1 Credit = 1 Full Stream (Unlimited Super Chats &amp; Jewels)</span>
-            <span class="pro-perk-item">✓ Custom Date Range Filtering</span>
-            <span class="pro-perk-item">✓ 14-Day Cloud ZIP Backups</span>
-            <span class="pro-perk-item">✓ Credits Never Expire</span>
-          </div>
-          <div class="pro-lock-actions">
-            <button class="btn-unlock-pro" type="button" id="unlockChannelProBtn">
-              <span data-tm-price-target="banner-credits">💎 Buy Credits (From ₹49 / $2.99 • 10 CR)</span>
-            </button>
-            <button class="btn-lock-free-switch" type="button" id="switchSingleStreamBtn">
-              Try Free Single Stream →
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="channel-form-controls panel-pro-locked" id="channelFormControls">
-        <div class="form-grid">
-          <div class="form-group full-width">
-            <label class="input-label" for="channelUrlInput">YouTube Channel URL, Handle or Stream Tab</label>
-            <div class="input-wrapper">
-              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle>
-              </svg>
-              <input type="text" id="channelUrlInput"
-                placeholder="Enter YouTube channel URL, @handle, or streams link..." autocomplete="off">
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label class="input-label" for="fromDateInput">From Date</label>
-            <input type="date" id="fromDateInput" class="date-input">
-          </div>
-
-          <div class="form-group">
-            <label class="input-label" for="toDateInput">To Date</label>
-            <input type="date" id="toDateInput" class="date-input">
-          </div>
-        </div>
-
-        <div class="presets-row">
-          <span class="preset-label">Quick Date Presets:</span>
-          <button class="preset-chip" data-preset="7d">Last 7 Days</button>
-          <button class="preset-chip" data-preset="30d">Last 30 Days</button>
-          <button class="preset-chip" data-preset="90d">Last 3 Months</button>
-          <button class="preset-chip active" data-preset="all">All Streams</button>
-        </div>
-
-        <div class="action-row">
-          <button class="btn-primary" id="startChannelBtn">
-            <span>Fetch Channel Streams &amp; Analyze</span>
+          <button class="btn-primary" id="startSingleBtn">
+            <span>Analyze Earning</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <polyline points="9 18 15 12 9 6"></polyline>
             </svg>
           </button>
         </div>
-      </div> <!-- /channelFormControls -->
-    </div>
-
-    <!-- Mode C: Custom URL Batch Input -->
-    <div class="mode-panel" id="panel-multi">
-      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 8px;">
-        <label class="input-label" for="multiUrlInput" style="margin-bottom: 0;">Paste Stream Link &amp; Click 'Add
-          Stream'</label>
-        <span class="batch-limit-pill" id="batchLimitNotice">💎 Credits Required (No Free Quota)</span>
       </div>
-      <div class="input-row">
-        <div class="input-wrapper">
-          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-          </svg>
-          <input type="text" id="multiUrlInput" placeholder="Paste YouTube stream URL here..." autocomplete="off">
+
+      <!-- Mode B: Bulk Channel & Date Range Input -->
+      <div class="mode-panel" id="panel-channel">
+        <!-- Credits Feature Lock Banner -->
+        <div class="pro-panel-lock-banner" id="channelProLock">
+          <div class="pro-lock-content">
+            <div class="pro-lock-icon-wrap">
+              <span class="pro-lock-crown">💎</span>
+              <span class="pro-lock-badge">PAY-AS-YOU-GO CREDITS</span>
+            </div>
+            <h3 class="pro-lock-title">Bulk Channel &amp; Date Range Auditing</h3>
+            <p class="pro-lock-desc">
+              1 Credit = 1 Full Stream Audit (Unlimited Super Chats &amp; Jewels) — credits never expire.
+            </p>
+            <div class="pro-lock-perks">
+              <span class="pro-perk-item">✓ Custom Date Filter</span>
+              <span class="pro-perk-item">✓ Excel / CSV / JSON</span>
+              <span class="pro-perk-item">✓ 14-Day Cloud Backup</span>
+            </div>
+            <div class="pro-lock-actions">
+              <button class="btn-unlock-pro" type="button" id="unlockChannelProBtn">
+                <span data-tm-price-target="banner-credits">💎 Buy Credits (From ₹49 / $2.99 • 10 CR)</span>
+              </button>
+              <button class="btn-lock-free-switch" type="button" id="switchSingleStreamBtn">
+                Try Free Single Stream →
+              </button>
+            </div>
+          </div>
         </div>
-        <button class="btn-add" id="addUrlBtn" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
-            <line x1="12" y1="5" x2="12" y2="19"></line>
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-          </svg>
-          <span>Add Stream</span>
-        </button>
+
+        <div class="channel-form-controls panel-pro-locked" id="channelFormControls">
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label class="input-label" for="channelUrlInput">YouTube Channel URL, Handle or Stream Tab</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <input type="text" id="channelUrlInput"
+                  placeholder="Enter YouTube channel URL, @handle, or streams link..." autocomplete="off">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="input-label" for="fromDateInput">From Date</label>
+              <input type="date" id="fromDateInput" class="date-input">
+            </div>
+
+            <div class="form-group">
+              <label class="input-label" for="toDateInput">To Date</label>
+              <input type="date" id="toDateInput" class="date-input">
+            </div>
+          </div>
+
+          <div class="presets-row">
+            <span class="preset-label">Quick Date Presets:</span>
+            <button class="preset-chip" data-preset="7d">Last 7 Days</button>
+            <button class="preset-chip" data-preset="30d">Last 30 Days</button>
+            <button class="preset-chip" data-preset="90d">Last 3 Months</button>
+            <button class="preset-chip active" data-preset="all">All Streams</button>
+          </div>
+
+          <div class="action-row">
+            <button class="btn-primary" id="startChannelBtn">
+              <span>Fetch Channel Streams &amp; Analyze</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div> <!-- /channelFormControls -->
       </div>
 
-      <!-- URL Queue List & Live Counter -->
-      <div class="url-queue-header">
-        <div class="queue-counter">
-          <span class="count-badge" id="queueCount">0 Added</span>
-          <span class="count-text" id="batchQueueLimitText">Streams in Batch (0 Added • 0 Credits Est.)</span>
+      <!-- Mode C: Custom URL Batch Input -->
+      <div class="mode-panel" id="panel-multi">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 8px;">
+          <label class="input-label" for="multiUrlInput" style="margin-bottom: 0;">Paste Stream Link &amp; Click 'Add Stream'</label>
+          <span class="batch-limit-pill" id="batchLimitNotice">💎 Credits Required (No Free Quota)</span>
         </div>
-        <button class="btn-clear" id="clearAllUrlsBtn" type="button" style="display: none;">Clear All</button>
-      </div>
+        <div class="input-row">
+          <div class="input-wrapper">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+            <input type="text" id="multiUrlInput" placeholder="Paste YouTube stream URL here..." autocomplete="off">
+          </div>
+          <button class="btn-add" id="addUrlBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Add Stream</span>
+          </button>
+        </div>
 
-      <div class="url-queue-list" id="urlQueueList">
-        <div class="empty-queue-hint">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="12" y1="8" x2="12" y2="12"></line>
-            <line x1="12" y1="16" x2="12.01" y2="16"></line>
-          </svg>
-          <span>No streams added yet. Paste YouTube URLs above and click <strong>"Add Stream"</strong> (Prepaid Credits • 1 Credit = 1 Full Stream Audit).</span>
+        <!-- URL Queue List & Live Counter -->
+        <div class="url-queue-header">
+          <div class="queue-counter">
+            <span class="count-badge" id="queueCount">0 Added</span>
+            <span class="count-text" id="batchQueueLimitText">Streams in Batch (0 Added • 0 Credits Est.)</span>
+          </div>
+          <button class="btn-clear" id="clearAllUrlsBtn" type="button" style="display: none;">Clear All</button>
+        </div>
+
+        <div class="url-queue-list" id="urlQueueList">
+          <div class="empty-queue-hint">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span>Add stream URLs above (1 Credit = 1 Full Stream Audit).</span>
+          </div>
+        </div>
+
+        <div class="tm-preflight-cost-bar" id="earningsBatchCostBar" style="display: none;"></div>
+
+        <div class="action-row">
+          <button class="btn-primary" id="startMultiBtn" disabled>
+            <span>Start Batch Processing</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
         </div>
       </div>
 
-      <div class="tm-preflight-cost-bar" id="earningsBatchCostBar" style="display: none;"></div>
-
-      <div class="action-row">
-        <button class="btn-primary" id="startMultiBtn" disabled>
-          <span>Start Batch Processing</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
-        </button>
+      <!-- Mode Switcher (Option A, B, C) Below Input -->
+      <div class="mode-tabs-footer">
+        <span class="mode-footer-label">Select Audit Mode</span>
+        <div class="mode-tabs-wrapper">
+          <div class="mode-tabs" id="toolModeTabs">
+            <button class="tab-btn active" data-mode="single">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+              </svg>
+              <span>Single Stream</span>
+            </button>
+            <button class="tab-btn" data-mode="channel">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span>Channel &amp; Date Range</span>
+              <span class="tab-pro-pill" id="channelTabProPill">💎 CREDITS</span>
+            </button>
+            <button class="tab-btn" data-mode="multi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="8" y1="6" x2="21" y2="6"></line>
+                <line x1="8" y1="12" x2="21" y2="12"></line>
+                <line x1="8" y1="18" x2="21" y2="18"></line>
+                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+              </svg>
+              <span>Custom URL Batch</span>
+              <span class="tab-counter-badge" id="multiTabBadge">0 Added</span>
+            </button>
+          </div>
+          <div class="scroll-edge-hint" id="modeTabsHint" title="Slide for more modes" role="button"
+            aria-label="Slide for more modes">
+            <div class="glass-cue-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round" class="cue-chevron">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
     </div>
 
     <!-- Saved Pause Checkpoint Resume Banner -->
@@ -854,17 +843,17 @@
         <div class="info-box">
           <div class="info-icon">💎</div>
           <h4>Live Jewels Conversion</h4>
-          <p>Calculates Indian Jewels gifts (Panipuri, Samosa, Mic Drop, Castle) with net creator payout (~₹0.42 per jewel).</p>
+          <p>Tracks YouTube Jewels gifts in INR/USD (~₹0.42 net per jewel).</p>
         </div>
         <div class="info-box">
           <div class="info-icon">⚡</div>
-          <h4>Instant Batch Analysis</h4>
-          <p>Audit 10, 50, or 200 streams in parallel with automatic live rate conversions.</p>
+          <h4>Bulk Stream Analysis</h4>
+          <p>Audit multiple streams together with automatic currency conversion.</p>
         </div>
         <div class="info-box">
           <div class="info-icon">📁</div>
-          <h4>One-Click Clean Exports</h4>
-          <p>Download formatted Excel (.xls), CSV, or Notepad (.txt) ready for accountant records and tax audits.</p>
+          <h4>Excel, CSV &amp; TXT Exports</h4>
+          <p>Export full donor logs cleanly in one click.</p>
         </div>
       </div>
     </section>

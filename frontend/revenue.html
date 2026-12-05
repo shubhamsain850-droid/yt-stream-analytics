@@ -202,7 +202,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=9.9">
+  <link rel="stylesheet" href="styles.css?v=10.4">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 
@@ -317,39 +317,22 @@
 
   <main class="main-content">
     <!-- Hero Header -->
-    <section class="hero-section" style="padding-bottom: 14px;">
+    <section class="hero-section hero-compact">
       <div class="hero-badge">
         <span class="pulse-dot"></span>
-        YouTube Channel Statistics &amp; Creator Intelligence
+        Channel Stats &amp; Money Estimator
       </div>
-      <h1 class="hero-title">Free YouTube Channel <span>Statistics &amp; Earnings Estimator</span></h1>
+      <h1 class="hero-title">Free YouTube Channel <span>Stats &amp; Earnings</span></h1>
       <p class="hero-sub">
-        Search any creator or channel to track live subscribers, 30-day view velocity, daily metrics breakdown, global
-        ranks, and estimated revenue.
+        Track live subscribers, 30-day views, channel grade &amp; estimated monthly AdSense revenue.
       </p>
     </section>
 
-    <!-- Main Search & Compare Card -->
-    <div class="tool-card search-tool-card">
-      <!-- Mode Tabs Switcher (Single Audit vs Compare 2 Channels) -->
-      <div class="revenue-mode-tabs" id="revenueModeTabs" role="tablist">
-        <button class="revenue-mode-tab active" id="tabModeSingle" role="tab" aria-selected="true" type="button">
-          <span class="mode-tab-icon">🔍</span>
-          <span class="mode-tab-title">Single Channel Audit</span>
-        </button>
-        <button class="revenue-mode-tab" id="tabModeCompare" role="tab" aria-selected="false" type="button">
-          <span class="mode-tab-icon">⚖️</span>
-          <span class="mode-tab-title">Compare 2 Channels</span>
-          <span class="mode-badge-new">VS MODE</span>
-        </button>
-      </div>
-
-      <!-- Panel 1: Single Channel Search -->
+    <!-- Main Search & Compare Card (Input First -> Mode Tabs Below) -->
+    <div class="tool-card search-tool-card spotlight-tool-card">
+      <!-- Panel 1: Single Channel Search (Default Spotlight) -->
       <div id="panelSingleChannel">
-        <div class="search-header-group">
-          <label class="input-label" for="channelSearchInput">Search Any YouTube Channel or Creator</label>
-          <span class="search-hint-pill">Type channel name or paste URL / @handle</span>
-        </div>
+        <label class="input-label" for="channelSearchInput">Search YouTube Channel, @handle, or URL</label>
 
         <div class="channel-search-bar-wrapper">
           <div class="input-row search-input-row">
@@ -383,7 +366,7 @@
 
         <!-- Quick Preset Trending Categories Pills -->
         <div class="trending-pills-row">
-          <span class="trending-label">Popular Categories:</span>
+          <span class="trending-label">Categories:</span>
           <div class="quick-preset-pills" id="trendingPills">
             <button class="preset-pill" data-channel="Gaming" type="button">🎮 Gaming</button>
             <button class="preset-pill" data-channel="Technology" type="button">💻 Technology</button>
@@ -397,10 +380,7 @@
 
       <!-- Panel 2: Compare 2 Channels (VS Mode) -->
       <div id="panelCompareChannels" style="display:none;">
-        <div class="search-header-group">
-          <label class="input-label">Compare 2 YouTube Channels Head-to-Head</label>
-          <span class="search-hint-pill">Enter @handles, creator names, or channel links</span>
-        </div>
+        <label class="input-label">Compare 2 YouTube Channels Head-to-Head</label>
 
         <div class="compare-inputs-grid">
           <div class="compare-col" id="compareColA" style="position: relative;">
@@ -455,7 +435,7 @@
 
         <!-- Quick Rivalry Presets -->
         <div class="trending-pills-row" style="margin-top: 14px;">
-          <span class="trending-label">🔥 Trending Rivalries:</span>
+          <span class="trending-label">🔥 Trending:</span>
           <div class="quick-preset-pills" id="comparePresets">
             <button class="preset-pill compare-preset-pill" data-ch1="@CarryisLive" data-ch2="@MortaLyt"
               type="button">🎮 CarryisLive vs MortaL</button>
@@ -472,6 +452,22 @@
       </div>
 
       <div class="field-error-msg" id="channelErrorMsg" style="display:none; margin-top: 12px;"></div>
+
+      <!-- Mode Tabs Switcher Below Input -->
+      <div class="mode-tabs-footer">
+        <span class="mode-footer-label">Select Mode</span>
+        <div class="revenue-mode-tabs" id="revenueModeTabs" role="tablist">
+          <button class="revenue-mode-tab active" id="tabModeSingle" role="tab" aria-selected="true" type="button">
+            <span class="mode-tab-icon">🔍</span>
+            <span class="mode-tab-title">Single Channel Audit</span>
+          </button>
+          <button class="revenue-mode-tab" id="tabModeCompare" role="tab" aria-selected="false" type="button">
+            <span class="mode-tab-icon">⚖️</span>
+            <span class="mode-tab-title">Compare 2 Channels</span>
+            <span class="mode-badge-new">VS MODE</span>
+          </button>
+        </div>
+      </div>
     </div>
 
     <!-- Loading State Card -->
@@ -504,12 +500,10 @@
       style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 28px 24px; margin: 24px 0 32px;">
       <div style="text-align: center; max-width: 680px; margin: 0 auto 24px;">
         <div style="font-size: 2.2rem; margin-bottom: 8px; line-height: 1;">🏆</div>
-        <h2 style="font-size: 1.38rem; font-weight: 800; color: var(--text-primary); margin-bottom: 8px;">Top 16 Audited
-          YouTube Creators Leaderboard</h2>
-        <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6;">
-          Real-time audited rankings, SocialBlade grades (A++ to B+), subscriber volume, 30-day view velocity, and
-          estimated monthly AdSense revenue. Click <strong>Audit Channel</strong> on any creator or compare them
-          head-to-head.
+        <h2 style="font-size: 1.38rem; font-weight: 800; color: var(--text-primary); margin-bottom: 6px;">Top 16 Audited
+          YouTube Creators</h2>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.45;">
+          Click <strong>Audit Channel</strong> on any creator for full stats and monthly AdSense revenue.
         </p>
       </div>
 
