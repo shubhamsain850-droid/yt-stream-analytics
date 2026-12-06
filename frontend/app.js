@@ -828,6 +828,15 @@ function setupSingleMode() {
     }
     startEarningsWithDuplicateGuard([url], null, { mode: 'single' });
   });
+
+  // Auto-prefill URL when launched from blog / quick-widget links (?url= or ?v=)
+  try {
+    const urlParams = new URLSearchParams(window.location.search);
+    const prefill = (urlParams.get('url') || urlParams.get('v') || urlParams.get('stream') || '').trim();
+    if (prefill && elements.singleUrlInput) {
+      elements.singleUrlInput.value = prefill;
+    }
+  } catch (_) {}
 }
 
 // ── Option B (Channel & Date Range) ──

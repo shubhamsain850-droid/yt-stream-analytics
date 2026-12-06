@@ -6,9 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>How to Download &amp; Analyze YouTube Shorts Comments to Find Viral Video Ideas</title>
   <meta name="description"
-    content="Learn how the YouTube Shorts algorithm weighs retention and comment polarity, and how exporting competitor Shorts comments reveals viral video ideas.">
+    content="Turn competitor YouTube Shorts comments into viral video ideas using our 3-Bucket Intent Framework, retention clues, and AI hook prompts.">
   <meta name="keywords"
-    content="download youtube shorts comments, analyze youtube shorts comments, youtube shorts algorithm retention 2026, find viral shorts ideas from comments, scrape youtube shorts">
+    content="youtube shorts comments analyzer, find viral shorts ideas from comments, download youtube shorts comments excel, youtube shorts loop retention comments, 3 bucket comment mining">
   <meta name="author" content="TubeMetrix Growth Lab">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://tubemetrix.net/blog/analyze-youtube-shorts-comments-viral-ideas">
@@ -18,13 +18,19 @@
     }
   </script>
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5.1">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
   <meta property="og:image" content="https://tubemetrix.net/og-image.png">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://tubemetrix.net/blog/analyze-youtube-shorts-comments-viral-ideas">
-  <meta property="og:title" content="Analyze YouTube Shorts Comments for Viral Video Hooks">
+  <meta property="og:title" content="Analyze YouTube Shorts Comments to Find Viral Video Ideas">
+  <meta property="og:description"
+    content="Extract high-liked questions, objections, and debate triggers from viral YouTube Shorts to script your next 100k+ view sequel.">
+  <meta property="og:site_name" content="TubeMetrix">
 
   <script type="application/ld+json">
   {
@@ -33,18 +39,28 @@
       {
         "@type": "BlogPosting",
         "headline": "How to Download & Analyze YouTube Shorts Comments to Find Viral Video Ideas",
+        "description": "Turn competitor YouTube Shorts comments into viral video ideas using our 3-Bucket Intent Framework, retention clues, and AI hook prompts.",
         "datePublished": "2026-11-25",
-        "dateModified": "2026-11-25",
-        "author": {"@type": "Organization", "name": "TubeMetrix"},
+        "dateModified": "2026-12-06",
+        "author": {"@type": "Organization", "name": "TubeMetrix Growth Lab"},
         "publisher": {"@type": "Organization", "name": "TubeMetrix", "logo": {"@type": "ImageObject", "url": "https://tubemetrix.net/icon-512.png"}},
-        "mainEntityOfPage": "https://tubemetrix.net/blog/analyze-youtube-shorts-comments-viral-ideas"
+        "mainEntityOfPage": "https://tubemetrix.net/blog/analyze-youtube-shorts-comments-viral-ideas",
+        "image": "https://tubemetrix.net/og-image.png"
       },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
           {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tubemetrix.net/"},
           {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tubemetrix.net/blog/"},
-          {"@type": "ListItem", "position": 3, "name": "Analyze YouTube Shorts Comments", "item": "https://tubemetrix.net/blog/analyze-youtube-shorts-comments-viral-ideas"}
+          {"@type": "ListItem", "position": 3, "name": "YouTube Shorts Viral Idea Mining", "item": "https://tubemetrix.net/blog/analyze-youtube-shorts-comments-viral-ideas"}
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {"@type": "Question", "name": "Can TubeMetrix download comments from YouTube /shorts/ URLs directly?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Paste any youtube.com/shorts/ID URL into TubeMetrix Video Comments mode (/chats?mode=comments) and it extracts all comments, likes, and replies into Excel or CSV without modifying the URL."}},
+          {"@type": "Question", "name": "Why do comments boost YouTube Shorts views so aggressively?", "acceptedAnswer": {"@type": "Answer", "text": "When viewers open the Shorts comments overlay on mobile, the Short keeps looping continuously in the background—driving Viewed-vs-Swiped-Away efficiency and Average Percentage Viewed well past 110%."}},
+          {"@type": "Question", "name": "How many comments should I pull to spot reliable topic ideas?", "acceptedAnswer": {"@type": "Answer", "text": "Extracting 500 to 1,000 top comments across 3-5 outlier Shorts in your niche gives more than enough signal after sorting descending by Likes."}}
         ]
       }
     ]
@@ -54,8 +70,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=9.9">
-  <link rel="stylesheet" href="/blog/blog.css?v=1.0">
+  <link rel="stylesheet" href="/styles.css?v=10.4">
+  <link rel="stylesheet" href="/blog/blog.css?v=1.1">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 
@@ -79,77 +95,187 @@
 
   <main class="article-wrapper">
     <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-      <a href="/">Home</a> <span>/</span> <a href="/blog/">Blog</a> <span>/</span> <span>Shorts Comment Research</span>
+      <a href="/">Home</a> <span>/</span> <a href="/blog/">Blog</a> <span>/</span> <span>YouTube Shorts Comment Strategy</span>
     </nav>
 
     <header class="article-header">
-      <span class="blog-cat-pill">Shorts Growth • Viral Content Strategy</span>
+      <span class="blog-cat-pill">Shorts Growth • Updated Dec 2026</span>
       <h1>How to Download &amp; Analyze YouTube Shorts Comments to Find Viral Video Ideas</h1>
       <div class="article-meta-bar">
         <span>✍️ By <strong>TubeMetrix Growth Lab</strong></span>
-        <span>⏱️ 7 min read</span>
-        <span>📅 November 25, 2026</span>
+        <span>⏱️ 9 min read</span>
+        <span>📅 Updated December 6, 2026</span>
       </div>
     </header>
+
+    <!-- Smart Mini-Launcher Widget -->
+    <section class="blog-mini-tool" aria-label="Shorts Comments Extractor">
+      <div class="blog-mini-tool-header">
+        <span class="blog-mini-tool-title">📱 Extract Any YouTube Short's Comments in 1 Click</span>
+        <span class="blog-mini-tool-badge">Accepts /shorts/ Links Directly</span>
+      </div>
+      <p class="blog-mini-tool-sub">
+        Paste a competitor's high-performing <code>youtube.com/shorts/...</code> link below to extract its top-liked comments, viewer questions, and debate threads straight into Excel or CSV.
+      </p>
+      <form class="blog-mini-form" onsubmit="return launchShortsMiner(event)">
+        <input id="shortsUrl" class="blog-mini-input" type="text" placeholder="Paste https://www.youtube.com/shorts/VIDEO_ID ..." required>
+        <button type="submit" class="blog-mini-btn">Mine Shorts Comments →</button>
+      </form>
+    </section>
 
     <div class="toc-box">
       <div class="toc-title">Table of Contents</div>
       <ul>
-        <li><a href="#shorts-algo">1. How Shorts Retention &amp; Comment Polarity Drive Distribution</a></li>
-        <li><a href="#why-comments">2. Why Shorts Comment Sections Are Goldmines for Hooks</a></li>
-        <li><a href="#mining-workflow">3. The 3-Step Competitor Shorts Comment Mining Workflow</a></li>
-        <li><a href="#reply-hooks">4. Converting Top Questions into High-Retention Sequels</a></li>
+        <li><a href="#loop-retention">1. Why Comments Double YouTube Shorts Loop Retention</a></li>
+        <li><a href="#three-bucket-framework">2. The 3-Bucket Audience Intent Framework for Mining Competitors</a></li>
+        <li><a href="#step-by-step-mining">3. Step-by-Step: Exporting &amp; Filtering Outlier Shorts Comments in Excel</a></li>
+        <li><a href="#ai-hook-prompt">4. Copy-Paste AI Prompt: Turn 500 Comments into 10 Viral Opening Hooks</a></li>
+        <li><a href="#reply-videos">5. Using YouTube's Comment-Reply Short Feature Without Killing Pacing</a></li>
+        <li><a href="#faq">6. Frequently Asked Questions</a></li>
       </ul>
     </div>
 
     <article class="article-prose">
       <p>
-        Long-form YouTube creators obsess over thumbnail click-through rates (CTR) and 10-minute watch graphs. On <strong>YouTube Shorts</strong>, those rules disappear. Distribution inside the vertical Shorts feed depends heavily on two metrics: <strong>Viewed vs. Swiped Away rates</strong> and <strong>looping watch-time retention</strong>.
+        Most Shorts creators brainstorm content backward: they stare at trending audio tabs or guess what topic might pop off next, completely ignoring a goldmine sitting underneath every 500,000-view competitor Short—<strong>thousands of unfiltered viewer questions, objections, and unresolved arguments</strong>.
+      </p>
+      <p>
+        Inside the mobile Shorts player, scrolling past 20 comments is tedious and hides replies sorted by curiosity. By downloading competitor Shorts comments into a sortable spreadsheet via <a href="/chats?mode=comments" style="color: #00f2fe;">TubeMetrix Video Comments</a>, you systematically uncover proven follow-up angles that viewers have already demonstrated they want answered.
       </p>
 
-      <h2 id="shorts-algo">1. Retention Benchmarks &amp; How Comments Fuel the Shorts Feed</h2>
+      <h2 id="loop-retention">1. Why Comments Double YouTube Shorts Loop Retention</h2>
       <p>
-        Data tracking millions of vertical videos reveals strict algorithmic thresholds for Shorts scaling beyond the initial test seed:
+        Two metrics govern whether the Shorts shelf pushes a 30-second clip past 10,000 views or 5,000,000 views: <strong>Viewed vs. Swiped Away</strong> and <strong>Average Percentage Viewed (APV)</strong>. Whenever a viewer taps the speech-bubble icon to read or argue in the comments on iOS or Android, the video loops silently behind the half-sheet overlay.
       </p>
       <ul>
-        <li><strong>Under 15 Seconds:</strong> Shorts typically require <strong>&gt;60% to 70% completion or rewatch loop rates</strong> to break past 100k+ views.</li>
-        <li><strong>30 to 60 Seconds:</strong> Retention curves generally need to anchor above <strong>40% to 50%</strong>.</li>
+        <li>A 22-second Short where a curious viewer reads comments for 35 seconds clocks <strong>~160%+ APV</strong>—signaling heavy satisfaction to YouTube's recommendation model.</li>
+        <li>Every competitor Short with an unusually high <em>Comment-to-View</em> ratio holds an intentional or accidental curiosity gap. Exporting that thread reveals the exact visual detail, pricing claim, or missing step that pulled hundreds of viewers into the comment drawer.</li>
       </ul>
+
+      <h2 id="three-bucket-framework">2. The 3-Bucket Audience Intent Framework for Mining Competitors</h2>
       <p>
-        Because vertical swiping is passive and frictionless, the comment-to-view ratio on Shorts is structurally lower than long-form videos. However, when viewers pause the loop to open the comment drawer—and read or debate replies while the Short continues looping silently behind the comments—<strong>total session watch time skyrockets past 120%!</strong>
+        After pulling comments from 3 to 5 outlier Shorts in your niche using your <strong>3 free weekly Google Sign-In runs</strong> on TubeMetrix, categorize the highest-liked rows into three high-converting content buckets:
       </p>
 
-      <div class="prose-callout tip">
-        <div class="prose-callout-title">🔥 The Silent Loop Secret</div>
-        <p>When a viewer spends 35 seconds reading debates in your comment section while a 12-second Short loops underneath, YouTube records an effective <strong>300% Average Percentage Viewed</strong>—often triggering an immediate algorithmic viral push.</p>
+      <div class="prose-table-wrap">
+        <table class="prose-table">
+          <thead>
+            <tr>
+              <th>Intent Bucket</th>
+              <th>Excel Filter Keywords</th>
+              <th>Viewer Psychology</th>
+              <th>Winning Sequel Short Format</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Bucket 1: Unanswered "How / Why?"</strong></td>
+              <td><code>?</code>, <code>name</code>, <code>cost</code>, <code>part 2</code>, <code>link</code></td>
+              <td>Original 30s cut too fast; viewer still wants steps or pricing</td>
+              <td><em>"Everyone asked how X actually works—here is the 25-second test"</em></td>
+            </tr>
+            <tr>
+              <td><strong>Bucket 2: Skepticism &amp; Objections</strong></td>
+              <td><code>fake</code>, <code>cap</code>, <code>actually</code>, <code>only works if</code></td>
+              <td>Viewer doubts the result or claims edge-case failure</td>
+              <td><em>"Comments said this breaks after 1 week—let's stress test it live"</em></td>
+            </tr>
+            <tr>
+              <td><strong>Bucket 3: Polarizing Mini-Debates</strong></td>
+              <td><code>better than</code>, <code>wrong</code>, <code>why not</code></td>
+              <td>Split camp where half defends Option A and half Option B</td>
+              <td>Visual A vs. B split-screen comparison in first 3 seconds</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
-      <h2 id="why-comments">2. Mining Competitor Shorts for Proven Viral Hooks</h2>
-      <p>
-        Instead of guessing what your audience wants next, the fastest growth hack is extracting comments directly from top-performing viral Shorts in your niche:
-      </p>
+      <h2 id="step-by-step-mining">3. Step-by-Step: Exporting &amp; Filtering Outlier Shorts Comments in Excel</h2>
       <ol>
-        <li>Find 3 viral Shorts in your niche with over 500,000 views.</li>
-        <li>Copy their mobile links (<code>https://www.youtube.com/shorts/...</code>).</li>
-        <li>Run them through the <a href="/chats" style="color:#00f2fe;">TubeMetrix Video &amp; Shorts Comments Downloader (Option D)</a> to export up to thousands of comments into Excel or CSV.</li>
+        <li><strong>Spot 3 Competitor Outlier Shorts:</strong> Open a fast-growing channel in your niche, sort Shorts by <em>Popular</em> or check recent clips beating their channel average by 5x views.</li>
+        <li><strong>Export via TubeMetrix Comments Mode:</strong> Copy each <code>/shorts/VIDEO_ID</code> URL into the Smart Launcher above (or open <a href="/chats?mode=comments" style="color: #00f2fe;">Live Chat &amp; Comments → Video Comments</a>) and download UTF-8 BOM CSV or Excel.</li>
+        <li><strong>Sort Descending by <code>Likes</code>:</strong> Never read comments chronologically. Sorting descending by Likes puts the top 1% collective viewer questions directly in rows 2 through 30.</li>
+        <li><strong>Run Quick Filter Rules:</strong> Filter <code>Message</code> for <code>contains "?"</code> to isolate pure curiosity gaps, then scan <code>ReplyCount &gt; 3</code> to uncover heated arguments that spark long comment sessions on your own channel.</li>
       </ol>
 
-      <h2 id="mining-workflow">3. The 3-Step Shorts Comment Audit Workflow</h2>
+      <div class="prose-callout tip">
+        <div class="prose-callout-title">🚀 Growth Hack: Check Top Pinned Comments First</div>
+        <p>
+          Often the original creator failed to pin an answer—or pinned an outdated affiliate/brand plug while ignoring 400 viewers asking a follow-up question. Making a dedicated 30-second Short answering that exact ignored question lets you sweep that unmet demand cleanly.
+        </p>
+      </div>
+
+      <h2 id="ai-hook-prompt">4. Copy-Paste AI Prompt: Turn 500 Comments into 10 Viral Opening Hooks</h2>
       <p>
-        Once your comments are downloaded into a spreadsheet or viewed inside TubeMetrix's interactive table, filter using these three heuristics:
+        Drop your filtered TubeMetrix CSV (top 300–500 liked comments from 3 outlier competitor Shorts) into ChatGPT or Claude alongside this script-ideation prompt:
+      </p>
+
+      <div class="blog-prompt-box">
+        <button type="button" class="blog-copy-btn" onclick="copyShortsPrompt(this)">Copy Prompt</button>
+        <pre>I am uploading an exported CSV of top-liked YouTube Shorts comments from viral videos in my niche.
+
+Cluster the audience's unmet questions, skepticism, and debates into:
+1. Top 10 Viral Sequel Video Concepts (each must solve a high-like question or prove/disprove a comment objection).
+2. For each concept, write a 1-sentence 0–3 second visual/spoken hook that directly references what commenters are arguing about (under 14 words).
+3. Recommend 1 intentional "engagement trigger" detail or open question I can mention in the final 3 seconds to invite comments without sounding spammy.</pre>
+      </div>
+
+      <h2 id="reply-videos">5. Using YouTube's Comment-Reply Short Feature Without Killing Pacing</h2>
+      <p>
+        When producing a follow-up Short based on your own video's exported questions, YouTube lets you render the highlighted comment bubble directly on screen in the first frame. Keep two pacing rules tight so swipe-away rate doesn't spike:
       </p>
       <ul>
-        <li><strong>Filter by Questions (`?`):</strong> Search for every comment containing a question mark sorted by highest likes. A single unresolved question with 1,200 likes is a guaranteed Part 2 video topic.</li>
-        <li><strong>Filter by Confusion or Criticism:</strong> Look for phrases like *"Wait, what happened to..."* or *"Why didn't he..."*. Those represent unmet audience curiosity gaps you can answer in a 20-second follow-up Short.</li>
-        <li><strong>Spot Top Pinned Hooks:</strong> Notice how creators use pinned comments to spark friendly debates or direct traffic to longer videos.</li>
+        <li><strong>Show the Comment Sticker for 2 Seconds Max While Moving:</strong> Never freeze the screen for 5 seconds reading a paragraph comment aloud. Flash a concise 6-word viewer question over immediate visual motion or result footage.</li>
+        <li><strong>Deliver the Payoff at Second 24–28:</strong> Structure your Short like a mini-loop: Hook questioning the comment → Fast 3-step proof → Final surprise twist or benchmark score right before cut-off so viewers rewatch or drop their own take below.</li>
       </ul>
+
+      <h2>6. Niche-Specific Comment Signals: Gaming, Tech &amp; Finance Shorts</h2>
+      <p>
+        Not all comment sections carry the same monetization or algorithmic intent. Tuning your Excel keyword filters by vertical makes every research session 3x faster:
+      </p>
+      <ul>
+        <li><strong>Tech &amp; Gadget Reviews:</strong> Filter for <code>price</code>, <code>heating</code>, <code>battery</code>, <code>alt</code>, and <code>month later</code>. Viewers constantly ask for cheaper alternatives or durability updates—two effortless follow-up Shorts with built-in affiliate intent.</li>
+        <li><strong>Gaming &amp; Esports Clips:</strong> Filter for <code>settings</code>, <code>sens</code>, <code>loadout</code>, <code>rank</code>, and <code>how did he</code>. High-skill clips always spawn frame-by-frame mechanics questions you can turn into 20-second breakdowns.</li>
+        <li><strong>Personal Finance &amp; Creator Economy:</strong> Filter for <code>tax</code>, <code>step</code>, <code>app</code>, <code>realistically</code>, and <code>capital</code>. Commenters push back aggressively on headline numbers; turning skepticism into a transparent spreadsheet walk-through builds deep subscriber trust.</li>
+      </ul>
+
+      <h2>7. Three Shorts Comment-Mining Mistakes That Waste Upload Slots</h2>
+      <p>
+        Before locking next week's filming calendar around downloaded viewer replies, run a sanity check against three common traps:
+      </p>
+      <ol>
+        <li><strong>Chasing Single-Person Requests With Zero Upvotes:</strong> Only produce dedicated sequel Shorts when an identical question repeats across multiple viewers or clears at least 15–50 Likes on the original Short.</li>
+        <li><strong>Copying Competitor Jokes Instead of Curiosity Gaps:</strong> Hilarious top comments rarely make good standalone videos—unanswered <em>confusion</em> and polarized debates drive clicks and loops.</li>
+        <li><strong>Ignoring Audience Language Switching:</strong> In bilingual regions like India, Southeast Asia, or Latin America, viewer objections frequently shift into Hinglish or Spanish even under English titles. Always inspect exported UTF-8 BOM spreadsheets so local slang isn't garbled or overlooked.</li>
+      </ol>
+
+      <h2>8. A Repeatable 20-Minute Weekly Shorts Ideation Routine</h2>
+      <p>
+        Consistent Shorts channels don't wait for inspiration—they treat comment logs like weekly search demand. Every Monday morning, pick three recent breakout Shorts in your category using your <strong>3 free weekly Google Sign-In runs</strong> on TubeMetrix, export their comment spreadsheets into a shared Google Drive folder, sort descending by Likes, and extract five unmet questions into the AI Hook Prompt above. Within twenty minutes, you walk away with a filming queue grounded in real viewer curiosity rather than algorithm guesswork.
+      </p>
 
       <div class="inline-tool-cta">
         <div class="inline-tool-cta-text">
-          <h4>Extract Comments from Any YouTube Short Now</h4>
-          <p>Supports native youtube.com/shorts/ URLs with likes, reply counts, and instant Excel/CSV export.</p>
+          <h4>Ready to Mine Competitor Shorts Comments?</h4>
+          <p>Paste any /shorts/ link into TubeMetrix after Google Sign-In (3 free weekly runs) and export sorted Excel/CSV sheets instantly.</p>
         </div>
-        <a href="/chats" class="inline-tool-btn">Open Comments Downloader →</a>
+        <a href="/chats?mode=comments" class="inline-tool-btn">Extract Shorts Comments →</a>
+      </div>
+
+      <h2 id="faq">6. Frequently Asked Questions</h2>
+      <div class="article-faq-list">
+        <details open>
+          <summary>Can TubeMetrix download comments from YouTube <code>/shorts/</code> URLs directly?</summary>
+          <p>Yes. Paste any <code>youtube.com/shorts/ID</code> URL into <a href="/chats?mode=comments" style="color: #00f2fe;">Video Comments mode</a> and it parses top-level comments, likes, and nested replies seamlessly.</p>
+        </details>
+        <details>
+          <summary>Why do active comments increase YouTube Shorts reach?</summary>
+          <p>When viewers open the comment panel on mobile, your Short loops continuously behind the panel—boosting Average Percentage Viewed above 100% and signaling strong engagement to Shorts discovery feeds.</p>
+        </details>
+        <details>
+          <summary>How many comments do I need to export per competitor Short?</summary>
+          <p>Pulling 500 to 1,000 comments (included in your free weekly runs up to 1,000 rows per fetch) captures virtually every top-voted question and argument when sorted by Likes.</p>
+        </details>
       </div>
     </article>
   </main>
@@ -157,28 +283,51 @@
   <footer class="footer">
     <div class="footer-container">
       <div class="footer-brand-col">
-        <div class="logo-text" style="font-size:1.15rem;font-weight:800;">Tube<span style="color:#ff0033;">Metrix</span></div>
+        <div class="logo-text" style="font-size: 1.15rem; font-weight: 800;">Tube<span style="color: var(--accent-red, #ff0033);">Metrix</span></div>
         <p class="footer-desc">Professional YouTube creator analytics, live stream Super Chat auditor, comments downloader &amp; channel revenue intelligence.</p>
       </div>
       <div class="footer-links-group">
         <div class="footer-link-col">
-          <span class="footer-col-title">Tools</span>
-          <a href="/" class="footer-link">Stream Earnings Auditor</a>
-          <a href="/chats" class="footer-link">Comments &amp; Live Chat Downloader</a>
-          <a href="/revenue" class="footer-link">Channel Analytics</a>
-          <a href="/youtube-jewels-calculator" class="footer-link">Jewels &amp; Rubies Calculator</a>
+          <span class="footer-col-title">Tools &amp; Calculators</span>
+          <a href="/" class="footer-link">Live Stream Earnings Calculator</a>
+          <a href="/chats" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
+          <a href="/revenue" class="footer-link">Channel Statistics &amp; Analytics</a>
+          <a href="/youtube-jewels-calculator" class="footer-link">YouTube Jewels &amp; Rubies Calculator</a>
+          <a href="/alternatives/youtube-comments-downloader" class="footer-link">YouTubeCommentsDownloader Alternative</a>
         </div>
         <div class="footer-link-col">
           <span class="footer-col-title">Resources</span>
           <a href="/blog/" class="footer-link">TubeMetrix Blog</a>
-          <a href="/alternatives/youtube-comments-downloader" class="footer-link">Competitor Comparison</a>
-          <a href="/sitemap.xml" class="footer-link">Sitemap</a>
+          <a href="/sitemap.xml" class="footer-link">XML Sitemap</a>
+          <a href="/privacy" class="footer-link">Privacy Policy</a>
+          <a href="/terms" class="footer-link">Terms of Service</a>
         </div>
       </div>
     </div>
-    <div class="footer-bottom-bar"><p>© 2026 TubeMetrix — A <a href="https://redfire-corporation.pages.dev/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">RedFire Corporation</a> Product. All YouTube data sourced publicly.</p></div>
+    <div class="footer-bottom-bar">
+      <p>© 2026 TubeMetrix — A <a href="https://redfire-corporation.pages.dev/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">RedFire Corporation</a> Product. All YouTube data sourced publicly.</p>
+    </div>
   </footer>
-  <script src="/auth.js?v=5.4"></script>
+
+  <script>
+    function launchShortsMiner(e) {
+      e.preventDefault();
+      var url = (document.getElementById('shortsUrl').value || '').trim();
+      if (!url) return false;
+      window.location.href = '/chats?mode=comments&url=' + encodeURIComponent(url);
+      return false;
+    }
+    function copyShortsPrompt(btn) {
+      var pre = btn.parentElement.querySelector('pre');
+      if (!pre) return;
+      navigator.clipboard.writeText(pre.textContent).then(function () {
+        var orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(function () { btn.textContent = orig; }, 1600);
+      });
+    }
+  </script>
+  <script src="/auth.js?v=5.5"></script>
   <script src="/maintenance.js?v=4.0"></script>
 </body>
 

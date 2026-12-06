@@ -4,11 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>How to Extract YouTube Comments for Sentiment Analysis &amp; Academic Research</title>
+  <title>How to Extract YouTube Comments for Sentiment Analysis &amp; AI Research</title>
   <meta name="description"
-    content="Guide for NLP researchers to bypass the 10,000-unit YouTube Data API quota limit and build clean UTF-8 comment datasets for VADER, BERT, and Pandas.">
+    content="How to extract clean YouTube comments and run sentiment analysis in Python (Pandas, VADER, RoBERTa) or ChatGPT without hitting Data API quota limits.">
   <meta name="keywords"
-    content="extract youtube comments for sentiment analysis, youtube comments dataset academic research, youtube data api v3 quota limit workaround, nlp youtube comment preprocessing python">
+    content="youtube comments sentiment analysis python, youtube data api v3 quota limits, extract youtube comment dataset json csv, vader roberta youtube sentiment, chatgpt prompt youtube comments">
   <meta name="author" content="TubeMetrix Data Lab">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://tubemetrix.net/blog/extract-youtube-comments-sentiment-analysis-research">
@@ -18,13 +18,19 @@
     }
   </script>
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5.1">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
   <meta property="og:image" content="https://tubemetrix.net/og-image.png">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://tubemetrix.net/blog/extract-youtube-comments-sentiment-analysis-research">
-  <meta property="og:title" content="Extract YouTube Comments for Sentiment Analysis &amp; NLP Research">
+  <meta property="og:title" content="Extract YouTube Comments for Sentiment Analysis &amp; AI Research">
+  <meta property="og:description"
+    content="Bypass YouTube Data API v3 rate caps, normalize multilingual comment datasets, and classify viewer polarity using Python or LLMs.">
+  <meta property="og:site_name" content="TubeMetrix">
 
   <script type="application/ld+json">
   {
@@ -32,19 +38,29 @@
     "@graph": [
       {
         "@type": "BlogPosting",
-        "headline": "How to Extract YouTube Comments for Sentiment Analysis & Academic Research",
+        "headline": "How to Extract YouTube Comments for Sentiment Analysis & AI Research",
+        "description": "How to extract clean YouTube comments and run sentiment analysis in Python (Pandas, VADER, RoBERTa) or ChatGPT without hitting Data API quota limits.",
         "datePublished": "2026-11-25",
-        "dateModified": "2026-11-25",
-        "author": {"@type": "Organization", "name": "TubeMetrix"},
+        "dateModified": "2026-12-06",
+        "author": {"@type": "Organization", "name": "TubeMetrix Data Lab"},
         "publisher": {"@type": "Organization", "name": "TubeMetrix", "logo": {"@type": "ImageObject", "url": "https://tubemetrix.net/icon-512.png"}},
-        "mainEntityOfPage": "https://tubemetrix.net/blog/extract-youtube-comments-sentiment-analysis-research"
+        "mainEntityOfPage": "https://tubemetrix.net/blog/extract-youtube-comments-sentiment-analysis-research",
+        "image": "https://tubemetrix.net/og-image.png"
       },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
           {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tubemetrix.net/"},
           {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tubemetrix.net/blog/"},
-          {"@type": "ListItem", "position": 3, "name": "Sentiment Analysis Research Guide", "item": "https://tubemetrix.net/blog/extract-youtube-comments-sentiment-analysis-research"}
+          {"@type": "ListItem", "position": 3, "name": "Sentiment Analysis Research Workflow", "item": "https://tubemetrix.net/blog/extract-youtube-comments-sentiment-analysis-research"}
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {"@type": "Question", "name": "How many YouTube comments can the official Data API v3 fetch per day?", "acceptedAnswer": {"@type": "Answer", "text": "Google's default project quota is 10,000 units/day. Calling commentThreads.list costs 1 unit per page (up to 100 top-level comments), whereas fetching individual replies and channel lookups rapidly drains quota on multi-video studies."}},
+          {"@type": "Question", "name": "Should I train or run VADER, RoBERTa, or ChatGPT on YouTube comments?", "acceptedAnswer": {"@type": "Answer", "text": "VADER is fastest for quick English polarity baselines, RoBERTa (like twitter-roberta-base-sentiment) captures sarcasm much better, and LLMs like GPT-4o or Claude excel at multi-label aspect extraction across code-mixed Hinglish or multilingual threads."}},
+          {"@type": "Question", "name": "What export format preserves emojis and metadata best for NLP?", "acceptedAnswer": {"@type": "Answer", "text": "JSON preserves nested thread structure and integer types natively, while UTF-8 BOM CSV loads straight into pandas.read_csv() without encoding errors."}}
         ]
       }
     ]
@@ -54,8 +70,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=9.9">
-  <link rel="stylesheet" href="/blog/blog.css?v=1.0">
+  <link rel="stylesheet" href="/styles.css?v=10.4">
+  <link rel="stylesheet" href="/blog/blog.css?v=1.1">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 
@@ -79,97 +95,202 @@
 
   <main class="article-wrapper">
     <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-      <a href="/">Home</a> <span>/</span> <a href="/blog/">Blog</a> <span>/</span> <span>Sentiment Analysis Research Guide</span>
+      <a href="/">Home</a> <span>/</span> <a href="/blog/">Blog</a> <span>/</span> <span>Sentiment Analysis Research</span>
     </nav>
 
     <header class="article-header">
-      <span class="blog-cat-pill research">NLP &amp; Data Science • Academic Pipeline</span>
-      <h1>How to Extract YouTube Comments for Sentiment Analysis &amp; Academic Research</h1>
+      <span class="blog-cat-pill analytics">Academic &amp; AI Research • Updated Dec 2026</span>
+      <h1>How to Extract YouTube Comments for Sentiment Analysis &amp; AI Research</h1>
       <div class="article-meta-bar">
         <span>✍️ By <strong>TubeMetrix Data Lab</strong></span>
-        <span>⏱️ 9 min read</span>
-        <span>📅 November 25, 2026</span>
+        <span>⏱️ 11 min read</span>
+        <span>📅 Updated December 6, 2026</span>
       </div>
     </header>
+
+    <!-- Smart Mini-Launcher Widget -->
+    <section class="blog-mini-tool" aria-label="Dataset Generator Launcher">
+      <div class="blog-mini-tool-header">
+        <span class="blog-mini-tool-title">🧬 Pull a Clean Sentiment Dataset (CSV / JSON)</span>
+        <span class="blog-mini-tool-badge">UTF-8 BOM + Metadata Preserved</span>
+      </div>
+      <p class="blog-mini-tool-sub">
+        Skip API quota errors and HTML pagination bugs. Paste any public YouTube video URL below to prefill the <strong>Video Comments</strong> extractor and download clean Pandas/LLM-ready CSV or JSON datasets.
+      </p>
+      <form class="blog-mini-form" onsubmit="return launchResearchExport(event)">
+        <input id="researchUrl" class="blog-mini-input" type="text" placeholder="Paste target YouTube Video / Review / Documentary URL..." required>
+        <button type="submit" class="blog-mini-btn">Generate Dataset →</button>
+      </form>
+    </section>
 
     <div class="toc-box">
       <div class="toc-title">Table of Contents</div>
       <ul>
-        <li><a href="#api-bottleneck">1. The Google Cloud 10,000-Unit Quota Bottleneck</a></li>
-        <li><a href="#dataset-design">2. Structuring Multi-Video Corpus Datasets</a></li>
-        <li><a href="#python-pipeline">3. Loading TubeMetrix Exports into Pandas &amp; VADER / BERT</a></li>
-        <li><a href="#emoji-polarity">4. Preserving Emojis &amp; Slang for Modern Transformers</a></li>
+        <li><a href="#api-bottleneck">1. The YouTube Data API v3 Quota Bottleneck (10,000 Units/Day Math)</a></li>
+        <li><a href="#dataset-cleaning">2. Cleaning Raw Comments: Spam, Timestamps &amp; Hinglish/Emoji Normalization</a></li>
+        <li><a href="#model-selection">3. Choosing Your Sentiment Engine: VADER vs. RoBERTa vs. LLMs</a></li>
+        <li><a href="#python-code">4. Copy-Paste Python Script: Load TubeMetrix CSV into Pandas &amp; Score Polarity</a></li>
+        <li><a href="#llm-prompt">5. Zero-Code Workflow: ChatGPT &amp; Claude Aspect-Sentiment Prompt</a></li>
+        <li><a href="#ethics-privacy">6. Academic Citation &amp; Public Data Hygiene</a></li>
+        <li><a href="#faq">7. Frequently Asked Questions</a></li>
       </ul>
     </div>
 
     <article class="article-prose">
       <p>
-        YouTube hosts one of the largest real-time repositories of unfiltered human discourse on the internet, spanning product critiques, political debates, and regional multi-lingual slang. Consequently, academic papers studying opinion mining, social polarization, and brand perception frequently rely on YouTube comment corpora.
+        YouTube hosts the largest open, timestamped opinion corpus on the internet—covering product teardowns, clinical trial reactions, election debates, and software launches. Yet university thesis students, market intelligence analysts, and AI product teams routinely lose days just trying to pull clean rows out of YouTube before running a single line of NLP inference.
+      </p>
+      <p>
+        Between broken HTML pagination, Google Cloud Console OAuth reviews, and aggressive spam filters that skew naïve sentiment scores, reliable dataset acquisition matters just as much as your downstream model architecture. Here is the end-to-end engineering playbook to extract high-integrity comment datasets and turn them into measurable sentiment metrics.
       </p>
 
-      <h2 id="api-bottleneck">1. The Google Cloud 10,000-Unit Quota Bottleneck</h2>
+      <h2 id="api-bottleneck">1. The YouTube Data API v3 Quota Bottleneck (10,000 Units/Day Math)</h2>
       <p>
-        Researchers attempting to pull data via the official <strong>YouTube Data API v3</strong> quickly encounter strict infrastructure constraints:
+        On paper, Google's official YouTube Data API v3 offers a generous <code>10,000 quota units per day</code> on free developer projects. In real research workflows across 20 to 50 competitor videos, developers hit rate limits far faster than expected:
       </p>
       <ul>
-        <li>Every newly provisioned Google Cloud project receives a rigid default cap of <strong>10,000 quota units per day</strong>.</li>
-        <li>While <code>commentThreads.list</code> consumes 1 unit per 100-comment page, running discovery queries via <code>search.list</code> costs <strong>100 units per call</strong>—limiting search discovery to just 100 calls per 24 hours.</li>
-        <li>Critically, the official API provides zero straightforward way to paginate historical live chat replays from archived broadcasts.</li>
+        <li><code>search.list</code> (discovering target videos by keyword): <strong>100 units per call</strong>—just 100 keyword discovery searches burns your entire daily quota!</li>
+        <li><code>commentThreads.list</code>: 1 unit per page (up to 100 top-level threads), yet capturing full reply subtrees on viral debates forces additional <code>comments.list</code> pagination requests.</li>
+        <li><strong>Live Chat Historical Blindspot:</strong> The Data API provides no historical live chat replay endpoint once a broadcast ends, forcing political, gaming, or livestream researchers toward alternative replay continuations.</li>
       </ul>
-
-      <div class="prose-callout tip">
-        <div class="prose-callout-title">🔬 Fast Research Acquisition</div>
-        <p>Using the <a href="/chats" style="color:#34d399;">TubeMetrix Custom URL Batch Exporter</a>, researchers bypass Google Cloud OAuth verification delays and pull structured JSON and UTF-8 CSV files directly across 20 to 100 videos in minutes.</p>
-      </div>
-
-      <h2 id="dataset-design">2. Structuring Multi-Video Corpus Datasets</h2>
       <p>
-        When constructing a clean dataset for discourse analysis, always capture these four metadata dimensions alongside the text body:
+        Using a cloud extractor like <a href="/chats?mode=comments" style="color: #00f2fe;">TubeMetrix Video Comments</a> eliminates API key setup entirely. Sign in with Google to get <strong>3 free weekly single-video runs</strong>, or stack credits starting at $2.99 (₹49) for bulk multi-URL exports up to 20 videos in one queue.
+      </p>
+
+      <h2 id="dataset-cleaning">2. Cleaning Raw Comments: Spam, Timestamps &amp; Hinglish/Emoji Normalization</h2>
+      <p>
+        Before passing any scraped <code>.csv</code> or <code>.json</code> into an inference model, audit your dataframe for four common distortions that corrupt YouTube sentiment averages:
       </p>
       <ol>
-        <li><strong>Like Count (`likes`):</strong> Helps weigh community endorsement (a comment with 4,000 likes represents thousands of passive agreements compared to a 0-like reply).</li>
-        <li><strong>Thread Depth (`reply_count`):</strong> High reply counts combined with low like ratios often correlate with polarized debate or controversy.</li>
-        <li><strong>Timestamp Synchronization:</strong> Essential for longitudinal tracking (e.g., comparing sentiment shifts immediately after a news event vs. 7 days later).</li>
-        <li><strong>Anonymized Identifiers:</strong> Maintain GDPR compliance by dropping display names prior to publishing open-access academic datasets.</li>
+        <li><strong>Engagement-Weighted Sampling vs. Raw Row Counts:</strong> A single insightful comment with <code>3,400 Likes</code> represents far stronger audience consensus than fifty 1-like spam replies. Always keep both unweighted comment ratios and <em>like-weighted sentiment scores</em>.</li>
+        <li><strong>Crypto / Telegram Bot Filtering:</strong> Strip rows containing WhatsApp phone patterns, repetitive URL shorteners, or identical duplicate strings submitted within seconds across multiple handles.</li>
+        <li><strong>Retaining Emojis Alongside Text:</strong> Older ASCII regex filters stripped emojis out completely—destroying critical irony cues (<code>"Great battery life 😂💀"</code>). Keep Unicode intact or map emojis with Python's <code>emoji</code> library before tokenization.</li>
+        <li><strong>Preserve Reply Context:</strong> Top-level parent comments often critique the creator, while nested replies argue about specific specs. TubeMetrix exports retain parent/reply flags so you can segment top-level product feedback from comment-section arguments.</li>
       </ol>
 
-      <h2 id="python-pipeline">3. Loading TubeMetrix CSV / JSON Exports into Python (Pandas &amp; VADER)</h2>
+      <h2 id="model-selection">3. Choosing Your Sentiment Engine: VADER vs. RoBERTa vs. LLMs</h2>
+      <div class="prose-table-wrap">
+        <table class="prose-table">
+          <thead>
+            <tr>
+              <th>Model Approach</th>
+              <th>Sarcasm &amp; Slang Accuracy</th>
+              <th>Multilingual / Hinglish</th>
+              <th>Compute Cost / 10k Rows</th>
+              <th>Best Research Fit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>VADER Lexicon (Python)</strong></td>
+              <td>Low–Moderate</td>
+              <td>❌ English only</td>
+              <td>$0 (&lt;2 sec on CPU)</td>
+              <td>Quick exploratory polarity histograms</td>
+            </tr>
+            <tr>
+              <td><strong>RoBERTa (<code>twitter-roberta-base</code>)</strong></td>
+              <td>High</td>
+              <td>⚠️ Needs <code>xlm-roberta</code></td>
+              <td>$0 (2–4 min local GPU)</td>
+              <td>Peer-reviewed NLP thesis benchmarks</td>
+            </tr>
+            <tr>
+              <td><strong>LLMs (GPT-4o / Claude / Gemini)</strong></td>
+              <td>Very High</td>
+              <td>✅ Excellent code-switching</td>
+              <td>~$0.50–$2.50 batched</td>
+              <td>Aspect mining &amp; executive brand memos</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="python-code">4. Copy-Paste Python Script: Load TubeMetrix CSV into Pandas &amp; Score Polarity</h2>
       <p>
-        Once you download your consolidated CSV or JSON dataset from TubeMetrix, loading and scoring sentiment polarity in Python takes less than 15 lines of code:
+        Once you export your clean UTF-8 BOM <code>.csv</code> from <a href="/chats?mode=comments" style="color: #00f2fe;">TubeMetrix</a>, run this lightweight Python pipeline to deduplicate bots, apply VADER compound polarity scores, and compute a like-weighted approval score:
       </p>
-      <pre>import pandas as pd
+
+      <div class="blog-prompt-box">
+        <button type="button" class="blog-copy-btn" onclick="copyCodeBlock(this)">Copy Python</button>
+        <pre>import pandas as pd
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 
-# 1. Load clean UTF-8 TubeMetrix export
-df = pd.read_csv("tubemetrix_comments_export.csv", encoding="utf-8-sig")
+# 1. Load TubeMetrix UTF-8 BOM export safely
+df = pd.read_csv("tubemetrix_comments.csv", encoding="utf-8-sig")
+df = df.dropna(subset=["Message"]).drop_duplicates(subset=["Message"])
 
-# 2. Initialize analyzer (preserves emojis and uppercase emphasis)
+# 2. Score sentiment polarity (-1.0 to +1.0)
 analyzer = SentimentIntensityAnalyzer()
-df["compound_score"] = df["comment"].astype(str).apply(
-    lambda txt: analyzer.polarity_scores(txt)["compound"]
-)
+df["compound"] = df["Message"].astype(str).apply(lambda t: analyzer.polarity_scores(t)["compound"])
+df["label"] = pd.cut(df["compound"], bins=[-1.01, -0.05, 0.05, 1.01], labels=["Negative", "Neutral", "Positive"])
 
-# 3. Categorize sentiment polarity
-df["sentiment"] = df["compound_score"].apply(
-    lambda s: "Positive" if s >= 0.05 else ("Negative" if s <= -0.05 else "Neutral")
-)
+# 3. Compute Like-Weighted vs Unweighted Sentiment
+likes_col = pd.to_numeric(df.get("Likes", 0), errors="coerce").fillna(0) + 1
+weighted_score = (df["compound"] * likes_col).sum() / likes_col.sum()
 
-print(df["sentiment"].value_counts(normalize=True) * 100)</pre>
+print("Comment Counts:\n", df["label"].value_counts(normalize=True).round(3) * 100)
+print(f"Unweighted Mean: {df['compound'].mean():.3f} | Like-Weighted Mean: {weighted_score:.3f}")</pre>
+      </div>
 
-      <h2 id="emoji-polarity">4. Preserving Emojis &amp; Slang for Transformer Models</h2>
+      <h2 id="llm-prompt">5. Zero-Code Workflow: ChatGPT &amp; Claude Aspect-Sentiment Prompt</h2>
       <p>
-        In 2026 NLP research, legacy tutorials still recommend stripping all non-ASCII punctuation during preprocessing. <strong>Do not strip emojis if you are using modern Transformers (like RoBERTa or XLM-RoBERTa) or VADER!</strong>
+        Not writing Python? Upload your exported TubeMetrix CSV (or the top 500 highest-liked comments) directly into ChatGPT, Claude, or Gemini using this structured aspect-extraction prompt to turn raw chatter into product intelligence:
+      </p>
+
+      <div class="blog-prompt-box">
+        <button type="button" class="blog-copy-btn" onclick="copyCodeBlock(this)">Copy Prompt</button>
+        <pre>You are a senior consumer research analyst. I am uploading a YouTube comments CSV with columns: Author, Likes, ReplyCount, Timestamp, and Message.
+
+Analyze these comments and return a structured report with:
+1. Sentiment Distribution (% Positive, % Neutral, % Negative) weighted by Likes.
+2. Top 5 Feature Praises backed by exact verbatim quotes and total cumulative likes.
+3. Top 5 Complaints, Bugs, or Dealbreakers ranked by frequency and upvotes.
+4. Misunderstood Claims or Sarcasm Traps where viewers mock a product claim.
+5. Three concrete next actions for the product or content team.
+
+Exclude obvious spam, promo links, or single-emoji filler comments.</pre>
+      </div>
+
+      <h2 id="ethics-privacy">6. Academic Citation, Code-Mixed Multilingual Data &amp; Privacy Hygiene</h2>
+      <p>
+        When publishing university papers or public benchmarks derived from YouTube discussions, follow standard digital research hygiene: hash or drop public <code>@handles</code> before sharing public supplemental datasets on GitHub, document the exact collection date window, and specify whether nested replies were included alongside top-level comments. Keeping these fields explicit makes your methodology reproducible during peer review.
       </p>
       <p>
-        On YouTube—especially within short-form Shorts and live stream chats—up to 35% of emotional intent is carried exclusively by emojis (such as 💀, 🔥, ❤️, or 😭). TubeMetrix exports preserve raw Unicode emoji sequences intact so your embedding tokenizer captures genuine audience tone accurately.
+        Additionally, global creators receive massive volumes of <strong>code-mixed comments</strong>—for example, Romanized Hinglish (<em>"Bahut sahi video bhai 🔥 price thoda high hai"</em>) or Spanglish threads where dictionary-based tools like VADER default straight to <code>0.0 Neutral</code>. When studying regional brands or multilingual creators, swap VADER for multilingual transformer embeddings (such as <code>cardiffnlp/twitter-xlm-roberta-base-sentiment</code>) or send balanced batches of 150 comments into an LLM pipeline instructed to interpret vernacular slang and emojis together. Keeping UTF-8 BOM integrity via TubeMetrix guarantees mixed-script Devanagari, Arabic, CJK, and Latin text arrives uncorrupted at training or inference time.
+      </p>
+
+      <h3>Reproducible Export Schema for Pandas &amp; LLM Pipelines</h3>
+      <p>
+        Consistent schema types prevent brittle ETL bugs across multi-video longitudinal datasets. When pulling comments through <a href="/chats?mode=comments" style="color: #00f2fe;">TubeMetrix Video Comments</a>, exported CSV and JSON records normalize cleanly into core metadata fields—<code>Timestamp</code>, <code>Author</code>, <code>Handle</code>, <code>Likes</code>, <code>ReplyCount</code>, <code>IsPinned</code>, <code>IsCreatorHeart</code>, and UTF-8 <code>Message</code> text. Retaining upvote counts and creator-heart endorsements alongside raw text lets researchers test whether pinned remarks bias viewer polarity on product launch videos versus controversial documentaries without extra API calls.
       </p>
 
       <div class="inline-tool-cta">
         <div class="inline-tool-cta-text">
-          <h4>Build Your NLP Dataset in Minutes</h4>
-          <p>Queue multiple YouTube videos and download clean UTF-8 CSV &amp; JSON datasets without proxy errors.</p>
+          <h4>Need Clean YouTube Comment Datasets in CSV or JSON?</h4>
+          <p>Sign in with Google for 3 free weekly runs—no API keys, zero broken emojis, and full likes/replies metadata.</p>
         </div>
-        <a href="/chats" class="inline-tool-btn">Open Bulk Exporter →</a>
+        <a href="/chats?mode=comments" class="inline-tool-btn">Export Research Dataset →</a>
+      </div>
+
+      <h2 id="faq">7. Frequently Asked Questions</h2>
+      <div class="article-faq-list">
+        <details open>
+          <summary>How many YouTube comments can the official Data API v3 fetch per day?</summary>
+          <p>Default Google Cloud projects cap requests at <strong>10,000 units/day</strong>. While one <code>commentThreads.list</code> call uses 1 unit, discovery queries cost 100 units each and historical live chat replays are unavailable once streams end.</p>
+        </details>
+        <details>
+          <summary>Should I run VADER, RoBERTa, or ChatGPT on YouTube comments?</summary>
+          <p>Use VADER for fast baseline charts on English datasets, RoBERTa for academic sarcasm accuracy, and LLMs for aspect-based summaries across multilingual or Hinglish viewer threads.</p>
+        </details>
+        <details>
+          <summary>What file encoding should I use with <code>pandas.read_csv()</code>?</summary>
+          <p>Use <code>encoding="utf-8-sig"</code> when loading TubeMetrix UTF-8 BOM CSV files so Python cleanly ignores the opening byte-order header without mangling column names.</p>
+        </details>
+        <details>
+          <summary>Can I export comments from up to 20 research videos at once?</summary>
+          <p>Yes. Switch to <strong>Custom URL Batch Export</strong> inside <a href="/chats" style="color: #00f2fe;">TubeMetrix Live Chat &amp; Comments</a> using pay-as-you-go packs (starting at $2.99 / ₹49, never expires) to extract unified datasets across multi-video cohorts in a single queue.</p>
+        </details>
       </div>
     </article>
   </main>
@@ -177,28 +298,51 @@ print(df["sentiment"].value_counts(normalize=True) * 100)</pre>
   <footer class="footer">
     <div class="footer-container">
       <div class="footer-brand-col">
-        <div class="logo-text" style="font-size:1.15rem;font-weight:800;">Tube<span style="color:#ff0033;">Metrix</span></div>
+        <div class="logo-text" style="font-size: 1.15rem; font-weight: 800;">Tube<span style="color: var(--accent-red, #ff0033);">Metrix</span></div>
         <p class="footer-desc">Professional YouTube creator analytics, live stream Super Chat auditor, comments downloader &amp; channel revenue intelligence.</p>
       </div>
       <div class="footer-links-group">
         <div class="footer-link-col">
-          <span class="footer-col-title">Tools</span>
-          <a href="/" class="footer-link">Stream Earnings Auditor</a>
-          <a href="/chats" class="footer-link">Comments &amp; Live Chat Downloader</a>
-          <a href="/revenue" class="footer-link">Channel Analytics</a>
-          <a href="/youtube-jewels-calculator" class="footer-link">Jewels &amp; Rubies Calculator</a>
+          <span class="footer-col-title">Tools &amp; Calculators</span>
+          <a href="/" class="footer-link">Live Stream Earnings Calculator</a>
+          <a href="/chats" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
+          <a href="/revenue" class="footer-link">Channel Statistics &amp; Analytics</a>
+          <a href="/youtube-jewels-calculator" class="footer-link">YouTube Jewels &amp; Rubies Calculator</a>
+          <a href="/alternatives/youtube-comments-downloader" class="footer-link">YouTubeCommentsDownloader Alternative</a>
         </div>
         <div class="footer-link-col">
           <span class="footer-col-title">Resources</span>
           <a href="/blog/" class="footer-link">TubeMetrix Blog</a>
-          <a href="/alternatives/youtube-comments-downloader" class="footer-link">Competitor Comparison</a>
-          <a href="/sitemap.xml" class="footer-link">Sitemap</a>
+          <a href="/sitemap.xml" class="footer-link">XML Sitemap</a>
+          <a href="/privacy" class="footer-link">Privacy Policy</a>
+          <a href="/terms" class="footer-link">Terms of Service</a>
         </div>
       </div>
     </div>
-    <div class="footer-bottom-bar"><p>© 2026 TubeMetrix — A <a href="https://redfire-corporation.pages.dev/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">RedFire Corporation</a> Product. All YouTube data sourced publicly.</p></div>
+    <div class="footer-bottom-bar">
+      <p>© 2026 TubeMetrix — A <a href="https://redfire-corporation.pages.dev/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">RedFire Corporation</a> Product. All YouTube data sourced publicly.</p>
+    </div>
   </footer>
-  <script src="/auth.js?v=5.4"></script>
+
+  <script>
+    function launchResearchExport(e) {
+      e.preventDefault();
+      var url = (document.getElementById('researchUrl').value || '').trim();
+      if (!url) return false;
+      window.location.href = '/chats?mode=comments&url=' + encodeURIComponent(url);
+      return false;
+    }
+    function copyCodeBlock(btn) {
+      var pre = btn.parentElement.querySelector('pre');
+      if (!pre) return;
+      navigator.clipboard.writeText(pre.textContent).then(function () {
+        var orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(function () { btn.textContent = orig; }, 1600);
+      });
+    }
+  </script>
+  <script src="/auth.js?v=5.5"></script>
   <script src="/maintenance.js?v=4.0"></script>
 </body>
 

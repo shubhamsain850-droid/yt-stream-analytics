@@ -11,7 +11,7 @@
     window.TUBEMETRIX_GOOGLE_CLIENT_ID ||
     '83599777834-drdbj74ur8o1q5isch9avpltjs6a7qj2.apps.googleusercontent.com';
 
-  const GUEST_LIFETIME_LIMIT = 2;
+  const GUEST_LIFETIME_LIMIT = 0;
   const FREE_WEEKLY_LIMIT = 3;
   const CURRENCY_REGION_KEY = 'TubeMetrix_currency_region';
 
@@ -655,11 +655,9 @@
     if (!container) return;
 
     if (!currentUser) {
-      const used = Number(quotaState.guestUsed || 0);
-      const rem = Math.max(0, GUEST_LIFETIME_LIMIT - used);
       container.innerHTML = `
         <div class="auth-guest-group">
-          <span class="guest-quota-pill" title="One-Time Free Guest Fetches — Sign in for 3/week">${rem}/${GUEST_LIFETIME_LIMIT} Free</span>
+          <span class="guest-quota-pill" title="Sign in with Google to get 3 free single-stream runs every week">3 Free/wk</span>
           <button class="btn-auth-signin" id="navSignInBtn" type="button" title="Sign in with Google">
             <svg class="google-icon" viewBox="0 0 24 24" width="16" height="16">
               <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -873,7 +871,7 @@
     }
 
     const defaultSub =
-      "You've used your 2 one-time free guest fetches. Sign in with Google to get 3 free single-stream fetches every week and never-expiring credits!";
+      "Sign in with Google to get 3 free single-stream runs every week (resets Monday) plus never-expiring credits!";
 
     backdrop.innerHTML = `
       <div class="tm-modal-card">
@@ -887,7 +885,7 @@
         <div class="tm-benefits-list">
           <div class="benefit-item">
             <span class="benefit-icon">🎁</span>
-            <span class="benefit-text"><strong>3 Free Single-Stream Fetches / Week</strong> (Guests get 2 fetches one-time only)</span>
+            <span class="benefit-text"><strong>3 Free Single-Stream Fetches / Week</strong> (Google Sign-In required • resets Monday)</span>
           </div>
           <div class="benefit-item">
             <span class="benefit-icon">💎</span>
@@ -1255,17 +1253,12 @@
       }
 
       const reason = res.data?.reason;
-      if (reason === 'auth_required') {
-        openAuthModal(
-          'Custom URL Batch, Channel Date Range & Credits require a Google account. Sign in to get 3 free single streams/week or buy never-expiring credit packs!'
-        );
-        return false;
-      }
-      if (reason === 'guest_limit') {
-        const used = res.data?.quota?.guestUsed ?? quotaState.guestUsed;
+      if (reason === 'auth_required' || reason === 'guest_limit') {
         pendingGuestExhaustedPrompt = false;
         openAuthModal(
-          `One-Time Guest Limit Reached (${used}/${GUEST_LIFETIME_LIMIT} free single-stream fetches used). Sign in with Google to get ${FREE_WEEKLY_LIMIT} free single-stream fetches every week!`
+          mode === 'channel' || mode === 'batch' || credits > 1
+            ? 'Bulk exports & high-volume runs require a Google account. Sign in to unlock 3 free single streams/week or buy never-expiring credit packs!'
+            : `Sign in with Google to unlock ${FREE_WEEKLY_LIMIT} free single-stream runs every week (no credit card required)!`
         );
         return false;
       }
@@ -1319,15 +1312,11 @@
       return true;
     }
     if (!currentUser) {
-      const used = Number(quotaState.guestUsed || 0);
-      if (used + streamCount > GUEST_LIFETIME_LIMIT) {
-        pendingGuestExhaustedPrompt = false;
-        openAuthModal(
-          `One-Time Guest Limit Reached (${used}/${GUEST_LIFETIME_LIMIT} free single-stream fetches used). Sign in with Google to get ${FREE_WEEKLY_LIMIT} free single-stream fetches every week!`
-        );
-        return false;
-      }
-      return true;
+      pendingGuestExhaustedPrompt = false;
+      openAuthModal(
+        `Sign in with Google to get ${FREE_WEEKLY_LIMIT} free single-stream runs every week!`
+      );
+      return false;
     }
     const used = Number(quotaState.userUsed || 0);
     if (used + streamCount <= FREE_WEEKLY_LIMIT) return true;
@@ -1337,20 +1326,12 @@
   }
 
   function maybePromptGuestUpgrade() {
-    if (!pendingGuestExhaustedPrompt || currentUser) return false;
-    if (Number(quotaState.guestUsed || 0) < GUEST_LIFETIME_LIMIT) return false;
-    pendingGuestExhaustedPrompt = false;
-    openAuthModal(
-      `You've used your ${GUEST_LIFETIME_LIMIT} one-time free guest fetches! Sign in with Google to get ${FREE_WEEKLY_LIMIT} free single-stream fetches every week.`
-    );
-    return true;
+    return false;
   }
 
   function getRemainingStreams() {
+    if (!currentUser) return 0;
     const creditsBal = Number(currentUser?.creditsBalance || 0);
-    if (!currentUser) {
-      return Math.max(0, GUEST_LIFETIME_LIMIT - Number(quotaState.guestUsed || 0));
-    }
     const freeLeft = Math.max(0, FREE_WEEKLY_LIMIT - Number(quotaState.userUsed || 0));
     return freeLeft + creditsBal;
   }

@@ -3,7 +3,7 @@
  * Runs natively on Cloudflare Pages Functions (Web Crypto API, zero npm dependencies).
  */
 
-export const GUEST_LIFETIME_LIMIT = 2;
+export const GUEST_LIFETIME_LIMIT = 0;
 export const GUEST_WEEKLY_LIMIT = GUEST_LIFETIME_LIMIT;
 export const GUEST_LIFETIME_KEY = 'lifetime';
 export const FREE_WEEKLY_LIMIT = 3;

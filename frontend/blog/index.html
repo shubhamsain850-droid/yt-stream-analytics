@@ -35,19 +35,53 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Blog",
-    "name": "TubeMetrix Creator & Data Intelligence Blog",
-    "url": "https://tubemetrix.net/blog/",
-    "description": "Tutorials, tool comparisons, and monetization breakdowns for YouTube live streamers, MCN agencies, and data researchers.",
-    "publisher": {
-      "@type": "Organization",
-      "name": "TubeMetrix",
-      "url": "https://tubemetrix.net/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://tubemetrix.net/icon-512.png"
+    "@graph": [
+      {
+        "@type": "Blog",
+        "name": "TubeMetrix Creator & Data Intelligence Blog",
+        "url": "https://tubemetrix.net/blog/",
+        "description": "Tutorials, tool comparisons, and monetization breakdowns for YouTube live streamers, MCN agencies, and data researchers.",
+        "dateModified": "2026-12-06",
+        "publisher": {
+          "@type": "Organization",
+          "name": "TubeMetrix",
+          "url": "https://tubemetrix.net/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://tubemetrix.net/icon-512.png"
+          }
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much does TubeMetrix cost to export YouTube live chats and comments?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every user gets 3 free weekly single-stream runs after signing in with Google—no credit card required. For larger exports or multi-stream batches, pay-as-you-go credit packs start at $2.99 (or ₹49 in India) and never expire."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which TubeMetrix tool should I use for regular video comments vs. Super Chat revenue?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use Live Chat & Comments (/chats) to export regular Video/Shorts comments or full live chat replays to Excel, CSV, TXT, and JSON. Use Stream Earnings (/) to audit Super Chat, Super Sticker, Membership revenue, and Apple iOS 30% fee deductions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need a Google Cloud or YouTube Data API v3 key to follow these tutorials?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No API keys, Python scripts, or browser extensions are needed. TubeMetrix runs cloud-side extraction so you only paste a YouTube video, Shorts, or live stream URL."
+            }
+          }
+        ]
       }
-    }
+    ]
   }
   </script>
 
@@ -56,8 +90,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=9.9">
-  <link rel="stylesheet" href="/blog/blog.css?v=1.0">
+  <link rel="stylesheet" href="/styles.css?v=10.4">
+  <link rel="stylesheet" href="/blog/blog.css?v=1.1">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 
@@ -131,8 +165,34 @@
       <div class="blog-hero-badge">📚 Creator &amp; Data Intelligence Hub</div>
       <h1>TubeMetrix Research &amp; <span>Knowledge Base</span></h1>
       <p>
-        In-depth technical tutorials, independent scraper benchmarks, and transparent monetization breakdowns built for YouTube live streamers, MCN agencies, and data researchers.
+        Actionable playbooks, independent scraper benchmarks, and transparent monetization audits built for YouTube live streamers, MCN talent managers, and NLP researchers. Sign in with Google to unlock <strong>3 free weekly single-stream runs</strong> across our tools.
       </p>
+    </section>
+
+    <!-- Quick Tool Launcher Directory -->
+    <section aria-label="Quick Tool Launcher">
+      <div class="blog-tool-directory">
+        <a href="/" class="blog-tool-dir-card">
+          <div class="blog-tool-dir-top"><span>Tool 01</span><span>Super Chat Audit →</span></div>
+          <strong>💰 Stream Earnings Auditor</strong>
+          <span>Audit live stream Super Chats, Memberships, and 70/30 vs. Apple iOS net creator payouts.</span>
+        </a>
+        <a href="/chats" class="blog-tool-dir-card">
+          <div class="blog-tool-dir-top"><span>Tool 02</span><span>Excel &amp; CSV →</span></div>
+          <strong>💬 Live Chat &amp; Comments</strong>
+          <span>Export live chat replays with timestamps or Shorts/video comment threads in one click.</span>
+        </a>
+        <a href="/revenue" class="blog-tool-dir-card">
+          <div class="blog-tool-dir-top"><span>Tool 03</span><span>Channel Stats →</span></div>
+          <strong>📊 Channel Revenue Estimator</strong>
+          <span>Inspect channel growth curves, RPM estimates, and multi-video audience engagement trends.</span>
+        </a>
+        <a href="/youtube-jewels-calculator" class="blog-tool-dir-card">
+          <div class="blog-tool-dir-top"><span>Tool 04</span><span>Jewels Math →</span></div>
+          <strong>💎 YouTube Jewels Calculator</strong>
+          <span>Convert vertical live stream Jewels &amp; Rubies gifts into net INR and USD creator payouts.</span>
+        </a>
+      </div>
     </section>
 
     <div class="blog-grid">
@@ -141,11 +201,11 @@
         <div>
           <div class="blog-card-meta">
             <span class="blog-cat-pill">Data Export Guide</span>
-            <span class="blog-read-time">⏱️ 8 min read</span>
+            <span class="blog-read-time">⏱️ 10 min read</span>
           </div>
           <h2>How to Export YouTube Live Chat &amp; Comments to Excel or CSV (With Timestamps)</h2>
           <p>
-            A complete walkthrough comparing manual scraping, YouTube Data API v3 limits, and 1-click cloud exports to pull clean Excel spreadsheets with timestamps and Super Chats.
+            Compare manual scraping, YouTube Data API v3 quotas, and 1-click cloud exports to pull clean UTF-8 BOM Excel spreadsheets with timestamps, Pivot Tables, and Super Chats.
           </p>
         </div>
         <div class="blog-card-footer">
@@ -158,16 +218,16 @@
       <a href="/blog/best-youtube-comment-scrapers-2026" class="blog-card">
         <div>
           <div class="blog-card-meta">
-            <span class="blog-cat-pill">2026 Benchmark</span>
-            <span class="blog-read-time">⏱️ 10 min read</span>
+            <span class="blog-cat-pill">Tool Benchmark</span>
+            <span class="blog-read-time">⏱️ 11 min read</span>
           </div>
-          <h2>Top 5 Best YouTube Comment &amp; Live Chat Scrapers in 2026 (Tested &amp; Ranked)</h2>
+          <h2>Best YouTube Comment &amp; Live Chat Scrapers in 2026: 6 Tools Benchmarked</h2>
           <p>
-            We tested ExportComments, Outscraper, YouTubeCommentsDownloader, Python scripts, and TubeMetrix on speed, API limits, pricing barriers, and Super Chat detection.
+            Cost per 10,000 comments, free limits, live chat replay reliability, and Excel emoji encoding tested across TubeMetrix, ExportComments, CommentPicker, yt-dlp, and more.
           </p>
         </div>
         <div class="blog-card-footer">
-          <span>See Real Benchmarks</span>
+          <span>See Benchmark Results</span>
           <span>→</span>
         </div>
       </a>
@@ -176,16 +236,16 @@
       <a href="/blog/extract-youtube-comments-sentiment-analysis-research" class="blog-card">
         <div>
           <div class="blog-card-meta">
-            <span class="blog-cat-pill research">NLP &amp; Data Science</span>
-            <span class="blog-read-time">⏱️ 9 min read</span>
+            <span class="blog-cat-pill analytics">Academic &amp; AI Research</span>
+            <span class="blog-read-time">⏱️ 11 min read</span>
           </div>
-          <h2>How to Extract YouTube Comments for Sentiment Analysis &amp; Academic Research</h2>
+          <h2>How to Extract YouTube Comments for Sentiment Analysis &amp; AI Research</h2>
           <p>
-            Learn how NLP researchers bypass the 10,000-unit Google API quota wall to build clean UTF-8 comment datasets ready for BERT, VADER, and Pandas analysis.
+            Calculate Data API v3 unit limits, deduplicate spam, and run Pandas + VADER, RoBERTa, or ChatGPT/Claude sentiment prompts on thousands of real viewer comments.
           </p>
         </div>
         <div class="blog-card-footer">
-          <span>Read Research Pipeline</span>
+          <span>View Research Workflow</span>
           <span>→</span>
         </div>
       </a>
@@ -195,11 +255,11 @@
         <div>
           <div class="blog-card-meta">
             <span class="blog-cat-pill">Shorts Growth</span>
-            <span class="blog-read-time">⏱️ 7 min read</span>
+            <span class="blog-read-time">⏱️ 9 min read</span>
           </div>
           <h2>How to Download &amp; Analyze YouTube Shorts Comments to Find Viral Video Ideas</h2>
           <p>
-            Discover why Shorts retention depends on swipe-away friction and comment polarity—and how mining competitor Shorts comments unlocks high-retention content hooks.
+            Turn competitor Shorts comments into your next viral hooks using the 3-Bucket Audience Intent Framework, loop-retention clues, and copy-paste AI extraction prompts.
           </p>
         </div>
         <div class="blog-card-footer">
@@ -213,11 +273,11 @@
         <div>
           <div class="blog-card-meta">
             <span class="blog-cat-pill monetization">Creator Monetization</span>
-            <span class="blog-read-time">⏱️ 9 min read</span>
+            <span class="blog-read-time">⏱️ 10 min read</span>
           </div>
           <h2>The YouTube Super Chat 70/30 Split &amp; Apple iOS Tax Trap: Net Payouts Explained</h2>
           <p>
-            Why creators only take home ~49% of an iPhone Super Chat instead of 70%. A complete financial breakdown of Apple's 30% App Store fee, YouTube's cut, and sales tax.
+            Why creators only take home ~49% of an iPhone Super Chat instead of 70%. Includes INR &amp; USD comparison tables, YouTube Jewels math, and an interactive net split calculator.
           </p>
         </div>
         <div class="blog-card-footer">
@@ -226,6 +286,33 @@
         </div>
       </a>
     </div>
+
+    <!-- Editorial Overview & FAQ Section -->
+    <section class="article-prose" style="margin-top: 3.5rem;">
+      <h2>How to Get the Most Out of TubeMetrix Research Guides</h2>
+      <p>
+        Every guide in this library is written by engineers and creator analysts who inspect live YouTube broadcasts, vertical Jewels streams, and high-volume comment threads daily. Instead of surface-level summaries, each article pairs documented API constraints or payout formulas directly with a specialized launcher so you can test the exact workflow on your own channel URL in seconds.
+      </p>
+      <p>
+        If you are migrating from legacy browser bookmarklets or single-purpose comment scrapers, start with our <a href="/alternatives/youtube-comments-downloader" style="color: #00f2fe;">YouTubeCommentsDownloader comparison</a> or launch any tool directly above after signing in with Google to activate your <strong>3 free weekly single-stream runs</strong>.
+      </p>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="article-faq-list">
+        <details open>
+          <summary>How much does TubeMetrix cost to export YouTube live chats and comments?</summary>
+          <p>Every user unlocks <strong>3 free weekly single-stream runs</strong> immediately after signing in with Google—no credit card required. For larger threads or bulk channel batches, pay-as-you-go credit packs start at <strong>$2.99 (or ₹49 in India)</strong> and never expire.</p>
+        </details>
+        <details>
+          <summary>Which TubeMetrix tool should I use for regular video comments vs. Super Chat revenue?</summary>
+          <p>Use <a href="/chats" style="color: #00f2fe;">Live Chat &amp; Comments</a> to export regular Video/Shorts comments or full live chat replays to Excel, CSV, TXT, and JSON. Use <a href="/" style="color: #00f2fe;">Stream Earnings</a> to audit Super Chat, Super Sticker, Membership revenue, and Apple iOS 30% fee deductions.</p>
+        </details>
+        <details>
+          <summary>Do I need a Google Cloud or YouTube Data API v3 key to follow these tutorials?</summary>
+          <p>No API keys, Python setup, or risky browser extensions are needed. TubeMetrix runs cloud-side extraction so you simply paste a public YouTube stream, video, or Shorts link.</p>
+        </details>
+      </div>
+    </section>
   </main>
 
   <!-- Footer -->
@@ -260,7 +347,7 @@
     </div>
   </footer>
 
-  <script src="/auth.js?v=5.4"></script>
+  <script src="/auth.js?v=5.5"></script>
   <script src="/maintenance.js?v=4.0"></script>
 </body>
 

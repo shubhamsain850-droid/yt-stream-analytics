@@ -199,9 +199,26 @@ export async function onRequestPost({ request, env }) {
       });
     }
 
-    // Standard single stream: 2 one-time fetches for Guest, 3/wk Free for Signed-In users
+    // Standard single stream: 3/wk Free for Signed-In Google accounts (0 free for unauthenticated guests)
     const weekKey = getWeekKeyUtc();
     const runCount = Math.max(1, count || 1);
+
+    if (!isLoggedIn && GUEST_LIFETIME_LIMIT <= 0) {
+      const quota = await buildQuotaSnapshot(env.DB, null, guestSubjectKey);
+      return jsonResponse(
+        {
+          allowed: false,
+          reason: 'auth_required',
+          mode: 'single',
+          creditsNeeded: 1,
+          creditsBalance: 0,
+          user: null,
+          quota,
+          message: 'Sign in with Google to unlock 3 free single-stream runs every week.',
+        },
+        403
+      );
+    }
 
     if (checkOnly) {
       const quota = await buildQuotaSnapshot(env.DB, user, guestSubjectKey);

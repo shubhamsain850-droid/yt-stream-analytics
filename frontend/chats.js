@@ -670,12 +670,17 @@
 
     });
 
-    // Check for default mode via body data attribute, URL param (?mode=), or hash (#comments)
+    // Check for default mode & prefill URL via body data attribute, URL params (?mode=, ?url=, ?v=), or hash (#comments)
     try {
       const urlParams = new URLSearchParams(window.location.search);
       const reqMode = document.body.dataset.defaultMode || urlParams.get('mode') || (window.location.hash ? window.location.hash.replace('#', '') : null);
       if (reqMode && ['single', 'channel', 'multi', 'comments'].includes(reqMode)) {
         switchMode(reqMode);
+      }
+      const prefillUrl = (urlParams.get('url') || urlParams.get('v') || urlParams.get('stream') || '').trim();
+      if (prefillUrl) {
+        if (el.chatSingleUrlInput) el.chatSingleUrlInput.value = prefillUrl;
+        if (el.commentsUrlInput) el.commentsUrlInput.value = prefillUrl;
       }
     } catch (_) {}
 
@@ -1285,12 +1290,12 @@
       if (!loggedIn) {
         return renderChatPreflightBar(el.commentsCostPreviewBar, 'commentsPreflightBuyBtn', {
           toneClass: 'is-warn',
-          title: `🔒 Free Quota Used — Sign In / 1 CR Required`,
-          sub: `Your free weekly runs are used up. Sign in & use 1 Credit (1 CR = 1,000 comments).`,
-          btnLabel: '🔑 Sign In / Buy Credits',
+          title: `🔑 Sign In with Google — 3 Free Weekly Runs`,
+          sub: `Sign in free with Google to download up to ${limit.toLocaleString()} comments (3 free runs/week).`,
+          btnLabel: '🔑 Sign In Free (3/Wk)',
           btnAction: 'auth',
           neededCredits: 1,
-          modalSubtitle: `Sign in to download comments (1 Credit = 1,000 Comments).`
+          modalSubtitle: `Sign in with Google to get 3 free single-stream runs every week (up to 1,000 comments each)!`
         });
       }
       if (credits < 1) {

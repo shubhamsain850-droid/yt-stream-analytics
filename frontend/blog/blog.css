@@ -414,3 +414,378 @@
   color: #94a3b8;
   line-height: 1.65;
 }
+
+/* Quick Tool Launcher Directory (Blog Hub) */
+.blog-tool-directory {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 0 0 2.5rem;
+}
+
+.blog-tool-dir-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  background: var(--bg-surface, #12141a);
+  border: 1px solid var(--border-color, #232733);
+  border-radius: 14px;
+  padding: 1.15rem 1.25rem;
+  text-decoration: none;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.blog-tool-dir-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 0, 51, 0.45);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+.blog-tool-dir-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #00f2fe;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.blog-tool-dir-card strong {
+  font-size: 1.02rem;
+  color: var(--text-primary, #f8fafc);
+  line-height: 1.3;
+}
+
+.blog-tool-dir-card span {
+  font-size: 0.85rem;
+  color: var(--text-secondary, #94a3b8);
+  line-height: 1.45;
+}
+
+/* Smart Mini-Launcher Widget (Topic-Matched Deep Link Prefill) */
+.blog-mini-tool {
+  background: linear-gradient(145deg, rgba(255, 0, 51, 0.09), rgba(18, 20, 26, 0.95) 55%, rgba(0, 242, 254, 0.06));
+  border: 1px solid rgba(255, 0, 51, 0.35);
+  border-radius: 16px;
+  padding: 1.35rem 1.5rem;
+  margin: 1.75rem 0 2.25rem;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+}
+
+.blog-mini-tool-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+}
+
+.blog-mini-tool-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.blog-mini-tool-badge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.blog-mini-tool-sub {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  margin: 0 0 0.95rem;
+  line-height: 1.5;
+}
+
+.blog-mini-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.blog-mini-input {
+  flex: 1 1 260px;
+  min-width: 0;
+  background: rgba(10, 12, 18, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  font-size: 0.94rem;
+  color: #f8fafc;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.blog-mini-input:focus {
+  border-color: #ff0033;
+  box-shadow: 0 0 0 3px rgba(255, 0, 51, 0.16);
+}
+
+.blog-mini-btn {
+  flex: 0 0 auto;
+  background: #ff0033;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.8rem 1.35rem;
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(255, 0, 51, 0.32);
+  transition: background 0.2s, transform 0.15s;
+}
+
+.blog-mini-btn:hover {
+  background: #e6002e;
+  transform: translateY(-1px);
+}
+
+.blog-mini-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.blog-mini-preset-chip {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: #e2e8f0;
+  border-radius: 999px;
+  padding: 3px 11px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.18s, background 0.18s;
+}
+
+.blog-mini-preset-chip:hover {
+  border-color: rgba(255, 0, 51, 0.5);
+  background: rgba(255, 0, 51, 0.12);
+}
+
+/* Interactive 70/30 vs Apple iOS Mini Calculator */
+.blog-split-calc {
+  background: var(--bg-surface, #12141a);
+  border: 1px solid rgba(0, 242, 254, 0.3);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin: 1.75rem 0 2.25rem;
+}
+
+.blog-split-calc h3 {
+  margin: 0 0 0.4rem !important;
+  font-size: 1.15rem !important;
+  color: #ffffff !important;
+}
+
+.blog-split-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.85rem;
+  margin: 1rem 0 1.15rem;
+}
+
+.blog-split-field label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #94a3b8;
+  margin-bottom: 0.35rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.blog-split-field input,
+.blog-split-field select {
+  width: 100%;
+  box-sizing: border-box;
+  background: rgba(10, 12, 18, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 9px;
+  padding: 0.65rem 0.8rem;
+  color: #f8fafc;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.blog-split-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 0.85rem;
+}
+
+.blog-split-stat {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color, #232733);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+}
+
+.blog-split-stat span {
+  display: block;
+  font-size: 0.76rem;
+  color: #94a3b8;
+  margin-bottom: 0.25rem;
+}
+
+.blog-split-stat strong {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.blog-split-stat.ios strong {
+  color: #fb7185;
+}
+
+.blog-split-stat.net strong {
+  color: #34d399;
+}
+
+/* Copyable Code / AI Prompt Block */
+.blog-prompt-box {
+  position: relative;
+  background: #0c0e14;
+  border: 1px solid var(--border-color, #232733);
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  margin: 1.25rem 0 1.75rem;
+  overflow-x: auto;
+}
+
+.blog-prompt-box pre {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: #e2e8f0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.blog-copy-btn {
+  float: right;
+  margin-left: 0.75rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: #f8fafc;
+  border-radius: 7px;
+  padding: 4px 10px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.blog-copy-btn:hover {
+  background: rgba(255, 0, 51, 0.22);
+  border-color: rgba(255, 0, 51, 0.45);
+}
+
+/* Light Mode Contrast Overrides */
+[data-theme="light"] .blog-hero h1,
+[data-theme="light"] .article-header h1,
+[data-theme="light"] .article-title,
+[data-theme="light"] .article-prose h2,
+[data-theme="light"] .article-prose h3,
+[data-theme="light"] .article-prose strong,
+[data-theme="light"] .prose-callout-title,
+[data-theme="light"] .blog-card h2,
+[data-theme="light"] .blog-card-title,
+[data-theme="light"] .blog-tool-dir-card strong,
+[data-theme="light"] .blog-mini-tool-title,
+[data-theme="light"] .blog-split-calc h3,
+[data-theme="light"] .inline-tool-cta-text h4,
+[data-theme="light"] .article-faq-list summary {
+  color: #0f172a !important;
+}
+
+[data-theme="light"] .blog-hero p,
+[data-theme="light"] .article-lead,
+[data-theme="light"] .article-prose p,
+[data-theme="light"] .article-prose li,
+[data-theme="light"] .blog-card p,
+[data-theme="light"] .blog-card-desc,
+[data-theme="light"] .blog-mini-tool-sub,
+[data-theme="light"] .inline-tool-cta-text p,
+[data-theme="light"] .prose-table td {
+  color: #334155;
+}
+
+[data-theme="light"] .prose-table th {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+[data-theme="light"] .toc-box,
+[data-theme="light"] .prose-table-wrap,
+[data-theme="light"] .blog-card,
+[data-theme="light"] .blog-tool-dir-card,
+[data-theme="light"] .blog-split-calc,
+[data-theme="light"] .article-faq-list details {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+
+[data-theme="light"] .blog-mini-tool {
+  background: linear-gradient(145deg, rgba(255, 0, 51, 0.06), #ffffff 60%, rgba(0, 145, 255, 0.06));
+  border-color: rgba(255, 0, 51, 0.28);
+}
+
+[data-theme="light"] .blog-mini-input,
+[data-theme="light"] .blog-split-field input,
+[data-theme="light"] .blog-split-field select {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+[data-theme="light"] .blog-mini-preset-chip {
+  background: #f1f5f9;
+  color: #1e293b;
+  border-color: #cbd5e1;
+}
+
+[data-theme="light"] .blog-split-stat {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+[data-theme="light"] .blog-split-stat strong {
+  color: #0f172a;
+}
+
+[data-theme="light"] .blog-cat-pill,
+[data-theme="light"] .blog-tool-dir-top {
+  background: rgba(2, 132, 199, 0.1);
+  color: #0369a1;
+}
+
+@media (max-width: 640px) {
+  .blog-mini-tool {
+    padding: 1.1rem 1rem;
+  }
+  .blog-mini-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
