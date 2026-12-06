@@ -268,21 +268,33 @@
       });
     });
 
-    // Category filter tabs for gifts catalog
+    // Category filter tabs & search input for gifts catalog
+    let activeGiftFilter = 'all';
+    const giftSearchEl = document.getElementById('giftCatalogSearchInput');
+
+    function applyGiftCatalogFilters() {
+      const q = (giftSearchEl?.value || '').trim().toLowerCase();
+      document.querySelectorAll('#giftsGridContainer .gift-preset-card').forEach(card => {
+        const cats = (card.dataset.cat || '').toLowerCase().split(/\s+/).filter(Boolean);
+        const title = (card.querySelector('[title]')?.getAttribute('title') || card.textContent || '').toLowerCase();
+        const catOk = activeGiftFilter === 'all' || cats.includes(activeGiftFilter);
+        const searchOk = !q || title.includes(q);
+        card.style.display = (catOk && searchOk) ? 'block' : 'none';
+      });
+    }
+
     document.querySelectorAll('#giftCategoryTabs button[data-filter]').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('#giftCategoryTabs button[data-filter]').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        const filter = btn.dataset.filter;
-        document.querySelectorAll('#giftsGridContainer .gift-preset-card').forEach(card => {
-          if (filter === 'all' || card.dataset.cat === filter) {
-            card.style.display = 'block';
-          } else {
-            card.style.display = 'none';
-          }
-        });
+        activeGiftFilter = btn.dataset.filter || 'all';
+        applyGiftCatalogFilters();
       });
     });
+
+    if (giftSearchEl) {
+      giftSearchEl.addEventListener('input', applyGiftCatalogFilters);
+    }
 
     updateGiftCatalogRates();
     recalcInteractive();
@@ -986,12 +998,13 @@
   }
 
   function getGiftIcon(name) {
-    const n = (name || '').toLowerCase();
+    const n = (name || '').toLowerCase().trim();
     if (n.includes('samosa')) return '🥟';
     if (n.includes('panipuri') || n.includes('pani puri')) return '🍲';
     if (n.includes('mango lassi') || n.includes('lassi')) return '🥭';
     if (n.includes('vada pav')) return '🍔';
-    if (n.includes('chai toast') || n.includes('chai')) return '☕';
+    if (n.includes('chai toast') || n.includes('chai') || n.includes('latte')) return '☕';
+    if (n.includes('spill the tea')) return '🫖';
     if (n.includes('diya')) return '🪔';
     if (n.includes('nimbu mirchi') || n.includes('chili')) return '🌶️';
     if (n.includes('vibe hai')) return '🌈';
@@ -1002,31 +1015,53 @@
     if (n.includes('bas kar')) return '🛑';
     if (n.includes('bindaas')) return '💃';
     if (n.includes('aiyyo')) return '😲';
-    if (n.includes('badhai ho')) return '🎊';
+    if (n.includes('badhai ho') || n.includes('congratulations')) return '🎊';
     if (n.includes('lucky lifafa')) return '🧧';
     if (n.includes('aura farming')) return '😎';
+    if (n.includes('disco')) return '🪩';
+    if (n.includes('celebrate')) return '🥳';
+    if (n.includes('fireworks')) return '🎆';
+    if (n.includes('royal crown')) return '👑';
+    if (n.includes('flower crown')) return '💐';
+    if (n.includes('mage')) return '🪄';
+    if (n.includes('witch hat')) return '🧙‍♀️';
+    if (n.includes('witch cat') || n.includes('black cat')) return '🐈‍⬛';
+    if (n.includes('maneki neko')) return '🐱';
+    if (n.includes('headphones')) return '🎧';
     if (n.includes('saxophone')) return '🎷';
     if (n.includes('gold coin')) return '🪙';
     if (n.includes('jammin')) return '🐱';
-    if (n.includes('op')) return '🔥';
-    if (n.includes('ggez')) return '🎮';
-    if (n.includes('press f') || n.includes('w')) return '⌨️';
-    if (n.includes('trophy cake') || n.includes('goat trophy')) return '🏆';
-    if (n.includes('loot box')) return '🎁';
+    if (n === 'op' || n.includes('fired up') || n.includes('flame')) return '🔥';
+    if (n.includes('ggez') || n.includes('gg ')) return '🎮';
+    if (n.includes('press f') || n === 'w') return '⌨️';
+    if (n.includes('trophy')) return '🏆';
+    if (n.includes('soccer')) return '⚽';
+    if (n.includes('red card')) return '🟥';
+    if (n.includes('wotagei')) return '✨';
+    if (n.includes('loot box') || n.includes('mystery gift')) return '🎁';
     if (n.includes('guitar') || n.includes('rock star')) return '🎸';
-    if (n.includes('gamer ghost')) return '👻';
+    if (n.includes('gamer ghost') || n.includes('best boos')) return '👻';
     if (n.includes('skull dance')) return '💀';
     if (n.includes('seaside')) return '🌊';
+    if (n.includes('beach dog')) return '🏖️';
+    if (n.includes('sand castle') || n.includes('castle')) return '🏰';
     if (n.includes('racing game') || n.includes('sports car')) return '🏎️';
-    if (n.includes('castle')) return '🏰';
     if (n.includes('happy birthday') || n.includes('cake')) return '🎂';
     if (n.includes('limo')) return '🚘';
-    if (n.includes('matsuri') || n.includes('night market')) return '🏮';
+    if (n.includes('matsuri') || n.includes('night market') || n.includes('moon festival')) return '🏮';
     if (n.includes('tokyo night')) return '🗼';
-    if (n.includes('corgi') || n.includes('husky') || n.includes('hound')) return '🐶';
-    if (n.includes('mic drop')) return '🎤';
+    if (n.includes('corgi') || n.includes('husky') || n.includes('hound') || n.includes('shiba') || n.includes('woof')) return '🐶';
+    if (n.includes('shimaenaga') || n.includes('pigeon') || n.includes('duckling')) return '🐦';
+    if (n.includes('mic')) return '🎤';
     if (n.includes('heart') || n.includes('pepero')) return '💖';
-    if (n.includes('sushi') || n.includes('hot pot') || n.includes('ramen')) return '🍣';
+    if (n.includes('shaved ice')) return '🍧';
+    if (n.includes('ramen')) return '🍜';
+    if (n.includes('donut')) return '🍩';
+    if (n.includes('onigiri')) return '🍙';
+    if (n.includes('takoyaki')) return '🐙';
+    if (n.includes('watermelon')) return '🍉';
+    if (n.includes('jack-o')) return '🎃';
+    if (n.includes('sushi') || n.includes('hot pot')) return '🍣';
     return '🎁';
   }
 
