@@ -192,6 +192,7 @@ const elements = {
 
   // Single Mode
   singleUrlInput: document.getElementById('singleUrlInput'),
+  singleEarningsCostBar: document.getElementById('singleEarningsCostBar'),
   pasteSingleBtn: document.getElementById('pasteSingleBtn'),
   startSingleBtn: document.getElementById('startSingleBtn'),
 
@@ -951,6 +952,63 @@ function setupChannelMode() {
   });
 }
 
+function updateSingleEarningsCostBar() {
+  const bar = elements.singleEarningsCostBar;
+  if (!bar) return;
+  const auth = window.TubeMetrixAuth;
+  const loggedIn = auth?.isLoggedIn?.() || false;
+  const credits = auth?.getCreditsBalance?.() ?? 0;
+  const freeLeft = auth?.getFreeWeeklyRemaining?.() ?? 0;
+
+  let toneClass = '';
+  let title = '';
+  let sub = '';
+  let btnLabel = '';
+  let btnAction = 'buy';
+
+  if (!loggedIn) {
+    toneClass = 'is-warn';
+    title = '🔑 Sign In with Google — 3 Free Weekly Audits';
+    sub = 'Sign in free with Google to run 3 full Super Chat & Jewels stream audits every week.';
+    btnLabel = '🔑 Sign In Free (3/Wk)';
+    btnAction = 'auth';
+  } else if (freeLeft > 0) {
+    title = `✅ Free Quota Ready (${freeLeft}/3 weekly audits left)`;
+    sub = 'Full Super Chat, Membership & Jewels breakdown covered by your weekly allowance (0 Credits deducted).';
+  } else if (credits < 1) {
+    toneClass = 'is-danger';
+    title = '⚠️ Weekly Free Limit Used (3/3) & 0 Credits Available';
+    sub = 'Your 3 weekly free audits are used. Buy never-expiring Credits (1 CR = 1 Full Stream Audit) to continue.';
+    btnLabel = '💎 Buy Credits';
+  } else {
+    title = `✅ Ready: 1 CR • ${credits} CR Available`;
+    sub = 'Weekly free limit used (3/3). Credits deduct 1 CR per full Super Chat stream audit.';
+  }
+
+  bar.className = `tm-preflight-cost-bar ${toneClass}`.trim();
+  bar.innerHTML = `
+    <div class="tm-preflight-copy">
+      <div class="tm-preflight-title">${title}</div>
+      <div class="tm-preflight-sub">${sub}</div>
+    </div>
+    ${btnLabel ? `<button type="button" class="tm-preflight-buy-btn" id="singleEarningsPreflightBtn">${btnLabel}</button>` : ''}
+  `;
+  bar.style.display = 'flex';
+
+  const btn = bar.querySelector('#singleEarningsPreflightBtn');
+  if (btn) {
+    btn.addEventListener('click', () => {
+      if (btnAction === 'auth') {
+        auth?.openAuthModal?.('Sign in with Google to get 3 free single-stream audits every week!');
+      } else {
+        auth?.openCreditsModal?.('Weekly free limit reached (3/3 used). Top up Credits — 1 Credit = 1 Full Stream Audit!', { neededCredits: 1 });
+      }
+    });
+  }
+}
+
+window.refreshSingleQuotaBars = updateSingleEarningsCostBar;
+
 function renderEarningsBatchPreflightBar(count, credits, loggedIn) {
   const bar = elements.earningsBatchCostBar;
   if (!bar) return;
@@ -1114,8 +1172,12 @@ function setupMultiMode() {
     }
   });
 
-  window.refreshMultiBatchUI = updateMultiBadgeAndUI;
+  window.refreshMultiBatchUI = () => {
+    updateMultiBadgeAndUI();
+    updateSingleEarningsCostBar();
+  };
   updateMultiBadgeAndUI();
+  updateSingleEarningsCostBar();
 
   elements.startMultiBtn.addEventListener('click', () => {
     if (state.multiUrlQueue.length === 0) return;

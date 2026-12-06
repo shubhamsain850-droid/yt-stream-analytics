@@ -13,6 +13,7 @@
 
   const GUEST_LIFETIME_LIMIT = 0;
   const FREE_WEEKLY_LIMIT = 3;
+  const FREE_CHAT_CHUNK_LIMIT = 5000;
   const CURRENCY_REGION_KEY = 'TubeMetrix_currency_region';
 
   const PACK_TIER_KEY = 'TubeMetrix_pack_tier';
@@ -885,7 +886,7 @@
         <div class="tm-benefits-list">
           <div class="benefit-item">
             <span class="benefit-icon">🎁</span>
-            <span class="benefit-text"><strong>3 Free Single-Stream Fetches / Week</strong> (Google Sign-In required • resets Monday)</span>
+            <span class="benefit-text"><strong>3 Free Single-Stream Fetches / Week</strong> (Up to 5,000 chats per run • 15,000/wk max • resets Monday)</span>
           </div>
           <div class="benefit-item">
             <span class="benefit-icon">💎</span>
@@ -1329,10 +1330,15 @@
     return false;
   }
 
+  function getFreeWeeklyRemaining() {
+    if (!currentUser) return 0;
+    return Math.max(0, FREE_WEEKLY_LIMIT - Number(quotaState.userUsed || 0));
+  }
+
   function getRemainingStreams() {
     if (!currentUser) return 0;
     const creditsBal = Number(currentUser?.creditsBalance || 0);
-    const freeLeft = Math.max(0, FREE_WEEKLY_LIMIT - Number(quotaState.userUsed || 0));
+    const freeLeft = getFreeWeeklyRemaining();
     return freeLeft + creditsBal;
   }
 
@@ -1639,6 +1645,11 @@
         window.refreshMultiBatchUI();
       } catch { }
     }
+    if (typeof window.refreshSingleQuotaBars === 'function') {
+      try {
+        window.refreshSingleQuotaBars();
+      } catch { }
+    }
   }
 
   // ── Public Global API ──
@@ -1656,6 +1667,9 @@
           Number(currentUser.totalPurchasedCredits || 0) > 0 ||
           Number(currentUser.creditsBalance || 0) > 0)
       ),
+    FREE_WEEKLY_LIMIT,
+    FREE_CHAT_CHUNK_LIMIT,
+    getFreeWeeklyRemaining,
     getRemainingStreams,
     getLastRunAuth: () => (lastRunAuth ? { ...lastRunAuth } : null),
     settleChatVolumeCredits,

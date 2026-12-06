@@ -23,8 +23,69 @@
     initForex();
     initInteractiveCalculator();
     initStreamAuditor();
+    updateJewelsSingleCostBar();
+    window.addEventListener('tubemetrix:auth-updated', updateJewelsSingleCostBar);
+    if (window.TubeMetrixAuth?.whenReady) {
+      window.TubeMetrixAuth.whenReady().then(updateJewelsSingleCostBar);
+    }
     checkUrlParams();
   });
+
+  function updateJewelsSingleCostBar() {
+    const bar = document.getElementById('jewelsSingleCostBar');
+    if (!bar) return;
+    const auth = window.TubeMetrixAuth;
+    const loggedIn = auth?.isLoggedIn?.() || false;
+    const credits = auth?.getCreditsBalance?.() ?? 0;
+    const freeLeft = auth?.getFreeWeeklyRemaining?.() ?? 0;
+
+    let toneClass = '';
+    let title = '';
+    let sub = '';
+    let btnLabel = '';
+    let btnAction = 'buy';
+
+    if (!loggedIn) {
+      toneClass = 'is-warn';
+      title = '🔑 Sign In with Google — 3 Free Weekly Audits';
+      sub = 'Sign in free with Google to run 3 live stream Jewels audits/week (offline converter below stays free anytime).';
+      btnLabel = '🔑 Sign In Free (3/Wk)';
+      btnAction = 'auth';
+    } else if (freeLeft > 0) {
+      title = `✅ Free Quota Ready (${freeLeft}/3 weekly audits left)`;
+      sub = 'Live stream Jewels audit covered by your weekly allowance (0 Credits deducted).';
+    } else if (credits < 1) {
+      toneClass = 'is-danger';
+      title = '⚠️ Weekly Free Limit Used (3/3) & 0 Credits Available';
+      sub = 'Top up never-expiring Credits (1 CR = 1 Stream Audit • from ₹49 / $2.99) to audit more live streams.';
+      btnLabel = '💎 Buy Credits';
+    } else {
+      title = `✅ Ready: 1 CR • ${credits} CR Available`;
+      sub = 'Weekly free runs used (3/3). Auditing a live stream deducts 1 Credit.';
+    }
+
+    bar.className = `tm-preflight-cost-bar ${toneClass}`.trim();
+    bar.innerHTML = `
+      <div class="tm-preflight-copy">
+        <div class="tm-preflight-title">${title}</div>
+        <div class="tm-preflight-sub">${sub}</div>
+      </div>
+      ${btnLabel ? `<button type="button" class="tm-preflight-buy-btn" id="jewelsPreflightBuyBtn">${btnLabel}</button>` : ''}
+    `;
+    bar.style.display = 'flex';
+
+    const btn = bar.querySelector('#jewelsPreflightBuyBtn');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        if (btnAction === 'auth') {
+          auth?.openAuthModal?.('Sign in with Google to unlock 3 free weekly live stream Jewels audits!');
+        } else {
+          auth?.openCreditsModal?.('Weekly free limit reached (3/3 used). Buy Credits (from ₹49 / $2.99) — 1 CR = 1 Full Stream Audit!', { neededCredits: 1 });
+        }
+      });
+    }
+  }
+  window.refreshSingleQuotaBars = updateJewelsSingleCostBar;
 
   // ─────────────────────────────────────────────
   // 1. Theme Management
@@ -350,6 +411,16 @@
       showError('Invalid YouTube Stream Link', 'Please enter a valid YouTube Live Stream URL or Video ID (e.g. https://www.youtube.com/watch?v=... or live/...).');
       input.focus();
       return;
+    }
+
+    if (window.TubeMetrixAuth) {
+      if (typeof window.TubeMetrixAuth.authorizeRun === 'function') {
+        const ok = await window.TubeMetrixAuth.authorizeRun(1, { mode: 'single', credits: 1 });
+        updateJewelsSingleCostBar();
+        if (!ok) return;
+      } else if (typeof window.TubeMetrixAuth.checkQuota === 'function') {
+        if (!window.TubeMetrixAuth.checkQuota(1, { mode: 'single' })) return;
+      }
     }
 
     hideEl('auditErrorBanner');
