@@ -789,3 +789,47 @@
     justify-content: center;
   }
 }
+
+/* Proof Screenshots Showcase */
+.tm-shot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+  margin: 1.75rem 0 2.25rem;
+}
+
+.tm-shot-figure {
+  margin: 0;
+  background: var(--bg-surface, #12141a);
+  border: 1px solid var(--border-color, #232733);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+.tm-shot-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-bottom: 1px solid var(--border-color, #232733);
+}
+
+.tm-shot-figure figcaption {
+  padding: 0.75rem 1rem;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #cbd5e1;
+}
+
+.tm-shot-single {
+  margin: 1.75rem 0 2.25rem;
+}
+
+[data-theme="light"] .tm-shot-figure {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+
+[data-theme="light"] .tm-shot-figure figcaption {
+  color: #334155;
+}

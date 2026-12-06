@@ -36,12 +36,26 @@
     <priority>0.8</priority>
   </url>
 
-  <!-- Page 5: YouTube Comments Downloader Competitor Alternative -->
+  <!-- Page 5: Competitor Alternative Comparisons -->
   <url>
     <loc>https://tubemetrix.net/alternatives/youtube-comments-downloader</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://tubemetrix.net/alternatives/playboard</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://tubemetrix.net/alternatives/exportcomments</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
 
   <!-- Blog Hub & Flagship Articles -->

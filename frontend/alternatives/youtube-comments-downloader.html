@@ -127,7 +127,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=9.9">
+  <link rel="stylesheet" href="/styles.css?v=10.4">
+  <link rel="stylesheet" href="/blog/blog.css?v=1.1">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 
@@ -218,6 +219,7 @@
           <span>View Comparison Matrix ↓</span>
         </a>
       </div>
+      <div class="tm-preflight-cost-bar" id="ytcdQuotaStatusBar" style="display: none; max-width: 720px; margin: 1.35rem auto 0; text-align: left;"></div>
     </section>
 
     <!-- Side-by-Side Comparison Table Section -->
@@ -257,7 +259,7 @@
             <tr style="border-bottom: 1px solid var(--border-color, #232733);">
               <td style="padding: 16px 20px; font-weight: 600; color: var(--text-primary);">Free Trial / Free Audits</td>
               <td style="padding: 16px 20px; font-weight: 700; color: #10b981; background: rgba(255,0,51,0.03); border-left: 2px solid #ff0033; border-right: 2px solid #ff0033;">
-                ✅ 3 Free runs/week (Google Sign-In)
+                ✅ 3 Free runs/week (Google Sign-In, up to 5k live chats/run = 15k/wk)
               </td>
               <td style="padding: 16px 20px; color: var(--text-secondary);">Few test comments only</td>
             </tr>
@@ -339,6 +341,17 @@
           </p>
         </div>
       </div>
+
+      <div class="tm-shot-grid" style="margin-top: 2.25rem;">
+        <figure class="tm-shot-figure">
+          <img src="/assets/screenshots/tubemetrix-livechat-exports.jpg" alt="TubeMetrix Live Chat export showing 9,275 messages, Super Chats, Jewels Gifts, and Excel/CSV download options" loading="lazy">
+          <figcaption><strong>Live Chat Replay Exporter:</strong> 9,275 messages parsed with Super Chats, Memberships, Jewels Gifts &amp; Excel/CSV/TXT/JSON downloads.</figcaption>
+        </figure>
+        <figure class="tm-shot-figure">
+          <img src="/assets/screenshots/tubemetrix-comments-export.jpg" alt="TubeMetrix Video Comments dashboard sorted by Most Liked First with Excel and CSV downloads" loading="lazy">
+          <figcaption><strong>Video Comments Analyzer:</strong> Instant Most-Liked sorting, replies, creator hearts &amp; clean UTF-8 BOM spreadsheets.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <!-- FAQ Accordion Section -->
@@ -404,6 +417,8 @@
       <div class="footer-links-group">
         <h4>Resources</h4>
         <a href="/blog/" class="footer-link">TubeMetrix Blog</a>
+        <a href="/alternatives/playboard" class="footer-link">Playboard Alternative</a>
+        <a href="/alternatives/exportcomments" class="footer-link">ExportComments Alternative</a>
         <a href="/alternatives/youtube-comments-downloader" class="footer-link">YouTubeCommentsDownloader Alternative</a>
         <a href="/privacy" class="footer-link">Privacy Policy</a>
         <a href="/terms" class="footer-link">Terms of Service</a>
@@ -414,6 +429,52 @@
     </div>
   </footer>
 
+  <script>
+    function updateYtcdQuotaBar() {
+      var bar = document.getElementById('ytcdQuotaStatusBar');
+      var auth = window.TubeMetrixAuth;
+      if (!bar || !auth) return;
+      var loggedIn = auth.isLoggedIn && auth.isLoggedIn();
+      var credits = auth.getCreditsBalance ? auth.getCreditsBalance() : 0;
+      var freeLeft = auth.getFreeWeeklyRemaining ? auth.getFreeWeeklyRemaining() : 0;
+      var tone = '', title = '', sub = '', btn = '', act = 'buy';
+      if (!loggedIn) {
+        tone = 'is-warn';
+        title = '🔑 Sign In with Google — 3 Free Weekly Runs';
+        sub = 'Get 3 free runs/week (up to 5,000 live chats/run = 15,000/wk max, or 1,000 comments/run).';
+        btn = '🔑 Sign In Free';
+        act = 'auth';
+      } else if (freeLeft > 0) {
+        title = '✅ Free Quota Ready (' + freeLeft + '/3 weekly runs left)';
+        sub = 'Export up to 5,000 live chats or 1,000 video comments free right now.' + (credits > 0 ? ' Credits: ' + credits + ' CR.' : '');
+      } else if (credits < 1) {
+        tone = 'is-danger';
+        title = '⚠️ Weekly Free Limit Used (3/3) & 0 Credits Left';
+        sub = 'Top up never-expiring Credits from ₹49 / $2.99 (10x cheaper than $29+ competitors).';
+        btn = '💎 Buy Credits';
+      } else {
+        title = '✅ Ready: ' + credits + ' Credits Available';
+        sub = 'Never-expiring balance ready for 10k–50k bulk comment & chat exports.';
+      }
+      bar.className = ('tm-preflight-cost-bar ' + tone).trim();
+      bar.innerHTML = '<div class="tm-preflight-copy"><div class="tm-preflight-title">' + title + '</div><div class="tm-preflight-sub">' + sub + '</div></div>' + (btn ? '<button type="button" class="tm-preflight-buy-btn" id="ytcdQuotaCtaBtn">' + btn + '</button>' : '');
+      bar.style.display = 'flex';
+      var b = document.getElementById('ytcdQuotaCtaBtn');
+      if (b) {
+        b.addEventListener('click', function () {
+          if (act === 'auth') auth.openAuthModal('Sign in with Google for 3 free weekly exports!');
+          else auth.openCreditsModal('Weekly free runs used (3/3). Buy never-expiring Credits from ₹49 / $2.99!');
+        });
+      }
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+      window.addEventListener('tubemetrix:auth-updated', updateYtcdQuotaBar);
+      if (window.TubeMetrixAuth && window.TubeMetrixAuth.whenReady) {
+        window.TubeMetrixAuth.whenReady().then(updateYtcdQuotaBar);
+      }
+    });
+    window.refreshSingleQuotaBars = updateYtcdQuotaBar;
+  </script>
   <script src="/auth.js?v=5.6"></script>
   <script src="/maintenance.js?v=4.0"></script>
 </body>
