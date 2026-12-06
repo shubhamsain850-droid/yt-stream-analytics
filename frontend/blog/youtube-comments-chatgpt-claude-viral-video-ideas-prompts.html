@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turn YouTube Comments &amp; Live Chats Into Viral Video Ideas With ChatGPT &amp; Claude (5 Prompts)</title>
+  <meta name="description"
+    content="Turn exported YouTube comments and live chats into viral video scripts with 5 copy-paste ChatGPT &amp; Claude prompts plus Excel prep steps.">
+  <meta name="keywords"
+    content="analyze youtube comments with chatgpt, youtube live chat prompts claude, youtube comments to viral video ideas, export youtube chat chatgpt workflow, youtube creator ai prompts">
+  <meta name="author" content="TubeMetrix Editorial">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tubemetrix.net/blog/youtube-comments-chatgpt-claude-viral-video-ideas-prompts">
+  <script>
+    if (window.location.hostname.endsWith('.pages.dev')) {
+      window.location.replace('https://tubemetrix.net' + window.location.pathname + window.location.search + window.location.hash);
+    }
+  </script>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5.1">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta property="og:image" content="https://tubemetrix.net/og-image.png">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://tubemetrix.net/blog/youtube-comments-chatgpt-claude-viral-video-ideas-prompts">
+  <meta property="og:title" content="Turn YouTube Comments &amp; Live Chats Into Viral Ideas With ChatGPT &amp; Claude">
+  <meta property="og:description"
+    content="Stop stopping at CSV downloads. Copy 5 battle-tested ChatGPT and Claude prompts to convert raw YouTube comments and live chats into high-CTR scripts.">
+  <meta property="og:site_name" content="TubeMetrix">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "headline": "Turn YouTube Comments & Live Chats Into Viral Video Ideas With ChatGPT & Claude (5 Prompts)",
+        "description": "Turn exported YouTube comments and live chats into viral video scripts with 5 copy-paste ChatGPT & Claude prompts plus Excel prep steps.",
+        "datePublished": "2026-12-06",
+        "dateModified": "2026-12-06",
+        "author": {"@type": "Organization", "name": "TubeMetrix Editorial"},
+        "publisher": {"@type": "Organization", "name": "TubeMetrix", "logo": {"@type": "ImageObject", "url": "https://tubemetrix.net/icon-512.png"}},
+        "mainEntityOfPage": "https://tubemetrix.net/blog/youtube-comments-chatgpt-claude-viral-video-ideas-prompts",
+        "image": "https://tubemetrix.net/og-image.png"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tubemetrix.net/"},
+          {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tubemetrix.net/blog/"},
+          {"@type": "ListItem", "position": 3, "name": "ChatGPT & Claude Prompts for YouTube Comments", "item": "https://tubemetrix.net/blog/youtube-comments-chatgpt-claude-viral-video-ideas-prompts"}
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {"@type": "Question", "name": "Which AI is better for analyzing large YouTube comment CSV exports: ChatGPT or Claude?", "acceptedAnswer": {"@type": "Answer", "text": "ChatGPT (GPT-4o / o3) with Code Interpreter excels at counting exact Likes, computing percentages in Python, and grouping quantitative themes on large Excel spreadsheets. Claude Sonnet excels at reading qualitative nuance, sarcasm, and Hinglish/multilingual phrasing directly from up to ~5,000 pasted comments."}},
+          {"@type": "Question", "name": "How many YouTube comments should I paste into ChatGPT or Claude at once?", "acceptedAnswer": {"@type": "Answer", "text": "Sort your exported CSV descending by Likes and upload the top 1,000 to 5,000 comments (after stripping single-emoji filler rows). TubeMetrix exports UTF-8 BOM CSV and Excel files cleanly with free weekly runs up to 5,000 live chats per run (15,000/week max across 3 runs) or 1,000 video comments per run."}},
+          {"@type": "Question", "name": "Can I feed live stream chat replays with Super Chats into AI prompts too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. TubeMetrix Live Chat CSVs preserve exact playback timestamps and Super Chat amounts alongside messages, letting ChatGPT pinpoint exact highlight clip timestamps and summarize what paid supporters ask for most."}}
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=10.4">
+  <link rel="stylesheet" href="/blog/blog.css?v=1.1">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+
+<body>
+  <header class="top-nav">
+    <div class="nav-container">
+      <a href="/" class="logo" title="TubeMetrix Home">
+        <div class="logo-icon"><svg viewBox="0 0 100 100" fill="none" style="width:100%;height:100%;"><rect x="2" y="2" width="96" height="96" rx="26" fill="#ff0033"/><rect x="18" y="22" width="64" height="15" rx="7.5" fill="#ffffff"/><rect x="33.5" y="48" width="9" height="28" rx="4.5" fill="#ffffff" opacity="0.82"/><rect x="57.5" y="32" width="9" height="44" rx="4.5" fill="#00f2fe"/><path d="M 22 74 L 75 24" stroke="#00f2fe" stroke-width="5.5" stroke-linecap="round"/><path d="M 57 24 L 75 24 L 75 42" fill="none" stroke="#00f2fe" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="logo-text"><div class="logo-title">TubeMetrix</div><div class="logo-tagline">YouTube Intelligence Suite</div></div>
+      </a>
+      <div class="page-nav-wrapper">
+        <nav class="page-nav">
+          <a href="/" class="nav-tab-link"><span class="nav-tab-icon">💰</span><span class="nav-text-full">Stream Earnings</span><span class="nav-text-short">Earnings</span></a>
+          <a href="/chats" class="nav-tab-link active"><span class="nav-tab-icon">💬</span><span class="nav-text-full">Live Chat &amp; Comments</span><span class="nav-text-short">Live Chat</span></a>
+          <a href="/revenue" class="nav-tab-link"><span class="nav-tab-icon">📊</span><span class="nav-text-full">Channel Analytics</span><span class="nav-text-short">Analytics</span></a>
+        </nav>
+      </div>
+      <div class="nav-actions"><div id="authNavContainer"></div></div>
+    </div>
+  </header>
+
+  <main class="article-wrapper">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>/</span> <a href="/blog/">Blog</a> <span>/</span> <span>AI Prompts After Exporting YouTube Comments</span>
+    </nav>
+
+    <header class="article-header">
+      <span class="blog-cat-pill">AI Creator Workflow • Dec 2026</span>
+      <h1>Turn YouTube Comments &amp; Live Chats Into Viral Video Ideas With ChatGPT &amp; Claude (5 Prompts)</h1>
+      <div class="article-meta-bar">
+        <span>✍️ By <strong>TubeMetrix Editorial</strong></span>
+        <span>⏱️ 12 min read</span>
+        <span>📅 December 6, 2026</span>
+      </div>
+    </header>
+
+    <!-- Smart Mini-Launcher Widget -->
+    <section class="blog-mini-tool" aria-label="Export Comments or Chat for AI Prompts">
+      <div class="blog-mini-tool-header">
+        <span class="blog-mini-tool-title">🤖 Step 1: Pull Clean CSV for ChatGPT / Claude in 10 Seconds</span>
+        <span class="blog-mini-tool-badge">UTF-8 BOM CSV Ready for LLMs</span>
+      </div>
+      <p class="blog-mini-tool-sub">
+        Paste any YouTube video or live replay URL below to export clean CSV/Excel rows (free weekly quota up to 5,000 live chats/run or 1,000 comments/run after Google Sign-In), then drop the file into the 5 AI prompts below.
+      </p>
+      <form class="blog-mini-form" onsubmit="return launchAiExport(event)">
+        <input id="aiExportUrl" class="blog-mini-input" type="text" placeholder="Paste YouTube Video, Shorts, or Live Stream URL..." required>
+        <select id="aiExportMode" class="blog-mini-input" style="flex: 0 0 185px;">
+          <option value="comments">🗨️ Video Comments CSV</option>
+          <option value="single">💬 Live Chat Replay CSV</option>
+        </select>
+        <button type="submit" class="blog-mini-btn">Export for AI →</button>
+      </form>
+    </section>
+
+    <div class="toc-box">
+      <div class="toc-title">Table of Contents</div>
+      <ul>
+        <li><a href="#why-step2">1. Why Downloading Comments Is Only Half the Game</a></li>
+        <li><a href="#prep-excel">2. The 60-Second Excel Prep Before Uploading to ChatGPT or Claude</a></li>
+        <li><a href="#sample-schema">3. Exact CSV Columns That Supercharge LLM Accuracy</a></li>
+        <li><a href="#chatgpt-vs-claude">4. ChatGPT vs. Claude: Which Model Wins for Comment Datasets?</a></li>
+        <li><a href="#five-prompts">5. Five Copy-Paste ChatGPT &amp; Claude Prompts for Creators</a></li>
+        <li><a href="#mistakes">6. Three AI Analysis Traps That Produce Generic Video Ideas</a></li>
+        <li><a href="#faq">7. Frequently Asked Questions</a></li>
+      </ul>
+    </div>
+
+    <article class="article-prose">
+      <p>
+        Every week, thousands of creators search how to export YouTube comments to Excel, download a massive 4,000-row spreadsheet, skim the top twenty rows manually, and then close the file out of overwhelm. Raw text files alone don't grow channels—<strong>turning unfiltered viewer curiosity, frustration, and live stream hype into your next viral packaging does</strong>.
+      </p>
+      <p>
+        Modern LLMs like ChatGPT and Claude turn a messy spreadsheet into a 24/7 creative producer—if you clean two things first and feed them role-specific prompts instead of vague commands like <em>"summarize these comments."</em> Below is the exact two-step workflow combining <a href="/chats" style="color: #00f2fe;">TubeMetrix UTF-8 BOM exports</a> with five battle-tested AI prompts used by high-growth long-form channels and livestreamers.
+      </p>
+
+      <h2 id="why-step2">1. Why Downloading Comments Is Only Half the Game</h2>
+      <p>
+        Inside YouTube Studio, comments load in paginated batches stripped of Excel filtering, bulk reply ratios, and live stream replay synchronization. If an editor wants to know why viewers dropped off at minute 08:20—or what paid Super Chat donors repeatedly begged for across a 5-hour broadcast—YouTube Studio gives no structured answer.
+      </p>
+      <p>
+        When you export clean tabular rows instead of skimming manually:
+      </p>
+      <ul>
+        <li><strong>Engagement weighting becomes instant:</strong> You stop treating a 0-like bot comment identically to a nuanced objection upvoted by <strong>640 real subscribers</strong>.</li>
+        <li><strong>Live Chat + Comments cross-pollinate:</strong> Combining uploaded VOD comments with completed Live Chat Replays surfaces exact timestamps alongside emotional reactions that never appear on normal uploads.</li>
+        <li><strong>Competitor blindspots turn into outliers:</strong> Scraping comments underneath an industry rival's 500k-view tutorial reveals every unanswered follow-up step that can anchor your next sequel video.</li>
+      </ul>
+
+      <h2 id="prep-excel">2. The 60-Second Excel Prep Before Uploading to ChatGPT or Claude</h2>
+      <p>
+        Dump a raw 15,000-row file straight into an LLM prompt window and quality degrades rapidly—two-thirds of raw rows are usually 1-word compliments (<code>"First"</code>, <code>"OP"</code>, fire emojis) that burn context tokens and dilute real feedback. Spend 60 seconds doing three lightweight filters in Excel or Google Sheets:
+      </p>
+      <ol>
+        <li><strong>Strip short noise rows:</strong> Add a temporary column <code>=LEN(Message)</code> and keep rows with <code>&gt;= 25</code> characters when mining video ideas (skip this filter only when hunting hype velocity spikes in live chat!).</li>
+        <li><strong>Sort descending by <code>Likes</code> (Video Comments) or filter <code>SuperChatAmount</code> (Live Chat):</strong> Put the highest-consensus viewer opinions in rows 2–800 first so AI models weight crowd-validated opinions properly.</li>
+        <li><strong>Export clean subsets for huge threads:</strong> If your export exceeds 10,000 rows, either upload the full CSV straight into ChatGPT's Python Data Analyst environment or split into high-value 2,500-row chunks before pasting into Claude.</li>
+      </ol>
+
+      <h2 id="sample-schema">3. Exact CSV Columns That Supercharge LLM Accuracy</h2>
+      <p>
+        Generic bookmarklet scrapers often collapse replies or lose Super Chat metadata. Here is the clean column layout generated by <a href="/chats" style="color: #00f2fe;">TubeMetrix</a> that gives AI prompts quantitative weight alongside qualitative quotes:
+      </p>
+
+      <div class="prose-table-wrap">
+        <table class="prose-table">
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Author</th>
+              <th>Likes / Event</th>
+              <th>SuperChatAmount</th>
+              <th>Message</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>01:14:22</td>
+              <td>@TechRahul</td>
+              <td>412 Likes</td>
+              <td>—</td>
+              <td>You skipped explaining how thermal throttling hits after 20 mins of 4K export on the base Air!</td>
+            </tr>
+            <tr>
+              <td>02:08:05</td>
+              <td>@PriyaPlays</td>
+              <td>SUPERCHAT</td>
+              <td>₹500 INR</td>
+              <td>Please compare wireless mic latency on iPhone vs Android next stream 🙏</td>
+            </tr>
+            <tr>
+              <td>03:41:19</td>
+              <td>@EditorMax</td>
+              <td>89 Likes</td>
+              <td>—</td>
+              <td>Wait does the 70/30 YouTube split apply before or after Apple takes 30% on iOS?</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="chatgpt-vs-claude">4. ChatGPT vs. Claude: Which Model Wins for Comment Datasets?</h2>
+      <div class="prose-table-wrap">
+        <table class="prose-table">
+          <thead>
+            <tr>
+              <th>Workflow Need</th>
+              <th>ChatGPT (GPT-4o / o3)</th>
+              <th>Claude (Sonnet)</th>
+              <th>Winner &amp; Why</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Full 10,000–30,000 Row CSV Counting</strong></td>
+              <td>✅ Runs Pandas code interpreter automatically</td>
+              <td>⚠️ Token limit reached pasting giant raw text</td>
+              <td><strong>ChatGPT</strong> for exact math across giant files</td>
+            </tr>
+            <tr>
+              <td><strong>Reading Nuance, Sarcasm &amp; Hinglish</strong></td>
+              <td>Very good</td>
+              <td>✅ Best prose synthesis &amp; quote fidelity</td>
+              <td><strong>Claude</strong> for viral hook phrasing &amp; multilingual tone</td>
+            </tr>
+            <tr>
+              <td><strong>Time-Bucketed Live Chat Script Hooks</strong></td>
+              <td>✅ Computes peak timestamps via Python</td>
+              <td>Great once pre-filtered</td>
+              <td><strong>Hybrid:</strong> Prep stats in Excel/GPT, write hooks in Claude</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="five-prompts">5. Five Copy-Paste ChatGPT &amp; Claude Prompts for Creators</h2>
+      <p>
+        Upload or paste your exported TubeMetrix CSV into ChatGPT or Claude alongside whichever workflow fits your channel right now:
+      </p>
+
+      <h3>Prompt 1: Outlier Sequel &amp; Curiosity Gap Extractor (For Video Comments)</h3>
+      <p><em>Use when:</em> A video outperformed your channel average and you want high-probability Part 2 topics grounded in actual viewer upvotes.</p>
+      <div class="blog-prompt-box">
+        <button type="button" class="blog-copy-btn" onclick="copyWorkflowPrompt(this)">Copy Prompt 1</button>
+        <pre>You are a senior YouTube Retention Strategist and Producer. I am providing a CSV of exported comments from a high-performing video in my niche (with columns: Likes, ReplyCount, IsPinned, Message).
+
+Analyze all rows, giving stronger weight to high-Like comments, and output:
+1. Top 5 Unanswered Sequel Video Ideas (rank by demand score & total supporting Likes).
+2. For each idea, extract 3 verbatim viewer quotes demonstrating why existing coverage left them confused or unsatisfied.
+3. Recommend the exact angle that differentiates Part 2 from a generic tutorial so returning viewers click immediately.</pre>
+      </div>
+
+      <h3>Prompt 2: Live Chat Spike-to-Clip Script Generator (For Streamers &amp; Editors)</h3>
+      <p><em>Use when:</em> You just finished a 3–6 hour broadcast and exported the timestamped replay via <a href="/chats" style="color: #00f2fe;">TubeMetrix Single Stream</a> (free weekly tier covers up to 5,000 chats per run, or 15,000 chats across 3 runs).</p>
+      <div class="blog-prompt-box">
+        <button type="button" class="blog-copy-btn" onclick="copyWorkflowPrompt(this)">Copy Prompt 2</button>
+        <pre>You are an elite livestream clip editor. I am uploading a timestamped YouTube Live Chat replay CSV (with Timestamp, Author, Badge, SuperChatAmount, and Message).
+
+Group chat velocity into 60-second windows and inspect Super Chat spikes to return:
+1. Top 6 Exact Video Timestamps (HH:MM:SS range) that triggered the loudest audience laughs, shock, or debate reactions.
+2. What happened emotionally at each timestamp based strictly on chat clues and Super Chat messages.
+3. A punchy 12-word YouTube Shorts / Highlight clip title plus a 3-second opening caption for each clip.</pre>
+      </div>
+
+      <h3>Prompt 3: Skepticism &amp; Objection Flipper (For High-CTR Packaging)</h3>
+      <p><em>Use when:</em> Commenters argue in your (or a competitor's) replies saying <em>"This doesn't work for beginners"</em> or <em>"Hidden catch!"</em></p>
+      <div class="blog-prompt-box">
+        <button type="button" class="blog-copy-btn" onclick="copyWorkflowPrompt(this)">Copy Prompt 3</button>
+        <pre>Act as a YouTube Packaging Consultant focused on curiosity gaps and click-through rate (CTR). Scan these exported viewer comments for skepticism, complaints, edge cases, and accusations.
+
+Deliver:
+1. The Top 4 Recurring Objections or Doubts viewers repeat.
+2. For each objection, draft a compelling "Proof-Driven" Title + Thumbnail Concept (e.g., testing their objection live on camera).
+3. List exact colloquial trigger words these viewers use so our title sounds authentic rather than corporate.</pre>
+      </div>
+
+      <h3>Prompt 4: Paid Supporter &amp; Sponsor Pitch Summarizer (Monetization Deck)</h3>
+      <p><em>Use when:</em> Preparing brand sponsorship decks—brands pay far more when you prove active buyer intent inside comments and Super Chats.</p>
+      <div class="blog-prompt-box">
+        <button type="button" class="blog-copy-btn" onclick="copyWorkflowPrompt(this)">Copy Prompt 4</button>
+        <pre>You are a Creator Talent Agent preparing a brand sponsorship media kit. Inspect these exported YouTube comments and Super Chats.
+
+Summarize quantifiable audience intelligence we can present to sponsors:
+1. Top 5 Gear, Software, Apps, or Purchase Categories viewers explicitly ask about ("Which mic?", "Worth buying?").
+2. Exact % share of purchase-intent questions vs casual chatter.
+3. Five anonymized real viewer quotes proving high trust and buying intent around creator recommendations.</pre>
+      </div>
+
+      <h3>Prompt 5: Next 30-Second Intro Hook Rewriter From Pinned Objections</h3>
+      <p><em>Use when:</em> You want to tighten the first 30 seconds of your next upload so viewers stop swiping away confused.</p>
+      <div class="blog-prompt-box">
+        <button type="button" class="blog-copy-btn" onclick="copyWorkflowPrompt(this)">Copy Prompt 5</button>
+        <pre>Review the misunderstandings, beginner confusion, and timestamp skips mentioned in these exported comments from my last upload.
+
+Write 3 distinct 30-second spoken YouTube intro scripts for my upcoming video on [INSERT NEXT TOPIC] that:
+- Pre-answer the #1 beginner objection within the first 12 seconds
+- Reference a real audience misconception ("Everyone assumes X—here is why that breaks")
+- Open an immediate loop leading to the main proof without slow housekeeping fluff.</pre>
+      </div>
+
+      <h2 id="mistakes">6. Three AI Analysis Traps That Produce Generic Video Ideas</h2>
+      <ul>
+        <li><strong>Trap 1: Ignoring Like Counts During Analysis.</strong> Always paste <code>Likes</code> alongside <code>Message</code> and explicitly tell ChatGPT/Claude to weight upvotes higher than random 1-like replies.</li>
+        <li><strong>Trap 2: Analyzing Only Your Own Friendly Audience.</strong> Loyal fans write <em>"Love your content!"</em>—which teaches an AI model nothing. Pull comments from <strong>competitor outlier videos</strong> where strangers leave unfiltered criticism!</li>
+        <li><strong>Trap 3: Breaking International Text Encoding Before Upload.</strong> Opening non-BOM CSV files in Excel corrupts Hindi, Korean, or Japanese feedback into junk symbols before ChatGPT ever reads it. Always start from UTF-8 BOM CSV or JSON via <a href="/chats" style="color: #00f2fe;">TubeMetrix</a>.</li>
+      </ul>
+
+      <div class="inline-tool-cta">
+        <div class="inline-tool-cta-text">
+          <h4>Ready to Feed Clean Comments &amp; Live Chats Into AI?</h4>
+          <p>Sign in with Google for 3 free weekly exports (up to 5,000 live chats/run • 15k/wk max, or 1,000 comments/run). Paid packs start at $2.99 / ₹49.</p>
+        </div>
+        <a href="/chats" class="inline-tool-btn">Launch Cloud Exporter →</a>
+      </div>
+
+      <section aria-label="Related Workflows" style="margin: 2rem 0;">
+        <h3>Next Recommended Workflows</h3>
+        <ul>
+          <li><a href="/blog/scrape-competitor-youtube-comments-audience-pain-points-agencies" style="color: #00f2fe;">Marketers &amp; Agencies: Scrape 10,000+ Competitor Comments for Pain Points</a></li>
+          <li><a href="/blog/how-to-export-youtube-live-chat-comments-to-excel" style="color: #00f2fe;">How to Export YouTube Live Chat &amp; Comments to Excel With Timestamps</a></li>
+          <li><a href="/blog/analyze-youtube-shorts-comments-viral-ideas" style="color: #00f2fe;">How to Analyze YouTube Shorts Comments for Viral Loop Hooks</a></li>
+        </ul>
+      </section>
+
+      <h2 id="faq">7. Frequently Asked Questions</h2>
+      <div class="article-faq-list">
+        <details open>
+          <summary>Which AI is better for large YouTube comment CSV exports: ChatGPT or Claude?</summary>
+          <p><strong>ChatGPT</strong> (with Data Analysis) handles large 10,000–30,000 row quantitative counting cleanly via Python, while <strong>Claude</strong> excels at nuanced emotional grouping, sarcasm detection, and writing natural spoken hooks from 1,000–5,000 pre-sorted rows.</p>
+        </details>
+        <details>
+          <summary>How many YouTube comments or chats can I export for free on TubeMetrix?</summary>
+          <p>Google Sign-In unlocks <strong>3 free weekly runs</strong> covering up to <strong>5,000 live chat messages per run</strong> (up to <strong>15,000 total chats/week</strong> across 3 runs using "Continue Next 5,000") or up to <strong>1,000 video comments</strong> per run. Never-expiring bulk packs start at ₹49 / $2.99.</p>
+        </details>
+        <details>
+          <summary>Can I feed live stream chat replays with Super Chats into AI prompts?</summary>
+          <p>Yes! Exported Live Chat CSVs preserve exact playback timestamps and Super Chat amounts so AI models can spot exact clip moments and highlight what top donors ask for.</p>
+        </details>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand-col">
+        <div class="logo-text" style="font-size: 1.15rem; font-weight: 800;">Tube<span style="color: var(--accent-red, #ff0033);">Metrix</span></div>
+        <p class="footer-desc">Professional YouTube creator analytics, live stream Super Chat auditor, comments downloader &amp; channel revenue intelligence.</p>
+      </div>
+      <div class="footer-links-group">
+        <div class="footer-link-col">
+          <span class="footer-col-title">Tools &amp; Calculators</span>
+          <a href="/" class="footer-link">Live Stream Earnings Calculator</a>
+          <a href="/chats" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
+          <a href="/revenue" class="footer-link">Channel Statistics &amp; Analytics</a>
+          <a href="/youtube-jewels-calculator" class="footer-link">YouTube Jewels &amp; Rubies Calculator</a>
+          <a href="/alternatives/youtube-comments-downloader" class="footer-link">YouTubeCommentsDownloader Alternative</a>
+        </div>
+        <div class="footer-link-col">
+          <span class="footer-col-title">Resources</span>
+          <a href="/blog/" class="footer-link">TubeMetrix Blog</a>
+          <a href="/sitemap.xml" class="footer-link">XML Sitemap</a>
+          <a href="/privacy" class="footer-link">Privacy Policy</a>
+          <a href="/terms" class="footer-link">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom-bar">
+      <p>© 2026 TubeMetrix — A <a href="https://redfire-corporation.pages.dev/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">RedFire Corporation</a> Product. All YouTube data sourced publicly.</p>
+    </div>
+  </footer>
+
+  <script>
+    function launchAiExport(e) {
+      e.preventDefault();
+      var url = (document.getElementById('aiExportUrl').value || '').trim();
+      var mode = (document.getElementById('aiExportMode').value || 'comments');
+      if (!url) return false;
+      window.location.href = mode === 'comments'
+        ? '/chats?mode=comments&url=' + encodeURIComponent(url)
+        : '/chats?url=' + encodeURIComponent(url);
+      return false;
+    }
+    function copyWorkflowPrompt(btn) {
+      var pre = btn.parentElement.querySelector('pre');
+      if (!pre) return;
+      navigator.clipboard.writeText(pre.textContent).then(function () {
+        var orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(function () { btn.textContent = orig; }, 1600);
+      });
+    }
+  </script>
+  <script src="/auth.js?v=5.6"></script>
+  <script src="/maintenance.js?v=4.0"></script>
+</body>
+
+</html>

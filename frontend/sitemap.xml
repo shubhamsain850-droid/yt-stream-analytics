@@ -87,6 +87,20 @@
     <priority>0.8</priority>
   </url>
 
+  <url>
+    <loc>https://tubemetrix.net/blog/youtube-comments-chatgpt-claude-viral-video-ideas-prompts</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://tubemetrix.net/blog/scrape-competitor-youtube-comments-audience-pain-points-agencies</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
   <!-- Legal Pages -->
   <url>
     <loc>https://tubemetrix.net/privacy</loc>
