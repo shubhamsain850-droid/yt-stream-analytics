@@ -57,7 +57,7 @@
     ta.style.opacity = '0';
     document.body.appendChild(ta);
     ta.select();
-    try { document.execCommand('copy'); } catch (_) {}
+    try { document.execCommand('copy'); } catch (_) { }
     document.body.removeChild(ta);
     markCopied(btn);
   }
@@ -111,3 +111,4 @@
     }
   });
 })();
+

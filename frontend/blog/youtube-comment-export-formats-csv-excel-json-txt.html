@@ -69,7 +69,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="/styles.css?v=10.4">
   <link rel="stylesheet" href="/blog/blog.css?v=1.2">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -79,23 +81,40 @@
   <header class="top-nav">
     <div class="nav-container">
       <a href="/" class="logo" title="TubeMetrix Home">
-        <div class="logo-icon"><svg viewBox="0 0 100 100" fill="none" style="width:100%;height:100%;"><rect x="2" y="2" width="96" height="96" rx="26" fill="#ff0033"/><rect x="18" y="22" width="64" height="15" rx="7.5" fill="#ffffff"/><rect x="33.5" y="48" width="9" height="28" rx="4.5" fill="#ffffff" opacity="0.82"/><rect x="57.5" y="32" width="9" height="44" rx="4.5" fill="#00f2fe"/><path d="M 22 74 L 75 24" stroke="#00f2fe" stroke-width="5.5" stroke-linecap="round"/><path d="M 57 24 L 75 24 L 75 42" fill="none" stroke="#00f2fe" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div class="logo-text"><div class="logo-title">TubeMetrix</div><div class="logo-tagline">YouTube Intelligence Suite</div></div>
+        <div class="logo-icon"><svg viewBox="0 0 100 100" fill="none" style="width:100%;height:100%;">
+            <rect x="2" y="2" width="96" height="96" rx="26" fill="#ff0033" />
+            <rect x="18" y="22" width="64" height="15" rx="7.5" fill="#ffffff" />
+            <rect x="33.5" y="48" width="9" height="28" rx="4.5" fill="#ffffff" opacity="0.82" />
+            <rect x="57.5" y="32" width="9" height="44" rx="4.5" fill="#00f2fe" />
+            <path d="M 22 74 L 75 24" stroke="#00f2fe" stroke-width="5.5" stroke-linecap="round" />
+            <path d="M 57 24 L 75 24 L 75 42" fill="none" stroke="#00f2fe" stroke-width="5.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg></div>
+        <div class="logo-text">
+          <div class="logo-title">TubeMetrix</div>
+          <div class="logo-tagline">YouTube Intelligence Suite</div>
+        </div>
       </a>
       <div class="page-nav-wrapper">
         <nav class="page-nav">
-          <a href="/" class="nav-tab-link"><span class="nav-tab-icon">💰</span><span class="nav-text-full">Stream Earnings</span><span class="nav-text-short">Earnings</span></a>
-          <a href="/chats" class="nav-tab-link active"><span class="nav-tab-icon">💬</span><span class="nav-text-full">Live Chat &amp; Comments</span><span class="nav-text-short">Live Chat</span></a>
-          <a href="/revenue" class="nav-tab-link"><span class="nav-tab-icon">📊</span><span class="nav-text-full">Channel Analytics</span><span class="nav-text-short">Analytics</span></a>
+          <a href="/" class="nav-tab-link"><span class="nav-tab-icon">💰</span><span class="nav-text-full">Stream
+              Earnings</span><span class="nav-text-short">Earnings</span></a>
+          <a href="/chats" class="nav-tab-link active"><span class="nav-tab-icon">💬</span><span
+              class="nav-text-full">Live Chat &amp; Comments</span><span class="nav-text-short">Live Chat</span></a>
+          <a href="/revenue" class="nav-tab-link"><span class="nav-tab-icon">📊</span><span
+              class="nav-text-full">Channel Analytics</span><span class="nav-text-short">Analytics</span></a>
         </nav>
       </div>
-      <div class="nav-actions"><div id="authNavContainer"></div></div>
+      <div class="nav-actions">
+        <div id="authNavContainer"></div>
+      </div>
     </div>
   </header>
 
   <main class="article-wrapper">
     <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-      <a href="/">Home</a> <span>/</span> <a href="/blog/">Blog</a> <span>/</span> <span>YouTube Comment Export Formats</span>
+      <a href="/">Home</a> <span>/</span> <a href="/blog/">Blog</a> <span>/</span> <span>YouTube Comment Export
+        Formats</span>
     </nav>
 
     <header class="article-header">
@@ -114,10 +133,12 @@
         <span class="blog-mini-tool-badge">UTF-8 BOM Guaranteed</span>
       </div>
       <p class="blog-mini-tool-sub">
-        You never have to guess format choice before scraping. Run 1 extraction on TubeMetrix (3/wk free with Google Sign-In up to 5,000 live chats or 1,000 comments) and export any of the 4 formats instantly.
+        You never have to guess format choice before scraping. Run 1 extraction on TubeMetrix (3/wk free with Google
+        Sign-In up to 5,000 live chats or 1,000 comments) and export any of the 4 formats instantly.
       </p>
       <form class="blog-mini-form" onsubmit="return launchFormatTool(event)">
-        <input id="formatUrl" class="blog-mini-input" type="text" placeholder="Paste any YouTube Live, Video, or Shorts URL..." required>
+        <input id="formatUrl" class="blog-mini-input" type="text"
+          placeholder="Paste any YouTube Live, Video, or Shorts URL..." required>
         <select id="formatMode" class="blog-mini-input" style="flex: 0 0 190px;">
           <option value="comments">🗨️ Video Comments</option>
           <option value="single">💬 Live Chat Replay</option>
@@ -128,10 +149,15 @@
 
     <article class="article-prose">
       <p>
-        Once you extract 5,000 live chat messages or 25,000 YouTube video comments, TubeMetrix presents four instant download buttons: <strong>Excel (.xls)</strong>, <strong>CSV</strong>, <strong>Notepad (.txt)</strong>, and <strong>JSON</strong>. Picking the wrong format downstream creates unnecessary friction—like waiting for Microsoft Excel to choke on a 60,000-row rich workbook, or wrestling with escaped commas inside a plain text script.
+        Once you extract 5,000 live chat messages or 25,000 YouTube video comments, TubeMetrix presents four instant
+        download buttons: <strong>Excel (.xls)</strong>, <strong>CSV</strong>, <strong>Notepad (.txt)</strong>, and
+        <strong>JSON</strong>. Picking the wrong format downstream creates unnecessary friction—like waiting for
+        Microsoft Excel to choke on a 60,000-row rich workbook, or wrestling with escaped commas inside a plain text
+        script.
       </p>
       <p>
-        Choosing the right file container upfront cuts analysis time in half across spreadsheets, ChatGPT/Claude prompts, and Python pipelines. Here is the engineering breakdown of each export format.
+        Choosing the right file container upfront cuts analysis time in half across spreadsheets, ChatGPT/Claude
+        prompts, and Python pipelines. Here is the engineering breakdown of each export format.
       </p>
 
       <h2>1. Format Comparison Matrix (Speed, Size, Emojis &amp; AI Compatibility)</h2>
@@ -180,41 +206,65 @@
       </div>
 
       <figure class="tm-shot-figure tm-shot-single">
-        <img src="/assets/screenshots/tubemetrix-livechat-exports.jpg" alt="TubeMetrix Live Chat download bar featuring Excel (.xls), Notepad (.txt), CSV, and JSON buttons" loading="lazy">
-        <figcaption><strong>One Scrape, Four Instant Exports:</strong> After fetching your filtered results, switch seamlessly between Excel, Notepad, CSV, and JSON without re-running or paying extra credits.</figcaption>
+        <img src="/assets/screenshots/tubemetrix-livechat-exports.jpg"
+          alt="TubeMetrix Live Chat download bar featuring Excel (.xls), Notepad (.txt), CSV, and JSON buttons"
+          loading="lazy">
+        <figcaption><strong>One Scrape, Four Instant Exports:</strong> After fetching your filtered results, switch
+          seamlessly between Excel, Notepad, CSV, and JSON without re-running or paying extra credits.</figcaption>
       </figure>
 
       <h2>2. CSV (UTF-8 with BOM) — The Universal Workhorse</h2>
       <p>
-        Standard plain CSV files have a notorious Windows flaw: opening them directly in desktop Excel mangles Hindi Devanagari text, Japanese kanji, and reactions like <code>🔥💀</code>. TubeMetrix resolves this at generation time by prepending the <strong>UTF-8 Byte Order Mark (<code>0xEF, 0xBB, 0xBF</code>)</strong> and applying strict RFC-4180 quote wrapping around every message field—preventing viewer commas inside chat remarks from breaking spreadsheet columns.
+        Standard plain CSV files have a notorious Windows flaw: opening them directly in desktop Excel mangles Hindi
+        Devanagari text, Japanese kanji, and reactions like <code>🔥💀</code>. TubeMetrix resolves this at generation
+        time by prepending the <strong>UTF-8 Byte Order Mark (<code>0xEF, 0xBB, 0xBF</code>)</strong> and applying strict RFC-4180
+        quote wrapping around every message field—preventing viewer commas inside chat remarks from breaking spreadsheet
+        columns.
       </p>
       <ul>
-        <li><strong>When to pick CSV:</strong> Uploading datasets into ChatGPT Data Analysis, importing into Google Sheets, or reading cleanly into Python via <code>pd.read_csv("file.csv", encoding="utf-8-sig")</code>.</li>
+        <li><strong>When to pick CSV:</strong> Uploading datasets into ChatGPT Data Analysis, importing into Google
+          Sheets, or reading cleanly into Python via <code>pd.read_csv("file.csv", encoding="utf-8-sig")</code>.</li>
       </ul>
 
       <h2>3. Excel (<code>.xls</code>) — Presentation &amp; Sponsor Audits</h2>
       <p>
-        If a sponsor, agency client, or co-streamer wants to double-click a file directly and explore formatted columns, Super Chat totals, and Top Chatters without thinking about text-import wizards, <strong>Excel</strong> wins every time. You immediately unlock conditional formatting (highlighting <code>SUPERCHAT</code> vs <code>MEMBERSHIP</code> rows), instant <code>=SUMIFS()</code> currency rollups, and PivotTables to pinpoint high-velocity chat spikes.
+        If a sponsor, agency client, or co-streamer wants to double-click a file directly and explore formatted columns,
+        Super Chat totals, and Top Chatters without thinking about text-import wizards, <strong>Excel</strong> wins
+        every time. You immediately unlock conditional formatting (highlighting <code>SUPERCHAT</code> vs
+        <code>MEMBERSHIP</code> rows), instant <code>=SUMIFS()</code> currency rollups, and PivotTables to pinpoint
+        high-velocity chat spikes.
       </p>
 
       <h2>4. JSON — Strict Types &amp; Automated Pipelines</h2>
       <p>
-        Data engineers and NLP researchers building automated pipelines prefer <strong>JSON</strong> because every record retains native data types (<code>Likes</code> stays an integer rather than formatted text; event metadata, nested gift attributes, and array structures never suffer CSV quote collisions). If your workflow runs Hugging Face Transformers, MongoDB ingestion, or DuckDB analytics, grab JSON every time.
+        Data engineers and NLP researchers building automated pipelines prefer <strong>JSON</strong> because every
+        record retains native data types (<code>Likes</code> stays an integer rather than formatted text; event
+        metadata, nested gift attributes, and array structures never suffer CSV quote collisions). If your workflow runs
+        Hugging Face Transformers, MongoDB ingestion, or DuckDB analytics, grab JSON every time.
       </p>
 
       <h2>5. Notepad (<code>.txt</code>) — Lightweight Highlight Transcripts</h2>
       <p>
-        Sometimes you do not need spreadsheets at all—especially when a livestream video editor simply wants to hit <code>Ctrl + F</code> for <em>"clip this"</em> across a 4-hour broadcast or paste clean conversation lines straight into Claude without burning tokens on repeated JSON keys or CSV quotation marks. Notepad <code>.txt</code> packs ~35% more comments inside an LLM's context window per kilobyte!
+        Sometimes you do not need spreadsheets at all—especially when a livestream video editor simply wants to hit
+        <code>Ctrl + F</code> for <em>"clip this"</em> across a 4-hour broadcast or paste clean conversation lines
+        straight into Claude without burning tokens on repeated JSON keys or CSV quotation marks. Notepad
+        <code>.txt</code> packs ~35% more comments inside an LLM's context window per kilobyte!
       </p>
 
       <h2>6. Filtered Exports Save Time: Clean Before Downloading</h2>
       <p>
-        Notice one superpower inside <a href="/chats" style="color: #00f2fe;">TubeMetrix</a>: before hitting any of those four download buttons, you can click filter pills (<strong>All Messages</strong>, <strong>Super Chats</strong>, <strong>Memberships</strong>, <strong>Jewels Gifts</strong>, or <strong>Mods &amp; Members</strong>) or type keywords and sort modes (<em>Most Liked First</em> or <em>Chronological</em>) right inside the browser. Downloading an already-filtered CSV or Excel means ChatGPT and clients see signal immediately with zero manual cleanup.
+        Notice one superpower inside <a href="/chats" style="color: #00f2fe;">TubeMetrix</a>: before hitting any of
+        those four download buttons, you can click filter pills (<strong>All Messages</strong>, <strong>Super
+          Chats</strong>, <strong>Memberships</strong>, <strong>Jewels Gifts</strong>, or <strong>Mods &amp;
+          Members</strong>) or type keywords and sort modes (<em>Most Liked First</em> or <em>Chronological</em>) right
+        inside the browser. Downloading an already-filtered CSV or Excel means ChatGPT and clients see signal
+        immediately with zero manual cleanup.
       </p>
 
       <h2>7. Complete Column Schema Reference (Live Chat vs. Video Comments)</h2>
       <p>
-        Understanding the exact schema inside every TubeMetrix export prevents formula errors when building automated Power BI dashboards or Python ingestion scripts:
+        Understanding the exact schema inside every TubeMetrix export prevents formula errors when building automated
+        Power BI dashboards or Python ingestion scripts:
       </p>
       <div class="prose-table-wrap">
         <table class="prose-table">
@@ -281,26 +331,45 @@
 
       <h2>8. Why Plain CSVs Break Hindi, Arabic &amp; Emoji Comments in Windows Excel</h2>
       <p>
-        If you have ever downloaded a scraped CSV from a generic browser extension and opened it in Microsoft Excel on Windows, you have probably seen corrupted symbols like <code>à¤¨à¤®à¤¸à¥à¤¤à¥‡</code> or broken emoji boxes <code>ðŸ”¥</code>. This encoding corruption—known as <strong>mojibake</strong>—occurs because desktop Excel assumes headerless CSV files use legacy Windows-1252 (ANSI) encoding rather than UTF-8.
+        If you have ever downloaded a scraped CSV from a generic browser extension and opened it in Microsoft Excel on
+        Windows, you have probably seen corrupted symbols like <code>à¤¨à¤®à¤¸à¥à¤¤à¥‡</code> or broken emoji boxes
+        <code>ðŸ”¥</code>. This encoding corruption—known as <strong>mojibake</strong>—occurs because desktop Excel
+        assumes headerless CSV files use legacy Windows-1252 (ANSI) encoding rather than UTF-8.
       </p>
       <p>
-        When TubeMetrix exports a CSV file, our client-side serializer writes the three-byte UTF-8 BOM signature (<code>0xEF 0xBB 0xBF</code>) at byte zero before streaming any comment text. Desktop Excel immediately recognizes UTF-8 encoding upon double-click, preserving Devanagari, Hangul, Japanese kanji, Cyrillic, Arabic, and multi-codepoint emojis natively without requiring users to navigate Excel's legacy <em>Data → From Text/CSV</em> import wizard.
+        When TubeMetrix exports a CSV file, our client-side serializer writes the three-byte UTF-8 BOM signature
+        (<code>0xEF 0xBB 0xBF</code>) at byte zero before streaming any comment text. Desktop Excel immediately
+        recognizes UTF-8 encoding upon double-click, preserving Devanagari, Hangul, Japanese kanji, Cyrillic, Arabic,
+        and multi-codepoint emojis natively without requiring users to navigate Excel's legacy <em>Data → From
+          Text/CSV</em> import wizard.
       </p>
 
       <h2>9. Optimizing File Format Choice for ChatGPT, Claude &amp; Python</h2>
       <p>
-        AI analysts routinely burn 40% of their context window or hit upload memory ceilings simply because they chose an inflated file format. Follow these rules when handing exported YouTube datasets to language models or data science notebooks:
+        AI analysts routinely burn 40% of their context window or hit upload memory ceilings simply because they chose
+        an inflated file format. Follow these rules when handing exported YouTube datasets to language models or data
+        science notebooks:
       </p>
       <ul>
-        <li><strong>ChatGPT Code Interpreter (GPT-4o / o3):</strong> Always upload <strong>UTF-8 CSV</strong>. ChatGPT executes Python <code>pandas</code> inside a sandbox; reading CSV requires less memory than <code>.xls</code> XML/BIFF parsing and keeps column names predictable.</li>
-        <li><strong>Claude Projects &amp; Direct Prompting:</strong> For 100 to 600 top comments sorted by <em>Most Liked First</em>, export <strong>Notepad (<code>.txt</code>)</strong> and paste directly. Stripping CSV quotes and JSON keys gives you dramatically higher comment density per token budget.</li>
-        <li><strong>Large-Scale Academic NLP (50,000+ Comments):</strong> Export <strong>JSON</strong> and stream rows through Python <code>json.load()</code> or <code>polars.read_json()</code>. JSON prevents nested newline characters inside multi-paragraph YouTube comments from misaligning row counts during automated ETL runs.</li>
-        <li><strong>Client Sponsorship Proofs &amp; Financial Audits:</strong> Export <strong>Excel (<code>.xls</code>)</strong> so marketing managers, talent accountants, and brand buyers can verify Super Chat counts, creator Hearts, and comment tables inside familiar workbook tabs without installing developer tools.</li>
+        <li><strong>ChatGPT Code Interpreter (GPT-4o / o3):</strong> Always upload <strong>UTF-8 CSV</strong>. ChatGPT
+          executes Python <code>pandas</code> inside a sandbox; reading CSV requires less memory than <code>.xls</code>
+          XML/BIFF parsing and keeps column names predictable.</li>
+        <li><strong>Claude Projects &amp; Direct Prompting:</strong> For 100 to 600 top comments sorted by <em>Most
+            Liked First</em>, export <strong>Notepad (<code>.txt</code>)</strong> and paste directly. Stripping CSV
+          quotes and JSON keys gives you dramatically higher comment density per token budget.</li>
+        <li><strong>Large-Scale Academic NLP (50,000+ Comments):</strong> Export <strong>JSON</strong> and stream rows
+          through Python <code>json.load()</code> or <code>polars.read_json()</code>. JSON prevents nested newline
+          characters inside multi-paragraph YouTube comments from misaligning row counts during automated ETL runs.</li>
+        <li><strong>Client Sponsorship Proofs &amp; Financial Audits:</strong> Export <strong>Excel
+            (<code>.xls</code>)</strong> so marketing managers, talent accountants, and brand buyers can verify Super
+          Chat counts, creator Hearts, and comment tables inside familiar workbook tabs without installing developer
+          tools.</li>
       </ul>
 
       <h3>Copy-Paste Python Snippet: Load UTF-8 BOM CSV or Nested JSON Cleanly</h3>
       <p>
-        Data analysts often encounter broken headers when pandas reads BOM files without <code>utf-8-sig</code>. Paste this snippet into Jupyter or Google Colab to ingest both formats without character glitches:
+        Data analysts often encounter broken headers when pandas reads BOM files without <code>utf-8-sig</code>. Paste
+        this snippet into Jupyter or Google Colab to ingest both formats without character glitches:
       </p>
       <div class="blog-prompt-box">
         <pre>import pandas as pd, json
@@ -314,13 +383,19 @@ with open("tubemetrix_export.json", "r", encoding="utf-8") as f:
 print(df_csv.shape, df_json.columns.tolist())</pre>
       </div>
       <p>
-        Notice why creators and agencies upgrade from legacy scrapers like <a href="/alternatives/exportcomments" style="color: #00f2fe;">ExportComments</a>: TubeMetrix gives you all four formats at zero extra credit charge per scrape, plus direct audits for <a href="/" style="color: #00f2fe;">Super Chat 70/30 vs. Apple iOS taxes</a> and all <a href="/youtube-jewels-calculator" style="color: #00f2fe;">208 YouTube Jewels gift tiers</a>—starting at <strong>3 free weekly runs</strong> (5k live chats / 1k comments) and lifetime packs from <strong>₹49 / $2.99</strong> with 14-day Cloud Backups.
+        Notice why creators and agencies upgrade from legacy scrapers like <a href="/alternatives/exportcomments"
+          style="color: #00f2fe;">ExportComments</a>: TubeMetrix gives you all four formats at zero extra credit charge
+        per scrape, plus direct audits for <a href="/" style="color: #00f2fe;">Super Chat 70/30 vs. Apple iOS taxes</a>
+        and all <a href="/youtube-jewels-calculator" style="color: #00f2fe;">208 YouTube Jewels gift tiers</a>—starting
+        at <strong>3 free weekly runs</strong> (5k live chats / 1k comments) and lifetime packs from <strong>₹49 /
+          $2.99</strong> with 14-day Cloud Backups.
       </p>
 
       <div class="inline-tool-cta">
         <div class="inline-tool-cta-text">
           <h4>Need Clean Excel, CSV, TXT &amp; JSON Outputs?</h4>
-          <p>Sign in with Google for 3 free weekly runs (up to 5,000 live chats or 1,000 comments each) and test all four formats free.</p>
+          <p>Sign in with Google for 3 free weekly runs (up to 5,000 live chats or 1,000 comments each) and test all
+            four formats free.</p>
         </div>
         <a href="/chats" class="inline-tool-btn">Export in All 4 Formats →</a>
       </div>
@@ -329,29 +404,39 @@ print(df_csv.shape, df_json.columns.tolist())</pre>
       <div class="article-faq-list">
         <div class="article-faq-item">
           <h4>Do I have to pay extra credits to download multiple formats for the same video?</h4>
-          <p>No. Once your extraction finishes inside TubeMetrix, you can click Excel (.xls), CSV, Notepad (.txt), and JSON as many times as you like—and even re-filter by Super Chats, Jewels, or keyword—at zero additional credit cost.</p>
+          <p>No. Once your extraction finishes inside TubeMetrix, you can click Excel (.xls), CSV, Notepad (.txt), and
+            JSON as many times as you like—and even re-filter by Super Chats, Jewels, or keyword—at zero additional
+            credit cost.</p>
         </div>
         <div class="article-faq-item">
           <h4>Which format preserves multi-line YouTube comments cleanly?</h4>
-          <p>All four TubeMetrix exports preserve line breaks safely, though JSON and Excel handle embedded multi-paragraph comments most reliably for automated scripts, while TubeMetrix CSV escapes internal quotes and line breaks using strict RFC-4180 delimiters.</p>
+          <p>All four TubeMetrix exports preserve line breaks safely, though JSON and Excel handle embedded
+            multi-paragraph comments most reliably for automated scripts, while TubeMetrix CSV escapes internal quotes
+            and line breaks using strict RFC-4180 delimiters.</p>
         </div>
         <div class="article-faq-item">
           <h4>Why does Notepad (.txt) help when summarizing live chat replays with AI?</h4>
-          <p>A 10,000-row JSON file includes repetitive key names ten thousand times. Plain TXT removes structural overhead, letting Claude or Gemini ingest thousands more viewer messages within a single prompt window.</p>
+          <p>A 10,000-row JSON file includes repetitive key names ten thousand times. Plain TXT removes structural
+            overhead, letting Claude or Gemini ingest thousands more viewer messages within a single prompt window.</p>
         </div>
         <div class="article-faq-item">
           <h4>Can I recover my exported files later if I close the browser tab?</h4>
-          <p>Paid credit runs are stored in your 14-Day Cloud Backup Vault, allowing you to restore your cached dataset and download fresh Excel, CSV, JSON, or TXT copies across any signed-in device without re-scraping.</p>
+          <p>Paid credit runs are stored in your 14-Day Cloud Backup Vault, allowing you to restore your cached dataset
+            and download fresh Excel, CSV, JSON, or TXT copies across any signed-in device without re-scraping.</p>
         </div>
       </div>
 
       <section aria-label="Related Guides" style="margin: 2rem 0;">
         <h3>Next Recommended Guides</h3>
         <ul>
-          <li><a href="/blog/how-to-export-youtube-live-chat-comments-to-excel" style="color: #00f2fe;">Excel Pivot Table Guide: Finding Viral Highlight Timestamps Automatically</a></li>
-          <li><a href="/blog/youtube-comments-chatgpt-claude-viral-video-ideas-prompts" style="color: #00f2fe;">5 Ready ChatGPT &amp; Claude Prompts After Exporting YouTube CSVs</a></li>
-          <li><a href="/blog/bulk-download-youtube-channel-comments-live-streams" style="color: #00f2fe;">Bulk Download YouTube Channel Streams &amp; Custom URL Batches Safely</a></li>
-          <li><a href="/alternatives/youtube-comments-downloader" style="color: #00f2fe;">TubeMetrix vs. YouTubeCommentsDownloader Formats &amp; Pricing</a></li>
+          <li><a href="/blog/how-to-export-youtube-live-chat-comments-to-excel" style="color: #00f2fe;">Excel Pivot
+              Table Guide: Finding Viral Highlight Timestamps Automatically</a></li>
+          <li><a href="/blog/youtube-comments-chatgpt-claude-viral-video-ideas-prompts" style="color: #00f2fe;">5 Ready
+              ChatGPT &amp; Claude Prompts After Exporting YouTube CSVs</a></li>
+          <li><a href="/blog/bulk-download-youtube-channel-comments-live-streams" style="color: #00f2fe;">Bulk Download
+              YouTube Channel Streams &amp; Custom URL Batches Safely</a></li>
+          <li><a href="/alternatives/youtube-comments-downloader" style="color: #00f2fe;">TubeMetrix vs.
+              YouTubeCommentsDownloader Formats &amp; Pricing</a></li>
         </ul>
       </section>
     </article>
@@ -360,8 +445,10 @@ print(df_csv.shape, df_json.columns.tolist())</pre>
   <footer class="footer">
     <div class="footer-container">
       <div class="footer-brand-col">
-        <div class="logo-text" style="font-size: 1.15rem; font-weight: 800;">Tube<span style="color: var(--accent-red, #ff0033);">Metrix</span></div>
-        <p class="footer-desc">Professional YouTube creator analytics, live stream Super Chat auditor, comments downloader &amp; channel revenue intelligence.</p>
+        <div class="logo-text" style="font-size: 1.15rem; font-weight: 800;">Tube<span
+            style="color: var(--accent-red, #ff0033);">Metrix</span></div>
+        <p class="footer-desc">Professional YouTube creator analytics, live stream Super Chat auditor, comments
+          downloader &amp; channel revenue intelligence.</p>
       </div>
       <div class="footer-links-group">
         <div class="footer-link-col">
@@ -381,7 +468,9 @@ print(df_csv.shape, df_json.columns.tolist())</pre>
       </div>
     </div>
     <div class="footer-bottom-bar">
-      <p>© 2026 TubeMetrix — A <a href="https://redfire-corporation.pages.dev/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">RedFire Corporation</a> Product. All YouTube data sourced publicly.</p>
+      <p>© 2026 TubeMetrix — A <a href="https://redfire-corporation.pages.dev/" target="_blank" rel="noopener"
+          style="color:inherit;text-decoration:underline;">RedFire Corporation</a> Product. All YouTube data sourced
+        publicly.</p>
     </div>
   </footer>
 

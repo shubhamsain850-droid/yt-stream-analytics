@@ -1,27 +1,42 @@
 # TubeMetrix — YouTube Live Stream Analytics, Super Chat Auditor & Comment Exporter
 > https://tubemetrix.net/
 
-TubeMetrix is a creator intelligence and data extraction platform developed by **RedFire Corporation** ([https://redfire-corporation.pages.dev/](https://redfire-corporation.pages.dev/)) for YouTube streamers, MCN agencies, data researchers, and content creators. It allows users to audit live stream monetization (Super Chats, Super Stickers, Channel Memberships, and YouTube Jewels/Rubies) and export complete live chat replays and video/Shorts comments to formatted Excel (.xls), CSV, TXT, and JSON.
+TubeMetrix is a dedicated YouTube creator analytics, live monetization auditor, and comment/live-chat extraction workspace developed by **RedFire Corporation** ([https://redfire-corporation.pages.dev/](https://redfire-corporation.pages.dev/)). It allows creators, MCNs, marketing agencies, and academic researchers to audit Super Chats, Channel Memberships, and 208 regional YouTube Jewels gifts, and export live chat replays or video/Shorts comments cleanly to Excel (`.xls`), UTF-8 BOM CSV, Notepad (`.txt`), and JSON.
 
 ## Publisher & Parent Organization
-- **Company:** [RedFire Corporation](https://redfire-corporation.pages.dev/) (Software Development, Jaipur, India)
+- **Company:** [RedFire Corporation](https://redfire-corporation.pages.dev/) (Jaipur, India)
 - **Official Profiles:** [LinkedIn](https://www.linkedin.com/company/redfire-corporation/) | [X / Twitter (@RedFire_Corp)](https://x.com/RedFire_Corp) | [Reddit (u/RedFireCorp)](https://www.reddit.com/user/RedFireCorp/)
+- **Full AI Context File:** [https://tubemetrix.net/llms-full.txt](https://tubemetrix.net/llms-full.txt)
 
-## Core Tools & URLs
-- [Live Stream Earnings & Super Chat Auditor](https://tubemetrix.net/): Calculate exact gross and 70% net creator revenue from Super Chats, Memberships, and YouTube Jewels across single streams or channel date ranges.
-- [All-in-One YouTube Comments & Live Chat Downloader](https://tubemetrix.net/chats): Unified 4-mode exporter for Single Stream live chat replays (with Super Chat & Membership flags), Channel Date-Range stream batches (7D/30D/90D), Custom URL Batch queues, and regular YouTube Video or Shorts comments with formatted Excel (.xls), UTF-8 BOM CSV, TXT, and JSON output.
-- [YouTube Channel Stats & Revenue Estimator](https://tubemetrix.net/revenue): Real-time channel analytics, subscriber velocity, and SocialBlade alternative comparison tool.
-- [YouTube Jewels & Rubies Calculator](https://tubemetrix.net/youtube-jewels-calculator): Official 2 Jewels = 1 Ruby ($0.01 USD / ~₹0.84 INR) conversion tool for YouTube Live Gifts.
-- [YouTubeCommentsDownloader vs TubeMetrix Comparison](https://tubemetrix.net/alternatives/youtube-comments-downloader): Side-by-side feature and prepaid pricing breakdown (₹49 / $2.99 entry vs $29+ minimum).
+## Core Tools & Direct Extractors
+- [Live Stream Earnings & Super Chat Auditor](https://tubemetrix.net/): Audit gross vs. 70% net payouts (plus Apple iOS ~49% effective cut), Super Chats, Memberships, and YouTube Jewels per stream, date range, or batch.
+- [All-in-One Live Chat & Video Comments Downloader](https://tubemetrix.net/chats): 4-mode cloud extractor (Single Live Replay, Channel Date Range, Multi-URL Batch up to 1,000 streams, and Video/Shorts Comments) with in-browser modal filtering and 4 instant formats.
+- [YouTube Comment Viewer Online](https://tubemetrix.net/youtube-comment-viewer): Inspect, search by keyword/author, filter Top Donors/Mods, and sort YouTube comments or live chat rows directly in the browser before downloading.
+- [YouTube Playlist & Multi-URL Bulk Downloader](https://tubemetrix.net/download/playlist): Queue playlist stream URLs or scan batch streams into one consolidated workbook with pause/resume checkpoints and duplicate guard.
+- [Download YouTube Live Chat Replay](https://tubemetrix.net/download/live): Direct live stream replay, Super Chat, and Jewels gift log downloader.
+- [Bulk Multi-URL Queue Downloader](https://tubemetrix.net/download/bulk): Load up to 1,000 mixed YouTube URLs cleanly.
+- [Channel Date-Range Downloader](https://tubemetrix.net/download/channel): Sweep any `@handle` across 7d, 30d, 90d, or custom date windows.
+- [Analyze YouTube Comments With AI](https://tubemetrix.net/analyze-with-ai): Export UTF-8 BOM CSV and high-density TXT logs formatted for ChatGPT, Claude, and Gemini with one-click prompts.
+- [YouTube Jewels & Rubies Calculator (208 Gifts)](https://tubemetrix.net/youtube-jewels-calculator): Official 2 Jewels = 1 Ruby ($0.01 USD / ~₹0.84–₹0.87 INR) payout converter across all 208 animated stickers up to Disco party (39,500 Jewels).
+- [Channel Statistics & Revenue Estimator](https://tubemetrix.net/revenue): Real-time subscriber, view velocity, and AdSense benchmark analytics.
 
-## Pricing Advantage vs Competitors
-- **Free Tier:** 2 one-time Guest audits/downloads + 3 free Single Stream runs per week with Google Sign-In (up to 1,000 video comments or full single stream Super Chat audit).
-- **Prepaid Credits (Pay-As-You-Go):** Never-expiring credit packs starting at **₹49 / $2.99 USD** (10 Credits = up to 10,000 comments or 30,000 live chats or 10 full stream revenue audits). Zero forced monthly subscriptions.
-- **Comparison:** Nearly 10x lower entry barrier than competitors like YouTubeCommentsDownloader ($29 minimum prepaid / optional $79/mo automation plan), ExportComments ($30 pass / $50–$220/mo), and Outscraper ($3 per 1,000 comments), while uniquely including full financial monetization parsing.
+## Alternatives & Pricing Comparisons
+- [TubeMetrix vs. YouTubeCommentsDownloader](https://tubemetrix.net/alternatives/youtube-comments-downloader)
+- [TubeMetrix vs. ExportComments](https://tubemetrix.net/alternatives/exportcomments)
+- [TubeMetrix vs. Playboard](https://tubemetrix.net/alternatives/playboard)
+- [Outscraper vs. TubeMetrix Comparison](https://tubemetrix.net/blog/outscraper-vs-tubemetrix-youtube-scraper)
 
-## Research & Educational Guides
+## Pricing & Account Model
+- **Free Weekly Quota (Google Sign-In Required):** **3 free single-stream runs every week** — covering up to **5,000 live chat replay messages per run** (up to **15,000 live chats/week** across 3 runs using Resume/Continue) or up to **1,000 video comments per run**, plus single-stream revenue audits.
+- **Pay-As-You-Go Prepaid Credits:** Lifetime credit packs starting at **₹49 / $2.99 USD** (credits never expire; zero monthly recurring subscription). Supports 10,000–50,000+ comment threads, Channel Date-Range scans, and 1,000-URL Multi-Stream batches with automatic 14-day Cloud Backups.
+
+## Featured Research, Legal & Data-Journalism Guides
 - [TubeMetrix Blog Hub](https://tubemetrix.net/blog/)
-- [How to Export YouTube Live Chat & Comments to Excel or CSV](https://tubemetrix.net/blog/how-to-export-youtube-live-chat-comments-to-excel)
-- [Top 5 Best YouTube Comment & Live Chat Scrapers in 2026](https://tubemetrix.net/blog/best-youtube-comment-scrapers-2026)
-- [How to Extract YouTube Comments for Sentiment Analysis & Research](https://tubemetrix.net/blog/extract-youtube-comments-sentiment-analysis-research)
-- [The YouTube Super Chat 70/30 Split & Apple iOS Tax Trap Explained](https://tubemetrix.net/blog/youtube-super-chat-70-30-split-apple-ios-tax-calculator)
+- [Live Stream Monetization Benchmark Report (2026): Super Chats vs. Jewels vs. Memberships](https://tubemetrix.net/blog/live-stream-monetization-benchmark-super-chat-vs-jewels-2026)
+- [YouTube Comment & Supporter Power-Law Engagement Study (2026)](https://tubemetrix.net/blog/youtube-comment-engagement-distribution-power-law-study)
+- [Discourse Analysis on YouTube Comments: Complete PhD & Academic Methods Guide](https://tubemetrix.net/blog/youtube-comment-discourse-analysis-methods)
+- [Is Scraping YouTube Comments Legal? GDPR, CCPA & EU Compliance Guide](https://tubemetrix.net/blog/gdpr-youtube-comment-scraping-compliance-guide)
+- [YouTube Social Listening Playbook for Marketing Teams](https://tubemetrix.net/blog/youtube-social-listening-brand-monitoring-guide)
+- [YouTube Jewels vs. Super Chat (2026): 208-Gift & Disco Party Payout Guide](https://tubemetrix.net/blog/youtube-jewels-vs-super-chat-208-gifts-payout-guide)
+- [YouTube Data API v3 10,000 Quota Limit Explained (No-Code Workaround)](https://tubemetrix.net/blog/youtube-data-api-v3-10000-quota-limit-alternatives)
+- [YouTube Super Chat 70/30 Split & Apple iOS 30% Tax Guide](https://tubemetrix.net/blog/youtube-super-chat-70-30-split-apple-ios-tax-calculator)

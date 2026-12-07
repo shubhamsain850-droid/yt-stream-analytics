@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Comment Viewer Online — Search, Sort &amp; Filter Before Export | TubeMetrix</title>
+  <meta name="description" content="View, search by keyword or @author, filter Super Chats/Hearts, and sort YouTube video comments or live chats in your browser before exporting CSV or Excel." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://tubemetrix.net/youtube-comment-viewer" />
+  <link rel="icon" type="image/png" href="/assets/logo.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="YouTube Comment Viewer Online — Search &amp; Filter Free | TubeMetrix" />
+  <meta property="og:description" content="Inspect sorted YouTube comments, top upvotes, creator Hearts, and live chat messages interactively in browser without forced downloads." />
+  <meta property="og:url" content="https://tubemetrix.net/youtube-comment-viewer" />
+  <meta property="og:site_name" content="TubeMetrix" />
+  <meta property="og:image" content="https://tubemetrix.net/assets/screenshots/tubemetrix-comments-export.jpg" />
+
+  <script>
+    if (window.location.hostname.endsWith('.pages.dev')) {
+      window.location.replace('https://tubemetrix.net' + window.location.pathname + window.location.search + window.location.hash);
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=10.4" />
+  <link rel="stylesheet" href="/blog/blog.css?v=1.2" />
+  <style>
+    .micro-shell { max-width: 960px; margin: 0 auto; padding: 1.75rem 1rem 3.5rem; }
+    .micro-hero { text-align: center; margin-bottom: 1.5rem; }
+    .micro-hero h1 { font-size: clamp(1.65rem, 4vw, 2.55rem); font-weight: 800; line-height: 1.18; margin: 0.65rem 0 0.7rem; }
+    .micro-hero p { color: var(--text-secondary, #94a3b8); max-width: 680px; margin: 0 auto; font-size: 1rem; line-height: 1.55; }
+    .micro-quota-bar { margin-top: 0.9rem; padding: 0.75rem 1rem; border-radius: 10px; background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(56, 189, 248, 0.25); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 0.88rem; }
+    [data-theme="light"] .micro-quota-bar { background: #f8fafc; border-color: #cbd5e1; }
+    .micro-quota-action { background: #ff0033; color: #fff; border: none; border-radius: 8px; padding: 0.45rem 0.9rem; font-weight: 700; font-size: 0.84rem; cursor: pointer; white-space: nowrap; }
+    .micro-spec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .micro-spec-card { background: rgba(18, 22, 34, 0.85); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 1.1rem; }
+    [data-theme="light"] .micro-spec-card { background: #ffffff; border-color: #e2e8f0; }
+    .micro-spec-card h3 { font-size: 0.98rem; margin: 0 0 0.4rem; }
+    .micro-spec-card p { font-size: 0.88rem; color: var(--text-secondary, #94a3b8); margin: 0; line-height: 1.5; }
+    @media (max-width: 640px) { .micro-quota-bar { flex-direction: column; align-items: flex-start; } }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="header-content">
+      <a href="/" class="logo" style="text-decoration: none;">
+        <img src="/assets/logo.png" alt="TubeMetrix Logo" class="logo-icon-img" onerror="this.style.display='none'">
+        <div class="logo-text">Tube<span style="color: var(--accent-red, #ff0033);">Metrix</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="/" class="nav-link"><span class="nav-icon">💰</span><span>Stream Earnings</span></a>
+        <a href="/chats" class="nav-link active"><span class="nav-icon">💬</span><span>Live Chat &amp; Comments</span></a>
+        <a href="/revenue" class="nav-link"><span class="nav-icon">📊</span><span>Channel Analytics</span></a>
+        <a href="/blog/" class="nav-link"><span class="nav-icon">📝</span><span>Blog</span></a>
+      </nav>
+      <div class="header-actions" id="headerAuthContainer"></div>
+    </div>
+  </header>
+
+  <main class="micro-shell">
+    <section class="micro-hero">
+      <span class="blog-cat-pill">👁️ Interactive In-Browser Comment Viewer</span>
+      <h1>Search, Filter &amp; Read YouTube Comments Online Before Downloading</h1>
+      <p>
+        Tired of endless YouTube scrolling? Load thousands of comments or live chat rows into TubeMetrix's interactive table to search keywords, sort by Likes, and preview before exporting.
+      </p>
+    </section>
+
+    <section class="blog-mini-tool" aria-label="Interactive Comment Viewer Launcher">
+      <div class="blog-mini-tool-header">
+        <span class="blog-mini-tool-title">🔎 Load Any Video, Shorts, or Live Stream Into Browser Viewer</span>
+        <span class="blog-mini-tool-badge">Live Search • Instant Sort • 4 Exports</span>
+      </div>
+      <form class="blog-mini-form" onsubmit="return launchViewer(event)">
+        <input id="viewerUrlInput" class="blog-mini-input" type="text" placeholder="Paste YouTube watch, /shorts/, or /live/ URL..." required>
+        <select id="viewerModeSelect" class="blog-mini-input" style="flex: 0 0 205px;">
+          <option value="comments">🗨️ Video / Shorts Comments</option>
+          <option value="single">💬 Live Stream Chat Replay</option>
+        </select>
+        <button type="submit" class="blog-mini-btn">Open Interactive Viewer →</button>
+      </form>
+      <div id="microQuotaStatusBar" class="micro-quota-bar">
+        <span>Loading your TubeMetrix account status...</span>
+      </div>
+    </section>
+
+    <section class="micro-spec-grid" aria-label="Viewer Capabilities">
+      <div class="micro-spec-card">
+        <h3>🔍 Keyword &amp; @Author Search</h3>
+        <p>Filter loaded comments or live chat replays by viewer username, event badge, Super Chat tier, or exact keyword inside the modal viewer.</p>
+      </div>
+      <div class="micro-spec-card">
+        <h3>🏆 Most Liked &amp; Reply Sorting</h3>
+        <p>Flip between Most Liked First, Newest First, Author A–Z, and Most Replies First instantly without downloading bloated spreadsheets first.</p>
+      </div>
+      <div class="micro-spec-card">
+        <h3>📥 Export Filtered Slice Only</h3>
+        <p>Click Excel (.xls), UTF-8 BOM CSV, Notepad (.txt), or JSON directly from your filtered viewer state for instant client sharing or AI prompts.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand-col">
+        <div class="logo-text" style="font-size: 1.15rem; font-weight: 800;">Tube<span style="color: var(--accent-red, #ff0033);">Metrix</span></div>
+        <p class="footer-desc">Professional YouTube creator analytics, live stream Super Chat auditor, comments downloader &amp; channel revenue intelligence.</p>
+      </div>
+      <div class="footer-links-group">
+        <div class="footer-link-col">
+          <span class="footer-col-title">Tools &amp; Calculators</span>
+          <a href="/" class="footer-link">Live Stream Earnings Calculator</a>
+          <a href="/chats" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
+          <a href="/revenue" class="footer-link">Channel Statistics &amp; Analytics</a>
+          <a href="/youtube-jewels-calculator" class="footer-link">YouTube Jewels &amp; Rubies Calculator</a>
+        </div>
+        <div class="footer-link-col">
+          <span class="footer-col-title">Resources</span>
+          <a href="/blog/" class="footer-link">TubeMetrix Blog</a>
+          <a href="/alternatives/exportcomments" class="footer-link">TubeMetrix vs. ExportComments</a>
+          <a href="/privacy" class="footer-link">Privacy Policy</a>
+          <a href="/terms" class="footer-link">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom-bar">
+      <p>© 2026 TubeMetrix — A <a href="https://redfire-corporation.pages.dev/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">RedFire Corporation</a> Product. All YouTube data sourced publicly.</p>
+    </div>
+  </footer>
+
+  <script>
+    function launchViewer(e) {
+      e.preventDefault();
+      var url = (document.getElementById('viewerUrlInput').value || '').trim();
+      var mode = (document.getElementById('viewerModeSelect').value || 'comments');
+      if (!url) return false;
+      window.location.href = '/chats?mode=' + encodeURIComponent(mode) + '&url=' + encodeURIComponent(url);
+      return false;
+    }
+    function renderMicroQuota() {
+      var bar = document.getElementById('microQuotaStatusBar');
+      var auth = window.TubeMetrixAuth;
+      if (!bar || !auth) return;
+      if (!auth.isLoggedIn()) {
+        bar.innerHTML = '<span>🔒 <strong>Sign in with Google</strong> for <strong>3 FREE weekly runs</strong> (view & filter up to 5k live chats or 1k comments/run).</span><button type="button" class="micro-quota-action" onclick="TubeMetrixAuth.openAuthModal(\'Sign in to open the interactive comment viewer free\')">Sign in Free →</button>';
+        return;
+      }
+      var freeLeft = auth.getFreeWeeklyRemaining ? auth.getFreeWeeklyRemaining() : 0;
+      var cr = auth.getCreditsBalance ? auth.getCreditsBalance() : 0;
+      if (freeLeft > 0) {
+        bar.innerHTML = '<span>✅ <strong>Free Viewer Ready:</strong> ' + freeLeft + '/3 free weekly runs remaining. Credits: <strong>' + cr + ' CR</strong>.</span><button type="button" class="micro-quota-action" style="background:#0284c7;" onclick="TubeMetrixAuth.openCreditsModal(\'Credits unlock uncapped 50k+ thread viewing & never expire\')">Top Up Credits</button>';
+      } else if (cr > 0) {
+        bar.innerHTML = '<span>💎 <strong>Account Ready:</strong> Weekly free quota used (3/3) • <strong>' + cr + ' CR available</strong> for uncapped viewing.</span><button type="button" class="micro-quota-action" style="background:#0284c7;" onclick="TubeMetrixAuth.openCreditsModal(\'Add lifetime Credits from ₹49 / $2.99\')">Buy Credits</button>';
+      } else {
+        bar.innerHTML = '<span>🎟️ <strong>Weekly free runs finished (3/3).</strong> Buy lifetime Credits starting at ₹49 / $2.99 (zero subscriptions).</span><button type="button" class="micro-quota-action" onclick="TubeMetrixAuth.openCreditsModal(\'Unlock uncapped comment viewing from ₹49 / $2.99\')">Unlock Credits →</button>';
+      }
+    }
+    window.refreshSingleQuotaBars = renderMicroQuota;
+    window.addEventListener('tubemetrix:auth-updated', renderMicroQuota);
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.TubeMetrixAuth && window.TubeMetrixAuth.whenReady) {
+        window.TubeMetrixAuth.whenReady().then(renderMicroQuota);
+      }
+    });
+  </script>
+  <script src="/auth.js?v=5.6"></script>
+  <script src="/maintenance.js?v=4.0"></script>
+</body>
+
+</html>

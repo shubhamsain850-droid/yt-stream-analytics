@@ -61,7 +61,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="/styles.css?v=10.4">
   <link rel="stylesheet" href="/blog/blog.css?v=1.2">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -71,23 +73,40 @@
   <header class="top-nav">
     <div class="nav-container">
       <a href="/" class="logo" title="TubeMetrix Home">
-        <div class="logo-icon"><svg viewBox="0 0 100 100" fill="none" style="width:100%;height:100%;"><rect x="2" y="2" width="96" height="96" rx="26" fill="#ff0033"/><rect x="18" y="22" width="64" height="15" rx="7.5" fill="#ffffff"/><rect x="33.5" y="48" width="9" height="28" rx="4.5" fill="#ffffff" opacity="0.82"/><rect x="57.5" y="32" width="9" height="44" rx="4.5" fill="#00f2fe"/><path d="M 22 74 L 75 24" stroke="#00f2fe" stroke-width="5.5" stroke-linecap="round"/><path d="M 57 24 L 75 24 L 75 42" fill="none" stroke="#00f2fe" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div class="logo-text"><div class="logo-title">TubeMetrix</div><div class="logo-tagline">YouTube Intelligence Suite</div></div>
+        <div class="logo-icon"><svg viewBox="0 0 100 100" fill="none" style="width:100%;height:100%;">
+            <rect x="2" y="2" width="96" height="96" rx="26" fill="#ff0033" />
+            <rect x="18" y="22" width="64" height="15" rx="7.5" fill="#ffffff" />
+            <rect x="33.5" y="48" width="9" height="28" rx="4.5" fill="#ffffff" opacity="0.82" />
+            <rect x="57.5" y="32" width="9" height="44" rx="4.5" fill="#00f2fe" />
+            <path d="M 22 74 L 75 24" stroke="#00f2fe" stroke-width="5.5" stroke-linecap="round" />
+            <path d="M 57 24 L 75 24 L 75 42" fill="none" stroke="#00f2fe" stroke-width="5.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg></div>
+        <div class="logo-text">
+          <div class="logo-title">TubeMetrix</div>
+          <div class="logo-tagline">YouTube Intelligence Suite</div>
+        </div>
       </a>
       <div class="page-nav-wrapper">
         <nav class="page-nav">
-          <a href="/" class="nav-tab-link"><span class="nav-tab-icon">💰</span><span class="nav-text-full">Stream Earnings</span><span class="nav-text-short">Earnings</span></a>
-          <a href="/chats" class="nav-tab-link active"><span class="nav-tab-icon">💬</span><span class="nav-text-full">Live Chat &amp; Comments</span><span class="nav-text-short">Live Chat</span></a>
-          <a href="/revenue" class="nav-tab-link"><span class="nav-tab-icon">📊</span><span class="nav-text-full">Channel Analytics</span><span class="nav-text-short">Analytics</span></a>
+          <a href="/" class="nav-tab-link"><span class="nav-tab-icon">💰</span><span class="nav-text-full">Stream
+              Earnings</span><span class="nav-text-short">Earnings</span></a>
+          <a href="/chats" class="nav-tab-link active"><span class="nav-tab-icon">💬</span><span
+              class="nav-text-full">Live Chat &amp; Comments</span><span class="nav-text-short">Live Chat</span></a>
+          <a href="/revenue" class="nav-tab-link"><span class="nav-tab-icon">📊</span><span
+              class="nav-text-full">Channel Analytics</span><span class="nav-text-short">Analytics</span></a>
         </nav>
       </div>
-      <div class="nav-actions"><div id="authNavContainer"></div></div>
+      <div class="nav-actions">
+        <div id="authNavContainer"></div>
+      </div>
     </div>
   </header>
 
   <main class="article-wrapper">
     <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-      <a href="/">Home</a> <span>/</span> <a href="/blog/">Blog</a> <span>/</span> <span>Bulk Channel &amp; Date-Range Guide</span>
+      <a href="/">Home</a> <span>/</span> <a href="/blog/">Blog</a> <span>/</span> <span>Bulk Channel &amp; Date-Range
+        Guide</span>
     </nav>
 
     <header class="article-header">
@@ -106,20 +125,29 @@
         <span class="blog-mini-tool-badge">Pause/Resume Safe • 14-Day Cloud Backups</span>
       </div>
       <p class="blog-mini-tool-sub">
-        Pick whether you want to audit an entire creator channel across a date window (<code>7d</code>, <code>30d</code>, <code>90d</code>) or paste custom playlists/stream queues (up to <code>1,000</code> streams).
+        Pick whether you want to audit an entire creator channel across a date window (<code>7d</code>,
+        <code>30d</code>, <code>90d</code>) or paste custom playlists/stream queues (up to <code>1,000</code> streams).
       </p>
       <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
         <a href="/download/channel" class="inline-tool-btn">📅 Open Channel Date-Range Tool →</a>
-        <a href="/download/bulk" class="inline-tool-btn" style="background: #1e293b; box-shadow: none; border: 1px solid rgba(148,163,184,0.3);">📋 Open Multi-URL Batch Tool →</a>
+        <a href="/download/bulk" class="inline-tool-btn"
+          style="background: #1e293b; box-shadow: none; border: 1px solid rgba(148,163,184,0.3);">📋 Open Multi-URL
+          Batch Tool →</a>
       </div>
     </section>
 
     <article class="article-prose">
       <p>
-        Scraping one YouTube video takes ten seconds. Auditing an entire creator's <strong>30-day broadcast history</strong>—or aggregating Super Chats, Jewels, and highlight chatter across a 14-day esports tournament—breaks single-URL workflows immediately. Pasting 40 URLs one by one into desktop tools creates 40 disconnected spreadsheets that take hours to merge by hand.
+        Scraping one YouTube video takes ten seconds. Auditing an entire creator's <strong>30-day broadcast
+          history</strong>—or aggregating Super Chats, Jewels, and highlight chatter across a 14-day esports
+        tournament—breaks single-URL workflows immediately. Pasting 40 URLs one by one into desktop tools creates 40
+        disconnected spreadsheets that take hours to merge by hand.
       </p>
       <p>
-        Both <a href="/" style="color: #00f2fe;">TubeMetrix Stream Earnings</a> and <a href="/chats" style="color: #00f2fe;">TubeMetrix Live Chat &amp; Comments</a> ship native <strong>Channel Date Range</strong> and <strong>Custom URL Batch Export</strong> engines engineered specifically for agencies, MCNs, talent accountants, and research teams.
+        Both <a href="/" style="color: #00f2fe;">TubeMetrix Stream Earnings</a> and <a href="/chats"
+          style="color: #00f2fe;">TubeMetrix Live Chat &amp; Comments</a> ship native <strong>Channel Date
+          Range</strong> and <strong>Custom URL Batch Export</strong> engines engineered specifically for agencies,
+        MCNs, talent accountants, and research teams.
       </p>
 
       <h2>1. Two Bulk Modes: Automated Channel Scan vs. Curated Custom Batch</h2>
@@ -135,13 +163,15 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>Channel &amp; Date Range</strong> (<a href="/download/channel" style="color: #00f2fe;">/download/channel</a>)</td>
+              <td><strong>Channel &amp; Date Range</strong> (<a href="/download/channel"
+                  style="color: #00f2fe;">/download/channel</a>)</td>
               <td>Monthly MCN payroll audits, creator recaps (Last 7d, 30d, 90d)</td>
               <td>Channel <code>@handle</code>, URL, or <code>/streams</code> tab</td>
               <td>1 CR per stream checked incrementally</td>
             </tr>
             <tr>
-              <td><strong>Custom URL Batch Export</strong> (<a href="/download/bulk" style="color: #00f2fe;">/download/bulk</a>)</td>
+              <td><strong>Custom URL Batch Export</strong> (<a href="/download/bulk"
+                  style="color: #00f2fe;">/download/bulk</a>)</td>
               <td>Curated competitor series, multi-creator charity marathons (up to 1,000 URLs)</td>
               <td>Queue mixed YouTube Live or Video URLs</td>
               <td>Stream-by-stream metering + safe pause</td>
@@ -152,89 +182,151 @@
 
       <h2>2. Step-by-Step: Channel Date-Range Bulk Extraction</h2>
       <ol>
-        <li><strong>Ensure Credit Balance Is Ready:</strong> Bulk channel and batch scans are credit-metered (starting at ₹49 / $2.99; zero recurring fees, never expire) because parallel workers automatically discover and fetch dozens of streams at once.</li>
-        <li><strong>Select Date Window Presets:</strong> Switch to <em>Multi Live Chat Export</em> (on <code>/chats</code>) or <em>Channel &amp; Date Range</em> (on <code>/</code>), enter <code>@channelhandle</code>, and pick <strong>Last 7 Days</strong>, <strong>Last 30 Days</strong>, <strong>Last 90 Days</strong>, or custom start/end calendar dates.</li>
-        <li><strong>Inspect Live Stream Audit Status:</strong> As TubeMetrix scans the channel queue, our interactive Audit Breakdown marks every broadcast cleanly as <code>Processed</code>, <code>Members-Only (Skipped)</code>, <code>Chat Disabled</code>, or <code>Failed</code>—meaning you see full transparency for every URL checked!</li>
-        <li><strong>Download One Consolidated Excel or CSV Workbook:</strong> All extracted Super Chats, Memberships, Jewels, and chat logs merge seamlessly into a unified file keyed by <code>stream_id</code>.</li>
+        <li><strong>Ensure Credit Balance Is Ready:</strong> Bulk channel and batch scans are credit-metered (starting
+          at ₹49 / $2.99; zero recurring fees, never expire) because parallel workers automatically discover and fetch
+          dozens of streams at once.</li>
+        <li><strong>Select Date Window Presets:</strong> Switch to <em>Multi Live Chat Export</em> (on
+          <code>/chats</code>) or <em>Channel &amp; Date Range</em> (on <code>/</code>), enter
+          <code>@channelhandle</code>, and pick <strong>Last 7 Days</strong>, <strong>Last 30 Days</strong>,
+          <strong>Last 90 Days</strong>, or custom start/end calendar dates.
+        </li>
+        <li><strong>Inspect Live Stream Audit Status:</strong> As TubeMetrix scans the channel queue, our interactive
+          Audit Breakdown marks every broadcast cleanly as <code>Processed</code>, <code>Members-Only (Skipped)</code>,
+          <code>Chat Disabled</code>, or <code>Failed</code>—meaning you see full transparency for every URL checked!
+        </li>
+        <li><strong>Download One Consolidated Excel or CSV Workbook:</strong> All extracted Super Chats, Memberships,
+          Jewels, and chat logs merge seamlessly into a unified file keyed by <code>stream_id</code>.</li>
       </ol>
 
       <h2>3. Crash-Safe Checkpoints &amp; 14-Day Cloud Backups</h2>
       <p>
-        Notice what happens if your laptop sleeps, Wi-Fi drops, or your Credits reach <code>0 CR</code> halfway through a 40-stream channel batch: <strong>TubeMetrix never loses completed streams and never double-charges already extracted videos</strong>!
+        Notice what happens if your laptop sleeps, Wi-Fi drops, or your Credits reach <code>0 CR</code> halfway through
+        a 40-stream channel batch: <strong>TubeMetrix never loses completed streams and never double-charges already
+          extracted videos</strong>!
       </p>
       <ul>
-        <li><strong>Incremental IndexedDB + Cloud Checkpoints:</strong> Every completed stream updates an instant checkpoint snapshot automatically.</li>
-        <li><strong>Pause &amp; Save Mid-Batch:</strong> Hit the <em>Pause &amp; Save</em> button at any point during a multi-stream job to inspect partial results immediately, top up credits later, and resume strictly from Stream #N+1.</li>
-        <li><strong>14-Day Cross-Device Cloud Backup Vault:</strong> Paid runs automatically sync encrypted backup archives so editors working on another computer can restore and export completed reports without re-scraping.</li>
+        <li><strong>Incremental IndexedDB + Cloud Checkpoints:</strong> Every completed stream updates an instant
+          checkpoint snapshot automatically.</li>
+        <li><strong>Pause &amp; Save Mid-Batch:</strong> Hit the <em>Pause &amp; Save</em> button at any point during a
+          multi-stream job to inspect partial results immediately, top up credits later, and resume strictly from Stream
+          #N+1.</li>
+        <li><strong>14-Day Cross-Device Cloud Backup Vault:</strong> Paid runs automatically sync encrypted backup
+          archives so editors working on another computer can restore and export completed reports without re-scraping.
+        </li>
       </ul>
 
       <h2>4. Auditing Multiple Channels Without Paying Double for Repeat Runs</h2>
       <p>
-        Before starting a batch, TubeMetrix automatically runs a <strong>Duplicate History Guard</strong> against your recent 14-day Cloud Backups. If you already audited three of the ten streams last Tuesday, TubeMetrix warns you immediately and lets you reopen your saved report instantly at <strong>0 extra Credit cost</strong>.
+        Before starting a batch, TubeMetrix automatically runs a <strong>Duplicate History Guard</strong> against your
+        recent 14-day Cloud Backups. If you already audited three of the ten streams last Tuesday, TubeMetrix warns you
+        immediately and lets you reopen your saved report instantly at <strong>0 extra Credit cost</strong>.
       </p>
 
       <h2>5. Custom Multi-URL Batch Strategy for Playlists &amp; Tournaments</h2>
       <p>
-        When covering multi-creator charity events, esports tournaments, or quarterly competitor comparison panels, a single creator's <code>@handle</code> cannot capture every relevant video. Instead, switch to <a href="/download/bulk" style="color: #00f2fe;">TubeMetrix Multi-URL Batch Export</a> and stack up to <strong>1,000 video or stream links</strong> across different channels into a unified queue:
+        When covering multi-creator charity events, esports tournaments, or quarterly competitor comparison panels, a
+        single creator's <code>@handle</code> cannot capture every relevant video. Instead, switch to <a
+          href="/download/bulk" style="color: #00f2fe;">TubeMetrix Multi-URL Batch Export</a> and stack up to
+        <strong>1,000 video or stream links</strong> across different channels into a unified queue:
       </p>
       <ul>
-        <li><strong>Cross-Channel Aggregation:</strong> Combine POV broadcasts from five different creators playing the same tournament into one master Super Chat leaderboard or chat sentiment dataset.</li>
-        <li><strong>Mixed Video &amp; Live Tracking:</strong> Audit recurring weekly live podcast episodes alongside launch-day product announcement premieres cleanly inside one merged spreadsheet.</li>
-        <li><strong>Automatic Deduplication:</strong> Pasting overlapping links or shortened <code>youtu.be/</code> and full <code>youtube.com/live/</code> formats automatically resolves identical video IDs so you never waste credits scanning the same stream twice.</li>
+        <li><strong>Cross-Channel Aggregation:</strong> Combine POV broadcasts from five different creators playing the
+          same tournament into one master Super Chat leaderboard or chat sentiment dataset.</li>
+        <li><strong>Mixed Video &amp; Live Tracking:</strong> Audit recurring weekly live podcast episodes alongside
+          launch-day product announcement premieres cleanly inside one merged spreadsheet.</li>
+        <li><strong>Automatic Deduplication:</strong> Pasting overlapping links or shortened <code>youtu.be/</code> and
+          full <code>youtube.com/live/</code> formats automatically resolves identical video IDs so you never waste
+          credits scanning the same stream twice.</li>
       </ul>
 
       <figure class="tm-shot-figure tm-shot-single">
-        <img src="/assets/screenshots/tubemetrix-earnings-results.jpg" alt="TubeMetrix Audit Complete summary showing Total Streams, Processed, Failed, Chat Unavailable, and Members/Private Stream counters" loading="lazy">
-        <figcaption><strong>Granular Queue Transparency:</strong> Even inside bulk multi-stream runs, every URL settles into a clear Processed, Chat Unavailable, or Members-Only bucket saved directly to your 14-Day Cloud Backup.</figcaption>
+        <img src="/assets/screenshots/tubemetrix-earnings-results.jpg"
+          alt="TubeMetrix Audit Complete summary showing Total Streams, Processed, Failed, Chat Unavailable, and Members/Private Stream counters"
+          loading="lazy">
+        <figcaption><strong>Granular Queue Transparency:</strong> Even inside bulk multi-stream runs, every URL settles
+          into a clear Processed, Chat Unavailable, or Members-Only bucket saved directly to your 14-Day Cloud Backup.
+        </figcaption>
       </figure>
 
       <h2>6. Handling Members-Only, Unlisted &amp; Chat-Disabled Videos Safely</h2>
       <p>
-        Real creator channels are rarely tidy. Between regular public streams, creators often archive <em>Members-Only</em> VODs, delete copyrighted music streams, or host premieres with chat turned off afterward. Rather than crashing a 50-video job on item #17, TubeMetrix isolates inaccessible entries gracefully:
+        Real creator channels are rarely tidy. Between regular public streams, creators often archive
+        <em>Members-Only</em> VODs, delete copyrighted music streams, or host premieres with chat turned off afterward.
+        Rather than crashing a 50-video job on item #17, TubeMetrix isolates inaccessible entries gracefully:
       </p>
       <ul>
-        <li><strong>Members-Only &amp; Private Streams:</strong> Automatically skipped and logged into the dedicated <em>Members / Private Stream</em> inspection drawer—no credits burned on inaccessible payloads.</li>
-        <li><strong>Chat Disabled Replays:</strong> Marked under <em>Chat Unavailable</em> with full transparency, preventing hours of silent empty-CSV surprises.</li>
-        <li><strong>Stream-by-Stream Audit Inspection:</strong> Click any processed stream card inside your consolidated results panel to jump directly to that broadcast's individual Super Chat or viewer chatter slice.</li>
+        <li><strong>Members-Only &amp; Private Streams:</strong> Automatically skipped and logged into the dedicated
+          <em>Members / Private Stream</em> inspection drawer—no credits burned on inaccessible payloads.
+        </li>
+        <li><strong>Chat Disabled Replays:</strong> Marked under <em>Chat Unavailable</em> with full transparency,
+          preventing hours of silent empty-CSV surprises.</li>
+        <li><strong>Stream-by-Stream Audit Inspection:</strong> Click any processed stream card inside your consolidated
+          results panel to jump directly to that broadcast's individual Super Chat or viewer chatter slice.</li>
       </ul>
 
       <h2>7. Budgeting Bulk Credits &amp; Weekly Free Limits Effectively</h2>
       <p>
-        Always test one representative video first using your <strong>3 free weekly Google Sign-In runs</strong> (covering up to 5,000 live chats or 1,000 comments per run) before queuing a 30-day channel sweep. Once you verify the creator actually enabled live replay and attracts meaningful chat volume or Super Chats, deploy non-expiring credit packs starting at <strong>₹49 / $2.99</strong> across your full Channel Date-Range audit.
+        Always test one representative video first using your <strong>3 free weekly Google Sign-In runs</strong>
+        (covering up to 5,000 live chats or 1,000 comments per run) before queuing a 30-day channel sweep. Once you
+        verify the creator actually enabled live replay and attracts meaningful chat volume or Super Chats, deploy
+        non-expiring credit packs starting at <strong>₹49 / $2.99</strong> across your full Channel Date-Range audit.
       </p>
       <p>
-        For marketing teams running recurring monthly creator reports, schedule channel sweeps around the first of every calendar month using identical 30-day presets. Keeping clean naming conventions on your consolidated Excel exports makes month-over-month retention comparisons, Super Chat payout audits, and sentiment benchmarking seamless across Excel Power Query tabs or BigQuery warehouses.
+        For marketing teams running recurring monthly creator reports, schedule channel sweeps around the first of every
+        calendar month using identical 30-day presets. Keeping clean naming conventions on your consolidated Excel
+        exports makes month-over-month retention comparisons, Super Chat payout audits, and sentiment benchmarking
+        seamless across Excel Power Query tabs or BigQuery warehouses.
       </p>
 
       <h2>8. Agency Reporting Workflow: Turning Raw Bulk Exports Into Client Deliverables</h2>
       <p>
-        Raw spreadsheets alone rarely impress sponsorship buyers or MCN directors unless formatted cleanly. After your TubeMetrix bulk download finishes and saves to your 14-Day Cloud Backup Vault, follow this three-step client delivery checklist:
+        Raw spreadsheets alone rarely impress sponsorship buyers or MCN directors unless formatted cleanly. After your
+        TubeMetrix bulk download finishes and saves to your 14-Day Cloud Backup Vault, follow this three-step client
+        delivery checklist:
       </p>
       <ul>
-        <li><strong>Build a Stream Summary PivotTab:</strong> Group rows by <code>stream_id</code> to list Total Messages, Unique Chatters, Super Chat Count, and Jewels Totals side by side so campaign executives immediately spot outlier broadcasts.</li>
-        <li><strong>Highlight Monetization Timing Peaks:</strong> Filter event rows strictly to <code>SUPERCHAT</code> and <code>JEWELS</code> inside your consolidated CSV or Excel file to verify whether mid-stream sponsor shoutouts or gameplay climaxes generated the highest donation density.</li>
-        <li><strong>Archive Raw JSON Alongside Excel:</strong> Keep the exact JSON export alongside your formatted Excel workbook so data analysts can always re-run sentiment clustering or academic coding months later without ever paying to re-scrape the channel.</li>
+        <li><strong>Build a Stream Summary PivotTab:</strong> Group rows by <code>stream_id</code> to list Total
+          Messages, Unique Chatters, Super Chat Count, and Jewels Totals side by side so campaign executives immediately
+          spot outlier broadcasts.</li>
+        <li><strong>Highlight Monetization Timing Peaks:</strong> Filter event rows strictly to <code>SUPERCHAT</code>
+          and <code>JEWELS</code> inside your consolidated CSV or Excel file to verify whether mid-stream sponsor
+          shoutouts or gameplay climaxes generated the highest donation density.</li>
+        <li><strong>Archive Raw JSON Alongside Excel:</strong> Keep the exact JSON export alongside your formatted Excel
+          workbook so data analysts can always re-run sentiment clustering or academic coding months later without ever
+          paying to re-scrape the channel.</li>
       </ul>
 
       <h3>Copy-Paste Excel Formula &amp; Multi-Stream Super Chat Reconciliation</h3>
       <p>
-        Once your consolidated bulk file lands in Excel, aggregate creator totals per broadcast without rewriting manual PivotTables using this ready formula (<code>stream_id</code> in Col A, <code>Amount</code> in Col F):
+        Once your consolidated bulk file lands in Excel, aggregate creator totals per broadcast without rewriting manual
+        PivotTables using this ready formula (<code>stream_id</code> in Col A, <code>Amount</code> in Col F):
       </p>
       <div class="blog-prompt-box">
         <pre>/* Consolidated Per-Stream Super Chat Net Payout Formula (Assuming Web 70% Creator Share) */
 =SUMIFS(F:F, A:A, A2) * 0.70</pre>
       </div>
       <p>
-        Notice why agencies choose <a href="/chats" style="color: #00f2fe;">TubeMetrix</a> ahead of <a href="/alternatives/exportcomments" style="color: #00f2fe;">ExportComments</a> or <a href="/alternatives/playboard" style="color: #00f2fe;">Playboard</a>: multi-stream batch queues merge public text comments alongside verified <strong>Super Chat 70/30 vs. Apple iOS cuts</strong> and <a href="/youtube-jewels-calculator" style="color: #00f2fe;">208 YouTube Jewels gift tiers</a> inside UTF-8 BOM spreadsheets—starting with <strong>3 free weekly single-stream runs</strong> and lifetime bulk credits from <strong>₹49 / $2.99</strong> (no recurring subscription).
+        Notice why agencies choose <a href="/chats" style="color: #00f2fe;">TubeMetrix</a> ahead of <a
+          href="/alternatives/exportcomments" style="color: #00f2fe;">ExportComments</a> or <a
+          href="/alternatives/playboard" style="color: #00f2fe;">Playboard</a>: multi-stream batch queues merge public
+        text comments alongside verified <strong>Super Chat 70/30 vs. Apple iOS cuts</strong> and <a
+          href="/youtube-jewels-calculator" style="color: #00f2fe;">208 YouTube Jewels gift tiers</a> inside UTF-8 BOM
+        spreadsheets—starting with <strong>3 free weekly single-stream runs</strong> and lifetime bulk credits from
+        <strong>₹49 / $2.99</strong> (no recurring subscription).
       </p>
       <p>
-        Equally important for multi-analyst teams working across time zones: every completed bulk sweep caches cleanly inside your account's 14-day Cloud Backup Vault. Instead of zipping 40 MB spreadsheets over Slack or losing track of which esports broadcasts were already audited last week, account managers open the shared backup snapshot, inspect any individual broadcast inside the interactive modal viewer, and download matching Excel, CSV, JSON, or Notepad TXT derivatives identically on demand.
+        Equally important for multi-analyst teams working across time zones: every completed bulk sweep caches cleanly
+        inside your account's 14-day Cloud Backup Vault. Instead of zipping 40 MB spreadsheets over Slack or losing
+        track of which esports broadcasts were already audited last week, account managers open the shared backup
+        snapshot, inspect any individual broadcast inside the interactive modal viewer, and download matching Excel,
+        CSV, JSON, or Notepad TXT derivatives identically on demand.
       </p>
 
       <div class="inline-tool-cta">
         <div class="inline-tool-cta-text">
           <h4>Need Multi-Stream Channel Data Consolidated Fast?</h4>
-          <p>Launch Channel Date-Range or Custom Multi-URL queues right now with pay-as-you-go credits starting at ₹49 / $2.99.</p>
+          <p>Launch Channel Date-Range or Custom Multi-URL queues right now with pay-as-you-go credits starting at ₹49 /
+            $2.99.</p>
         </div>
         <a href="/download/channel" class="inline-tool-btn">Launch Channel Bulk Exporter →</a>
       </div>
@@ -243,19 +335,26 @@
       <div class="article-faq-list">
         <div class="article-faq-item">
           <h4>How many URLs can I stack inside a single Custom URL Batch run?</h4>
-          <p>TubeMetrix supports up to 1,000 URLs in a single Custom URL Batch queue, storing incremental progress in IndexedDB and syncing finished batches to your 14-Day Cloud Backup Vault.</p>
+          <p>TubeMetrix supports up to 1,000 URLs in a single Custom URL Batch queue, storing incremental progress in
+            IndexedDB and syncing finished batches to your 14-Day Cloud Backup Vault.</p>
         </div>
         <div class="article-faq-item">
           <h4>Can I run bulk channel audits on my weekly free quota?</h4>
-          <p>Your 3 weekly Google Sign-In free runs unlock single stream and single video extractions (up to 5,000 live chats or 1,000 comments each). Automated Channel Date-Range and Multi-URL Batch modes require non-expiring Credits starting at ₹49 / $2.99.</p>
+          <p>Your 3 weekly Google Sign-In free runs unlock single stream and single video extractions (up to 5,000 live
+            chats or 1,000 comments each). Automated Channel Date-Range and Multi-URL Batch modes require non-expiring
+            Credits starting at ₹49 / $2.99.</p>
         </div>
         <div class="article-faq-item">
           <h4>What happens if my credits hit 0 during a 25-stream channel batch?</h4>
-          <p>Extraction pauses cleanly and saves all streams already collected. You keep instant access to export every completed stream immediately, and if you top up later, TubeMetrix resumes from the remaining streams without re-charging completed IDs.</p>
+          <p>Extraction pauses cleanly and saves all streams already collected. You keep instant access to export every
+            completed stream immediately, and if you top up later, TubeMetrix resumes from the remaining streams without
+            re-charging completed IDs.</p>
         </div>
         <div class="article-faq-item">
           <h4>Does bulk export merge everything into one file or separate downloads?</h4>
-          <p>TubeMetrix merges all extracted rows across your batch into one consolidated Excel, CSV, JSON, or Notepad export with stream ID tagging so PivotTables and Python scripts can group performance across every stream effortlessly.</p>
+          <p>TubeMetrix merges all extracted rows across your batch into one consolidated Excel, CSV, JSON, or Notepad
+            export with stream ID tagging so PivotTables and Python scripts can group performance across every stream
+            effortlessly.</p>
         </div>
       </div>
 
@@ -263,10 +362,14 @@
         <h3>Next Recommended Guides</h3>
         <ul>
           <li><a href="/download/bulk" style="color: #00f2fe;">Multi-URL Batch Queue Tool (/download/bulk)</a></li>
-          <li><a href="/download/channel" style="color: #00f2fe;">Channel Date-Range Downloader (/download/channel)</a></li>
-          <li><a href="/blog/youtube-comment-export-formats-csv-excel-json-txt" style="color: #00f2fe;">CSV vs. Excel vs. JSON vs. TXT — Which Format to Export First</a></li>
-          <li><a href="/alternatives/exportcomments" style="color: #00f2fe;">TubeMetrix vs. ExportComments (Bulk Queue &amp; Pricing Comparison)</a></li>
-          <li><a href="/blog/gdpr-youtube-comment-scraping-compliance-guide" style="color: #00f2fe;">GDPR &amp; Compliance Checklist for Agencies Scraping Public Comments</a></li>
+          <li><a href="/download/channel" style="color: #00f2fe;">Channel Date-Range Downloader (/download/channel)</a>
+          </li>
+          <li><a href="/blog/youtube-comment-export-formats-csv-excel-json-txt" style="color: #00f2fe;">CSV vs. Excel
+              vs. JSON vs. TXT — Which Format to Export First</a></li>
+          <li><a href="/alternatives/exportcomments" style="color: #00f2fe;">TubeMetrix vs. ExportComments (Bulk Queue
+              &amp; Pricing Comparison)</a></li>
+          <li><a href="/blog/gdpr-youtube-comment-scraping-compliance-guide" style="color: #00f2fe;">GDPR &amp;
+              Compliance Checklist for Agencies Scraping Public Comments</a></li>
         </ul>
       </section>
     </article>
@@ -275,8 +378,10 @@
   <footer class="footer">
     <div class="footer-container">
       <div class="footer-brand-col">
-        <div class="logo-text" style="font-size: 1.15rem; font-weight: 800;">Tube<span style="color: var(--accent-red, #ff0033);">Metrix</span></div>
-        <p class="footer-desc">Professional YouTube creator analytics, live stream Super Chat auditor, comments downloader &amp; channel revenue intelligence.</p>
+        <div class="logo-text" style="font-size: 1.15rem; font-weight: 800;">Tube<span
+            style="color: var(--accent-red, #ff0033);">Metrix</span></div>
+        <p class="footer-desc">Professional YouTube creator analytics, live stream Super Chat auditor, comments
+          downloader &amp; channel revenue intelligence.</p>
       </div>
       <div class="footer-links-group">
         <div class="footer-link-col">
@@ -296,7 +401,9 @@
       </div>
     </div>
     <div class="footer-bottom-bar">
-      <p>© 2026 TubeMetrix — A <a href="https://redfire-corporation.pages.dev/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">RedFire Corporation</a> Product. All YouTube data sourced publicly.</p>
+      <p>© 2026 TubeMetrix — A <a href="https://redfire-corporation.pages.dev/" target="_blank" rel="noopener"
+          style="color:inherit;text-decoration:underline;">RedFire Corporation</a> Product. All YouTube data sourced
+        publicly.</p>
     </div>
   </footer>
   <script src="/auth.js?v=5.6"></script>
