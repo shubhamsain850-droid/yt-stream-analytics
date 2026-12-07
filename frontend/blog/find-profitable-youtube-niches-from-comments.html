@@ -28,6 +28,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css?v=10.4" />
   <link rel="stylesheet" href="/blog/blog.css?v=1.1" />
+  <link rel="stylesheet" href="/blog/blog.css?v=1.2" />
 
   <script type="application/ld+json">
   {
@@ -112,7 +113,7 @@
 
       <h2 id="why-keyword-tools-lie">1. Why Keyword Volume Tools Send New Creators Into Dead Niches</h2>
       <p>
-        Think about how real YouTube viewers behave after watching a 14-minute video. If the creator satisfied 100% of their curiosity, the viewer hits thumbs up and moves on. But when a creator rushes through setup, targets only US `$1,500` budgets, ignores Android users, or skips troubleshooting errors, hundreds of frustrated viewers scroll down and ask the exact same follow-up question.
+        Think about how real YouTube viewers behave after watching a 14-minute video. If the creator satisfied 100% of their curiosity, the viewer hits thumbs up and moves on. But when a creator rushes through setup, targets only US <code>$1,500</code> budgets, ignores Android users, or skips troubleshooting errors, hundreds of frustrated viewers scroll down and ask the exact same follow-up question.
       </p>
       <div class="prose-table-wrap">
         <table class="prose-table">
@@ -192,7 +193,7 @@
       <ul>
         <li><strong>Chasing One-Off Drama Spikes:</strong> Never build a channel around temporary comment outrage over a single creator scandal. Look for evergreen <em>how-to</em>, <em>troubleshooting</em>, or <em>buying decision</em> questions that keep reappearing across multiple uploads.</li>
         <li><strong>Ignoring Creator Reply Ratio:</strong> If a competitor already answered every top comment with pinned links and follow-up videos, the gap is closing. Hunt for channels with 50,000+ views whose creators leave comments completely unanswered.</li>
-        <li><strong>Over-Narrowing Without Sponsor Potential:</strong> Confirm people in that sub-niche actually buy software, hardware, books, courses, or memberships so you are never trapped earning `$1.50` AdSense RPMs forever.</li>
+        <li><strong>Over-Narrowing Without Sponsor Potential:</strong> Confirm people in that sub-niche actually buy software, hardware, books, courses, or memberships so you are never trapped earning <code>$1.50</code> AdSense RPMs forever.</li>
       </ul>
 
       <div class="inline-tool-cta">
@@ -203,7 +204,19 @@
         <a href="/chats?mode=comments" class="inline-tool-btn">Extract Competitor Comments →</a>
       </div>
 
-      <h2 id="faq">7. Niche Discovery FAQ</h2>
+      <h2>7. Excel Demand Filtering Formula + Competitor Moat Verification</h2>
+      <p>
+        Before launching a new YouTube channel, combine audience curiosity gaps with <strong>YouTube-native monetization validation</strong> that generic comment downloaders (<a href="/alternatives/exportcomments" style="color: #00f2fe;">ExportComments</a> or <a href="/alternatives/youtube-comments-downloader" style="color: #00f2fe;">YouTubeCommentsDownloader</a>) never measure. First, apply this Excel triage formula across your exported UTF-8 BOM CSV to isolate high-conviction unmet questions (`Likes >= 10` containing question phrasing):
+      </p>
+      <div class="blog-prompt-box">
+        <pre>/* Flag Validated Niche Demand Rows (Col D = Likes, Col F = Comment Text) */
+=IF(AND(D2>=10, (ISNUMBER(SEARCH("?", F2)) + ISNUMBER(SEARCH("how", F2)) + ISNUMBER(SEARCH("alternative", F2)))>0), "🔥 NICHE GAP", "Pass")</pre>
+      </div>
+      <p>
+        Next, benchmark creator monetization depth in that candidate niche before scripting Episode 1: check Super Chat take-home payouts (accounting for 70/30 vs. Apple iOS deductions) via <a href="/" style="color: #00f2fe;">TubeMetrix Stream Earnings</a>, check <a href="/youtube-jewels-calculator" style="color: #00f2fe;">208 YouTube Jewels gift tiers</a> on vertical streams, and compare creator revenue momentum without <a href="/alternatives/playboard" style="color: #00f2fe;">Playboard paywalls</a>—all backed by <strong>3 free weekly Google Sign-In runs</strong>, non-expiring packs from <strong>₹49 / $2.99</strong>, and automatic 14-day Cloud Backups.
+      </p>
+
+      <h2 id="faq">8. Niche Discovery FAQ</h2>
       <div class="article-faq-list">
         <div class="article-faq-item">
           <h4>How many comments do I need to scrape to validate a new YouTube niche?</h4>
@@ -272,6 +285,7 @@
     }
   </script>
   <script src="/auth.js?v=5.6"></script>
+  <script src="/blog/blog-tools.js?v=1.0"></script>
   <script src="/maintenance.js?v=4.0"></script>
 </body>
 

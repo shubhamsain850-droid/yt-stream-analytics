@@ -71,7 +71,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css?v=10.4">
-  <link rel="stylesheet" href="/blog/blog.css?v=1.1">
+  <link rel="stylesheet" href="/blog/blog.css?v=1.2">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 
@@ -333,20 +333,83 @@
         By keeping <code>Timestamp</code> and sorting full exports chronologically rather than accepting YouTube's relevance sorting, discourse scholars can bin comments across Hour 0–2, Hour 6–72, and Day 7+ windows cleanly to quantify statistically how community norms evolved.
       </p>
 
-      <h2 id="limitations-ethics">8. Methodological Limitations, Platform Moderation &amp; Peer-Review Reporting</h2>
+      <figure class="tm-shot-grid">
+        <figure class="tm-shot-figure">
+          <img src="/assets/screenshots/youtube-source-comments-example.jpg" alt="Original YouTube video comment section displaying threaded replies and creator upvotes" loading="lazy">
+          <figcaption><strong>1. Native YouTube Discourse Context:</strong> Reply trees, upvote badges, and timestamps before structured extraction.</figcaption>
+        </figure>
+        <figure class="tm-shot-figure">
+          <img src="/assets/screenshots/tubemetrix-comments-export.jpg" alt="TubeMetrix Video Comments Feed sorted by Most Liked First with Excel, CSV, Notepad TXT, and JSON export options" loading="lazy">
+          <figcaption><strong>2. Structured Research Corpus:</strong> Extracted rows preserving Author, Published Date, Likes, Replies, and creator Hearts ready for NVivo or Python.</figcaption>
+        </figure>
+      </figure>
+
+      <h2 id="limitations-ethics">8. Quantitative Inter-Coder Reliability (ICR) Script &amp; Hybrid LLM Pre-Coding Protocol</h2>
+      <p>
+        Graduate committees and peer reviewers at Q1 communication journals routinely reject exploratory qualitative studies when coding reliability rests solely on "author consensus discussions." Whether your corpus contains 1,200 comments from a political debate or 25,000 chat lines from a creator livestream, calculating formal statistical agreement across an independent double-coded pilot sample establishes methodological defensibility.
+      </p>
+      <h3>Python Script: Compute Cohen's Kappa &amp; Krippendorff-Ready Cross-Tab From Exported CSVs</h3>
+      <p>
+        After extracting your dataset from <a href="/chats?mode=comments" style="color: #00f2fe;">TubeMetrix</a> (in UTF-8 BOM CSV format), export a stratified 200-row subset—100 high-like exemplar comments plus 100 chronological replies—for two researchers to tag independently. Run the reproducible audit script below to verify Cohen's Kappa (&kappa;) and generate a confusion matrix revealing exactly where coders diverge:
+      </p>
+      <div class="blog-prompt-box">
+        <pre>import pandas as pd
+from sklearn.metrics import cohen_kappa_score, confusion_matrix
+
+# Load TubeMetrix export tagged independently by Coder A and Coder B
+df = pd.read_csv("pilot_double_coded_youtube_comments.csv", encoding="utf-8-sig")
+
+y_a = df["coder_a_label"].astype(str).str.strip()
+y_b = df["coder_b_label"].astype(str).str.strip()
+
+kappa = cohen_kappa_score(y_a, y_b)
+labels = sorted(set(y_a.unique()).union(set(y_b.unique())))
+cm = pd.DataFrame(confusion_matrix(y_a, y_b, labels=labels), index=labels, columns=labels)
+
+print(f"Cohen's Kappa: {kappa:.3f} (Publishable threshold >= 0.75)")
+print("\nDisagreement Confusion Matrix:\n", cm)</pre>
+      </div>
+
+      <h3>Using Human-Validated LLMs as a Third Independent Annotator</h3>
+      <p>
+        In 2026 computational social science, teams increasingly pair two human qualitative researchers with a deterministic (<code>temperature=0</code>) LLM annotator running against the identical codebook. Never let an AI invent ad-hoc categories; instead, strip pseudonymous usernames first (matching our <a href="/blog/gdpr-youtube-comment-scraping-compliance-guide" style="color: #00f2fe;">GDPR pseudonymization standard</a>) and prompt the model to output structured JSON classifications validated against human labels:
+      </p>
+      <div class="blog-prompt-box">
+        <pre>You are a strict computational communication research assistant executing a pre-defined Discourse Analysis Codebook.
+Assign EXACTLY ONE primary discourse code per anonymized YouTube comment row from this closed list:
+[1_Epistemic_Challenge, 2_Experiential_Testimony, 3_Meta_Framing, 4_Solidarity_Alignment, 5_Ironic_Counter_Stance]
+
+Rules:
+- Treat sarcasm emojis (💀, 🤡) combined with overstated praise as 5_Ironic_Counter_Stance.
+- Do not infer demographic attributes or speculate beyond textual pragmatics present in the message.
+- Output CSV rows with columns: Comment_ID | Primary_Code | Supporting_Linguistic_Cue | Ambiguity_Flag (Yes/No).</pre>
+      </div>
+
+      <h2 id="multimodal-alignment">9. Multimodal Alignment &amp; YouTube-Native Live Telemetry Advantage</h2>
+      <p>
+        Text-only social scraping tools such as generic web brokers or legacy <a href="/alternatives/exportcomments" style="color: #00f2fe;">ExportComments</a> scripts treat YouTube remarks identically to isolated X/Twitter posts—discarding the crucial economic and audiovisual hierarchy built directly into YouTube broadcasts. Rigorous YouTube discourse researchers leverage three platform-native structural markers that TubeMetrix preserves cleanly:
+      </p>
+      <ul>
+        <li><strong>Timestamp Synchronization With Video Stimuli:</strong> In Live Chat Replays, chronological timestamps align directly against camera cuts, verbal pauses, sponsor reads, and tonal shifts—enabling exact multimodal cross-referencing down to the second.</li>
+        <li><strong>Financial Status Stratification (Super Chats 70/30 vs. Apple iOS Tax &amp; 208 YouTube Jewels):</strong> On livestreams, viewers purchasing regional gifts (checked via our <a href="/youtube-jewels-calculator" style="color: #00f2fe;">YouTube Jewels Calculator</a>) or dropping Super Chats pay real currency to elevate speech visibility. Auditing how creators privilege paid dissent vs. unpaid criticism uncovers platform-mediated power asymmetries ignored by ordinary scrapers!</li>
+        <li><strong>UTF-8 BOM Integrity &amp; 14-Day Replicable Backups:</strong> International corpora spanning Hindi Devanagari, Arabic, Hangul, Japanese, and emojis suffer severe character corruption when scraped into legacy ANSI CSV files. TubeMetrix guarantees byte-level UTF-8 BOM integrity plus 14-day Cloud Backup restoration on paid runs so multi-campus research labs can access identical snapshot baselines.</li>
+      </ul>
+
+      <h2 id="limitations-ethics-original">10. Methodological Limitations, Archival Citations &amp; Peer-Review Reporting</h2>
       <p>
         Strong academic methodology sections acknowledge platform constraints transparently rather than pretending a scraped dataset equals an omniscient record of all human reactions:
       </p>
       <ul>
         <li><strong>Silent Algorithmic Filtering &amp; Creator Censorship:</strong> YouTube automatically holds suspected spam, links, and blocked keywords out of public view, and creators can delete critical comments post-hoc. Always record the exact date/time of collection and note that extracted rows represent <em>publicly retained visible discourse at collection time T</em>.</li>
-        <li><strong>Reply Collapse &amp; Pagination Limits:</strong> Document whether replies were captured alongside top-level comments and disclose any row caps applied during extraction.</li>
-        <li><strong>Ethical Anonymization of Quoted Exemplars:</strong> When publishing verbatim quotes inside papers, paraphrase minor non-iconic comments slightly (avoiding direct searchability) or verify Institutional Review Board (IRB) exemption criteria cleanly for non-sensitive public topics while masking usernames entirely.</li>
+        <li><strong>Reply Collapse &amp; Pagination Limits:</strong> Document whether replies were captured alongside top-level comments and disclose exact sample bounds (for example, top 5,000 live chat turns or top 1,000 to 50,000 video comments per video).</li>
+        <li><strong>APA / Chicago Corpus Citation Template:</strong> Preserve an institutional data-collection log stating: Video ID, Channel Handle (or anonymized project ID), Collection Date (UTC), Sort Parameter (e.g., <em>Chronological</em> vs. <em>Most Liked</em>), Extraction Software (<em>TubeMetrix Export Engine</em>), Total Visible Count vs. Extracted Count, and Pseudonymization Hash Protocol.</li>
+        <li><strong>Ethical Anonymization of Quoted Exemplars:</strong> When publishing verbatim quotes inside papers, paraphrase minor non-iconic comments slightly (preventing reverse-search identification on Google) or confirm Institutional Review Board (IRB) exemption criteria cleanly while stripping all <code>@handles</code> completely.</li>
       </ul>
 
       <div class="inline-tool-cta">
         <div class="inline-tool-cta-text">
           <h4>Build Your Research Corpus Cleanly Today</h4>
-          <p>Export UTF-8 BOM CSV, Excel, or JSON datasets (up to 5,000 live chats or 1,000 comments free weekly with Google Sign-In; up to 50k on demand).</p>
+          <p>Sign in with Google for 3 free weekly runs (up to 5,000 live chats = 15,000/wk max, or 1,000 comments each) — scale anytime from ₹49 / $2.99 with zero subscriptions.</p>
         </div>
         <a href="/chats?mode=comments" class="inline-tool-btn">Extract Research Corpus →</a>
       </div>
@@ -357,22 +420,27 @@
           <li><a href="/blog/gdpr-youtube-comment-scraping-compliance-guide" style="color: #00f2fe;">GDPR, CCPA &amp; YouTube Data Compliance: Pseudonymization &amp; IRB Checklist</a></li>
           <li><a href="/blog/extract-youtube-comments-sentiment-analysis-research" style="color: #00f2fe;">Python &amp; NLP Workflow: Running Pandas, VADER &amp; RoBERTa on YouTube Datasets</a></li>
           <li><a href="/blog/youtube-comment-export-formats-csv-excel-json-txt" style="color: #00f2fe;">CSV vs. Excel vs. JSON vs. TXT: Selecting the Optimal Dataset Format</a></li>
+          <li><a href="/alternatives/exportcomments" style="color: #00f2fe;">TubeMetrix vs. ExportComments Comparison for Academic Labs</a></li>
         </ul>
       </section>
 
-      <h2 id="faq">9. Frequently Asked Questions</h2>
+      <h2 id="faq">11. Detailed Researcher FAQ</h2>
       <div class="article-faq-list">
         <details open>
-          <summary>What makes YouTube discourse analysis distinct from X/Twitter or Reddit studies?</summary>
-          <p>YouTube links audience discourse directly to shared timestamped multimodal video stimuli, offers both asynchronous nested threads and synchronous Live Chat Replays, and layers creator hearts, pinned comments, and paid Super Chat / Jewels visibility cues directly onto conversation structure.</p>
+          <summary>What makes YouTube discourse analysis methodologically distinct from X/Twitter or Reddit studies?</summary>
+          <p>Unlike isolated microblogging feeds, YouTube tethers audience discourse to an audiovisual master stimulus with exact second-level timing. Furthermore, researchers can compare two co-existing temporal regimes underneath the exact same video: synchronous Live Chat Replays capturing real-time emotional solidarity versus asynchronous top-level comments containing slower counter-arguments, plus creator endorsements (pinned comments, creator Hearts) and monetary amplification via Super Chats and YouTube Jewels.</p>
         </details>
         <details>
-          <summary>Should researchers scrape "Top Comments" or full chronological datasets?</summary>
-          <p>For unbiased discourse analysis, avoid analyzing only "Top Comments," which disproportionately favors early high-like comments and creator-endorsed takes. Full or time-stratified chronological exports reveal counter-discourses and temporal attitude shifts.</p>
+          <summary>Should doctoral researchers scrape "Top Comments" or full chronological datasets?</summary>
+          <p>Always align extraction sorting with your research question. Sorting by "Top Comments" captures algorithmic consensus—useful when studying which narratives persuade passive readers most effectively—because high-like remarks sit visually above the fold. Conversely, Critical Discourse Analysis (CDA) and Discourse-Historical studies tracing emerging controversies or suppressed marginal viewpoints require chronological extraction across temporal windows so early fan enthusiasm and late critical waves carry equal weight.</p>
         </details>
         <details>
-          <summary>How can university researchers collect clean datasets without Data API quota blocks?</summary>
-          <p>Use <a href="/chats?mode=comments" style="color: #00f2fe;">TubeMetrix</a> with Google Sign-In for 3 free weekly runs (up to 5,000 live chats or 1,000 comments each) or pay-as-you-go packs from $2.99 / ₹49 to download up to 50,000 comments per video cleanly in UTF-8 BOM CSV or JSON.</p>
+          <summary>How can university researchers collect large corpora without YouTube Data API v3 quota exhaustion?</summary>
+          <p>Google Data API v3 restricts free projects to 10,000 daily quota units and blocks access to historical Live Chat Replays once live streams conclude. Signing into <a href="/chats?mode=comments" style="color: #00f2fe;">TubeMetrix</a> with Google grants 3 free weekly extractions immediately (up to 5,000 live chats or 1,000 comments per run), while affordable non-expiring credit packs starting at $2.99 / ₹49 scale smoothly up to 50,000 rows and custom 1,000-URL multi-channel corpora in clean UTF-8 BOM CSV or JSON.</p>
+        </details>
+        <details>
+          <summary>How do I clean emojis and multilingual Hindi/Arabic replies before importing into NVivo or ATLAS.ti?</summary>
+          <p>Legacy desktop importers frequently corrupt UTF-8 characters when spreadsheets lack Byte Order Marks or mix unescaped commas. TubeMetrix prepends UTF-8 BOM signatures natively into every CSV export and also ships clean structured JSON. If running CAQDAS on older Windows machines, open the TubeMetrix CSV once in Python Pandas (<code>encoding="utf-8-sig"</code>) and re-save strictly as <code>.xlsx</code> before importing.</p>
         </details>
       </div>
     </article>
@@ -419,6 +487,7 @@
     }
   </script>
   <script src="/auth.js?v=5.6"></script>
+  <script src="/blog/blog-tools.js?v=1.0"></script>
   <script src="/maintenance.js?v=4.0"></script>
 </body>
 

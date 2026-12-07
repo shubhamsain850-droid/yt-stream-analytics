@@ -71,7 +71,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css?v=10.4">
-  <link rel="stylesheet" href="/blog/blog.css?v=1.1">
+  <link rel="stylesheet" href="/blog/blog.css?v=1.2">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 
@@ -319,6 +319,21 @@ Write 3 distinct 30-second spoken YouTube intro scripts for my upcoming video on
         <li><strong>Trap 3: Breaking International Text Encoding Before Upload.</strong> Opening non-BOM CSV files in Excel corrupts Hindi, Korean, or Japanese feedback into junk symbols before ChatGPT ever reads it. Always start from UTF-8 BOM CSV or JSON via <a href="/chats" style="color: #00f2fe;">TubeMetrix</a>.</li>
       </ul>
 
+      <figure class="tm-shot-grid">
+        <figure class="tm-shot-figure">
+          <img src="/assets/screenshots/youtube-source-comments-example.jpg" alt="Original YouTube video comment section displaying viewer discussion and likes before extraction" loading="lazy">
+          <figcaption><strong>1. Source YouTube Comments:</strong> Real viewer questions buried inside nested threads prior to extraction.</figcaption>
+        </figure>
+        <figure class="tm-shot-figure">
+          <img src="/assets/screenshots/tubemetrix-comments-export.jpg" alt="TubeMetrix Video Comments Feed sorted by Most Liked First with Excel, CSV, Notepad TXT, and JSON download options" loading="lazy">
+          <figcaption><strong>2. Instant AI-Ready Exports:</strong> Sorted by upvotes with UTF-8 BOM CSV &amp; plain TXT outputs ready for ChatGPT or Claude.</figcaption>
+        </figure>
+      </figure>
+
+      <p>
+        Need a one-click AI launcher with zero article scroll? Use <a href="/analyze-with-ai" style="color: #00f2fe;">Analyze With AI</a> or check why teams pick TubeMetrix over subscription tools inside our <a href="/alternatives/exportcomments" style="color: #00f2fe;">ExportComments comparison</a>—combining <strong>Super Chats (70/30 vs. iOS)</strong> + <strong>208 YouTube Jewels</strong> + <strong>14-day Cloud Backups</strong> with non-expiring credits from ₹49 / $2.99.
+      </p>
+
       <div class="inline-tool-cta">
         <div class="inline-tool-cta-text">
           <h4>Ready to Feed Clean Comments &amp; Live Chats Into AI?</h4>
@@ -405,6 +420,7 @@ Write 3 distinct 30-second spoken YouTube intro scripts for my upcoming video on
     }
   </script>
   <script src="/auth.js?v=5.6"></script>
+  <script src="/blog/blog-tools.js?v=1.0"></script>
   <script src="/maintenance.js?v=4.0"></script>
 </body>
 

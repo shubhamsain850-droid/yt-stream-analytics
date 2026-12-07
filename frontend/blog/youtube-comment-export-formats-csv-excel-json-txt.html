@@ -71,7 +71,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css?v=10.4">
-  <link rel="stylesheet" href="/blog/blog.css?v=1.1">
+  <link rel="stylesheet" href="/blog/blog.css?v=1.2">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 
@@ -186,7 +186,7 @@
 
       <h2>2. CSV (UTF-8 with BOM) — The Universal Workhorse</h2>
       <p>
-        Standard plain CSV files have a notorious Windows flaw: opening them directly in desktop Excel mangles Hindi Devanagari text, Japanese kanji, and reactions like <code>🔥💀</code>. TubeMetrix resolves this at generation time by prepending the <strong>UTF-8 Byte Order Mark (`0xEF, 0xBB, 0xBF`)</strong> and applying strict RFC-4180 quote wrapping around every message field—preventing viewer commas inside chat remarks from breaking spreadsheet columns.
+        Standard plain CSV files have a notorious Windows flaw: opening them directly in desktop Excel mangles Hindi Devanagari text, Japanese kanji, and reactions like <code>🔥💀</code>. TubeMetrix resolves this at generation time by prepending the <strong>UTF-8 Byte Order Mark (<code>0xEF, 0xBB, 0xBF</code>)</strong> and applying strict RFC-4180 quote wrapping around every message field—preventing viewer commas inside chat remarks from breaking spreadsheet columns.
       </p>
       <ul>
         <li><strong>When to pick CSV:</strong> Uploading datasets into ChatGPT Data Analysis, importing into Google Sheets, or reading cleanly into Python via <code>pd.read_csv("file.csv", encoding="utf-8-sig")</code>.</li>
@@ -298,6 +298,25 @@
         <li><strong>Client Sponsorship Proofs &amp; Financial Audits:</strong> Export <strong>Excel (<code>.xls</code>)</strong> so marketing managers, talent accountants, and brand buyers can verify Super Chat counts, creator Hearts, and comment tables inside familiar workbook tabs without installing developer tools.</li>
       </ul>
 
+      <h3>Copy-Paste Python Snippet: Load UTF-8 BOM CSV or Nested JSON Cleanly</h3>
+      <p>
+        Data analysts often encounter broken headers when pandas reads BOM files without <code>utf-8-sig</code>. Paste this snippet into Jupyter or Google Colab to ingest both formats without character glitches:
+      </p>
+      <div class="blog-prompt-box">
+        <pre>import pandas as pd, json
+
+# Option A: Load TubeMetrix UTF-8 BOM CSV (keeps Devanagari &amp; emojis crisp)
+df_csv = pd.read_csv("tubemetrix_export.csv", encoding="utf-8-sig")
+
+# Option B: Load JSON with preserved native integer Likes &amp; Jewels types
+with open("tubemetrix_export.json", "r", encoding="utf-8") as f:
+    df_json = pd.json_normalize(json.load(f))
+print(df_csv.shape, df_json.columns.tolist())</pre>
+      </div>
+      <p>
+        Notice why creators and agencies upgrade from legacy scrapers like <a href="/alternatives/exportcomments" style="color: #00f2fe;">ExportComments</a>: TubeMetrix gives you all four formats at zero extra credit charge per scrape, plus direct audits for <a href="/" style="color: #00f2fe;">Super Chat 70/30 vs. Apple iOS taxes</a> and all <a href="/youtube-jewels-calculator" style="color: #00f2fe;">208 YouTube Jewels gift tiers</a>—starting at <strong>3 free weekly runs</strong> (5k live chats / 1k comments) and lifetime packs from <strong>₹49 / $2.99</strong> with 14-day Cloud Backups.
+      </p>
+
       <div class="inline-tool-cta">
         <div class="inline-tool-cta-text">
           <h4>Need Clean Excel, CSV, TXT &amp; JSON Outputs?</h4>
@@ -379,6 +398,7 @@
     }
   </script>
   <script src="/auth.js?v=5.6"></script>
+  <script src="/blog/blog-tools.js?v=1.0"></script>
   <script src="/maintenance.js?v=4.0"></script>
 </body>
 

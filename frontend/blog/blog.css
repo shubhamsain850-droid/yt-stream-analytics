@@ -833,3 +833,75 @@
 [data-theme="light"] .tm-shot-figure figcaption {
   color: #334155;
 }
+
+/* Shared Live Auth & Quota Pill Bar Inside Blog Mini-Widgets */
+.blog-quota-pillbar {
+  margin-top: 0.9rem;
+  padding: 0.7rem 0.95rem;
+  border-radius: 10px;
+  background: rgba(10, 14, 24, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  font-size: 0.84rem;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+.blog-quota-cta {
+  background: #ff0033;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.42rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.blog-quota-cta.secondary {
+  background: #0284c7;
+}
+
+[data-theme="light"] .blog-quota-pillbar {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+/* Mobile Zero-Overflow Hardening */
+.blog-container,
+.article-wrapper,
+.article-prose {
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.article-prose img {
+  max-width: 100%;
+  height: auto;
+}
+
+.blog-prompt-box code {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+@media (max-width: 640px) {
+  .tm-shot-grid {
+    grid-template-columns: 1fr;
+  }
+  .blog-quota-pillbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .blog-prompt-box {
+    padding: 0.95rem;
+  }
+}

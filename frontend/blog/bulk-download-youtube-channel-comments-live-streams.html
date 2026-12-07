@@ -63,7 +63,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css?v=10.4">
-  <link rel="stylesheet" href="/blog/blog.css?v=1.1">
+  <link rel="stylesheet" href="/blog/blog.css?v=1.2">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 
@@ -137,7 +137,7 @@
             <tr>
               <td><strong>Channel &amp; Date Range</strong> (<a href="/download/channel" style="color: #00f2fe;">/download/channel</a>)</td>
               <td>Monthly MCN payroll audits, creator recaps (Last 7d, 30d, 90d)</td>
-              <td>Channel `@handle`, URL, or `/streams` tab</td>
+              <td>Channel <code>@handle</code>, URL, or <code>/streams</code> tab</td>
               <td>1 CR per stream checked incrementally</td>
             </tr>
             <tr>
@@ -216,6 +216,21 @@
         <li><strong>Archive Raw JSON Alongside Excel:</strong> Keep the exact JSON export alongside your formatted Excel workbook so data analysts can always re-run sentiment clustering or academic coding months later without ever paying to re-scrape the channel.</li>
       </ul>
 
+      <h3>Copy-Paste Excel Formula &amp; Multi-Stream Super Chat Reconciliation</h3>
+      <p>
+        Once your consolidated bulk file lands in Excel, aggregate creator totals per broadcast without rewriting manual PivotTables using this ready formula (<code>stream_id</code> in Col A, <code>Amount</code> in Col F):
+      </p>
+      <div class="blog-prompt-box">
+        <pre>/* Consolidated Per-Stream Super Chat Net Payout Formula (Assuming Web 70% Creator Share) */
+=SUMIFS(F:F, A:A, A2) * 0.70</pre>
+      </div>
+      <p>
+        Notice why agencies choose <a href="/chats" style="color: #00f2fe;">TubeMetrix</a> ahead of <a href="/alternatives/exportcomments" style="color: #00f2fe;">ExportComments</a> or <a href="/alternatives/playboard" style="color: #00f2fe;">Playboard</a>: multi-stream batch queues merge public text comments alongside verified <strong>Super Chat 70/30 vs. Apple iOS cuts</strong> and <a href="/youtube-jewels-calculator" style="color: #00f2fe;">208 YouTube Jewels gift tiers</a> inside UTF-8 BOM spreadsheets—starting with <strong>3 free weekly single-stream runs</strong> and lifetime bulk credits from <strong>₹49 / $2.99</strong> (no recurring subscription).
+      </p>
+      <p>
+        Equally important for multi-analyst teams working across time zones: every completed bulk sweep caches cleanly inside your account's 14-day Cloud Backup Vault. Instead of zipping 40 MB spreadsheets over Slack or losing track of which esports broadcasts were already audited last week, account managers open the shared backup snapshot, inspect any individual broadcast inside the interactive modal viewer, and download matching Excel, CSV, JSON, or Notepad TXT derivatives identically on demand.
+      </p>
+
       <div class="inline-tool-cta">
         <div class="inline-tool-cta-text">
           <h4>Need Multi-Stream Channel Data Consolidated Fast?</h4>
@@ -250,6 +265,7 @@
           <li><a href="/download/bulk" style="color: #00f2fe;">Multi-URL Batch Queue Tool (/download/bulk)</a></li>
           <li><a href="/download/channel" style="color: #00f2fe;">Channel Date-Range Downloader (/download/channel)</a></li>
           <li><a href="/blog/youtube-comment-export-formats-csv-excel-json-txt" style="color: #00f2fe;">CSV vs. Excel vs. JSON vs. TXT — Which Format to Export First</a></li>
+          <li><a href="/alternatives/exportcomments" style="color: #00f2fe;">TubeMetrix vs. ExportComments (Bulk Queue &amp; Pricing Comparison)</a></li>
           <li><a href="/blog/gdpr-youtube-comment-scraping-compliance-guide" style="color: #00f2fe;">GDPR &amp; Compliance Checklist for Agencies Scraping Public Comments</a></li>
         </ul>
       </section>
@@ -284,6 +300,7 @@
     </div>
   </footer>
   <script src="/auth.js?v=5.6"></script>
+  <script src="/blog/blog-tools.js?v=1.0"></script>
   <script src="/maintenance.js?v=4.0"></script>
 </body>
 

@@ -71,7 +71,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css?v=10.4">
-  <link rel="stylesheet" href="/blog/blog.css?v=1.1">
+  <link rel="stylesheet" href="/blog/blog.css?v=1.2">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 
@@ -265,6 +265,26 @@ Exclude obvious spam, promo links, or single-emoji filler comments.</pre>
         Consistent schema types prevent brittle ETL bugs across multi-video longitudinal datasets. When pulling comments through <a href="/chats?mode=comments" style="color: #00f2fe;">TubeMetrix Video Comments</a>, exported CSV and JSON records normalize cleanly into core metadata fields—<code>Timestamp</code>, <code>Author</code>, <code>Handle</code>, <code>Likes</code>, <code>ReplyCount</code>, <code>IsPinned</code>, <code>IsCreatorHeart</code>, and UTF-8 <code>Message</code> text. Retaining upvote counts and creator-heart endorsements alongside raw text lets researchers test whether pinned remarks bias viewer polarity on product launch videos versus controversial documentaries without extra API calls.
       </p>
 
+      <figure class="tm-shot-grid">
+        <figure class="tm-shot-figure">
+          <img src="/assets/screenshots/tubemetrix-comments-export.jpg" alt="TubeMetrix Video Comments analytics cards and multi-format export toolbar" loading="lazy">
+          <figcaption><strong>1. Structured Comments Feed:</strong> Instant counts for total extracted comments, unique commenters, upvotes, and top comment before UTF-8 BOM download.</figcaption>
+        </figure>
+        <figure class="tm-shot-figure">
+          <img src="/assets/screenshots/tubemetrix-livechat-exports.jpg" alt="TubeMetrix Live Chat summary featuring Top Chatters Leaderboard, Super Chats, Jewels Gifts, and CSV/JSON exports" loading="lazy">
+          <figcaption><strong>2. Live Replay Parity:</strong> Study synchronous live sentiment plus Super Chat &amp; 208 YouTube Jewels monetary signaling missing from ordinary scrapers.</figcaption>
+        </figure>
+      </figure>
+
+      <h2>7. Validating Monetary &amp; Cultural Signals Beyond Basic Polarity</h2>
+      <p>
+        Pure positive/negative percentages often flatten high-value behavioral nuance. Inside YouTube datasets, combining semantic sentiment with two platform-native indicators dramatically raises explanatory precision for consumer research and academic papers:
+      </p>
+      <ul>
+        <li><strong>Live Monetization Correlation (<a href="/" style="color: #00f2fe;">Super Chats</a> &amp; <a href="/youtube-jewels-calculator" style="color: #00f2fe;">208 Jewels Tiers</a>):</strong> Test whether real-money donations track joyful hype spikes or urgent viewer correction/protest messages during controversial livestreams.</li>
+        <li><strong>Multi-Tool Pricing Sanity Check:</strong> Unlike recurring SaaS tools such as <a href="/alternatives/exportcomments" style="color: #00f2fe;">ExportComments</a> or API-first brokers like <a href="/blog/outscraper-vs-tubemetrix-youtube-scraper" style="color: #00f2fe;">Outscraper</a>, TubeMetrix renews <strong>3 free weekly runs</strong> (up to 5,000 live chats or 1,000 comments each) for classroom assignments and scales seamlessly with non-expiring packs from <strong>₹49 / $2.99</strong> backed by 14-day Cloud Backups.</li>
+      </ul>
+
       <div class="inline-tool-cta">
         <div class="inline-tool-cta-text">
           <h4>Need Clean YouTube Comment Datasets in CSV or JSON?</h4>
@@ -272,6 +292,15 @@ Exclude obvious spam, promo links, or single-emoji filler comments.</pre>
         </div>
         <a href="/chats?mode=comments" class="inline-tool-btn">Export Research Dataset →</a>
       </div>
+
+      <section aria-label="Related Research Guides" style="margin: 2rem 0;">
+        <h3>Next Recommended Research &amp; Engineering Guides</h3>
+        <ul>
+          <li><a href="/blog/youtube-comment-discourse-analysis-methods" style="color: #00f2fe;">Discourse Analysis on YouTube Comments: Complete PhD &amp; Academic Methods Guide</a></li>
+          <li><a href="/blog/gdpr-youtube-comment-scraping-compliance-guide" style="color: #00f2fe;">GDPR &amp; CCPA Compliance: Anonymizing Comment CSVs Cleanly</a></li>
+          <li><a href="/blog/youtube-comment-export-formats-csv-excel-json-txt" style="color: #00f2fe;">CSV vs. Excel vs. JSON vs. TXT Format Deep Dive</a></li>
+        </ul>
+      </section>
 
       <h2 id="faq">7. Frequently Asked Questions</h2>
       <div class="article-faq-list">
@@ -343,6 +372,7 @@ Exclude obvious spam, promo links, or single-emoji filler comments.</pre>
     }
   </script>
   <script src="/auth.js?v=5.6"></script>
+  <script src="/blog/blog-tools.js?v=1.0"></script>
   <script src="/maintenance.js?v=4.0"></script>
 </body>
 

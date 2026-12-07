@@ -71,7 +71,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css?v=10.4">
-  <link rel="stylesheet" href="/blog/blog.css?v=1.1">
+  <link rel="stylesheet" href="/blog/blog.css?v=1.2">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 
@@ -327,6 +327,18 @@
         <li><strong>Highlight Stream-Specific Audit Totals:</strong> Use <a href="/" style="color: #00f2fe;">TubeMetrix Stream Earnings</a> after major broadcasts (free for 3 streams/week with Google Sign-In) to break out exact gross totals vs. Web/iOS estimates before setting monthly revenue goals or splitting payouts with co-hosts.</li>
       </ul>
 
+      <h2>7. Copy-Paste Excel Payout Reconciliation Formula for Streamers &amp; MCNs</h2>
+      <p>
+        Exported Super Chat ledgers from <a href="/chats" style="color: #00f2fe;">TubeMetrix</a> (<code>UTF-8 BOM CSV</code> or <code>Excel</code>) allow creator managers to reconcile exact payout tiers across web, Android, and Apple iOS buyers cleanly before distributing co-host splits. Paste this reconciliation formula into your earnings sheet:
+      </p>
+      <div class="blog-prompt-box">
+        <pre>/* Gross Amount in Col C, Inclusive Tax Rate (0 or 0.18) in Col D, Platform ("iOS" vs "Web") in Col E */
+=IF(E2="iOS", (C2/(1+D2))*0.70*0.70, (C2/(1+D2))*0.70)</pre>
+      </div>
+      <p>
+        Want to verify why general trackers like <a href="/alternatives/playboard" style="color: #00f2fe;">Playboard</a> miss iOS variance and virtual coins? Inspect our <a href="/blog/youtube-jewels-vs-super-chat-208-gifts-payout-guide" style="color: #00f2fe;">YouTube Jewels vs. Super Chat 208-Gift Comparison</a> or download live stream chat + donation logs directly on <a href="/download/live" style="color: #00f2fe;">TubeMetrix Live Exporter</a> with 14-day Cloud Backups and non-expiring credits starting at <strong>₹49 / $2.99</strong>.
+      </p>
+
       <div class="inline-tool-cta">
         <div class="inline-tool-cta-text">
           <h4>Verify Your Live Stream's Exact Super Chat Totals</h4>
@@ -413,6 +425,7 @@
     recalcSplit();
   </script>
   <script src="/auth.js?v=5.6"></script>
+  <script src="/blog/blog-tools.js?v=1.0"></script>
   <script src="/maintenance.js?v=4.0"></script>
 </body>
 
