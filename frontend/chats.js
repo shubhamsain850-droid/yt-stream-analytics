@@ -674,7 +674,7 @@
 
     });
 
-    // Check for default mode & prefill URL via body data attribute, URL params (?mode=, ?url=, ?v=), or hash (#comments)
+    // Check for default mode & prefill URL/Channel/Batch via body data attribute, URL params, or hash
     try {
       const urlParams = new URLSearchParams(window.location.search);
       const reqMode = document.body.dataset.defaultMode || urlParams.get('mode') || (window.location.hash ? window.location.hash.replace('#', '') : null);
@@ -682,9 +682,26 @@
         switchMode(reqMode);
       }
       const prefillUrl = (urlParams.get('url') || urlParams.get('v') || urlParams.get('stream') || '').trim();
+      const prefillChannel = (urlParams.get('channel') || '').trim();
+      const prefillUrls = (urlParams.get('urls') || '').trim();
+
       if (prefillUrl) {
         if (el.chatSingleUrlInput) el.chatSingleUrlInput.value = prefillUrl;
         if (el.commentsUrlInput) el.commentsUrlInput.value = prefillUrl;
+        if (reqMode === 'multi' && el.chatMultiUrlInput) el.chatMultiUrlInput.value = prefillUrl;
+        if (reqMode === 'channel' && el.chatChannelUrlInput && !prefillChannel) el.chatChannelUrlInput.value = prefillUrl;
+      }
+      if (prefillChannel && el.chatChannelUrlInput) {
+        el.chatChannelUrlInput.value = prefillChannel;
+      }
+      if (prefillUrls) {
+        prefillUrls.split(/[\n,]+/).map(s => s.trim()).filter(Boolean).forEach(raw => {
+          const vid = extractVideoId(raw);
+          if (vid && !state.multiUrlQueue.includes(vid) && state.multiUrlQueue.length < MAX_MULTI_STREAMS) {
+            state.multiUrlQueue.push(vid);
+          }
+        });
+        if (typeof updateMultiChatQueueUI === 'function') updateMultiChatQueueUI();
       }
     } catch (_) {}
 

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GDPR, CCPA &amp; Legal YouTube Comment Scraping Compliance Guide (2026)</title>
+  <meta name="description"
+    content="Is scraping public YouTube comments GDPR-compliant? Legal framework for researchers, EU/US agencies, handle pseudonymization, and data minimization.">
+  <meta name="keywords"
+    content="is scraping youtube comments legal, gdpr youtube comment extraction compliance, anonymize youtube handles csv, public social media data gdpr research ethics, data minimization youtube scraper">
+  <meta name="author" content="TubeMetrix Governance Desk">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tubemetrix.net/blog/gdpr-youtube-comment-scraping-compliance-guide">
+  <script>
+    if (window.location.hostname.endsWith('.pages.dev')) {
+      window.location.replace('https://tubemetrix.net' + window.location.pathname + window.location.search + window.location.hash);
+    }
+  </script>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5.1">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta property="og:image" content="https://tubemetrix.net/og-image.png">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://tubemetrix.net/blog/gdpr-youtube-comment-scraping-compliance-guide">
+  <meta property="og:title" content="GDPR, CCPA &amp; Legal YouTube Comment Scraping Compliance Guide (2026)">
+  <meta property="og:description"
+    content="Practical privacy-by-design architecture for EU/UK brands, Data Protection Officers, and university teams analyzing public YouTube comment data.">
+  <meta property="og:site_name" content="TubeMetrix">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "headline": "GDPR, CCPA & Legal YouTube Comment Scraping Compliance Guide (2026)",
+        "description": "Is scraping public YouTube comments GDPR-compliant? Legal framework for researchers, EU/US agencies, handle pseudonymization, and data minimization.",
+        "datePublished": "2026-12-06",
+        "dateModified": "2026-12-06",
+        "author": {"@type": "Organization", "name": "TubeMetrix Governance Desk"},
+        "publisher": {"@type": "Organization", "name": "TubeMetrix", "logo": {"@type": "ImageObject", "url": "https://tubemetrix.net/icon-512.png"}},
+        "mainEntityOfPage": "https://tubemetrix.net/blog/gdpr-youtube-comment-scraping-compliance-guide",
+        "image": "https://tubemetrix.net/og-image.png"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tubemetrix.net/"},
+          {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tubemetrix.net/blog/"},
+          {"@type": "ListItem", "position": 3, "name": "GDPR & Legal YouTube Data Compliance", "item": "https://tubemetrix.net/blog/gdpr-youtube-comment-scraping-compliance-guide"}
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {"@type": "Question", "name": "Are public YouTube comments exempt from GDPR because anyone can view them?", "acceptedAnswer": {"@type": "Answer", "text": "No. Under GDPR Article 4(1), public availability does not strip away personal data status. YouTube display names, @handles, and channel IDs identify individuals indirectly, meaning EU/UK organizations still require a valid lawful basis (such as Legitimate Interests or Scientific Research) plus data minimization."}},
+          {"@type": "Question", "name": "Does TubeMetrix scrape private or Members-only YouTube data?", "acceptedAnswer": {"@type": "Answer", "text": "No. TubeMetrix strictly accesses publicly visible public comment threads and completed public live chat replays without bypassing authentication, private paywalls, or Members-only rooms."}},
+          {"@type": "Question", "name": "How do agencies sanitize exported YouTube CSVs for GDPR compliance?", "acceptedAnswer": {"@type": "Answer", "text": "Immediately after export, drop or cryptographically hash the Author and @handle columns before uploading spreadsheets into BI tools or LLMs, document the purpose and retention limit (e.g., 30 days for raw files), and keep only aggregated insights long-term."}}
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=10.4">
+  <link rel="stylesheet" href="/blog/blog.css?v=1.1">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+
+<body>
+  <header class="top-nav">
+    <div class="nav-container">
+      <a href="/" class="logo" title="TubeMetrix Home">
+        <div class="logo-icon"><svg viewBox="0 0 100 100" fill="none" style="width:100%;height:100%;"><rect x="2" y="2" width="96" height="96" rx="26" fill="#ff0033"/><rect x="18" y="22" width="64" height="15" rx="7.5" fill="#ffffff"/><rect x="33.5" y="48" width="9" height="28" rx="4.5" fill="#ffffff" opacity="0.82"/><rect x="57.5" y="32" width="9" height="44" rx="4.5" fill="#00f2fe"/><path d="M 22 74 L 75 24" stroke="#00f2fe" stroke-width="5.5" stroke-linecap="round"/><path d="M 57 24 L 75 24 L 75 42" fill="none" stroke="#00f2fe" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="logo-text"><div class="logo-title">TubeMetrix</div><div class="logo-tagline">YouTube Intelligence Suite</div></div>
+      </a>
+      <div class="page-nav-wrapper">
+        <nav class="page-nav">
+          <a href="/" class="nav-tab-link"><span class="nav-tab-icon">💰</span><span class="nav-text-full">Stream Earnings</span><span class="nav-text-short">Earnings</span></a>
+          <a href="/chats" class="nav-tab-link active"><span class="nav-tab-icon">💬</span><span class="nav-text-full">Live Chat &amp; Comments</span><span class="nav-text-short">Live Chat</span></a>
+          <a href="/revenue" class="nav-tab-link"><span class="nav-tab-icon">📊</span><span class="nav-text-full">Channel Analytics</span><span class="nav-text-short">Analytics</span></a>
+        </nav>
+      </div>
+      <div class="nav-actions"><div id="authNavContainer"></div></div>
+    </div>
+  </header>
+
+  <main class="article-wrapper">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>/</span> <a href="/blog/">Blog</a> <span>/</span> <span>GDPR &amp; YouTube Data Compliance Guide</span>
+    </nav>
+
+    <header class="article-header">
+      <span class="blog-cat-pill analytics">Legal &amp; Enterprise Governance • Dec 2026</span>
+      <h1>GDPR, CCPA &amp; Legal YouTube Comment Scraping Compliance Guide (2026)</h1>
+      <div class="article-meta-bar">
+        <span>✍️ By <strong>TubeMetrix Governance Desk</strong></span>
+        <span>⏱️ 17 min read</span>
+        <span>📅 December 6, 2026</span>
+      </div>
+    </header>
+
+    <section class="blog-mini-tool" aria-label="Privacy-First Public Exporter">
+      <div class="blog-mini-tool-header">
+        <span class="blog-mini-tool-title">🛡️ Extract Strictly Public Threads (Zero Paywall Bypass)</span>
+        <span class="blog-mini-tool-badge">Public Data Only • Auto-Deleted 14-Day Backups</span>
+      </div>
+      <p class="blog-mini-tool-sub">
+        Run clean, non-credentialed exports of public YouTube comment threads and live replays before applying our Python anonymization script below for GDPR/IRB hygiene.
+      </p>
+      <form class="blog-mini-form" onsubmit="return launchComplianceExport(event)">
+        <input id="complianceUrl" class="blog-mini-input" type="text" placeholder="Paste public YouTube Video or Live Stream URL..." required>
+        <button type="submit" class="blog-mini-btn">Launch Public Exporter →</button>
+      </form>
+    </section>
+
+    <div class="toc-box">
+      <div class="toc-title">Table of Contents</div>
+      <ul>
+        <li><a href="#public-vs-personal">1. The Core Legal Myth: Why "Publicly Visible" Does Not Equal "Out of Scope" Under GDPR</a></li>
+        <li><a href="#lawful-basis">2. Lawful Basis Under GDPR Art. 6 (Legitimate Interests vs. Academic Research Art. 89)</a></li>
+        <li><a href="#public-vs-restricted">3. Drawing the Hard Boundary: Public Threads vs. Private / Members-Only Scraping</a></li>
+        <li><a href="#ccpa-global">4. US State Laws (CCPA/CPRA), UK GDPR, India DPDP Act &amp; Cross-Border Transfers</a></li>
+        <li><a href="#data-minimization">5. Privacy-by-Design Pipeline: Anonymizing &amp; Hashing Exported YouTube CSVs (Python Script)</a></li>
+        <li><a href="#ai-llm-rules">6. Feeding Public Comments Into ChatGPT, Claude &amp; Enterprise BI Safely</a></li>
+        <li><a href="#dpo-checklist">7. Complete 7-Step DPO &amp; University IRB Compliance Checklist</a></li>
+        <li><a href="#faq">8. Frequently Asked Questions</a></li>
+      </ul>
+    </div>
+
+    <article class="article-prose">
+      <div class="prose-callout alert">
+        <div class="prose-callout-title">⚖️ Editorial Disclaimer</div>
+        <p>
+          This compliance guide is provided strictly for educational and technical governance planning—it does not constitute formal legal advice. Organizations processing large European resident datasets should review final workflows with qualified privacy counsel or an institutional Data Protection Officer (DPO).
+        </p>
+      </div>
+
+      <p>
+        Before an enterprise SaaS brand, European digital marketing agency, or university research lab greenlights a YouTube Voice-of-Customer study, legal and procurement teams ask the exact same question: <strong>"Is extracting public YouTube comments compliant with GDPR, CCPA, and platform governance standards?"</strong>
+      </p>
+      <p>
+        The short answer is <strong>yes—when executed with strict boundaries around public-only collection, legitimate purpose documentation, immediate pseudonymization of usernames, and bounded retention</strong>. Yet many marketing teams unknowingly create preventable compliance exposure by treating public social URLs as license to hoard identifiable user profiles indefinitely or push unmasked handle lists into third-party model training pipelines.
+      </p>
+
+      <h2 id="public-vs-personal">1. The Core Legal Myth: Why "Publicly Visible" Does Not Equal "Out of Scope" Under GDPR</h2>
+      <p>
+        A persistent misconception across digital marketing is that information posted openly on YouTube falls outside European data protection statutes. Under <strong>GDPR Article 4(1)</strong>, <em>personal data</em> encompasses any information relating to an identified or <em>identifiable</em> natural person. Even when a viewer uses a pseudonym like <code>@DelhiTechFan99</code> rather than a legal passport name, that unique YouTube handle plus channel link allows direct or indirect attribution—especially when cross-referenced with profile pictures, channel descriptions, or linked social accounts.
+      </p>
+      <p>
+        Consequently, European Data Protection Authorities (including France's CNIL and Ireland's DPC) treat large-scale harvesting of public social usernames as regulated personal-data processing. Understanding this single distinction transforms how responsibly you store and analyze exported spreadsheets.
+      </p>
+
+      <h2 id="lawful-basis">2. Lawful Basis Under GDPR Art. 6 (Legitimate Interests vs. Academic Research Art. 89)</h2>
+      <p>
+        Because emailing 10,000 random YouTube commenters to obtain individual opt-in consent (Art. 6(1)(a)) is technically impossible, compliant organizations rely on two primary lawful bases paired with strict safeguards:
+      </p>
+
+      <div class="prose-table-wrap">
+        <table class="prose-table">
+          <thead>
+            <tr>
+              <th>Use Case Sector</th>
+              <th>Primary GDPR Lawful Basis</th>
+              <th>Required Safeguards &amp; Documentation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Brands, Agencies &amp; SaaS Product Teams</strong></td>
+              <td><strong>Art. 6(1)(f) — Legitimate Interests</strong> (Market research, product bug detection, brand safety)</td>
+              <td>Written Legitimate Interest Assessment (LIA); immediate stripping of handles; no ad retargeting or individual profiling</td>
+            </tr>
+            <tr>
+              <td><strong>Universities &amp; Non-Profit Labs</strong></td>
+              <td><strong>Art. 6(1)(e) / Art. 89(1)</strong> — Scientific or Historical Research Safeguards</td>
+              <td>IRB/Ethics board approval; cryptographic pseudonymization; aggregate-only publication; zero re-identification attempts</td>
+            </tr>
+            <tr>
+              <td><strong>Channel Creators Auditing Own Broadcasts</strong></td>
+              <td><strong>Art. 6(1)(f)</strong> — Community moderation, giveaway eligibility, sponsor reporting</td>
+              <td>Restrict exports strictly to contest duration or own-channel bookkeeping; purge giveaway handle lists post-fulfillment</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Drafting a Clean 3-Part Legitimate Interest Assessment (LIA)</h3>
+      <ol>
+        <li><strong>Purpose Test:</strong> Define a concrete commercial or operational goal—for example, <em>"Aggregating top technical complaints under our hardware launch videos to guide firmware bug fixes."</em> Never write vague catch-alls like <em>"building permanent behavioral dossiers."</em></li>
+        <li><strong>Necessity Test:</strong> Explain why aggregate statistics require processing full text threads (e.g., YouTube provides zero native thematic breakdown inside Studio), and prove you minimize data by dropping unnecessary metadata fields.</li>
+        <li><strong>Balancing Test:</strong> Confirm that reasonable commenters leaving remarks on public monetized channels expect creators and industry analysts to read public feedback—and protect individual expectations completely by <strong>discarding user identities</strong> before sharing insights internally.</li>
+      </ol>
+
+      <h2 id="public-vs-restricted">3. Drawing the Hard Boundary: Public Threads vs. Private / Members-Only Scraping</h2>
+      <p>
+        From both technical ethics and case law perspectives, <em>how</em> and <em>where</em> data is collected changes risk levels dramatically:
+      </p>
+      <ul>
+        <li><strong>Clean Zone (Public Unauthenticated Views):</strong> Reading publicly accessible comments, likes, and completed public live chat replays using unauthenticated web endpoints respects YouTube access boundaries and avoids credential misuse. That is precisely how <a href="/chats" style="color: #00f2fe;">TubeMetrix</a> operates: if a video is Private or Members-Only, TubeMetrix refuses access and marks the row as restricted rather than attempting auth bypasses.</li>
+        <li><strong>High-Risk Red Zone (Never Do This):</strong> Injecting personal session cookies to scrape paid Members-Only chats, closed community tabs, children's COPPA-designated streams for behavioral profiling, or private email/DM enrichment lists violates user trust, platform integrity, and privacy statutes simultaneously.</li>
+      </ul>
+
+      <h2 id="ccpa-global">4. US State Laws (CCPA/CPRA), UK GDPR, India DPDP Act &amp; Cross-Border Transfers</h2>
+      <p>
+        Modern SaaS teams rarely analyze viewers from a single country: a single viral tech review attracts commenters across Germany, California, the UK, and India simultaneously. Notice how key global frameworks treat public YouTube remarks:
+      </p>
+      <ul>
+        <li><strong>California CCPA / CPRA:</strong> Explicitly carves out <em>"publicly available information"</em> that a consumer lawfully made available to the general public from widely distributed media—dramatically lowering friction for US consumer market research, provided you do not merge it with non-public personal dossiers or sell contact lists.</li>
+        <li><strong>India Digital Personal Data Protection (DPDP) Act:</strong> Similarly includes a notable carve-out under Section 3(c)(ii) for personal data made <em>publicly available</em> by the individual themselves, making legitimate creator analytics, sponsor audits, and brand research straightforward when used cleanly for aggregate analysis.</li>
+        <li><strong>UK &amp; EU GDPR Transfers:</strong> If European team members download raw CSVs containing identifiable EU handles and upload them to non-EU AI processors without anonymizing first, Standard Contractual Clauses (SCCs) or Data Processing Addendums (DPAs) become relevant. <strong>Anonymizing handles locally before cloud/AI upload eliminates that transfer burden entirely</strong>, because truly anonymized aggregate text falls outside GDPR personal-data scope (Recital 26)!</li>
+      </ul>
+
+      <h2 id="data-minimization">5. Privacy-by-Design Pipeline: Anonymizing &amp; Hashing Exported YouTube CSVs (Python Script)</h2>
+      <p>
+        The gold-standard compliance control is fast and technical: treat the raw downloaded CSV from <a href="/chats?mode=comments" style="color: #00f2fe;">TubeMetrix</a> as a short-lived raw staging file, run a 5-second local Python script to strip/hash PII columns (`Author`, `Handle`), and feed <em>only</em> the anonymized file into Excel dashboards, Notion decks, or LLMs!
+      </p>
+
+      <div class="blog-prompt-box">
+        <button type="button" class="blog-copy-btn" onclick="copyGdprScript(this)">Copy Python</button>
+        <pre>import hashlib
+import pandas as pd
+
+# Project-local salt (never publish this salt externally)
+PROJECT_SALT = "voc_audit_2026_q4_ephemeral"
+
+def pseudonymize_handle(val: str) -> str:
+    if pd.isna(val) or not str(val).strip():
+        return "anon_unknown"
+    digest = hashlib.sha256(f"{PROJECT_SALT}:{str(val).strip()}".encode("utf-8")).hexdigest()
+    return f"Participant_{digest[:10]}"
+
+# 1. Read raw TubeMetrix UTF-8 BOM CSV
+df = pd.read_csv("raw_youtube_comments.csv", encoding="utf-8-sig")
+
+# 2. Replace directly identifiable Author / Handle columns with pseudonymous IDs
+for col in ["Author", "author", "Handle", "handle"]:
+    if col in df.columns:
+        df[col] = df[col].apply(pseudonymize_handle)
+
+# 3. Drop exact second-level profile URLs if present & save compliant research dataset
+cols_to_drop = [c for c in df.columns if "url" in c.lower() and "video" not in c.lower()]
+df_clean = df.drop(columns=cols_to_drop)
+df_clean.to_csv("gdpr_pseudonymized_comments.csv", index=False, encoding="utf-8-sig")
+print(f"Saved {len(df_clean)} compliant rows cleanly.")</pre>
+      </div>
+
+      <h2 id="ai-llm-rules">6. Feeding Public Comments Into ChatGPT, Claude &amp; Enterprise BI Safely</h2>
+      <p>
+        When using our <a href="/blog/youtube-comments-chatgpt-claude-viral-video-ideas-prompts" style="color: #00f2fe;">5 ChatGPT &amp; Claude creator prompts</a> or <a href="/blog/scrape-competitor-youtube-comments-audience-pain-points-agencies" style="color: #00f2fe;">10,000-comment agency pain-point workflows</a> inside corporate environments:
+      </p>
+      <ul>
+        <li><strong>Disable AI Training Retention:</strong> Ensure team accounts operate on ChatGPT Team/Enterprise, Claude Pro/Enterprise with training disabled, or zero-retention API endpoints rather than consumer free tiers that sample uploads.</li>
+        <li><strong>Never Upload Usernames to LLMs:</strong> Marketing LLMs don't need <code>@RahulSharma92</code> to extract buying objections or ad hooks! Drop the `Author` and `Handle` columns completely in Excel before dragging a spreadsheet into any chat interface.</li>
+        <li><strong>Honor Bounded Storage Windows:</strong> TubeMetrix enforces an automatic **14-day expiring lifecycle** on cloud batch backups rather than hoarding exports permanently—matching GDPR Storage Limitation (Art. 5(1)(e)) principles out of the box.</li>
+      </ul>
+
+      <h2 id="dpo-checklist">7. Complete 7-Step DPO &amp; University IRB Compliance Checklist</h2>
+      <ol>
+        <li>Verify target channels are strictly public (zero Members-Only, private, or child-directed COPPA audiences).</li>
+        <li>Record your lawful basis memo (Legitimate Interests LIA or Academic Art. 89 IRB protocol) prior to bulk extraction.</li>
+        <li>Configure TubeMetrix exports to fetch strictly needed scopes (`1,000`–`50,000` relevant rows rather than aimlessly archiving whole histories).</li>
+        <li>Strip or cryptographically salt-hash `Author` and `@Handle` fields prior to internal team sharing or AI upload.</li>
+        <li>Avoid combining YouTube handles with external CRM emails, phone numbers, or cross-platform identity graphs.</li>
+        <li>Set a calendar/policy purge rule (e.g., permanently delete raw staging CSVs within 30 days once aggregate reports are complete).</li>
+        <li>Publish only synthesized themes, statistical ratios, and anonymized or paraphrased verbatim quotes in external reports.</li>
+      </ol>
+
+      <div class="inline-tool-cta">
+        <div class="inline-tool-cta-text">
+          <h4>Need Clean, Public-Only YouTube Comment Exports?</h4>
+          <p>Start with 3 free weekly runs (up to 5,000 live chats or 1,000 comments) — never touches private or Members-only streams.</p>
+        </div>
+        <a href="/chats?mode=comments" class="inline-tool-btn">Launch Public Extractor →</a>
+      </div>
+
+      <section aria-label="Related Governance & Research Guides" style="margin: 2rem 0;">
+        <h3>Next Recommended Compliance &amp; Workflow Guides</h3>
+        <ul>
+          <li><a href="/blog/youtube-comment-discourse-analysis-methods" style="color: #00f2fe;">Academic Discourse Analysis on YouTube Comments: Codebooks &amp; IRB Design</a></li>
+          <li><a href="/blog/youtube-social-listening-brand-monitoring-guide" style="color: #00f2fe;">YouTube Social Listening Playbook for Global Brand Teams</a></li>
+          <li><a href="/privacy" style="color: #00f2fe;">TubeMetrix Privacy Policy &amp; 14-Day Cloud Backup Retention</a></li>
+        </ul>
+      </section>
+
+      <h2 id="faq">8. Frequently Asked Questions</h2>
+      <div class="article-faq-list">
+        <details open>
+          <summary>Are public YouTube comments exempt from GDPR because anyone can read them?</summary>
+          <p>No. Under GDPR Art. 4(1), public availability still leaves usernames and `@handles` classified as personal data. Compliant teams pair Legitimate Interests or Academic Research bases with immediate pseudonymization and bounded retention.</p>
+        </details>
+        <details>
+          <summary>Does TubeMetrix bypass logins or scrape Members-Only broadcasts?</summary>
+          <p>No. TubeMetrix retrieves strictly publicly viewable comments and completed public live chat replays. Restricted, private, and Members-only videos are cleanly blocked and skipped.</p>
+        </details>
+        <details>
+          <summary>What is the fastest way to make a YouTube comment CSV GDPR-safe for ChatGPT?</summary>
+          <p>Delete or SHA-256 hash the `Author` and `Handle` columns locally (using our copy-paste Python script above or in Excel) before uploading the spreadsheet into AI tools, and retain only aggregated thematic metrics long-term.</p>
+        </details>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand-col">
+        <div class="logo-text" style="font-size: 1.15rem; font-weight: 800;">Tube<span style="color: var(--accent-red, #ff0033);">Metrix</span></div>
+        <p class="footer-desc">Professional YouTube creator analytics, live stream Super Chat auditor, comments downloader &amp; channel revenue intelligence.</p>
+      </div>
+      <div class="footer-links-group">
+        <div class="footer-link-col">
+          <span class="footer-col-title">Tools &amp; Calculators</span>
+          <a href="/" class="footer-link">Live Stream Earnings Calculator</a>
+          <a href="/chats" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
+          <a href="/revenue" class="footer-link">Channel Statistics &amp; Analytics</a>
+          <a href="/youtube-jewels-calculator" class="footer-link">YouTube Jewels &amp; Rubies Calculator</a>
+        </div>
+        <div class="footer-link-col">
+          <span class="footer-col-title">Resources</span>
+          <a href="/blog/" class="footer-link">TubeMetrix Blog</a>
+          <a href="/sitemap.xml" class="footer-link">XML Sitemap</a>
+          <a href="/privacy" class="footer-link">Privacy Policy</a>
+          <a href="/terms" class="footer-link">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom-bar">
+      <p>© 2026 TubeMetrix — A <a href="https://redfire-corporation.pages.dev/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">RedFire Corporation</a> Product. All YouTube data sourced publicly.</p>
+    </div>
+  </footer>
+
+  <script>
+    function launchComplianceExport(e) {
+      e.preventDefault();
+      var url = (document.getElementById('complianceUrl').value || '').trim();
+      if (!url) return false;
+      window.location.href = '/chats?mode=comments&url=' + encodeURIComponent(url);
+      return false;
+    }
+    function copyGdprScript(btn) {
+      var pre = btn.parentElement.querySelector('pre');
+      if (!pre) return;
+      navigator.clipboard.writeText(pre.textContent).then(function () {
+        var orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(function () { btn.textContent = orig; }, 1600);
+      });
+    }
+  </script>
+  <script src="/auth.js?v=5.6"></script>
+  <script src="/maintenance.js?v=4.0"></script>
+</body>
+
+</html>

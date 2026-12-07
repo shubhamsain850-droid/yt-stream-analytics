@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Live Chat Replay &amp; Super Chat Downloader (Excel, CSV, TXT, JSON) — TubeMetrix</title>
+  <meta name="description" content="Download YouTube live chat replays, Super Chats, memberships, and Jewels gifts to Excel, CSV, TXT, or JSON. Includes 3 free weekly 5k-chat runs." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://tubemetrix.net/download/live" />
+  <link rel="icon" type="image/png" href="/assets/logo.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="YouTube Live Chat Replay &amp; Super Chat Downloader — TubeMetrix" />
+  <meta property="og:description" content="Instant browser extractor for live chat replays, Super Chat donations, memberships, and Jewels in 4 export formats." />
+  <meta property="og:url" content="https://tubemetrix.net/download/live" />
+  <meta property="og:site_name" content="TubeMetrix" />
+  <meta property="og:image" content="https://tubemetrix.net/assets/screenshots/tubemetrix-livechat-exports.jpg" />
+
+  <script>
+    if (window.location.hostname.endsWith('.pages.dev')) {
+      window.location.replace('https://tubemetrix.net' + window.location.pathname + window.location.search + window.location.hash);
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=10.4" />
+  <link rel="stylesheet" href="/blog/blog.css?v=1.1" />
+  <style>
+    .micro-shell { max-width: 960px; margin: 0 auto; padding: 1.75rem 1rem 3.5rem; }
+    .micro-hero { text-align: center; margin-bottom: 1.5rem; }
+    .micro-hero h1 { font-size: clamp(1.65rem, 4vw, 2.55rem); font-weight: 800; line-height: 1.18; margin: 0.65rem 0 0.7rem; }
+    .micro-hero p { color: var(--text-secondary, #94a3b8); max-width: 680px; margin: 0 auto; font-size: 1rem; line-height: 1.55; }
+    .micro-quota-bar { margin-top: 0.9rem; padding: 0.75rem 1rem; border-radius: 10px; background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(56, 189, 248, 0.25); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 0.88rem; }
+    [data-theme="light"] .micro-quota-bar { background: #f8fafc; border-color: #cbd5e1; }
+    .micro-quota-action { background: #ff0033; color: #fff; border: none; border-radius: 8px; padding: 0.45rem 0.9rem; font-weight: 700; font-size: 0.84rem; cursor: pointer; white-space: nowrap; }
+    .micro-spec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .micro-spec-card { background: rgba(18, 22, 34, 0.85); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 1.1rem; }
+    [data-theme="light"] .micro-spec-card { background: #ffffff; border-color: #e2e8f0; }
+    .micro-spec-card h3 { font-size: 0.98rem; margin: 0 0 0.4rem; }
+    .micro-spec-card p { font-size: 0.88rem; color: var(--text-secondary, #94a3b8); margin: 0; line-height: 1.5; }
+    @media (max-width: 640px) { .micro-quota-bar { flex-direction: column; align-items: flex-start; } }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="header-content">
+      <a href="/" class="logo" style="text-decoration: none;">
+        <img src="/assets/logo.png" alt="TubeMetrix Logo" class="logo-icon-img" onerror="this.style.display='none'">
+        <div class="logo-text">Tube<span style="color: var(--accent-red, #ff0033);">Metrix</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="/" class="nav-link"><span class="nav-icon">💰</span><span>Stream Earnings</span></a>
+        <a href="/chats" class="nav-link active"><span class="nav-icon">💬</span><span>Live Chat &amp; Comments</span></a>
+        <a href="/revenue" class="nav-link"><span class="nav-icon">📊</span><span>Channel Analytics</span></a>
+        <a href="/blog/" class="nav-link"><span class="nav-icon">📝</span><span>Blog</span></a>
+      </nav>
+      <div class="header-actions" id="headerAuthContainer"></div>
+    </div>
+  </header>
+
+  <main class="micro-shell">
+    <section class="micro-hero">
+      <span class="blog-cat-pill">💬 Live Stream Chat Replay Exporter</span>
+      <h1>Download YouTube Live Chat Replays, Super Chats &amp; Jewels Instantly</h1>
+      <p>
+        Extract timestamped live messages, Top Active Chatters, creator Memberships, and all 208 YouTube Jewels gifts into Excel, CSV, TXT, or JSON.
+      </p>
+    </section>
+
+    <section class="blog-mini-tool" aria-label="Live Chat Downloader">
+      <div class="blog-mini-tool-header">
+        <span class="blog-mini-tool-title">🔴 Paste YouTube Live Stream URL or Video ID</span>
+        <span class="blog-mini-tool-badge">Up to 5,000 Chats / Free Run</span>
+      </div>
+      <form class="blog-mini-form" onsubmit="return launchLiveDownloader(event)">
+        <input id="liveUrlInput" class="blog-mini-input" type="text" placeholder="https://www.youtube.com/live/..." required>
+        <button type="submit" class="blog-mini-btn">Fetch Live Chat →</button>
+      </form>
+      <div id="microQuotaStatusBar" class="micro-quota-bar">
+        <span>Loading your TubeMetrix account status...</span>
+      </div>
+    </section>
+
+    <section class="micro-spec-grid" aria-label="Live Chat Highlights">
+      <div class="micro-spec-card">
+        <h3>⚡ 3 Free Weekly Runs</h3>
+        <p>Sign in with Google for 3 free runs per week — up to 5,000 live chats each (15,000/wk max). Need a full 5-hour marathon? Use Credits from ₹49 / $2.99.</p>
+      </div>
+      <div class="micro-spec-card">
+        <h3>💎 Super Chats &amp; 208 Jewels</h3>
+        <p>Filter messages directly inside the browser by Super Chat donations, channel memberships, moderator status, or YouTube Jewels gifts.</p>
+      </div>
+      <div class="micro-spec-card">
+        <h3>💰 Want Net Payout Math?</h3>
+        <p>Audit gross vs 70% creator take-home and Apple iOS cut directly inside the <a href="/" style="color: #00f2fe;">Super Chat Earnings Calculator</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand-col">
+        <div class="logo-text" style="font-size: 1.15rem; font-weight: 800;">Tube<span style="color: var(--accent-red, #ff0033);">Metrix</span></div>
+        <p class="footer-desc">Professional YouTube creator analytics, live stream Super Chat auditor, comments downloader &amp; channel revenue intelligence.</p>
+      </div>
+      <div class="footer-links-group">
+        <div class="footer-link-col">
+          <span class="footer-col-title">Tools &amp; Calculators</span>
+          <a href="/" class="footer-link">Live Stream Earnings Calculator</a>
+          <a href="/chats" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
+          <a href="/revenue" class="footer-link">Channel Statistics &amp; Analytics</a>
+          <a href="/youtube-jewels-calculator" class="footer-link">YouTube Jewels &amp; Rubies Calculator</a>
+        </div>
+        <div class="footer-link-col">
+          <span class="footer-col-title">Resources</span>
+          <a href="/blog/" class="footer-link">TubeMetrix Blog</a>
+          <a href="/blog/how-to-export-youtube-live-chat-comments-to-excel" class="footer-link">Live Chat to Excel Guide</a>
+          <a href="/privacy" class="footer-link">Privacy Policy</a>
+          <a href="/terms" class="footer-link">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom-bar">
+      <p>© 2026 TubeMetrix — A <a href="https://redfire-corporation.pages.dev/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">RedFire Corporation</a> Product. All YouTube data sourced publicly.</p>
+    </div>
+  </footer>
+
+  <script>
+    function launchLiveDownloader(e) {
+      e.preventDefault();
+      var url = (document.getElementById('liveUrlInput').value || '').trim();
+      if (!url) return false;
+      window.location.href = '/chats?mode=single&url=' + encodeURIComponent(url);
+      return false;
+    }
+    function renderMicroQuota() {
+      var bar = document.getElementById('microQuotaStatusBar');
+      var auth = window.TubeMetrixAuth;
+      if (!bar || !auth) return;
+      if (!auth.isLoggedIn()) {
+        bar.innerHTML = '<span>🔒 <strong>Sign in with Google</strong> for <strong>3 FREE live chat runs/week</strong> (up to 5,000 messages each).</span><button type="button" class="micro-quota-action" onclick="TubeMetrixAuth.openAuthModal(\'Sign in to get 3 free weekly live chat runs\')">Sign in Free →</button>';
+        return;
+      }
+      var freeLeft = auth.getFreeWeeklyRemaining ? auth.getFreeWeeklyRemaining() : 0;
+      var cr = auth.getCreditsBalance ? auth.getCreditsBalance() : 0;
+      if (freeLeft > 0) {
+        bar.innerHTML = '<span>✅ <strong>Free Weekly Limit Active:</strong> ' + freeLeft + '/3 runs remaining (up to 5,000 chats/run). Credits: <strong>' + cr + ' CR</strong>.</span><button type="button" class="micro-quota-action" style="background:#0284c7;" onclick="TubeMetrixAuth.openCreditsModal(\'Credits unlock unlimited replay length beyond 5,000 messages\')">Unlock Full Streams</button>';
+      } else if (cr > 0) {
+        bar.innerHTML = '<span>💎 <strong>Ready With Credits:</strong> Weekly free quota used (3/3). <strong>' + cr + ' CR available</strong> for full live stream extraction.</span><button type="button" class="micro-quota-action" style="background:#0284c7;" onclick="TubeMetrixAuth.openCreditsModal(\'Top up non-expiring Credits from ₹49 / $2.99\')">Buy Credits</button>';
+      } else {
+        bar.innerHTML = '<span>🎟️ <strong>Weekly free limit used (3/3).</strong> Buy Credits starting at ₹49 / $2.99 to continue extracting streams.</span><button type="button" class="micro-quota-action" onclick="TubeMetrixAuth.openCreditsModal(\'Buy non-expiring Credit packs starting at ₹49 / $2.99\')">Buy Credits →</button>';
+      }
+    }
+    window.refreshSingleQuotaBars = renderMicroQuota;
+    window.addEventListener('tubemetrix:auth-updated', renderMicroQuota);
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.TubeMetrixAuth && window.TubeMetrixAuth.whenReady) {
+        window.TubeMetrixAuth.whenReady().then(renderMicroQuota);
+      }
+    });
+  </script>
+  <script src="/auth.js?v=5.6"></script>
+  <script src="/maintenance.js?v=4.0"></script>
+</body>
+
+</html>

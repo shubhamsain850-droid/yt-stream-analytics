@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Channel Live Chat &amp; Super Chat Date-Range Downloader — TubeMetrix</title>
+  <meta name="description" content="Scan any YouTube channel handle by date range (7d, 30d, 90d) to bulk download live chat replays, Super Chats, and Jewels into consolidated Excel or CSV files." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://tubemetrix.net/download/channel" />
+  <link rel="icon" type="image/png" href="/assets/logo.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="YouTube Channel Date-Range Bulk Downloader — TubeMetrix" />
+  <meta property="og:description" content="Enter any @handle to audit an entire creator channel's live chat logs and Super Chat totals across custom date ranges." />
+  <meta property="og:url" content="https://tubemetrix.net/download/channel" />
+  <meta property="og:site_name" content="TubeMetrix" />
+  <meta property="og:image" content="https://tubemetrix.net/assets/screenshots/tubemetrix-earnings-results.jpg" />
+
+  <script>
+    if (window.location.hostname.endsWith('.pages.dev')) {
+      window.location.replace('https://tubemetrix.net' + window.location.pathname + window.location.search + window.location.hash);
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=10.4" />
+  <link rel="stylesheet" href="/blog/blog.css?v=1.1" />
+  <style>
+    .micro-shell { max-width: 960px; margin: 0 auto; padding: 1.75rem 1rem 3.5rem; }
+    .micro-hero { text-align: center; margin-bottom: 1.5rem; }
+    .micro-hero h1 { font-size: clamp(1.65rem, 4vw, 2.55rem); font-weight: 800; line-height: 1.18; margin: 0.65rem 0 0.7rem; }
+    .micro-hero p { color: var(--text-secondary, #94a3b8); max-width: 680px; margin: 0 auto; font-size: 1rem; line-height: 1.55; }
+    .micro-quota-bar { margin-top: 0.9rem; padding: 0.75rem 1rem; border-radius: 10px; background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(56, 189, 248, 0.25); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 0.88rem; }
+    [data-theme="light"] .micro-quota-bar { background: #f8fafc; border-color: #cbd5e1; }
+    .micro-quota-action { background: #ff0033; color: #fff; border: none; border-radius: 8px; padding: 0.45rem 0.9rem; font-weight: 700; font-size: 0.84rem; cursor: pointer; white-space: nowrap; }
+    .micro-spec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .micro-spec-card { background: rgba(18, 22, 34, 0.85); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 1.1rem; }
+    [data-theme="light"] .micro-spec-card { background: #ffffff; border-color: #e2e8f0; }
+    .micro-spec-card h3 { font-size: 0.98rem; margin: 0 0 0.4rem; }
+    .micro-spec-card p { font-size: 0.88rem; color: var(--text-secondary, #94a3b8); margin: 0; line-height: 1.5; }
+    @media (max-width: 640px) { .micro-quota-bar { flex-direction: column; align-items: flex-start; } }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="header-content">
+      <a href="/" class="logo" style="text-decoration: none;">
+        <img src="/assets/logo.png" alt="TubeMetrix Logo" class="logo-icon-img" onerror="this.style.display='none'">
+        <div class="logo-text">Tube<span style="color: var(--accent-red, #ff0033);">Metrix</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="/" class="nav-link"><span class="nav-icon">💰</span><span>Stream Earnings</span></a>
+        <a href="/chats" class="nav-link active"><span class="nav-icon">💬</span><span>Live Chat &amp; Comments</span></a>
+        <a href="/revenue" class="nav-link"><span class="nav-icon">📊</span><span>Channel Analytics</span></a>
+        <a href="/blog/" class="nav-link"><span class="nav-icon">📝</span><span>Blog</span></a>
+      </nav>
+      <div class="header-actions" id="headerAuthContainer"></div>
+    </div>
+  </header>
+
+  <main class="micro-shell">
+    <section class="micro-hero">
+      <span class="blog-cat-pill">📅 Automated Channel Date-Range Scanner</span>
+      <h1>Download &amp; Audit Any YouTube Channel's Stream History by Date Window</h1>
+      <p>
+        Enter a creator's <code>@handle</code> or channel URL to sweep recent 7-day, 30-day, or custom broadcast windows into one Excel or CSV ledger.
+      </p>
+    </section>
+
+    <section class="blog-mini-tool" aria-label="Channel Scanner Preloader">
+      <div class="blog-mini-tool-header">
+        <span class="blog-mini-tool-title">📡 Enter YouTube Channel Handle or URL</span>
+        <span class="blog-mini-tool-badge">7d • 30d • 90d • Custom Window</span>
+      </div>
+      <form class="blog-mini-form" onsubmit="return launchChannelScan(event)">
+        <input id="channelInput" class="blog-mini-input" type="text" placeholder="@CreatorHandle or https://www.youtube.com/@handle" required>
+        <select id="channelTarget" class="blog-mini-input" style="flex: 0 0 230px;">
+          <option value="chats">💬 Channel Live Chat &amp; Logs</option>
+          <option value="earnings">💰 Channel Stream Revenue Audit</option>
+        </select>
+        <button type="submit" class="blog-mini-btn">Launch Channel Scan →</button>
+      </form>
+      <div id="microQuotaStatusBar" class="micro-quota-bar">
+        <span>Loading your TubeMetrix account status...</span>
+      </div>
+    </section>
+
+    <section class="micro-spec-grid" aria-label="Channel Scan Features">
+      <div class="micro-spec-card">
+        <h3>🔎 Processed vs. Members Audit</h3>
+        <p>Automatically separates public broadcasts, Members-Only streams (no wasted credits), and chat-disabled uploads cleanly.</p>
+      </div>
+      <div class="micro-spec-card">
+        <h3>☁️ 14-Day Cloud Backups</h3>
+        <p>Paid channel audits sync encrypted backup snapshots so MCN teams can reopen exports across computers anytime for 14 days.</p>
+      </div>
+      <div class="micro-spec-card">
+        <h3>🚀 Need Curated Playlists Instead?</h3>
+        <p>Stack hand-picked stream URLs from multiple creators cleanly inside the <a href="/download/bulk" style="color: #00f2fe;">Multi-URL Batch Downloader</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand-col">
+        <div class="logo-text" style="font-size: 1.15rem; font-weight: 800;">Tube<span style="color: var(--accent-red, #ff0033);">Metrix</span></div>
+        <p class="footer-desc">Professional YouTube creator analytics, live stream Super Chat auditor, comments downloader &amp; channel revenue intelligence.</p>
+      </div>
+      <div class="footer-links-group">
+        <div class="footer-link-col">
+          <span class="footer-col-title">Tools &amp; Calculators</span>
+          <a href="/" class="footer-link">Live Stream Earnings Calculator</a>
+          <a href="/chats" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
+          <a href="/revenue" class="footer-link">Channel Statistics &amp; Analytics</a>
+          <a href="/youtube-jewels-calculator" class="footer-link">YouTube Jewels &amp; Rubies Calculator</a>
+        </div>
+        <div class="footer-link-col">
+          <span class="footer-col-title">Resources</span>
+          <a href="/blog/" class="footer-link">TubeMetrix Blog</a>
+          <a href="/blog/bulk-download-youtube-channel-comments-live-streams" class="footer-link">Bulk Channel Export Guide</a>
+          <a href="/privacy" class="footer-link">Privacy Policy</a>
+          <a href="/terms" class="footer-link">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom-bar">
+      <p>© 2026 TubeMetrix — A <a href="https://redfire-corporation.pages.dev/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">RedFire Corporation</a> Product. All YouTube data sourced publicly.</p>
+    </div>
+  </footer>
+
+  <script>
+    function launchChannelScan(e) {
+      e.preventDefault();
+      var ch = (document.getElementById('channelInput').value || '').trim();
+      var target = (document.getElementById('channelTarget').value || 'chats');
+      if (!ch) return false;
+      if (target === 'earnings') {
+        window.location.href = '/?channel=' + encodeURIComponent(ch);
+      } else {
+        window.location.href = '/chats?mode=channel&channel=' + encodeURIComponent(ch);
+      }
+      return false;
+    }
+    function renderMicroQuota() {
+      var bar = document.getElementById('microQuotaStatusBar');
+      var auth = window.TubeMetrixAuth;
+      if (!bar || !auth) return;
+      if (!auth.isLoggedIn()) {
+        bar.innerHTML = '<span>🔒 <strong>Sign in with Google</strong> first — Channel scans use Credits from ₹49 / $2.99 (3 single runs/wk stay free).</span><button type="button" class="micro-quota-action" onclick="TubeMetrixAuth.openAuthModal(\'Sign in to run automated Channel audits\')">Sign in Free →</button>';
+        return;
+      }
+      var cr = auth.getCreditsBalance ? auth.getCreditsBalance() : 0;
+      if (cr > 0) {
+        bar.innerHTML = '<span>💎 <strong>Channel Scanner Ready:</strong> <strong>' + cr + ' CR available</strong> with incremental Pause/Resume checkpoints.</span><button type="button" class="micro-quota-action" style="background:#0284c7;" onclick="TubeMetrixAuth.openCreditsModal(\'Top up Credits starting at ₹49 / $2.99\')">Add Credits</button>';
+      } else {
+        bar.innerHTML = '<span>🎟️ <strong>Channel Date-Range sweeps require Credits</strong> (starting at ₹49 / $2.99; zero recurring fees).</span><button type="button" class="micro-quota-action" onclick="TubeMetrixAuth.openCreditsModal(\'Buy non-expiring Credits starting at ₹49 / $2.99\')">Buy Channel Credits →</button>';
+      }
+    }
+    window.refreshSingleQuotaBars = renderMicroQuota;
+    window.addEventListener('tubemetrix:auth-updated', renderMicroQuota);
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.TubeMetrixAuth && window.TubeMetrixAuth.whenReady) {
+        window.TubeMetrixAuth.whenReady().then(renderMicroQuota);
+      }
+    });
+  </script>
+  <script src="/auth.js?v=5.6"></script>
+  <script src="/maintenance.js?v=4.0"></script>
+</body>
+
+</html>

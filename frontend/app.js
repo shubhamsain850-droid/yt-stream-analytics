@@ -830,12 +830,18 @@ function setupSingleMode() {
     startEarningsWithDuplicateGuard([url], null, { mode: 'single' });
   });
 
-  // Auto-prefill URL when launched from blog / quick-widget links (?url= or ?v=)
+  // Auto-prefill URL or Channel when launched from blog / micro-landing links (?url=, ?v=, ?channel=)
   try {
     const urlParams = new URLSearchParams(window.location.search);
     const prefill = (urlParams.get('url') || urlParams.get('v') || urlParams.get('stream') || '').trim();
     if (prefill && elements.singleUrlInput) {
       elements.singleUrlInput.value = prefill;
+    }
+    const chPrefill = (urlParams.get('channel') || '').trim();
+    if (chPrefill && elements.channelUrlInput) {
+      elements.channelUrlInput.value = chPrefill;
+      const chBtn = Array.from(elements.tabBtns).find(b => b.dataset.mode === 'channel');
+      if (chBtn) chBtn.click();
     }
   } catch (_) {}
 }

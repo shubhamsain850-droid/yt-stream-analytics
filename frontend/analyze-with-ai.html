@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analyze YouTube Comments &amp; Live Chat With AI (ChatGPT, Claude &amp; Gemini) — TubeMetrix</title>
+  <meta name="description" content="Export clean UTF-8 CSV and TXT YouTube comments or live chats for ChatGPT, Claude, and Gemini. Includes 3 free weekly Google Sign-In runs." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://tubemetrix.net/analyze-with-ai" />
+  <link rel="icon" type="image/png" href="/assets/logo.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Analyze YouTube Comments &amp; Live Chat With AI — TubeMetrix" />
+  <meta property="og:description" content="Pull clean YouTube comment CSVs and AI-ready TXT transcripts in seconds with copy-paste prompts for viral hooks, pain points, and clip timestamps." />
+  <meta property="og:url" content="https://tubemetrix.net/analyze-with-ai" />
+  <meta property="og:site_name" content="TubeMetrix" />
+  <meta property="og:image" content="https://tubemetrix.net/assets/screenshots/tubemetrix-comments-export.jpg" />
+
+  <script>
+    if (window.location.hostname.endsWith('.pages.dev')) {
+      window.location.replace('https://tubemetrix.net' + window.location.pathname + window.location.search + window.location.hash);
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=10.4" />
+  <link rel="stylesheet" href="/blog/blog.css?v=1.1" />
+  <style>
+    .micro-shell { max-width: 960px; margin: 0 auto; padding: 1.75rem 1rem 3.5rem; }
+    .micro-hero { text-align: center; margin-bottom: 1.5rem; }
+    .micro-hero h1 { font-size: clamp(1.65rem, 4vw, 2.55rem); font-weight: 800; line-height: 1.18; margin: 0.65rem 0 0.7rem; }
+    .micro-hero p { color: var(--text-secondary, #94a3b8); max-width: 680px; margin: 0 auto; font-size: 1rem; line-height: 1.55; }
+    .micro-quota-bar { margin-top: 0.9rem; padding: 0.75rem 1rem; border-radius: 10px; background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(56, 189, 248, 0.25); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 0.88rem; }
+    [data-theme="light"] .micro-quota-bar { background: #f8fafc; border-color: #cbd5e1; }
+    .micro-quota-action { background: #ff0033; color: #fff; border: none; border-radius: 8px; padding: 0.45rem 0.9rem; font-weight: 700; font-size: 0.84rem; cursor: pointer; white-space: nowrap; }
+    .micro-spec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .micro-spec-card { background: rgba(18, 22, 34, 0.85); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 1.15rem; }
+    [data-theme="light"] .micro-spec-card { background: #ffffff; border-color: #e2e8f0; }
+    .micro-spec-card h3 { font-size: 1rem; margin: 0 0 0.45rem; }
+    .micro-spec-card p { font-size: 0.88rem; color: var(--text-secondary, #94a3b8); margin: 0 0 0.75rem; line-height: 1.5; }
+    .micro-copy-btn { background: rgba(0, 242, 254, 0.12); color: #00f2fe; border: 1px solid rgba(0, 242, 254, 0.35); border-radius: 8px; padding: 0.42rem 0.8rem; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+    [data-theme="light"] .micro-copy-btn { background: #eff6ff; color: #0284c7; border-color: #bae6fd; }
+    @media (max-width: 640px) { .micro-quota-bar { flex-direction: column; align-items: flex-start; } }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="header-content">
+      <a href="/" class="logo" style="text-decoration: none;">
+        <img src="/assets/logo.png" alt="TubeMetrix Logo" class="logo-icon-img" onerror="this.style.display='none'">
+        <div class="logo-text">Tube<span style="color: var(--accent-red, #ff0033);">Metrix</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="/" class="nav-link"><span class="nav-icon">💰</span><span>Stream Earnings</span></a>
+        <a href="/chats" class="nav-link active"><span class="nav-icon">💬</span><span>Live Chat &amp; Comments</span></a>
+        <a href="/revenue" class="nav-link"><span class="nav-icon">📊</span><span>Channel Analytics</span></a>
+        <a href="/blog/" class="nav-link"><span class="nav-icon">📝</span><span>Blog</span></a>
+      </nav>
+      <div class="header-actions" id="headerAuthContainer"></div>
+    </div>
+  </header>
+
+  <main class="micro-shell">
+    <section class="micro-hero">
+      <span class="blog-cat-pill">🤖 AI-Ready YouTube Data Workspace</span>
+      <h1>Export Clean YouTube Comments &amp; Live Chat for ChatGPT, Claude &amp; Gemini</h1>
+      <p>
+        Skip messy JSON and broken emojis. Pull UTF-8 BOM CSV or high-density TXT files ready to drop directly into your favorite LLM.
+      </p>
+    </section>
+
+    <section class="blog-mini-tool" aria-label="AI Comment & Chat Extractor">
+      <div class="blog-mini-tool-header">
+        <span class="blog-mini-tool-title">⚡ Paste Any YouTube Video, Shorts, or Stream Link</span>
+        <span class="blog-mini-tool-badge">CSV • TXT • Excel • JSON</span>
+      </div>
+      <form class="blog-mini-form" onsubmit="return launchAiExport(event)">
+        <input id="aiUrlInput" class="blog-mini-input" type="text" placeholder="https://www.youtube.com/watch?v=..." required>
+        <select id="aiModeSelect" class="blog-mini-input" style="flex: 0 0 210px;">
+          <option value="comments">🗨️ Video Comments (CSV / TXT)</option>
+          <option value="single">💬 Live Chat Replay (TXT / CSV)</option>
+        </select>
+        <button type="submit" class="blog-mini-btn">Extract for AI →</button>
+      </form>
+      <div id="microQuotaStatusBar" class="micro-quota-bar">
+        <span>Loading your TubeMetrix account status...</span>
+      </div>
+    </section>
+
+    <section class="micro-spec-grid" aria-label="One-Click AI Analysis Prompts">
+      <div class="micro-spec-card">
+        <h3>1️⃣ Viral Video Idea Prompt</h3>
+        <p>Cluster top viewer questions and unresolved curiosities from exported CSV comments into clickable follow-up concepts.</p>
+        <button type="button" class="micro-copy-btn" onclick="copyAiPrompt('hooks', this)">Copy Prompt for ChatGPT/Claude</button>
+      </div>
+      <div class="micro-spec-card">
+        <h3>2️⃣ Buyer Pain-Point Audit</h3>
+        <p>Ideal for marketers &amp; SaaS agencies analyzing competitor product videos for unmet features, price complaints, and objections.</p>
+        <button type="button" class="micro-copy-btn" onclick="copyAiPrompt('pain', this)">Copy Marketing Prompt</button>
+      </div>
+      <div class="micro-spec-card">
+        <h3>3️⃣ Livestream Clip Finder</h3>
+        <p>Upload TXT live chat logs to locate exact timestamp spikes where viewers spammed clips, laughs, or Super Chats.</p>
+        <button type="button" class="micro-copy-btn" onclick="copyAiPrompt('clips', this)">Copy Clipping Prompt</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand-col">
+        <div class="logo-text" style="font-size: 1.15rem; font-weight: 800;">Tube<span style="color: var(--accent-red, #ff0033);">Metrix</span></div>
+        <p class="footer-desc">Professional YouTube creator analytics, live stream Super Chat auditor, comments downloader &amp; channel revenue intelligence.</p>
+      </div>
+      <div class="footer-links-group">
+        <div class="footer-link-col">
+          <span class="footer-col-title">Tools &amp; Calculators</span>
+          <a href="/" class="footer-link">Live Stream Earnings Calculator</a>
+          <a href="/chats" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
+          <a href="/revenue" class="footer-link">Channel Statistics &amp; Analytics</a>
+          <a href="/youtube-jewels-calculator" class="footer-link">YouTube Jewels &amp; Rubies Calculator</a>
+        </div>
+        <div class="footer-link-col">
+          <span class="footer-col-title">Resources</span>
+          <a href="/blog/" class="footer-link">TubeMetrix Blog</a>
+          <a href="/blog/youtube-comments-chatgpt-claude-viral-video-ideas-prompts" class="footer-link">AI Prompts Guide</a>
+          <a href="/privacy" class="footer-link">Privacy Policy</a>
+          <a href="/terms" class="footer-link">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom-bar">
+      <p>© 2026 TubeMetrix — A <a href="https://redfire-corporation.pages.dev/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">RedFire Corporation</a> Product. All YouTube data sourced publicly.</p>
+    </div>
+  </footer>
+
+  <script>
+    var AI_PROMPTS = {
+      hooks: "Analyze these extracted YouTube comments. Ignore generic compliments. Cluster the top 5 recurring unanswered viewer questions and turn each into a high-CTR YouTube video title and 30-second intro hook.",
+      pain: "Act as a product marketer. Extract the top buyer objections, pricing frustrations, missing features, and software switching complaints from these competitor YouTube comments with exact viewer quotes.",
+      clips: "Scan this YouTube Live Chat replay transcript with timestamps. Identify the top 10 timestamp windows showing extreme message velocity, shock reactions, or Super Chat surges for YouTube Shorts clips."
+    };
+    function copyAiPrompt(key, btn) {
+      if (navigator.clipboard && AI_PROMPTS[key]) {
+        navigator.clipboard.writeText(AI_PROMPTS[key]).then(function() {
+          var prev = btn.textContent;
+          btn.textContent = '✅ Prompt Copied!';
+          setTimeout(function() { btn.textContent = prev; }, 1600);
+        });
+      }
+    }
+    function launchAiExport(e) {
+      e.preventDefault();
+      var url = (document.getElementById('aiUrlInput').value || '').trim();
+      var mode = (document.getElementById('aiModeSelect').value || 'comments');
+      if (!url) return false;
+      window.location.href = '/chats?mode=' + encodeURIComponent(mode) + '&url=' + encodeURIComponent(url);
+      return false;
+    }
+    function renderMicroQuota() {
+      var bar = document.getElementById('microQuotaStatusBar');
+      var auth = window.TubeMetrixAuth;
+      if (!bar || !auth) return;
+      if (!auth.isLoggedIn()) {
+        bar.innerHTML = '<span>🔒 <strong>Sign in with Google</strong> for <strong>3 FREE weekly runs</strong> (up to 5,000 live chats or 1,000 comments each).</span><button type="button" class="micro-quota-action" onclick="TubeMetrixAuth.openAuthModal(\'Sign in to claim your 3 free weekly runs\')">Sign in Free →</button>';
+        return;
+      }
+      var freeLeft = auth.getFreeWeeklyRemaining ? auth.getFreeWeeklyRemaining() : 0;
+      var cr = auth.getCreditsBalance ? auth.getCreditsBalance() : 0;
+      if (freeLeft > 0) {
+        bar.innerHTML = '<span>✅ <strong>Free Weekly Quota Active:</strong> ' + freeLeft + '/3 free runs left this week (max 5k live chats / 1k comments per run). Credits: <strong>' + cr + ' CR</strong>.</span><button type="button" class="micro-quota-action" style="background:#0284c7;" onclick="TubeMetrixAuth.openCreditsModal(\'Credits unlock full uncapped exports and never expire\')">Top Up Credits</button>';
+      } else if (cr > 0) {
+        bar.innerHTML = '<span>💎 <strong>Ready With Credits:</strong> Weekly free quota (3/3) used. <strong>' + cr + ' CR available</strong> for uncapped extractions.</span><button type="button" class="micro-quota-action" style="background:#0284c7;" onclick="TubeMetrixAuth.openCreditsModal(\'Add more non-expiring Credits starting at ₹49 / $2.99\')">Buy Credits</button>';
+      } else {
+        bar.innerHTML = '<span>🎟️ <strong>Weekly free limit reached (3/3).</strong> Unlock instant Credit packs from ₹49 / $2.99 (never expire).</span><button type="button" class="micro-quota-action" onclick="TubeMetrixAuth.openCreditsModal(\'Unlock uncapped exports starting at ₹49 / $2.99\')">Unlock Credits →</button>';
+      }
+    }
+    window.refreshSingleQuotaBars = renderMicroQuota;
+    window.addEventListener('tubemetrix:auth-updated', renderMicroQuota);
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.TubeMetrixAuth && window.TubeMetrixAuth.whenReady) {
+        window.TubeMetrixAuth.whenReady().then(renderMicroQuota);
+      }
+    });
+  </script>
+  <script src="/auth.js?v=5.6"></script>
+  <script src="/maintenance.js?v=4.0"></script>
+</body>
+
+</html>
