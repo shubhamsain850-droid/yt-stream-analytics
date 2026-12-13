@@ -4101,63 +4101,86 @@
     const totalPlanned = vids.length;
     const runBackupId = `comm_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
     const allComments = [];
+    const completedSet = new Set();
     const completedVids = [];
     let pauseReason = '';
     let nextIdx = 0;
+    let pausedByCredits = false;
+    let claimLock = Promise.resolve();
+    const CONCURRENCY = Math.min(3, Math.max(1, vids.length));
 
-    updateChatLiveCreditBar(true, `Done 0/${totalPlanned} videos • Auto-stops cleanly at Pause or 0 CR`);
+    updateChatLiveCreditBar(true, `Done 0/${totalPlanned} videos (${CONCURRENCY}x parallel) • Auto-stops cleanly at Pause or 0 CR`);
 
-    for (; nextIdx < vids.length; nextIdx++) {
-      if (activeChatPauseRequested) {
-        pauseReason = 'manual';
-        break;
-      }
-      const vid = vids[nextIdx];
-      if (window.TubeMetrixAuth?.authorizeRun) {
-        const ok = await window.TubeMetrixAuth.authorizeRun(perVideoCredits, {
-          mode: 'batch',
-          credits: perVideoCredits,
-          silent: true,
-        });
-        if (!ok) {
-          pauseReason = 'credits_exhausted';
-          break;
+    function claimNextVideo() {
+      const p = claimLock.then(async () => {
+        if (activeChatPauseRequested) {
+          pauseReason = pauseReason || 'manual';
+          return null;
         }
-      }
-      const pct = Math.min(95, Math.round((nextIdx / Math.max(1, totalPlanned)) * 100));
-      setProgress(
-        pct,
-        `Fetching Video Comments (${nextIdx + 1}/${totalPlanned})...`,
-        `Extracting up to ${perVideoLimit.toLocaleString()} comments from ${vid}...`,
-        allComments.length,
-        new Set(allComments.map(c => c.author).filter(Boolean)).size,
-        0
-      );
-      try {
-        const res = await fetchJsonWithRetry(`${API_BASE}/fetch-comments`, {
-          url: vid,
-          max_comments: perVideoLimit,
-        });
-        if (res && res.success && Array.isArray(res.comments)) {
-          const vTitle = res.title || `Video [${vid}]`;
-          res.comments.forEach((c) => {
-            allComments.push({
-              ...c,
-              idx: allComments.length + 1,
-              stream_id: c.stream_id || vid,
-              video_title: c.video_title || vTitle,
-            });
+        if (pausedByCredits || nextIdx >= vids.length) return null;
+        if (window.TubeMetrixAuth?.authorizeRun) {
+          const ok = await window.TubeMetrixAuth.authorizeRun(perVideoCredits, {
+            mode: 'batch',
+            credits: perVideoCredits,
+            silent: true,
           });
+          if (!ok) {
+            pausedByCredits = true;
+            pauseReason = 'credits_exhausted';
+            return null;
+          }
         }
-      } catch (e) {
-        console.warn(`Batch comment error for ${vid}:`, e);
-      }
-      completedVids.push(vid);
-      updateChatLiveCreditBar(true, `Completed ${completedVids.length}/${totalPlanned} videos (${allComments.length.toLocaleString()} comments)`);
+        const vid = vids[nextIdx++];
+        return { vid };
+      });
+      claimLock = p.catch(() => null);
+      return p;
     }
 
+    async function commentWorker() {
+      while (true) {
+        const work = await claimNextVideo();
+        if (!work) break;
+        const { vid } = work;
+        try {
+          const res = await fetchJsonWithRetry(`${API_BASE}/fetch-comments`, {
+            url: vid,
+            max_comments: perVideoLimit,
+          });
+          if (res && res.success && Array.isArray(res.comments)) {
+            const vTitle = res.title || `Video [${vid}]`;
+            res.comments.forEach((c) => {
+              allComments.push({
+                ...c,
+                idx: allComments.length + 1,
+                stream_id: c.stream_id || vid,
+                video_title: c.video_title || vTitle,
+              });
+            });
+          }
+        } catch (e) {
+          console.warn(`Batch comment error for ${vid}:`, e);
+        }
+        completedSet.add(vid);
+        completedVids.push(vid);
+        const done = completedSet.size;
+        const pct = Math.min(95, Math.round((done / Math.max(1, totalPlanned)) * 100));
+        setProgress(
+          pct,
+          `Fetching Video Comments (${done}/${totalPlanned} • ${CONCURRENCY}x)...`,
+          `Extracted ${allComments.length.toLocaleString()} comments so far...`,
+          allComments.length,
+          new Set(allComments.map(c => c.author).filter(Boolean)).size,
+          0
+        );
+        updateChatLiveCreditBar(true, `Completed ${done}/${totalPlanned} videos (${allComments.length.toLocaleString()} comments)`);
+      }
+    }
+
+    await Promise.all(Array.from({ length: CONCURRENCY }, () => commentWorker()));
+
     setChatRunningFlag(false);
-    const remainingVids = vids.slice(completedVids.length);
+    const remainingVids = vids.filter((v) => !completedSet.has(v));
     const stoppedEarly = remainingVids.length > 0;
     const stats = buildCommentsStatsFromList(allComments, `batch_${totalPlanned}`, title || `Playlist Comments (${totalPlanned} Videos)`);
 
@@ -6913,7 +6936,15 @@
 
 
 
-    if (el.chatSearchInput) el.chatSearchInput.addEventListener('input', applyChatFiltersAndRender);
+    function debounceFilter(fn, ms = 180) {
+      let t = null;
+      return function (...args) {
+        clearTimeout(t);
+        t = setTimeout(() => fn.apply(this, args), ms);
+      };
+    }
+
+    if (el.chatSearchInput) el.chatSearchInput.addEventListener('input', debounceFilter(applyChatFiltersAndRender, 180));
 
     if (el.chatSortSelect) {
 
@@ -6931,7 +6962,7 @@
 
     // Comments filters
 
-    if (el.commSearchInput) el.commSearchInput.addEventListener('input', applyCommentsFiltersAndRender);
+    if (el.commSearchInput) el.commSearchInput.addEventListener('input', debounceFilter(applyCommentsFiltersAndRender, 180));
 
     if (el.commSortSelect) {
 
@@ -8743,5 +8774,12 @@ function initMobileScrollHints() {
     }
 
   });
+
+  try {
+    if (!sessionStorage.getItem('tm_api_warm')) {
+      sessionStorage.setItem('tm_api_warm', '1');
+      setTimeout(() => { fetch(`${API_BASE}/health`, { method: 'GET' }).catch(() => {}); }, 1200);
+    }
+  } catch (_) {}
 
 }

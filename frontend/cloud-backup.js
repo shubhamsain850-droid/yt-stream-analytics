@@ -799,10 +799,10 @@
     };
   }
 
-  // Listen to auth updates & expose clean global API
+  // Listen to auth updates & expose clean global API (preload list only on primary tool pages)
   window.addEventListener('tubemetrix:auth-updated', () => {
     resetCacheOnAuthChange();
-    if (isEligible()) {
+    if (isEligible() && (isOnToolPage('chats') || isOnToolPage('earnings'))) {
       listBackups({ force: true });
     }
   });

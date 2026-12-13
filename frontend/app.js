@@ -3334,4 +3334,10 @@ function setupAuditFilterListeners() {
 
 document.addEventListener('DOMContentLoaded', () => {
   setupAuditFilterListeners();
+  try {
+    if (!sessionStorage.getItem('tm_api_warm')) {
+      sessionStorage.setItem('tm_api_warm', '1');
+      setTimeout(() => { fetch(`${API_BASE}/health`, { method: 'GET' }).catch(() => {}); }, 1200);
+    }
+  } catch (_) {}
 });

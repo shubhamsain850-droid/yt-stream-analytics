@@ -36,7 +36,6 @@
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', purgeLegacyAdminElements);
   }
-  setInterval(purgeLegacyAdminElements, 500);
 
   // Block any keyboard typing, pasting, or input events while maintenance is active
   function blockBackgroundInput(e) {
@@ -270,7 +269,9 @@
     checkMaintenanceStatus();
   }
 
-  // Periodic poll every 8 seconds to detect changes from Desktop Admin Dashboard
-  setInterval(checkMaintenanceStatus, 8000);
+  // Background poll every 45 seconds (skip when tab is hidden) so UI stays lightweight
+  setInterval(() => {
+    if (!document.hidden) checkMaintenanceStatus();
+  }, 45000);
 
 })();

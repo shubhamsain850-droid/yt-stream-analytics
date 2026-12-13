@@ -436,8 +436,11 @@ def parse_chat_json_lines(json_lines, video_id: str = "") -> dict:
                     if isinstance(item, dict):
                         walk_tree(item)
 
-    # Process all lines
+    # Process all lines (supports both raw JSON strings and pre-parsed dicts cleanly)
     for line in json_lines:
+        if isinstance(line, dict):
+            walk_tree(line)
+            continue
         if isinstance(line, bytes):
             line = line.decode('utf-8', errors='ignore')
         line = line.strip()
@@ -817,13 +820,15 @@ def get_channel_streams(channel_url: str, from_date: Optional[str] = None, to_da
     if from_date and to_date and from_date > to_date:
         from_date, to_date = to_date, from_date
 
-    # 1. Primary Strategy: Direct YouTube Innertube Streams Tab Scraper
+    # 1. Primary Strategy: Direct YouTube Innertube Streams Tab Scraper (with HTTP keep-alive session)
     try:
         headers = {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
             "Accept-Language": "en-US,en;q=0.9",
         }
-        resp = requests.get(clean_url, headers=headers, timeout=15)
+        ch_session = requests.Session()
+        ch_session.headers.update(headers)
+        resp = ch_session.get(clean_url, timeout=15)
         if resp.status_code == 200:
             html = resp.text
             m_key = re.search(r'"INNERTUBE_API_KEY":\s*"([^"]+)"', html)
@@ -919,7 +924,7 @@ def get_channel_streams(channel_url: str, from_date: Optional[str] = None, to_da
                                 "context": {"client": {"clientName": "WEB", "clientVersion": "2.20240101.00.00"}},
                                 "continuation": continuation_token
                             }
-                            c_resp = requests.post(c_url, json=c_body, headers=headers, timeout=10)
+                            c_resp = ch_session.post(c_url, json=c_body, timeout=10)
                             if c_resp.status_code != 200:
                                 break
                             c_data = c_resp.json()
@@ -1018,7 +1023,9 @@ def get_playlist_videos(playlist_url_or_id: str, max_results: Optional[int] = 20
     pl_title = f"Playlist [{pid}]"
 
     try:
-        resp = requests.get(pl_url, headers=headers, cookies={"CONSENT": "YES+cb.20210328-17-p0.en+FX+999"}, timeout=12)
+        pl_session = requests.Session()
+        pl_session.headers.update(headers)
+        resp = pl_session.get(pl_url, cookies={"CONSENT": "YES+cb.20210328-17-p0.en+FX+999"}, timeout=12)
         if resp.status_code == 200:
             html = resp.text
             api_key_m = re.search(r'"INNERTUBE_API_KEY":"([^"]+)"', html)
@@ -1079,13 +1086,12 @@ def get_playlist_videos(playlist_url_or_id: str, max_results: Optional[int] = 20
                     cur_tok = continuation_token
                     continuation_token = None
                     try:
-                        c_resp = requests.post(
+                        c_resp = pl_session.post(
                             f"https://www.youtube.com/youtubei/v1/browse?key={api_key}",
                             json={
                                 "context": {"client": {"clientName": "WEB", "clientVersion": "2.20240101.00.00"}},
                                 "continuation": cur_tok,
                             },
-                            headers=headers,
                             timeout=10,
                         )
                         if c_resp.status_code != 200:
@@ -1275,7 +1281,7 @@ def fetch_innertube_stream_data(
                     or {}
                 )
                 for act in chat_cont.get("actions", []):
-                    all_json_lines.append(json.dumps(act))
+                    all_json_lines.append(act)
 
                 next_token = None
                 for c in chat_cont.get("continuations", []):
