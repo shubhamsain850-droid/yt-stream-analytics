@@ -688,6 +688,7 @@
       const prefillUrl = (urlParams.get('url') || urlParams.get('v') || urlParams.get('stream') || '').trim();
       const prefillChannel = (urlParams.get('channel') || '').trim();
       const prefillUrls = (urlParams.get('urls') || '').trim();
+      const prefillPlaylist = (urlParams.get('playlist') || '').trim();
 
       if (prefillUrl) {
         if (el.chatSingleUrlInput) el.chatSingleUrlInput.value = prefillUrl;
@@ -706,6 +707,10 @@
           }
         });
         if (typeof updateMultiChatQueueUI === 'function') updateMultiChatQueueUI();
+      }
+      if (prefillPlaylist) {
+        switchMode('multi');
+        setTimeout(() => importPlaylistUrlsToChatQueue(prefillPlaylist), 150);
       }
     } catch (_) {}
 
@@ -983,15 +988,68 @@
 
   const MAX_CUSTOM_URLS = 1000;
 
+  function extractPlaylistIdFromInput(raw) {
+    const str = String(raw || '').trim();
+    if (!str) return '';
+    const m = str.match(/(?:\?|&)list=([0-9A-Za-z_-]{12,80})/);
+    if (m) return m[1];
+    if (/^(?:PL|UU|OL|FL|RD)[0-9A-Za-z_-]{10,78}$/.test(str)) return str;
+    return '';
+  }
 
+  async function importPlaylistUrlsToChatQueue(rawPlaylistUrl) {
+    const pid = extractPlaylistIdFromInput(rawPlaylistUrl);
+    if (!pid) return false;
+    const btn = el.addChatUrlBtn;
+    const origText = btn ? btn.innerHTML : '';
+    if (btn) {
+      btn.disabled = true;
+      btn.innerHTML = '<span>⏳ Importing Playlist...</span>';
+    }
+    try {
+      const res = await fetchJsonWithRetry(`${API_BASE}/playlist-videos`, {
+        playlist_url: rawPlaylistUrl,
+        max_results: MAX_CUSTOM_URLS - state.multiUrlQueue.length,
+      });
+      if (!res || !res.success || !Array.isArray(res.videos)) {
+        throw new Error(res?.detail || res?.error || 'Could not expand playlist (make sure playlist is public and backend is synced).');
+      }
+      let added = 0;
+      for (const v of res.videos) {
+        if (state.multiUrlQueue.length >= MAX_CUSTOM_URLS) break;
+        const vid = extractVideoId(v.id || v.url || '');
+        if (vid && !state.multiUrlQueue.includes(vid)) {
+          state.multiUrlQueue.push(vid);
+          added++;
+        }
+      }
+      if (el.chatMultiUrlInput) el.chatMultiUrlInput.value = '';
+      updateMultiChatQueueUI();
+      if (el.chatBatchQueueLimitText) {
+        el.chatBatchQueueLimitText.textContent = `Playlist "${res.title || pid}": imported ${added} video(s) (${state.multiUrlQueue.length} in queue)`;
+      }
+      return true;
+    } catch (err) {
+      alert(`Playlist Import Error: ${err.message}`);
+      return false;
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = origText;
+      }
+    }
+  }
 
-  function addUrlToChatQueue() {
+  async function addUrlToChatQueue() {
 
     const raw = el.chatMultiUrlInput.value.trim();
 
     if (!raw) return;
 
-
+    if (extractPlaylistIdFromInput(raw)) {
+      await importPlaylistUrlsToChatQueue(raw);
+      return;
+    }
 
     if (state.multiUrlQueue.length >= MAX_CUSTOM_URLS) {
 
@@ -1000,8 +1058,6 @@
       return;
 
     }
-
-
 
     const vid = extractVideoId(raw);
 
@@ -3499,452 +3555,226 @@
 
     try {
 
-      setProgress(25, `Extracting Live Chat Replay...`, 'Streaming in-memory chat replay chunks...');
+      setProgress(25, `Extracting Live Chat Replay...`, 'Streaming in-memory chat replay chunks (auto-using Free Quota & Credits cleanly)...');
 
+      const initialCovered = paidByCredits ? 3000 : FREE_LIVE_CHAT_LIMIT;
+      const freeLeftBeforeChunk = window.TubeMetrixAuth?.getFreeWeeklyRemaining?.() ?? 0;
+      const remBalAfterBase = window.TubeMetrixAuth?.getCreditsBalance?.() ?? 0;
+      const maxFetch = Math.min(200000, initialCovered + (freeLeftBeforeChunk * FREE_LIVE_CHAT_LIMIT) + (remBalAfterBase * 3000));
 
-
-      const remBalAfterBase = window.TubeMetrixAuth?.getCreditsBalance
-
-        ? window.TubeMetrixAuth.getCreditsBalance()
-
-        : 0;
-
-      const maxFetch = paidByCredits ? Math.min(60000, 3000 + remBalAfterBase * 3000) : FREE_LIVE_CHAT_LIMIT;
+      if (maxFetch > initialCovered) {
+        updateChatLiveCreditBar(true, 'Continuous extraction active • Free runs & Credits auto-apply without stopping');
+      }
 
       startChatProgressHeartbeat(25, 88, [
 
         `Connecting to YouTube live chat replay (${vid})...`,
 
-        `Fetching up to ${maxFetch.toLocaleString()} live chat messages...`,
+        `Fetching full live chat replay smoothly without mid-run popups...`,
 
         'Parsing Superchats, Memberships, Jewels & active chatters...'
 
       ]);
 
-
-
       let streamTitle = `Live Stream [${vid}]`;
-
       let unlockedMessages = [];
-
       let lockedTail = [];
-
       let lastResData = null;
-
       let resElapsed = 0.5;
-
       let continuationToken = '';
-
       let hasServerMore = false;
+      let remainingAllowance = initialCovered;
+      let userManuallyPaused = false;
 
+      let chunkIdx = 0;
+      let nextToken = '';
+      let keepFetching = true;
 
+      while (keepFetching && unlockedMessages.length < maxFetch) {
+        if (activeChatPauseRequested) {
+          userManuallyPaused = true;
+          hasServerMore = Boolean(nextToken);
+          continuationToken = nextToken;
+          break;
+        }
 
-      if (maxFetch <= 10000) {
+        const chunkLimit = Math.min(10000, maxFetch - unlockedMessages.length);
+        const payload = { url: vid, max_messages: chunkLimit };
+        if (chunkIdx > 0 && nextToken) {
+          payload.continuation_token = nextToken;
+        }
 
-        const res = await fetchJsonWithRetry(`${API_BASE}/fetch-chat`, {
-
-          url: vid,
-
-          max_messages: maxFetch,
-
-        });
-
-        stopChatProgressHeartbeat();
+        const res = await fetchJsonWithRetry(`${API_BASE}/fetch-chat`, payload);
 
         if (!res.success || !res.data) {
-
-          throw new Error(res.message || 'No live chat replay was found or chat is disabled for this stream.');
-
+          if (chunkIdx === 0) {
+            throw new Error(res.message || 'No live chat replay was found or chat is disabled for this stream.');
+          }
+          break;
         }
 
+        if (res.title) streamTitle = res.title;
+        if (chunkIdx === 0) lastResData = res.data;
+        resElapsed = (chunkIdx === 0 ? 0 : resElapsed) + (res.elapsed_sec || 0);
 
-
-        streamTitle = res.title || streamTitle;
-
-        const rawMessages = (res.data.messages || []).map((m, idx) => ({
-
+        const chunkMsgs = (res.data.messages || []).map((m) => ({
           ...m,
-
-          idx: idx + 1,
-
           stream_id: m.stream_id || vid,
-
           stream_title: m.stream_title || streamTitle,
-
         }));
 
-        lastResData = res.data;
-
-        resElapsed = res.elapsed_sec || 0.5;
-
-
-
-        let allowedCount = rawMessages.length;
-
-        const baseChatCap = paidByCredits ? 3000 : FREE_LIVE_CHAT_LIMIT;
-
-        if (rawMessages.length > baseChatCap) {
-
-          if (paidByCredits && remBalAfterBase > 0 && window.TubeMetrixAuth?.unlockRemainingChatCredits) {
-
-            const extraMsgs = rawMessages.length - 3000;
-
-            const extraCreditsNeeded = Math.ceil(extraMsgs / 3000);
-
-            const uRes = await window.TubeMetrixAuth.unlockRemainingChatCredits({
-
-              streamId: vid,
-
-              totalMessages: rawMessages.length,
-
-              unlockedCount: 3000,
-
-              creditsNeeded: extraCreditsNeeded,
-
-              silent: true,
-
-            });
-
-            const added = Number(uRes?.addedMessageAllowance || (uRes?.deducted || 0) * 3000);
-
-            allowedCount = Math.min(rawMessages.length, 3000 + added);
-
-          } else {
-
-            allowedCount = baseChatCap;
-
-          }
-
+        if (!chunkMsgs.length) {
+          hasServerMore = false;
+          continuationToken = '';
+          break;
         }
 
-        unlockedMessages = rawMessages.slice(0, allowedCount);
-
-        lockedTail = paidByCredits ? rawMessages.slice(allowedCount) : [];
-
-        hasServerMore = Boolean((lockedTail.length === 0 || !paidByCredits) && res.has_more && res.continuation_token);
-
-        continuationToken = hasServerMore ? res.continuation_token : '';
-
-      } else {
-
-        // Chunked 10k-item extraction loop so giant streams save incremental cloud progress safely
-
-        let chunkIdx = 0;
-
-        let nextToken = '';
-
-        let keepFetching = true;
-
-
-
-        while (keepFetching && unlockedMessages.length < maxFetch) {
-
-          const chunkLimit = Math.min(10000, maxFetch - unlockedMessages.length);
-
-          const payload = { url: vid, max_messages: chunkLimit };
-
-          if (chunkIdx > 0 && nextToken) {
-
-            payload.continuation_token = nextToken;
-
-          }
-
-          const res = await fetchJsonWithRetry(`${API_BASE}/fetch-chat`, payload);
-
-          if (!res.success || !res.data) {
-
-            if (chunkIdx === 0) {
-
-              throw new Error(res.message || 'No live chat replay was found or chat is disabled for this stream.');
-
-            }
-
-            break;
-
-          }
-
-          if (res.title) streamTitle = res.title;
-
-          resElapsed = (resElapsed || 0) + (res.elapsed_sec || 0);
-
-
-
-          const chunkMsgs = (res.data.messages || []).map((m) => ({
-
-            ...m,
-
-            stream_id: m.stream_id || vid,
-
-            stream_title: m.stream_title || streamTitle,
-
-          }));
-
-          if (!chunkMsgs.length) {
-
-            hasServerMore = false;
-
-            continuationToken = '';
-
-            break;
-
-          }
-
-
-
-          let allowedInChunk = chunkMsgs.length;
-
-          if (chunkIdx === 0) {
-
-            const baseCap = paidByCredits ? 3000 : FREE_LIVE_CHAT_LIMIT;
-
-            if (chunkMsgs.length > baseCap) {
-
-              allowedInChunk = baseCap;
-
-            }
-
-          } else if (window.TubeMetrixAuth?.unlockRemainingChatCredits) {
-
-            const needCr = Math.ceil(chunkMsgs.length / 3000);
-
-            const uRes = await window.TubeMetrixAuth.unlockRemainingChatCredits({
-
-              streamId: vid,
-
-              totalMessages: chunkMsgs.length,
-
-              unlockedCount: 0,
-
-              creditsNeeded: needCr,
-
-              silent: true,
-
-            });
-
-            allowedInChunk = Math.min(chunkMsgs.length, Number(uRes?.addedMessageAllowance || (uRes?.deducted || 0) * 3000));
-
-          }
-
-
-
-          const baseOffset = unlockedMessages.length;
-
-          const chunkUnlocked = chunkMsgs.slice(0, allowedInChunk).map((m, idx) => ({
-
-            ...m,
-
-            idx: baseOffset + idx + 1,
-
-          }));
-
-          unlockedMessages.push(...chunkUnlocked);
-
-          lockedTail = chunkMsgs.slice(allowedInChunk);
-
-          nextToken = res.continuation_token || '';
-
-          continuationToken = lockedTail.length === 0 && res.has_more && nextToken ? nextToken : '';
-
-          hasServerMore = Boolean(continuationToken);
-
-          keepFetching = hasServerMore && lockedTail.length === 0;
-
-          chunkIdx++;
-
-
-
-          if (keepFetching && unlockedMessages.length < maxFetch && window.TubeMetrixBackups?.isEligible?.()) {
-
-            const incCkpt = {
-
-              kind: 'single_overflow',
-
-              mode: 'single',
-
-              cloudBackupId: runBackupId,
-
-              title: streamTitle,
-
-              streamId: vid,
-
-              unlockedMessages: [...unlockedMessages],
-
-              lockedTail: [],
-
-              continuationToken,
-
-              hasMoreOnServer: true,
-
-              unlockedOnStream: unlockedMessages.length,
-
-              remainingVids: [],
-
-              completedVids: [vid],
-
-              totalPlannedStreams: 1,
-
-              pauseReason: 'interrupted',
-
-            };
-
-            window.TubeMetrixAuth?.checkpoints?.save(CHAT_PAUSE_CKPT_KEY, incCkpt, { allowGuest: false });
-
-            syncCloudChatOrCommentsBackup({
-
-              backupId: runBackupId,
-
-              toolKind: 'chats',
-
-              mode: 'single',
-
-              title: streamTitle,
-
-              status: 'in_progress',
-
-              completedCount: 0,
-
-              totalCount: 1,
-
-              itemsCount: unlockedMessages.length,
-
-              streamKeys: [vid],
-
-              resumePayload: incCkpt,
-
-              isComments: false,
-
-            });
-
-          }
-
+        // Auto-apply remaining Free Weekly Runs first, then Paid Credits seamlessly (zero interruption)
+        while (chunkMsgs.length > remainingAllowance && (window.TubeMetrixAuth?.getFreeWeeklyRemaining?.() ?? 0) > 0 && window.TubeMetrixAuth?.authorizeRun) {
+          const fOk = await window.TubeMetrixAuth.authorizeRun(1, { mode: 'single', credits: 1, silent: true });
+          if (!fOk) break;
+          const rReason = window.TubeMetrixAuth?.getLastRunAuth?.()?.reason;
+          remainingAllowance += (rReason === 'credits') ? 3000 : FREE_LIVE_CHAT_LIMIT;
+          updateChatLiveCreditBar(true, `Auto-applied weekly allowance • ${(unlockedMessages.length + remainingAllowance).toLocaleString()} chat capacity`);
         }
 
-        stopChatProgressHeartbeat();
+        while (chunkMsgs.length > remainingAllowance && (window.TubeMetrixAuth?.getCreditsBalance?.() ?? 0) > 0 && window.TubeMetrixAuth?.unlockRemainingChatCredits) {
+          const uncovered = chunkMsgs.length - remainingAllowance;
+          const needCr = Math.ceil(uncovered / 3000);
+          const uRes = await window.TubeMetrixAuth.unlockRemainingChatCredits({
+            streamId: vid,
+            totalMessages: unlockedMessages.length + chunkMsgs.length,
+            unlockedCount: unlockedMessages.length + remainingAllowance,
+            creditsNeeded: needCr,
+            silent: true,
+          });
+          const added = Number(uRes?.addedMessageAllowance || (uRes?.deducted || 0) * 3000);
+          if (added <= 0) break;
+          remainingAllowance += added;
+          updateChatLiveCreditBar(true, `Auto-unlocked seamlessly • ${(unlockedMessages.length + remainingAllowance).toLocaleString()} chat capacity`);
+        }
 
+        const allowedInChunk = Math.min(chunkMsgs.length, remainingAllowance);
+        remainingAllowance = Math.max(0, remainingAllowance - allowedInChunk);
+
+        const baseOffset = unlockedMessages.length;
+        const chunkUnlocked = chunkMsgs.slice(0, allowedInChunk).map((m, idx) => ({
+          ...m,
+          idx: baseOffset + idx + 1,
+        }));
+
+        unlockedMessages.push(...chunkUnlocked);
+        lockedTail = chunkMsgs.slice(allowedInChunk);
+
+        nextToken = res.continuation_token || '';
+        continuationToken = lockedTail.length === 0 && res.has_more && nextToken ? nextToken : '';
+        hasServerMore = Boolean(continuationToken);
+        const canContinueMore = (window.TubeMetrixAuth?.getFreeWeeklyRemaining?.() ?? 0) > 0 || (window.TubeMetrixAuth?.getCreditsBalance?.() ?? 0) > 0 || remainingAllowance > 0;
+        keepFetching = Boolean(!activeChatPauseRequested && hasServerMore && lockedTail.length === 0 && canContinueMore);
+        chunkIdx++;
+
+        if (activeChatPauseRequested && hasServerMore) {
+          userManuallyPaused = true;
+        }
+
+        if (keepFetching && unlockedMessages.length < maxFetch && window.TubeMetrixBackups?.isEligible?.()) {
+          const incCkpt = {
+            kind: 'single_overflow',
+            mode: 'single',
+            cloudBackupId: runBackupId,
+            title: streamTitle,
+            streamId: vid,
+            unlockedMessages: [...unlockedMessages],
+            lockedTail: [],
+            continuationToken,
+            hasMoreOnServer: true,
+            unlockedOnStream: unlockedMessages.length,
+            remainingVids: [],
+            completedVids: [vid],
+            totalPlannedStreams: 1,
+            pauseReason: 'interrupted',
+          };
+          window.TubeMetrixAuth?.checkpoints?.save(CHAT_PAUSE_CKPT_KEY, incCkpt, { allowGuest: false });
+          syncCloudChatOrCommentsBackup({
+            backupId: runBackupId,
+            toolKind: 'chats',
+            mode: 'single',
+            title: streamTitle,
+            status: 'in_progress',
+            completedCount: 0,
+            totalCount: 1,
+            itemsCount: unlockedMessages.length,
+            streamKeys: [vid],
+            resumePayload: incCkpt,
+            isComments: false,
+          });
+        }
       }
 
-
+      stopChatProgressHeartbeat();
 
       state.lastExtractionType = 'chats';
-
       const isPausedCapped = lockedTail.length > 0 || hasServerMore;
-
       const totalFetchedKnown = unlockedMessages.length + lockedTail.length;
-
-      const visibleReport = (isPausedCapped || !lastResData)
-
+      const visibleReport = (isPausedCapped || chunkIdx > 1 || !lastResData)
         ? aggregateMessagesIntoStats(unlockedMessages, vid)
-
         : {
-
             ...lastResData,
-
             stream_id: lastResData.stream_id || vid,
-
             total_messages: unlockedMessages.length,
-
             messages: unlockedMessages,
-
           };
-
       visibleReport.title = streamTitle;
 
-
-
       const freeLeftAfter = window.TubeMetrixAuth?.getFreeWeeklyRemaining?.() ?? 0;
-
       const balAfterRun = window.TubeMetrixAuth?.getCreditsBalance?.() ?? remBalAfterBase;
-
       const ckptSnapshot = {
-
         kind: 'single_overflow',
-
         mode: 'single',
-
         cloudBackupId: runBackupId,
-
         title: streamTitle,
-
         streamId: vid,
-
         unlockedMessages,
-
         lockedTail,
-
         continuationToken: hasServerMore ? continuationToken : '',
-
         hasMoreOnServer: hasServerMore,
-
         lockedStreamTotal: lockedTail.length > 0 ? totalFetchedKnown : null,
-
         unlockedOnStream: unlockedMessages.length,
-
         remainingVids: [],
-
         completedVids: [vid],
-
         totalPlannedStreams: 1,
-
-        pauseReason: (paidByCredits || freeLeftAfter === 0) ? 'credits_exhausted' : 'free_limit',
-
+        pauseReason: userManuallyPaused ? 'manual' : ((freeLeftAfter === 0 && balAfterRun === 0) ? 'credits_exhausted' : 'free_limit'),
       };
 
-
-
       if (isPausedCapped) {
-
         await saveChatCheckpoint(ckptSnapshot, { allowGuest: !paidByCredits });
-
       } else {
-
         await clearChatCheckpoint();
-
       }
 
-
-
-      const statusTicker = lockedTail.length > 0
-
-        ? `Unlocked ${unlockedMessages.length.toLocaleString()} of ${totalFetchedKnown.toLocaleString()} messages (credit cap reached)`
-
-        : hasServerMore
-
-          ? `Unlocked ${unlockedMessages.length.toLocaleString()} messages (stopped cleanly at your allowance)`
-
-          : `Processed ${visibleReport.total_messages} messages in ${resElapsed || 0.5}s`;
-
-
+      const statusTicker = userManuallyPaused
+        ? `Paused cleanly by user at ${unlockedMessages.length.toLocaleString()} messages`
+        : lockedTail.length > 0
+          ? `Unlocked ${unlockedMessages.length.toLocaleString()} of ${totalFetchedKnown.toLocaleString()} messages (allowance limit reached)`
+          : hasServerMore
+            ? `Unlocked ${unlockedMessages.length.toLocaleString()} messages (allowance reached — recharge to fetch remaining)`
+            : `Processed ${visibleReport.total_messages} messages in ${(resElapsed || 0.5).toFixed(1)}s`;
 
       setProgress(
-
         100,
-
-        isPausedCapped ? 'Partial Limit Reached!' : 'Complete!',
-
+        userManuallyPaused ? 'Paused by User' : (isPausedCapped ? 'Allowance Limit Reached!' : 'Complete!'),
         statusTicker,
-
         visibleReport.total_messages,
-
         visibleReport.unique_chatters,
-
         visibleReport.events_count
-
       );
 
-
-
       setTimeout(async () => {
-
         hideProgress();
-
         renderLiveChatReport(visibleReport, streamTitle);
-
         updateViewerSessionButton();
-
-        if (isPausedCapped && (paidByCredits || (freeLeftAfter === 0 && balAfterRun === 0))) {
-
+        if (!userManuallyPaused && isPausedCapped && freeLeftAfter === 0 && balAfterRun === 0) {
           maybeAutoOpenRechargeModal(currentChatCheckpoint);
-
         }
 
         if (visibleReport.total_messages > 0 && window.TubeMetrixBackups?.isEligible?.()) {
@@ -4809,7 +4639,15 @@
 
     setChatRunningFlag(true);
 
+    activeChatPauseRequested = false;
+
     renderChatCloudBadge('comments', 'idle');
+
+    if (affordableLimit > 10000) {
+      updateChatLiveCreditBar(true, `Downloading up to ${affordableLimit.toLocaleString()} comments • Click Pause & Save to stop anytime`);
+    } else {
+      updateChatLiveCreditBar(false);
+    }
 
     if (el.resultsCommentsSection) el.resultsCommentsSection.style.display = 'none';
 
@@ -4925,11 +4763,20 @@
 
         let keepFetching = true;
 
+        let userManuallyPausedComments = false;
+
         resElapsed = 0;
 
 
 
         while (keepFetching && unlockedComments.length < affordableLimit) {
+
+          if (activeChatPauseRequested) {
+            userManuallyPausedComments = true;
+            hasMoreOnServer = Boolean(nextToken);
+            continuationToken = nextToken;
+            break;
+          }
 
           const chunkLimit = Math.min(10000, affordableLimit - unlockedComments.length);
 
@@ -5011,7 +4858,11 @@
 
           hasMoreOnServer = Boolean(continuationToken);
 
-          keepFetching = hasMoreOnServer && lockedTail.length === 0;
+          keepFetching = !activeChatPauseRequested && hasMoreOnServer && lockedTail.length === 0;
+
+          if (activeChatPauseRequested && hasMoreOnServer) {
+            userManuallyPausedComments = true;
+          }
 
           chunkIdx++;
 
@@ -5127,7 +4978,7 @@
 
         totalPlannedStreams: 1,
 
-        pauseReason: 'credits_exhausted',
+        pauseReason: (typeof userManuallyPausedComments !== 'undefined' && userManuallyPausedComments) ? 'manual' : 'credits_exhausted',
 
       };
 
@@ -5193,7 +5044,9 @@
 
         renderChatLimitAndResumeBanners();
 
-        if (isHighVolume && isPausedCapped) {
+        const balAfterComm = window.TubeMetrixAuth?.getCreditsBalance?.() ?? 0;
+
+        if (isHighVolume && isPausedCapped && balAfterComm === 0 && ckptSnapshot.pauseReason !== 'manual') {
 
           maybeAutoOpenRechargeModal(currentChatCheckpoint);
 

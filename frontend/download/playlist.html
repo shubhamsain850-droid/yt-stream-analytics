@@ -146,7 +146,7 @@
         <ul style="margin: 0; padding-left: 1.2rem; color: var(--text-secondary, #94a3b8); font-size: 0.9rem; line-height: 1.65;">
           <li><strong>Public / Unlisted Playlists:</strong> Set the playlist visibility to Public so TubeMetrix's backend can expand entries cleanly without OAuth tokens. Private playlists cannot be read.</li>
           <li><strong>Mixed Playlists (Regular Videos + Live Streams):</strong> Non-live uploads or chat-disabled broadcasts automatically report <em>No Chat Available</em> and consume zero credits, while public live replays export normally.</li>
-          <li><strong>Need Date Filters on One Creator?</strong> Use the <a href="/download/channel" style="color: #00f2fe;">Channel Date-Range Scanner</a> instead, or review our <a href="/blog/bulk-download-youtube-channel-comments-live-streams" style="color: #00f2fe;">Playlist &amp; Bulk Export Guide</a>.</li>
+          <li><strong>Need Date Filters on One Creator?</strong> Use the <a href="/download/channel" style="color: #00f2fe;">Channel Date-Range Scanner</a> instead, or read our step-by-step <a href="/blog/how-to-download-youtube-playlist-comments-to-excel" style="color: #00f2fe;">YouTube Playlist Comments &amp; Chat Excel Guide</a> and <a href="/blog/bulk-download-youtube-channel-comments-live-streams" style="color: #00f2fe;">Bulk &amp; Channel Export Guide</a>.</li>
         </ul>
       </div>
     </section>
@@ -169,6 +169,7 @@
         <div class="footer-link-col">
           <span class="footer-col-title">Resources</span>
           <a href="/blog/" class="footer-link">TubeMetrix Blog</a>
+          <a href="/blog/how-to-download-youtube-playlist-comments-to-excel" class="footer-link">Playlist Comments &amp; Excel Guide</a>
           <a href="/blog/bulk-download-youtube-channel-comments-live-streams" class="footer-link">Bulk &amp; Channel Export Guide</a>
           <a href="/privacy" class="footer-link">Privacy Policy</a>
           <a href="/terms" class="footer-link">Terms of Service</a>
@@ -186,7 +187,7 @@
       var lines = (document.getElementById('playlistInput').value || '').split(/[\n,]+/).map(function(s) { return s.trim(); }).filter(Boolean);
       if (!lines.length) return false;
       if (lines.length === 1 && lines[0].indexOf('list=') !== -1) {
-        window.location.href = '/?mode=channel&channel=' + encodeURIComponent(lines[0]);
+        window.location.href = '/?mode=multi&playlist=' + encodeURIComponent(lines[0]);
       } else {
         window.location.href = '/?mode=multi&urls=' + encodeURIComponent(lines.join(','));
       }

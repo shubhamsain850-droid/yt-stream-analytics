@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Download YouTube Playlist Comments &amp; Chat to Excel (2026)</title>
+  <meta name="description"
+    content="Learn how to export YouTube playlist (?list=PL...) live chats, comments &amp; Super Chats into one consolidated Excel (.xlsx) or UTF-8 BOM CSV workbook.">
+  <meta name="keywords"
+    content="download youtube playlist comments to excel, export youtube playlist comments csv, youtube playlist live chat downloader, extract comments from entire youtube playlist, youtube playlist comment scraper">
+  <meta name="author" content="TubeMetrix">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tubemetrix.net/blog/how-to-download-youtube-playlist-comments-to-excel">
+  <script>
+    if (window.location.hostname.endsWith('.pages.dev')) {
+      window.location.replace('https://tubemetrix.net' + window.location.pathname + window.location.search + window.location.hash);
+    }
+  </script>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5.1">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://tubemetrix.net/blog/how-to-download-youtube-playlist-comments-to-excel">
+  <meta property="og:title" content="How to Download YouTube Playlist Comments &amp; Live Chat to Excel (2026)">
+  <meta property="og:description"
+    content="Stop pasting 30 video links one by one. Import any ?list=PL... YouTube playlist into TubeMetrix to export unified XLSX, CSV, TXT, and JSON logs.">
+  <meta property="og:image" content="https://tubemetrix.net/assets/screenshots/playlist-excel-workflow.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Download YouTube Playlist Comments &amp; Live Chat to Excel — TubeMetrix">
+  <meta name="twitter:description"
+    content="Import any ?list=PL... playlist into one consolidated spreadsheet with StreamTitle, VideoID, Super Chats, 208 Jewels &amp; 14-day Cloud Backups.">
+  <meta name="twitter:image" content="https://tubemetrix.net/assets/screenshots/playlist-excel-workflow.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=10.9">
+  <link rel="stylesheet" href="/blog/blog.css?v=1.2">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to Download YouTube Playlist Comments & Live Chat to Excel (2026 Guide)",
+        "description": "Complete step-by-step workflow to import public YouTube playlists (?list=PL...) into unified Excel (.xlsx) and UTF-8 BOM CSV workbooks using TubeMetrix.",
+        "image": "https://tubemetrix.net/assets/screenshots/playlist-excel-workflow.jpg",
+        "author": { "@type": "Organization", "name": "TubeMetrix Editorial", "url": "https://tubemetrix.net/" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "RedFire Corporation",
+          "logo": { "@type": "ImageObject", "url": "https://tubemetrix.net/icon-512.png" }
+        },
+        "datePublished": "2026-12-13",
+        "dateModified": "2026-12-13",
+        "mainEntityOfPage": "https://tubemetrix.net/blog/how-to-download-youtube-playlist-comments-to-excel"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can TubeMetrix automatically expand a YouTube ?list=PL... playlist URL into individual streams?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Pasting any public YouTube playlist URL (?list=PL...) into Custom URL Batch Export on tubemetrix.net or the /download/playlist launcher automatically fetches every public episode/stream ID into your batch queue without manual copying."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are episodes separated inside one consolidated Excel or CSV playlist export?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every exported row tags both StreamID / VideoID and human-readable StreamTitle / VideoTitle so you can slice a 25-episode playlist immediately inside an Excel PivotTable without losing context."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does TubeMetrix stop paid users mid-run at 5,000 messages during large playlist jobs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. TubeMetrix continuously consumes remaining weekly free quota first (if applicable) and seamlessly continues using prepaid Credits (from ₹49 / $2.99) until the stream completes, balance reaches 0 CR, or you click Pause & Save."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <header class="top-nav">
+    <div class="nav-container">
+      <a href="/" class="logo" title="TubeMetrix Home">
+        <div class="logo-icon">
+          <svg viewBox="0 0 100 100" fill="none" style="width:100%;height:100%;">
+            <rect x="2" y="2" width="96" height="96" rx="26" fill="#ff0033"/>
+            <rect x="18" y="22" width="64" height="15" rx="7.5" fill="#ffffff"/>
+            <rect x="33.5" y="48" width="9" height="28" rx="4.5" fill="#ffffff" opacity="0.82"/>
+            <rect x="57.5" y="32" width="9" height="44" rx="4.5" fill="#00f2fe"/>
+            <path d="M 22 74 L 75 24" stroke="#00f2fe" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M 57 24 L 75 24 L 75 42" fill="none" stroke="#00f2fe" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="logo-text"><div class="logo-title">Tube<span>Metrix</span></div></div>
+      </a>
+      <div class="page-nav-wrapper">
+        <nav class="page-nav" id="mainPageNav">
+          <a href="/" class="nav-tab-link"><span class="nav-tab-icon">💬</span><span class="nav-text-full">Live Chat &amp; Comments</span><span class="nav-text-short">Live Chat</span></a>
+          <a href="/stream-earnings" class="nav-tab-link"><span class="nav-tab-icon">💰</span><span class="nav-text-full">Stream Earnings</span><span class="nav-text-short">Earnings</span></a>
+          <a href="/revenue" class="nav-tab-link"><span class="nav-tab-icon">📊</span><span class="nav-text-full">Channel Analytics</span><span class="nav-text-short">Analytics</span></a>
+          <a href="/blog/" class="nav-tab-link active"><span class="nav-tab-icon">📚</span><span class="nav-text-full">Blog</span><span class="nav-text-short">Blog</span></a>
+        </nav>
+      </div>
+      <div class="nav-actions">
+        <div id="authNavContainer"></div>
+        <button class="theme-toggle-btn" id="themeToggleBtn" type="button" title="Switch Theme (Light / Dark)">
+          <span class="theme-icon" id="themeIcon">☀️</span>
+          <span class="theme-text" id="themeText">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="article-wrapper">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>/</span> <a href="/blog/">Blog</a> <span>/</span> <span>Download YouTube Playlist to Excel</span>
+    </nav>
+
+    <header class="article-header">
+      <span class="blog-cat-pill">Playlist Workflow &amp; Bulk Excel • Updated Dec 2026</span>
+      <h1>How to Download YouTube Playlist Live Chats &amp; Comments to Excel (2026)</h1>
+      <div class="article-meta-bar">
+        <span>🗂️ Auto `?list=PL...` Expansion</span>
+        <span>📊 Unified XLSX &amp; UTF-8 BOM CSV</span>
+        <span>⏱️ 9 min read</span>
+      </div>
+    </header>
+
+    <!-- Smart Interactive Playlist Mini-Launcher -->
+    <section class="blog-mini-tool" aria-label="Instant Playlist Queue Importer">
+      <div class="blog-mini-tool-header">
+        <span class="blog-mini-tool-title">🗂️ Import Any Public YouTube Playlist (?list=PL...)</span>
+        <span class="blog-mini-tool-badge">Auto-Expands Queue • Zero Copy-Paste</span>
+      </div>
+      <p class="blog-mini-tool-sub">
+        Paste any public <code>youtube.com/playlist?list=PL...</code> link below. TubeMetrix imports all videos straight into your multi-stream batch queue.
+      </p>
+      <form class="blog-mini-form" onsubmit="return launchPlaylistBlogTool(event)">
+        <input id="plBlogInput" class="blog-mini-input" type="text" placeholder="https://www.youtube.com/playlist?list=PL..." required>
+        <select id="plBlogTarget" class="blog-mini-input" style="flex: 0 0 220px;">
+          <option value="chats">💬 Export Playlist Live Chats</option>
+          <option value="earnings">💰 Audit Playlist Super Chat Revenue</option>
+        </select>
+        <button type="submit" class="blog-mini-btn">Import Playlist →</button>
+      </form>
+    </section>
+
+    <figure class="tm-shot-figure tm-shot-single">
+      <img src="/assets/screenshots/playlist-excel-workflow.jpg" alt="TubeMetrix YouTube Playlist URL (?list=PL...) to Consolidated Excel (.xlsx) Workflow" width="1200" height="675" loading="eager">
+      <figcaption>TubeMetrix Playlist Engine: Paste one <code>?list=PL...</code> link to expand all episodes into your queue and merge rows with <code>StreamTitle</code> &amp; <code>VideoID</code> columns.</figcaption>
+    </figure>
+
+    <div class="toc-box">
+      <h3>📑 Table of Contents</h3>
+      <ul>
+        <li><a href="#why-playlist-fails">1. Why Pasting Playlist Videos One by One Ruins Series Research</a></li>
+        <li><a href="#playlist-vs-channel">2. When to Use Playlist Extraction vs. Channel Date-Range Sweeps</a></li>
+        <li><a href="#step-by-step">3. Step-by-Step: Exporting a Full YouTube Playlist to Excel (.xlsx)</a></li>
+        <li><a href="#output-schema">4. Sample Spreadsheet Columns: Comparing Live Chats vs. VOD Comments</a></li>
+        <li><a href="#excel-pivot-python">5. Copy-Paste Excel Pivot Formula &amp; Python Series Cleanup Script</a></li>
+        <li><a href="#pricing-comparison">6. Playlist Export Cost vs. ExportComments &amp; Subscriptions</a></li>
+        <li><a href="#faq">7. YouTube Playlist Export FAQ</a></li>
+      </ul>
+    </div>
+
+    <article class="article-prose">
+      <h2 id="why-playlist-fails">1. Why Pasting Playlist Videos One by One Ruins Series Research</h2>
+      <p>
+        Gaming subathons, podcast seasons, university lecture courses, product launch playlists, and multi-day esports tournaments almost never live inside a single YouTube video. They are organized into <strong>curated YouTube Playlists</strong> (URLs containing <code>?list=PL...</code>). Yet if you open most browser scrapers or extensions, you immediately hit a painful wall: they force you to open every video tab individually, trigger twenty separate downloads, clean twenty inconsistent CSV headers, and manually re-tag which episode each remark came from.
+      </p>
+      <p>
+        Even YouTube's official Data API v3 punishes playlist researchers. First you spend <code>playlistItems.list</code> quota paging through 50 items per request; then you hit a <strong>10,000 daily quota unit wall</strong> running nested <code>commentThreads.list</code> loops—and crucially, the API <em>cannot</em> download archived Live Chat Replays or YouTube Community Posts at all (read our breakdown of <a href="/blog/youtube-data-api-v3-10000-quota-limit-alternatives" style="color: #00f2fe;">YouTube Data API v3 quota workarounds</a>).
+      </p>
+      <p>
+        Using <a href="/download/playlist" style="color: #00f2fe;">TubeMetrix Playlist Exporter</a> directly alongside our flagship <a href="/" style="color: #00f2fe;">YouTube Comments &amp; Live Chat Downloader</a> eliminates both manual tab-switching and API quotas. Paste a single public playlist link and TubeMetrix resolves every episode cleanly into one sortable, backup-protected workbook.
+      </p>
+
+      <h2 id="playlist-vs-channel">2. When to Use Playlist Extraction vs. Channel Date-Range Sweeps</h2>
+      <p>
+        Before launching a 50-video job, choose the exact TubeMetrix mode that matches your target collection so you never download irrelevant streams:
+      </p>
+      <ul>
+        <li><strong>Use Playlist Extraction (<code>?list=PL...</code>) for Curated Topics Across Multiple Creators:</strong> Playlists routinely mix videos from five competing channels—for example, a product category comparison list or a multi-channel charity marathon. Playlist import grabs <em>only</em> the curated episodes inside that playlist URL.</li>
+        <li><strong>Use <a href="/download/channel" style="color: #00f2fe;">Channel Date-Range Scans</a> for Recent Broadcast History:</strong> If you only need every live broadcast hosted by one creator over the last 7, 30, or 90 days, pasting their <code>@handle</code> in Multi Live Chat Export filters strictly by stream publish date cleanly.</li>
+        <li><strong>Use <a href="/download/community" style="color: #00f2fe;">Community Post Mode</a> for Audience Polls Between Episodes:</strong> Creators frequently publish post-season polls or Q&amp;A prompts using <code>youtube.com/post/Ugkx...</code> links, which Option D (<a href="/?mode=comments" style="color: #00f2fe;">Video &amp; Post Comments</a>) exports seamlessly.</li>
+      </ul>
+
+      <h2 id="step-by-step">3. Step-by-Step: Exporting a Full YouTube Playlist to Excel (.xlsx)</h2>
+      <ol>
+        <li><strong>Confirm Playlist Visibility Is Public or Unlisted:</strong> Copy the full browser URL from YouTube containing <code>list=PL...</code> (or <code>youtube.com/playlist?list=...</code>). Private playlists hidden behind an individual Google login cannot be indexed by cloud extractors.</li>
+        <li><strong>Paste Directly Into Custom URL Batch Export:</strong> Open <a href="/download/playlist" style="color: #00f2fe;">/download/playlist</a> or select <strong>Custom URL Batch Export</strong> on the <a href="/" style="color: #00f2fe;">TubeMetrix Homepage</a> and paste the playlist link into the batch field. Clicking <strong>Add Stream</strong> detects <code>?list=</code> automatically, queries TubeMetrix's playlist expansion endpoint, and populates up to 500 playlist items cleanly into your queue without duplicates.</li>
+        <li><strong>Choose Live Chat Export or Super Chat Revenue Audit:</strong> Need raw audience chat messages, mod actions, Super Chat currency strings, and 208 YouTube Jewels gift logs across the series? Run extraction directly inside <a href="/" style="color: #00f2fe;">Live Chat &amp; Comments</a>. Want 70% creator net take-home payout audits (comparing Web/Android vs. Apple iOS 30% cuts)? Paste the exact same playlist into <a href="/stream-earnings" style="color: #00f2fe;">TubeMetrix Stream Earnings</a>.</li>
+        <li><strong>Continuous Auto-Run &amp; Pause/Resume Checkpoints:</strong> Once started, TubeMetrix processes your queued streams continuously without popping up mid-run free-limit interruptions. If your Credit balance reaches zero mid-playlist—or if you manually click <strong>Pause &amp; Save</strong>—partial episodes save automatically inside local checkpoints and <strong>14-day encrypted Cloud Backups</strong>, ready to resume cleanly with zero double-charging.</li>
+        <li><strong>Download Real Excel (<code>.xlsx</code>), UTF-8 BOM CSV, TXT, or JSON:</strong> Preview rows first inside the interactive Chat Viewer (filtering out <code>@nightbot</code> or isolating paid donors), then download one unified spreadsheet.</li>
+      </ol>
+
+      <h2 id="output-schema">4. Sample Spreadsheet Columns: Comparing Live Chats vs. VOD Comments</h2>
+      <p>
+        Teams frequently waste hours debugging broken character encodings (mojibake on Hindi Devanagari, Japanese, Korean, or emojis in Windows Excel) or fake <code>.xls</code> HTML files that trigger Excel security warnings. TubeMetrix outputs authentic SheetJS <code>.xlsx</code> files alongside RFC-4180 <strong>UTF-8 BOM CSV</strong> (<code>0xEF,0xBB,0xBF</code>) across every extraction.
+      </p>
+
+      <figure class="tm-shot-figure tm-shot-single">
+        <img src="/assets/screenshots/tubemetrix-sample-export-columns.jpg" alt="TubeMetrix 4-Format YouTube Export Suite sample Excel and CSV spreadsheet columns" width="1200" height="675" loading="lazy">
+        <figcaption>TubeMetrix 4-Format Export Suite: Instant <code>.xlsx</code>, UTF-8 BOM <code>.csv</code>, AI-ready <code>.txt</code>, and <code>.json</code> containing pinned/hearted flags, Super Chats &amp; stream identifiers.</figcaption>
+      </figure>
+
+      <div class="blog-table-wrap">
+        <table class="blog-comparison-table">
+          <thead>
+            <tr>
+              <th>Column Name</th>
+              <th>Playlist Live Chat Export</th>
+              <th>Single Video / Shorts / Post Export</th>
+              <th>Why Analysts Need It</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>StreamID</code> / <code>VideoID</code></td>
+              <td>11-char episode ID</td>
+              <td>Video ID or <code>Ugkx...</code> Post ID</td>
+              <td>Unambiguous foreign key joining metrics across episodes</td>
+            </tr>
+            <tr>
+              <td><code>StreamTitle</code> / <code>VideoTitle</code></td>
+              <td>Full broadcast episode title</td>
+              <td>Video title or Community snippet</td>
+              <td>Human-readable labels inside Excel PivotTables</td>
+            </tr>
+            <tr>
+              <td><code>Timestamp</code> / <code>PublishedTime</code></td>
+              <td><code>HH:MM:SS</code> + <code>Pre-stream (-MM:SS)</code></td>
+              <td>Relative / publish timestamp</td>
+              <td>Pinpoints viral clip spikes &amp; retention drops</td>
+            </tr>
+            <tr>
+              <td><code>EventType</code> &amp; <code>Details</code></td>
+              <td><code>SUPERCHAT</code>, <code>MEMBERSHIP</code>, <code>JEWELS</code></td>
+              <td><code>Likes</code>, <code>Replies</code>, <code>IsPinned</code>, <code>IsHearted</code></td>
+              <td>Separates paid supporters &amp; creator-endorsed feedback</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="excel-pivot-python">5. Copy-Paste Excel Pivot Formula &amp; Python Series Cleanup Script</h2>
+      <p>
+        Once your consolidated playlist workbook opens in Microsoft Excel or Google Sheets, two lightweight formulas immediately reveal which playlist episode drove the deepest loyalty and where viewers requested follow-up tutorials.
+      </p>
+
+      <div class="blog-prompt-box">
+        <strong>Excel Helper Formula — Extract Hour Bucket &amp; Count Question Intent Per Episode:</strong>
+        <code>=IF(OR(ISNUMBER(SEARCH("?", G2)), ISNUMBER(SEARCH("how ", LOWER(G2))), ISNUMBER(SEARCH("kaise ", LOWER(G2)))), "Viewer Question", "General Reaction")</code>
+      </div>
+
+      <p>
+        For researchers analyzing multi-episode corpora across 20+ streams in Python or Jupyter before passing text clusters to ChatGPT or Claude (see our <a href="/analyze-with-ai" style="color: #00f2fe;">Analyze With AI workspace</a>), this snippet strips creator/mod bots and aggregates top Super Chat &amp; active message episodes cleanly in pandas:
+      </p>
+
+      <div class="blog-prompt-box">
+        <strong>Python Pandas Script — Rank Playlist Episodes by Supporter Density (Privacy-Safe):</strong>
+        <code>import pandas as pd
+
+df = pd.read_csv("tubemetrix-playlist-export.csv", encoding="utf-8-sig")
+bots = {"@nightbot", "@streamelements", "@fossabot", "@moobot"}
+df = df[~df["Author"].str.lower().isin(bots)]
+
+summary = (
+    df.groupby("StreamTitle", as_index=False)
+      .agg(
+          total_messages=("Message", "count"),
+          unique_chatters=("Author", "nunique"),
+          paid_events=("EventType", lambda s: s.isin(["SUPERCHAT", "MEMBERSHIP", "JEWELS"]).sum()),
+      )
+      .sort_values("paid_events", ascending=False)
+)
+print(summary.to_string(index=False))</code>
+      </div>
+
+      <h2 id="pricing-comparison">6. Playlist Export Cost vs. ExportComments &amp; Subscriptions</h2>
+      <p>
+        Legacy tools lock batch queue and playlist automation behind expensive recurring monthly plans—often costing $49–$199/month even when a creator or agency only runs two campaigns a quarter (detailed in our <a href="/alternatives/exportcomments" style="color: #00f2fe;">TubeMetrix vs. ExportComments benchmark</a> and <a href="/alternatives/youtube-comments-downloader" style="color: #00f2fe;">YouTubeCommentsDownloader breakdown</a>).
+      </p>
+      <p>
+        TubeMetrix separates pricing transparently by usage with <strong>zero subscriptions and zero credit expiration</strong>:
+      </p>
+      <ul>
+        <li><strong>Weekly Free Single-Item Allowance (Google Sign-In):</strong> Every verified account starts with <strong>3 free single runs per week</strong> (up to <code>5,000</code> live chats per run / <code>15,000/wk</code> max, or up to <code>1,000</code> video/Community Post comments per run, plus single-stream revenue audits on <a href="/stream-earnings" style="color: #00f2fe;">/stream-earnings</a>).</li>
+        <li><strong>Need More Volume? Top Up Prepaid Credits Anytime:</strong> Multi-video Playlist queues, Channel Date-Range scans, and high-volume pulls start at just 10 Credits (<strong>₹49 / $2.99</strong>) or volume agency packs up to 1,000 Credits (<strong>$49 USD</strong>): <code>1 Credit = 3,000 Live Chats</code>, <code>1 Credit = 1,000 Video/Post Comments</code>, or <code>1 Credit = 1 Full Stream Revenue Audit</code>.</li>
+        <li><strong>Double-Spend Guard &amp; 14-Day Cloud Backups:</strong> Any purchased Credit pack permanently unlocks automatic encrypted 14-day R2 ZIP archives across every episode you export—so re-opening a previously audited playlist episode costs <strong>0 Credits</strong>.</li>
+      </ul>
+
+      <h3>Three High-ROI Playlist Workflows Creators &amp; Agencies Run Weekly</h3>
+      <ul>
+        <li><strong>Gaming Subathons &amp; Tournament VOD Series:</strong> Esports orgs archive 10–30 day broadcast playlists together into one workbook, sorting Super Chats by INR/USD value and pulling high-velocity chat spikes into vertical YouTube Shorts clips.</li>
+        <li><strong>Podcast Season &amp; Course Curriculum Auditing:</strong> Educators bundle an entire 15-lesson course playlist or 40-episode interview series to isolate recurring student confusions via <code>COUNTIF</code> and Excel PivotTables grouped by <code>StreamTitle</code>.</li>
+        <li><strong>Multi-Creator Product Launch Comparisons:</strong> Marketing agencies build an unlisted playlist collecting 12 independent creator reviews of a flagship launch, expand all video IDs in one click, and summarize product objections cleanly with AI prompts without buying $99/month enterprise seats.</li>
+      </ul>
+
+      <div class="inline-tool-cta">
+        <div class="inline-tool-cta-text">
+          <h4>Ready to Export an Entire YouTube Playlist?</h4>
+          <p>Paste your <code>?list=PL...</code> URL now and download consolidated <code>.xlsx</code>, UTF-8 BOM CSV, TXT, and JSON logs.</p>
+        </div>
+        <a href="/download/playlist" class="inline-tool-btn">Launch Playlist Exporter →</a>
+      </div>
+
+      <h2 id="faq">7. YouTube Playlist Export FAQ</h2>
+      <div class="article-faq-list">
+        <details open>
+          <summary>Can I export both regular VOD video playlists and Live Stream playlists?</summary>
+          <p>TubeMetrix's <code>?list=PL...</code> Batch Importer automatically detects and loads every public video/stream ID from a playlist into Custom URL Batch Export on <a href="/" style="color: #00f2fe;">tubemetrix.net</a> (for Live Chat Replays) and <a href="/stream-earnings" style="color: #00f2fe;">/stream-earnings</a> (for Super Chat &amp; Jewels Revenue Audits). Non-live episodes skip safely with zero credit deduction. For regular non-live VOD video comments, use Option D (Video &amp; Post Comments) up to 50,000 comments per video.</p>
+        </details>
+        <details>
+          <summary>Why do some episodes in a playlist report "Chat Unavailable"?</summary>
+          <p>Creators can manually disable chat replay on older premieres or Members-Only streams. TubeMetrix checks availability automatically—streams without public live chat replay never consume your paid Credits.</p>
+        </details>
+        <details>
+          <summary>How many streams can a single TubeMetrix Playlist Batch Queue hold?</summary>
+          <p>The Custom URL Batch Queue supports up to <code>1,000</code> URLs per batch run with parallel execution, pause/resume state checkpoints, and automatic 14-day Cloud Backups.</p>
+        </details>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand-col">
+        <div class="logo-text" style="font-size: 1.15rem; font-weight: 800;">Tube<span style="color: var(--accent-red, #ff0033);">Metrix</span></div>
+        <p class="footer-desc">Professional YouTube creator analytics, live stream Super Chat auditor, comments downloader &amp; channel revenue intelligence.</p>
+      </div>
+      <div class="footer-links-group">
+        <div class="footer-link-col">
+          <span class="footer-col-title">Tools &amp; Calculators</span>
+          <a href="/stream-earnings" class="footer-link">Live Stream Earnings Calculator</a>
+          <a href="/" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
+          <a href="/download/playlist" class="footer-link">YouTube Playlist Exporter</a>
+          <a href="/youtube-jewels-calculator" class="footer-link">YouTube Jewels &amp; Rubies Calculator</a>
+        </div>
+        <div class="footer-link-col">
+          <span class="footer-col-title">Resources</span>
+          <a href="/blog/" class="footer-link">TubeMetrix Blog</a>
+          <a href="/alternatives/exportcomments" class="footer-link">ExportComments Alternative</a>
+          <a href="/privacy" class="footer-link">Privacy Policy</a>
+          <a href="/terms" class="footer-link">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom-bar">
+      <p>© 2026 TubeMetrix — A <a href="https://redfire-corporation.pages.dev/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">RedFire Corporation</a> Product. All YouTube data sourced publicly.</p>
+    </div>
+  </footer>
+
+  <script>
+    function launchPlaylistBlogTool(e) {
+      e.preventDefault();
+      var url = (document.getElementById('plBlogInput').value || '').trim();
+      var target = (document.getElementById('plBlogTarget').value || 'chats');
+      if (!url) return false;
+      if (target === 'earnings') {
+        window.location.href = '/stream-earnings?playlist=' + encodeURIComponent(url);
+      } else {
+        window.location.href = '/?mode=multi&playlist=' + encodeURIComponent(url);
+      }
+      return false;
+    }
+  </script>
+  <script src="/cloud-backup.js?v=1.2"></script>
+  <script src="/auth.js?v=5.8"></script>
+  <script src="/blog/blog-tools.js?v=1.1"></script>
+  <script src="/maintenance.js?v=4.0"></script>
+</body>
+
+</html>

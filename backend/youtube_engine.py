@@ -153,6 +153,19 @@ def extract_video_id(url_or_id: str) -> str:
     return m.group(1) if m else url
 
 
+def extract_playlist_id(url_or_id: str) -> str:
+    """Extract clean YouTube playlist ID (?list=PL..., UU..., OLAK..., etc.)."""
+    raw = (url_or_id or "").strip()
+    if not raw:
+        return ""
+    m = re.search(r'(?:\?|&)list=([0-9A-Za-z_-]{12,80})', raw)
+    if m:
+        return m.group(1)
+    if re.match(r'^(?:PL|UU|OL|FL|RD)[0-9A-Za-z_-]{10,78}$', raw):
+        return raw
+    return ""
+
+
 def extract_comment_target(url_or_id: str) -> tuple[str, str]:
     """Identify whether input is a YouTube Community Post ID or a standard Video/Shorts ID."""
     raw = (url_or_id or "").strip()
@@ -981,6 +994,150 @@ def get_channel_streams(channel_url: str, from_date: Optional[str] = None, to_da
     except Exception as e:
         print(f"Error fetching channel streams via yt-dlp: {e}")
         return []
+
+
+def get_playlist_videos(playlist_url_or_id: str, max_results: Optional[int] = 200) -> dict:
+    """
+    Fetch all public video/stream items from a YouTube Playlist (?list=...) cleanly.
+    Primary: Fast InnerTube ytInitialData + /browse continuation.
+    Fallback: yt-dlp --flat-playlist.
+    """
+    pid = extract_playlist_id(playlist_url_or_id)
+    if not pid:
+        return {"success": False, "error": "Invalid YouTube Playlist URL or Playlist ID (?list=...)."}
+
+    cap = min(max(1, int(max_results or 200)), 500)
+    pl_url = f"https://www.youtube.com/playlist?list={pid}"
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Referer": "https://www.youtube.com/",
+    }
+    videos: list[dict] = []
+    seen_ids: set[str] = set()
+    pl_title = f"Playlist [{pid}]"
+
+    try:
+        resp = requests.get(pl_url, headers=headers, cookies={"CONSENT": "YES+cb.20210328-17-p0.en+FX+999"}, timeout=12)
+        if resp.status_code == 200:
+            html = resp.text
+            api_key_m = re.search(r'"INNERTUBE_API_KEY":"([^"]+)"', html)
+            api_key = api_key_m.group(1) if api_key_m else ""
+            init_m = re.search(r'var ytInitialData\s*=\s*(\{.*?\});\s*</script>', html, re.S)
+            if not init_m:
+                init_m = re.search(r'window\["ytInitialData"\]\s*=\s*(\{.*?\});', html, re.S)
+
+            if init_m:
+                data = json.loads(init_m.group(1))
+                header_meta = data.get("metadata", {}).get("playlistMetadataRenderer", {})
+                if header_meta.get("title"):
+                    pl_title = str(header_meta["title"]).strip()
+
+                continuation_token = None
+
+                def collect_playlist_items(node):
+                    nonlocal continuation_token
+                    if isinstance(node, dict):
+                        if "playlistVideoRenderer" in node:
+                            pvr = node["playlistVideoRenderer"]
+                            vid = str(pvr.get("videoId") or "").strip()
+                            if vid and len(vid) == 11 and vid not in seen_ids:
+                                seen_ids.add(vid)
+                                title = extract_text_field(pvr.get("title", {})) or f"Video [{vid}]"
+                                author = extract_text_field(pvr.get("shortBylineText", {})) or ""
+                                length = extract_text_field(pvr.get("lengthText", {})) or ""
+                                videos.append({
+                                    "id": vid,
+                                    "url": f"https://www.youtube.com/watch?v={vid}",
+                                    "title": title,
+                                    "author": author,
+                                    "duration": length,
+                                })
+                        elif "continuationItemRenderer" in node:
+                            cmd = (
+                                node["continuationItemRenderer"]
+                                .get("continuationEndpoint", {})
+                                .get("continuationCommand", {})
+                            )
+                            tok = cmd.get("token")
+                            if tok:
+                                continuation_token = tok
+                        for v in node.values():
+                            if len(videos) >= cap:
+                                break
+                            collect_playlist_items(v)
+                    elif isinstance(node, list):
+                        for x in node:
+                            if len(videos) >= cap:
+                                break
+                            collect_playlist_items(x)
+
+                collect_playlist_items(data)
+
+                pages = 1
+                while continuation_token and len(videos) < cap and pages < 12 and api_key:
+                    cur_tok = continuation_token
+                    continuation_token = None
+                    try:
+                        c_resp = requests.post(
+                            f"https://www.youtube.com/youtubei/v1/browse?key={api_key}",
+                            json={
+                                "context": {"client": {"clientName": "WEB", "clientVersion": "2.20240101.00.00"}},
+                                "continuation": cur_tok,
+                            },
+                            headers=headers,
+                            timeout=10,
+                        )
+                        if c_resp.status_code != 200:
+                            break
+                        c_data = c_resp.json()
+                        before = len(videos)
+                        collect_playlist_items(c_data)
+                        if len(videos) == before:
+                            break
+                        pages += 1
+                    except Exception:
+                        break
+    except Exception as pl_err:
+        print(f"InnerTube playlist extract notice: {pl_err}")
+
+    if not videos:
+        try:
+            cmd = ["yt-dlp"] + get_cookie_arg() + [
+                "--flat-playlist",
+                "--print", "%(id)s\t%(title)s\t%(channel)s",
+                pl_url,
+            ]
+            if cap > 0:
+                cmd.extend(["--playlist-end", str(cap)])
+            res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="ignore", timeout=60)
+            for line in (res.stdout or "").splitlines():
+                parts = line.split("\t")
+                vid = parts[0].strip() if parts else ""
+                if re.match(r'^[A-Za-z0-9_-]{11}$', vid) and vid not in seen_ids:
+                    seen_ids.add(vid)
+                    videos.append({
+                        "id": vid,
+                        "url": f"https://www.youtube.com/watch?v={vid}",
+                        "title": parts[1].strip() if len(parts) > 1 and parts[1].strip() else f"Video [{vid}]",
+                        "author": parts[2].strip() if len(parts) > 2 else "",
+                        "duration": "",
+                    })
+                    if len(videos) >= cap:
+                        break
+        except Exception as ytdlp_err:
+            print(f"yt-dlp playlist fallback error: {ytdlp_err}")
+
+    if not videos:
+        return {"success": False, "playlist_id": pid, "error": "No public videos found in this playlist (playlist may be private or empty)."}
+
+    return {
+        "success": True,
+        "playlist_id": pid,
+        "title": pl_title,
+        "count": len(videos),
+        "videos": videos,
+    }
 
 
 # ─────────────────────────────────────────────

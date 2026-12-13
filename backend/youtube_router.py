@@ -15,10 +15,12 @@ from pathlib import Path
 
 from youtube_engine import (
     extract_video_id,
+    extract_playlist_id,
     extract_comment_target,
     parse_chat_json_lines,
     parse_all_chat_messages,
     get_channel_streams,
+    get_playlist_videos,
     get_cookie_arg,
     fetch_innertube_stream_data,
     fetch_video_comments,
@@ -58,6 +60,10 @@ class ChannelStreamsRequest(BaseModel):
     from_date: Optional[str] = None
     to_date: Optional[str] = None
     max_results: Optional[int] = None
+
+class PlaylistVideosRequest(BaseModel):
+    playlist_url: str
+    max_results: Optional[int] = 200
 
 class VideoMetadataRequest(BaseModel):
     url: str
@@ -104,6 +110,21 @@ def fetch_channel_streams_endpoint(req: ChannelStreamsRequest):
         "count": len(streams),
         "streams": streams
     }
+
+
+@router.post("/playlist-videos")
+def fetch_playlist_videos_endpoint(req: PlaylistVideosRequest):
+    """
+    Expand a public YouTube Playlist URL (?list=PL...) into individual video/stream IDs cleanly.
+    """
+    raw = (req.playlist_url or "").strip()
+    if not raw or not extract_playlist_id(raw):
+        raise HTTPException(status_code=400, detail="Valid YouTube Playlist URL or Playlist ID (?list=...) is required.")
+
+    res = get_playlist_videos(raw, max_results=req.max_results or 200)
+    if not res.get("success"):
+        raise HTTPException(status_code=400, detail=res.get("error", "Could not read playlist videos."))
+    return res
 
 def frozen_ytdlp_analyze_stream(vid: str, stream_title: Optional[str] = None, include_all_chat: bool = False) -> dict:
     """

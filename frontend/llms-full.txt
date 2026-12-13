@@ -66,7 +66,8 @@ TubeMetrix is a specialized YouTube creator finance auditor and audience data ex
 - `https://tubemetrix.net/blog/outscraper-vs-tubemetrix-youtube-scraper` — Comparison vs Outscraper
 
 ### Research, Authority, Tutorial & Data-Journalism Articles
-- `https://tubemetrix.net/blog/` — Editorial & Guides Hub (18 Guides)
+- `https://tubemetrix.net/blog/` — Editorial & Guides Hub (20 Guides)
+- `https://tubemetrix.net/blog/how-to-download-youtube-playlist-comments-to-excel` — Download YouTube Playlist Live Chats & Comments to Excel Guide
 - `https://tubemetrix.net/blog/live-stream-monetization-benchmark-super-chat-vs-jewels-2026` — Live Stream Monetization Benchmark (Super Chats vs. Jewels vs. Memberships)
 - `https://tubemetrix.net/blog/youtube-comment-engagement-distribution-power-law-study` — Comment Upvote & Supporter Concentration Power-Law Data Study
 - `https://tubemetrix.net/blog/youtube-comment-discourse-analysis-methods` — Academic Discourse Analysis (CMDA, CDA, DHA, CA, Cohen's Kappa Python)

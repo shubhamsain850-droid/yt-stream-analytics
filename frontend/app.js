@@ -846,6 +846,12 @@ function setupSingleMode() {
       const chBtn = Array.from(elements.tabBtns).find(b => b.dataset.mode === 'channel');
       if (chBtn) chBtn.click();
     }
+    const plPrefill = (urlParams.get('playlist') || '').trim();
+    if (plPrefill) {
+      const multiBtn = Array.from(elements.tabBtns).find(b => b.dataset.mode === 'multi');
+      if (multiBtn) multiBtn.click();
+      setTimeout(() => importPlaylistUrlsToEarningsQueue(plPrefill), 150);
+    }
   } catch (_) {}
 }
 
@@ -1140,9 +1146,60 @@ function setupMultiMode() {
     });
   }
 
-  function addCurrentUrl() {
+  function extractEarningsPlaylistId(raw) {
+    const str = String(raw || '').trim();
+    const m = str.match(/(?:\?|&)list=([0-9A-Za-z_-]{12,80})/);
+    if (m) return m[1];
+    if (/^(?:PL|UU|OL|FL|RD)[0-9A-Za-z_-]{10,78}$/.test(str)) return str;
+    return '';
+  }
+
+  async function importPlaylistUrlsToEarningsQueue(rawPlaylistUrl) {
+    const pid = extractEarningsPlaylistId(rawPlaylistUrl);
+    if (!pid) return false;
+    const btn = elements.addUrlBtn;
+    const origHtml = btn ? btn.innerHTML : '';
+    if (btn) {
+      btn.disabled = true;
+      btn.innerHTML = '<span>⏳ Importing Playlist...</span>';
+    }
+    try {
+      const r = await fetch(`${API_BASE}/playlist-videos`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ playlist_url: rawPlaylistUrl, max_results: MAX_MULTI_STREAMS - state.multiUrlQueue.length }),
+      });
+      const res = await r.json();
+      if (!r.ok || !res.success || !Array.isArray(res.videos)) {
+        throw new Error(res.detail || res.error || 'Could not load public playlist videos.');
+      }
+      for (const v of res.videos) {
+        if (state.multiUrlQueue.length >= MAX_MULTI_STREAMS) break;
+        const vidUrl = v.url || `https://www.youtube.com/watch?v=${v.id}`;
+        if (!state.multiUrlQueue.includes(vidUrl)) state.multiUrlQueue.push(vidUrl);
+      }
+      elements.multiUrlInput.value = '';
+      updateMultiBadgeAndUI();
+      return true;
+    } catch (err) {
+      alert(`Playlist Import Error: ${err.message}`);
+      return false;
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    }
+  }
+
+  async function addCurrentUrl() {
     const rawVal = elements.multiUrlInput.value.trim();
     if (!rawVal) return;
+
+    if (extractEarningsPlaylistId(rawVal)) {
+      await importPlaylistUrlsToEarningsQueue(rawVal);
+      return;
+    }
 
     const items = rawVal.split(/[\r\n,\s]+/).map(u => u.trim()).filter(Boolean);
     let addedCount = 0;
