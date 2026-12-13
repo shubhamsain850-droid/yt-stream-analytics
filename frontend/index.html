@@ -90,7 +90,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=10.9">
+  <link rel="stylesheet" href="styles.css?v=11.0">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 
@@ -224,7 +224,7 @@
     <div class="tool-card spotlight-tool-card">
       <!-- Mode A: Single Stream Chat (Default Spotlight) -->
       <div class="mode-panel active" id="panel-single">
-        <label class="input-label" for="chatSingleUrlInput">Paste YouTube Live Stream URL or Video ID</label>
+        <label class="input-label" for="chatSingleUrlInput">Paste Any YouTube URL (Live Stream, Video, Shorts, Community Post, or Playlist)</label>
         <div class="input-row">
           <div class="input-wrapper">
             <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -233,7 +233,7 @@
               </path>
               <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
             </svg>
-            <input type="text" id="chatSingleUrlInput" placeholder="https://www.youtube.com/watch?v=..."
+            <input type="text" id="chatSingleUrlInput" placeholder="https://www.youtube.com/watch?v=..., /shorts/..., /post/Ugkx..., or ?list=PL..."
               autocomplete="off">
             <button class="btn-paste" id="pasteChatSingleBtn" type="button">Paste</button>
           </div>
@@ -244,6 +244,8 @@
             </svg>
           </button>
         </div>
+        <div class="tm-smart-detect-bar" id="chatSmartDetectBar" style="display: none;"></div>
+        <div class="tm-smart-fallback-bar" id="chatSmartFallbackBar" style="display: none;"></div>
         <div class="tm-preflight-cost-bar" id="singleChatCostBar" style="display: none;"></div>
       </div>
 
@@ -430,6 +432,7 @@
             </svg>
           </button>
         </div>
+        <div class="tm-smart-detect-bar" id="commSmartDetectBar" style="display: none;"></div>
         <div class="tm-preflight-cost-bar" id="commentsCostPreviewBar" style="display: none;"></div>
       </div>
 
@@ -1458,7 +1461,7 @@
   <script src="auth.js?v=5.8"></script>
   <script src="cloud-backup.js?v=1.3"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/xlsx.full.min.js"></script>
-  <script src="chats.js?v=11.2"></script>
+  <script src="chats.js?v=11.3"></script>
   <script src="maintenance.js?v=4.1"></script>
   <script src="translator.js?v=1.0"></script>
 </body>

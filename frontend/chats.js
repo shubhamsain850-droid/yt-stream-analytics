@@ -229,7 +229,13 @@
 
     chatSingleUrlInput: document.getElementById('chatSingleUrlInput'),
 
+    chatSmartDetectBar: document.getElementById('chatSmartDetectBar'),
+
+    chatSmartFallbackBar: document.getElementById('chatSmartFallbackBar'),
+
     singleChatCostBar: document.getElementById('singleChatCostBar'),
+
+    commSmartDetectBar: document.getElementById('commSmartDetectBar'),
 
     pasteChatSingleBtn: document.getElementById('pasteChatSingleBtn'),
 
@@ -733,6 +739,8 @@
       if (prefillPlaylist) {
         switchMode('multi');
         setTimeout(() => importPlaylistUrlsToChatQueue(prefillPlaylist), 150);
+      } else if (prefillUrl) {
+        setTimeout(() => handleSmartUrlDetection(prefillUrl, (reqMode === 'comments' || reqMode === 'community') ? 'comments' : 'single'), 120);
       }
     } catch (_) {}
 
@@ -800,7 +808,19 @@
 
 
 
-    // Paste Buttons
+    // Paste Buttons & Smart URL Auto-Detection
+
+    if (el.chatSingleUrlInput) {
+      el.chatSingleUrlInput.addEventListener('input', () => {
+        handleSmartUrlDetection(el.chatSingleUrlInput.value, 'single');
+      });
+    }
+
+    if (el.commentsUrlInput) {
+      el.commentsUrlInput.addEventListener('input', () => {
+        handleSmartUrlDetection(el.commentsUrlInput.value, 'comments');
+      });
+    }
 
     if (el.pasteChatSingleBtn && el.chatSingleUrlInput) {
 
@@ -810,7 +830,10 @@
 
           const text = await navigator.clipboard.readText();
 
-          if (text) el.chatSingleUrlInput.value = text.trim();
+          if (text) {
+            el.chatSingleUrlInput.value = text.trim();
+            handleSmartUrlDetection(el.chatSingleUrlInput.value, 'single');
+          }
 
         } catch (e) {
 
@@ -832,7 +855,10 @@
 
           const text = await navigator.clipboard.readText();
 
-          if (text) el.commentsUrlInput.value = text.trim();
+          if (text) {
+            el.commentsUrlInput.value = text.trim();
+            handleSmartUrlDetection(el.commentsUrlInput.value, 'comments');
+          }
 
         } catch (e) {
 
@@ -997,6 +1023,156 @@
   }
 
 
+
+  function hideSmartDetectBanners() {
+    if (el.chatSmartDetectBar) {
+      el.chatSmartDetectBar.style.display = 'none';
+      el.chatSmartDetectBar.innerHTML = '';
+    }
+    if (el.chatSmartFallbackBar) {
+      el.chatSmartFallbackBar.style.display = 'none';
+      el.chatSmartFallbackBar.innerHTML = '';
+    }
+    if (el.commSmartDetectBar) {
+      el.commSmartDetectBar.style.display = 'none';
+      el.commSmartDetectBar.innerHTML = '';
+    }
+  }
+
+  function renderSmartDetectBanner(barEl, cfg) {
+    if (!barEl) return;
+    if (!cfg || !cfg.title) {
+      barEl.style.display = 'none';
+      barEl.innerHTML = '';
+      return;
+    }
+    barEl.innerHTML = '';
+    const copy = document.createElement('div');
+    copy.className = 'tm-smart-detect-copy';
+    const titleEl = document.createElement('div');
+    titleEl.className = 'tm-smart-detect-title';
+    titleEl.textContent = cfg.title;
+    const subEl = document.createElement('div');
+    subEl.className = 'tm-smart-detect-sub';
+    subEl.textContent = cfg.sub || '';
+    copy.appendChild(titleEl);
+    if (cfg.sub) copy.appendChild(subEl);
+    barEl.appendChild(copy);
+
+    if (cfg.buttonLabel || cfg.dismissLabel) {
+      const actions = document.createElement('div');
+      actions.className = 'tm-smart-detect-actions';
+      if (cfg.buttonLabel && typeof cfg.onAction === 'function') {
+        const actionBtn = document.createElement('button');
+        actionBtn.type = 'button';
+        actionBtn.className = cfg.isFallback ? 'tm-smart-fallback-btn' : 'tm-smart-detect-btn';
+        actionBtn.textContent = cfg.buttonLabel;
+        actionBtn.addEventListener('click', cfg.onAction);
+        actions.appendChild(actionBtn);
+      }
+      if (cfg.dismissLabel) {
+        const dismissBtn = document.createElement('button');
+        dismissBtn.type = 'button';
+        dismissBtn.className = 'tm-smart-dismiss-btn';
+        dismissBtn.textContent = cfg.dismissLabel;
+        dismissBtn.addEventListener('click', () => {
+          barEl.style.display = 'none';
+          barEl.innerHTML = '';
+        });
+        actions.appendChild(dismissBtn);
+      }
+      barEl.appendChild(actions);
+    }
+    barEl.style.display = 'flex';
+  }
+
+  function handleSmartUrlDetection(rawInput, sourcePanel = 'single') {
+    if (el.chatSmartFallbackBar) {
+      el.chatSmartFallbackBar.style.display = 'none';
+      el.chatSmartFallbackBar.innerHTML = '';
+    }
+    const raw = String(rawInput || '').trim();
+    const targetBar = sourcePanel === 'comments' ? el.commSmartDetectBar : el.chatSmartDetectBar;
+    if (!raw) {
+      if (targetBar) {
+        targetBar.style.display = 'none';
+        targetBar.innerHTML = '';
+      }
+      return;
+    }
+
+    const commTarget = extractCommentTargetId(raw);
+    if (sourcePanel === 'single' && commTarget.kind === 'community_post') {
+      if (el.commentsUrlInput) el.commentsUrlInput.value = raw;
+      if (el.chatSingleUrlInput) el.chatSingleUrlInput.value = '';
+      if (el.chatSmartDetectBar) {
+        el.chatSmartDetectBar.style.display = 'none';
+        el.chatSmartDetectBar.innerHTML = '';
+      }
+      switchMode('comments');
+      updateCommentsCostPreview();
+      renderSmartDetectBanner(el.commSmartDetectBar, {
+        title: 'Community Post URL detected — switched to Comments Mode',
+        sub: 'Click "Download Comments" above to extract post comments to Excel, CSV, TXT, or JSON.',
+        dismissLabel: 'Dismiss',
+      });
+      return;
+    }
+
+    if (commTarget.kind === 'channel_posts_tab') {
+      renderSmartDetectBanner(targetBar, {
+        title: 'Channel Posts tab URL detected',
+        sub: 'Open an individual Community Post on YouTube and copy its direct /post/Ugkx... link to extract its comments.',
+        dismissLabel: 'Dismiss',
+      });
+      return;
+    }
+
+    const playlistId = extractPlaylistIdFromInput(raw);
+    if (playlistId) {
+      const hasSingleVideo = Boolean(extractVideoId(raw));
+      renderSmartDetectBanner(targetBar, {
+        title: hasSingleVideo ? 'YouTube Playlist parameter (?list=) detected' : 'YouTube Playlist URL detected',
+        sub: hasSingleVideo
+          ? 'Keep extracting just this video, or import every video in the playlist into the Batch Queue.'
+          : 'Import all public videos from this playlist directly into the Batch Queue for Live Chats or Comments.',
+        buttonLabel: 'Import Playlist to Batch Queue →',
+        dismissLabel: 'Dismiss',
+        onAction: () => {
+          const targetMode = sourcePanel === 'comments' ? 'comments' : 'chats';
+          if (el.chatBatchTargetSelect) el.chatBatchTargetSelect.value = targetMode;
+          if (el.chatBatchCommLimitWrap) el.chatBatchCommLimitWrap.style.display = targetMode === 'comments' ? 'flex' : 'none';
+          if (typeof updateMultiChatQueueUI === 'function') updateMultiChatQueueUI();
+          hideSmartDetectBanners();
+          switchMode('multi');
+          importPlaylistUrlsToChatQueue(raw);
+        },
+      });
+      return;
+    }
+
+    const isShorts = /youtube\.com\/shorts\/([0-9A-Za-z_-]{11})/i.test(raw);
+    if (sourcePanel === 'single' && isShorts) {
+      renderSmartDetectBanner(el.chatSmartDetectBar, {
+        title: 'YouTube Shorts URL detected',
+        sub: 'Most Shorts only have Video Comments rather than Live Chat replays. Need Shorts comments instead?',
+        buttonLabel: 'Switch to Comments Mode →',
+        dismissLabel: 'Dismiss',
+        onAction: () => {
+          if (el.commentsUrlInput) el.commentsUrlInput.value = raw;
+          hideSmartDetectBanners();
+          switchMode('comments');
+          updateCommentsCostPreview();
+        },
+      });
+      return;
+    }
+
+    if (targetBar) {
+      targetBar.style.display = 'none';
+      targetBar.innerHTML = '';
+    }
+  }
 
   function updateViewerSessionButton() { }
 
@@ -3535,16 +3711,55 @@
 
     const raw = el.chatSingleUrlInput.value.trim();
 
+    const smartTarget = extractCommentTargetId(raw);
+
+    if (smartTarget.kind === 'community_post') {
+
+      hideSmartDetectBanners();
+
+      if (el.commentsUrlInput) el.commentsUrlInput.value = raw;
+
+      switchMode('comments');
+
+      updateCommentsCostPreview();
+
+      renderSmartDetectBanner(el.commSmartDetectBar, {
+
+        title: 'Community Post URL detected — switched to Comments Mode',
+
+        sub: 'Extracting Community Post comments cleanly...',
+
+      });
+
+      return startCommentsDownload(options);
+
+    }
+
+    const smartPlaylistId = extractPlaylistIdFromInput(raw);
+
     const vid = extractVideoId(raw);
 
-    if (!vid) {
+    if (!vid && smartPlaylistId) {
 
-      alert('Please enter a valid YouTube Live Stream URL or Video ID.');
+      hideSmartDetectBanners();
+
+      switchMode('multi');
+
+      importPlaylistUrlsToChatQueue(raw);
 
       return;
 
     }
 
+    if (!vid) {
+
+      alert('Please enter a valid YouTube Live Stream URL, Video, Shorts, Community Post, or Playlist link.');
+
+      return;
+
+    }
+
+    hideSmartDetectBanners();
     hideProgress({ force: true });
     chatStreamMetrics.total = 1;
     const auditBoxEl = document.getElementById('chatStreamAuditBox');
@@ -3570,7 +3785,7 @@
 
       if (typeof window.TubeMetrixAuth.authorizeRun === 'function') {
 
-        if (!(await window.TubeMetrixAuth.authorizeRun(1, { mode: 'single', credits: 1 }))) return;
+        if (!(await window.TubeMetrixAuth.authorizeRun(1, { mode: 'single', credits: 1, checkOnly: true }))) return;
 
       } else if (typeof window.TubeMetrixAuth.checkQuota === 'function') {
 
@@ -3582,7 +3797,7 @@
 
     const runAuth = window.TubeMetrixAuth?.getLastRunAuth ? window.TubeMetrixAuth.getLastRunAuth() : null;
 
-    const paidByCredits = runAuth?.reason === 'credits';
+    let paidByCredits = runAuth?.reason === 'credits';
 
     const runBackupId = `chat_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
 
@@ -3613,7 +3828,9 @@
       const initialCovered = paidByCredits ? 3000 : FREE_LIVE_CHAT_LIMIT;
       const freeLeftBeforeChunk = window.TubeMetrixAuth?.getFreeWeeklyRemaining?.() ?? 0;
       const remBalAfterBase = window.TubeMetrixAuth?.getCreditsBalance?.() ?? 0;
-      const maxFetch = Math.min(200000, initialCovered + (freeLeftBeforeChunk * FREE_LIVE_CHAT_LIMIT) + (remBalAfterBase * 3000));
+      const maxFetch = window.TubeMetrixAuth
+        ? (Math.min(200000, (freeLeftBeforeChunk * FREE_LIVE_CHAT_LIMIT) + (remBalAfterBase * 3000)) || initialCovered)
+        : FREE_LIVE_CHAT_LIMIT;
 
       if (maxFetch > initialCovered) {
         updateChatLiveCreditBar(true, 'Continuous extraction active • Free runs & Credits auto-apply without stopping');
@@ -3636,7 +3853,7 @@
       let resElapsed = 0.5;
       let continuationToken = '';
       let hasServerMore = false;
-      let remainingAllowance = initialCovered;
+      let remainingAllowance = 0;
       let userManuallyPaused = false;
 
       let chunkIdx = 0;
@@ -3680,6 +3897,21 @@
           hasServerMore = false;
           continuationToken = '';
           break;
+        }
+
+        // Deduct first run quota ONLY after verifying live chat messages actually exist (zero wasted runs!)
+        if (chunkIdx === 0 && remainingAllowance === 0) {
+          if (window.TubeMetrixAuth && typeof window.TubeMetrixAuth.authorizeRun === 'function') {
+            const baseOk = await window.TubeMetrixAuth.authorizeRun(1, { mode: 'single', credits: 1, silent: true });
+            if (!baseOk) {
+              throw new Error('Quota verification failed before unlocking live chat messages.');
+            }
+            const baseReason = window.TubeMetrixAuth?.getLastRunAuth?.()?.reason;
+            if (baseReason === 'credits') paidByCredits = true;
+            remainingAllowance += (baseReason === 'credits') ? 3000 : FREE_LIVE_CHAT_LIMIT;
+          } else {
+            remainingAllowance = FREE_LIVE_CHAT_LIMIT;
+          }
         }
 
         // Auto-apply remaining Free Weekly Runs first, then Paid Credits seamlessly (zero interruption)
@@ -3765,6 +3997,10 @@
       }
 
       stopChatProgressHeartbeat();
+
+      if (unlockedMessages.length === 0) {
+        throw new Error('No live chat replay was found or chat is disabled for this stream.');
+      }
 
       state.lastExtractionType = 'chats';
       const isPausedCapped = lockedTail.length > 0 || hasServerMore;
@@ -3874,7 +4110,43 @@
 
       hideProgress();
 
-      alert(`Chat Extraction Error: ${err.message}`);
+      const errMsg = String(err?.message || '');
+
+      if (/no live chat|no_chat|disabled|not available|no chat replay|empty/i.test(errMsg)) {
+
+        renderSmartDetectBanner(el.chatSmartFallbackBar, {
+
+          isFallback: true,
+
+          title: `No Live Chat Replay Found for Video [${vid}]`,
+
+          sub: 'This looks like a regular video/VOD or chat replay is disabled. Zero free runs or credits were used — extract its Video Comments instead?',
+
+          buttonLabel: '💬 Extract Video Comments Instead →',
+
+          dismissLabel: 'Dismiss',
+
+          onAction: () => {
+
+            hideSmartDetectBanners();
+
+            if (el.commentsUrlInput) el.commentsUrlInput.value = `https://www.youtube.com/watch?v=${vid}`;
+
+            switchMode('comments');
+
+            updateCommentsCostPreview();
+
+            startCommentsDownload({ skipDupCheck: true });
+
+          },
+
+        });
+
+      } else {
+
+        alert(`Chat Extraction Error: ${errMsg}`);
+
+      }
 
     } finally {
 
@@ -4815,7 +5087,7 @@
 
       } else if (typeof window.TubeMetrixAuth.authorizeRun === 'function') {
 
-        if (!(await window.TubeMetrixAuth.authorizeRun(1, { mode: 'single', credits: 1 }))) return;
+        if (!(await window.TubeMetrixAuth.authorizeRun(1, { mode: 'single', credits: 1, checkOnly: true }))) return;
 
       } else if (typeof window.TubeMetrixAuth.checkQuota === 'function') {
 
@@ -4832,6 +5104,8 @@
     const runBackupId = `comm_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
 
 
+
+    hideSmartDetectBanners();
 
     el.startCommentsBtn.disabled = true;
 
@@ -4922,6 +5196,18 @@
           video_title: c.video_title || videoTitle,
 
         }));
+
+        if (!isHighVolume && fetchedComments.length > 0 && window.TubeMetrixAuth && typeof window.TubeMetrixAuth.authorizeRun === 'function') {
+
+          const okDeduct = await window.TubeMetrixAuth.authorizeRun(1, { mode: 'single', credits: 1, silent: true });
+
+          if (!okDeduct) {
+
+            throw new Error('Quota verification failed before unlocking comments.');
+
+          }
+
+        }
 
         lastResObj = res;
 

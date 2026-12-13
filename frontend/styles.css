@@ -12542,3 +12542,143 @@ body.light-mode .tm-sample-preview-trigger {
   padding: 9px 18px;
 }
 
+/* Smart URL Auto-Detect & Live-Chat-to-Comments Fallback Banners */
+.tm-smart-detect-bar,
+.tm-smart-fallback-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 11px 14px;
+  border-radius: 12px;
+  margin-top: 10px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  text-align: left;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  color: #e0f2fe;
+}
+
+.tm-smart-fallback-bar {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.42);
+  color: #fef3c7;
+}
+
+.tm-smart-detect-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 210px;
+}
+
+.tm-smart-detect-title {
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.tm-smart-detect-sub {
+  font-size: 0.79rem;
+  opacity: 0.92;
+}
+
+.tm-smart-detect-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tm-smart-detect-btn {
+  padding: 8px 14px;
+  border-radius: 9px;
+  border: 1px solid rgba(56, 189, 248, 0.48);
+  background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.tm-smart-fallback-btn {
+  padding: 8px 14px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 0, 51, 0.5);
+  background: linear-gradient(135deg, #ff1744 0%, #d5002b 100%);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(255, 0, 51, 0.25);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.tm-smart-detect-btn:hover,
+.tm-smart-fallback-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.tm-smart-dismiss-btn {
+  padding: 7px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+[data-theme="light"] .tm-smart-detect-bar,
+body.light-mode .tm-smart-detect-bar {
+  background: #f0f9ff;
+  border-color: #7dd3fc;
+  color: #0c4a6e;
+}
+
+[data-theme="light"] .tm-smart-fallback-bar,
+body.light-mode .tm-smart-fallback-bar {
+  background: #fffbeb;
+  border-color: #f59e0b;
+  color: #92400e;
+}
+
+[data-theme="light"] .tm-smart-dismiss-btn,
+body.light-mode .tm-smart-dismiss-btn {
+  background: rgba(15, 23, 42, 0.06);
+  border-color: rgba(15, 23, 42, 0.18);
+  color: #334155;
+}
+
+@media (max-width: 640px) {
+  .tm-smart-detect-bar,
+  .tm-smart-fallback-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .tm-smart-detect-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tm-smart-detect-btn,
+  .tm-smart-fallback-btn,
+  .tm-smart-dismiss-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+
