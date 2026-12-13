@@ -143,6 +143,7 @@
     filteredComments: [],
 
     activeCommSort: 'likes-desc',
+    excludeBotsFromLeaderboard: true,
     chatCurrentPage: 1,
     chatPageSize: 100,
     commCurrentPage: 1,
@@ -455,6 +456,8 @@
     kpiChatJewels: document.getElementById('kpiChatJewels'),
 
     leaderboardCard: document.getElementById('leaderboardCard'),
+
+    toggleExcludeBotsBtn: document.getElementById('toggleExcludeBotsBtn'),
 
     leaderboardChips: document.getElementById('leaderboardChips'),
 
@@ -3521,6 +3524,8 @@
 
 
 
+        streamTitle = res.title || streamTitle;
+
         const rawMessages = (res.data.messages || []).map((m, idx) => ({
 
           ...m,
@@ -3529,9 +3534,9 @@
 
           stream_id: m.stream_id || vid,
 
-        }));
+          stream_title: m.stream_title || streamTitle,
 
-        streamTitle = res.title || streamTitle;
+        }));
 
         lastResData = res.data;
 
@@ -3634,6 +3639,8 @@
             ...m,
 
             stream_id: m.stream_id || vid,
+
+            stream_title: m.stream_title || streamTitle,
 
           }));
 
@@ -4452,9 +4459,11 @@
           });
 
           if (res.success && res.data && res.data.messages) {
+            const workerStreamTitle = res.data?.title || res.title || '';
             const rawMsgs = res.data.messages.map((m) => ({
               ...m,
               stream_id: m.stream_id || vid,
+              stream_title: m.stream_title || workerStreamTitle,
             }));
 
             const allowedForStream = Math.min(rawMsgs.length, streamCap);
@@ -4818,6 +4827,8 @@
 
 
 
+        videoTitle = res.title || videoTitle;
+
         const fetchedComments = (res.comments || []).map((c, idx) => ({
 
           ...c,
@@ -4826,9 +4837,9 @@
 
           stream_id: c.stream_id || vid,
 
-        }));
+          video_title: c.video_title || videoTitle,
 
-        videoTitle = res.title || videoTitle;
+        }));
 
         lastResObj = res;
 
@@ -4909,6 +4920,8 @@
             ...c,
 
             stream_id: c.stream_id || vid,
+
+            video_title: c.video_title || videoTitle,
 
           }));
 
@@ -6010,37 +6023,11 @@
 
 
 
-      // Stream ID link badge
+      // Stream ID + Title badge
+      const streamHtml = formatStreamBadgeHtml(m, true);
 
-      const streamHtml = m.stream_id ? `
-
-        <a href="https://www.youtube.com/watch?v=${m.stream_id}" target="_blank" class="stream-id-badge" title="Open YouTube stream ${m.stream_id}">
-
-          <span>${escapeHtml(m.stream_id)}</span>
-
-          <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-
-        </a>
-
-      ` : '-';
-
-
-
-      // Clickable timestamp
-
-      const secs = parseTimestampToSeconds(m.time);
-
-      const timeHtml = (secs !== null && m.stream_id && m.stream_id.length === 11) ? `
-
-        <a href="https://www.youtube.com/watch?v=${m.stream_id}&t=${secs}s" target="_blank" class="timestamp-badge" title="Jump to ${m.time} in Video">
-
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-
-          <span>${m.time || '0:00'}</span>
-
-        </a>
-
-      ` : `<span class="timestamp-badge">${m.time || '0:00'}</span>`;
+      // Clickable timestamp (pre-stream safe)
+      const timeHtml = formatTimestampBadgeHtml(m.time, m.stream_id);
 
 
 
@@ -6352,35 +6339,7 @@
 
 
 
-    if (data.top_chatters && data.top_chatters.length > 0 && el.leaderboardCard && el.leaderboardChips) {
-
-      el.leaderboardCard.style.display = 'block';
-
-      el.leaderboardChips.innerHTML = data.top_chatters.slice(0, 10).map((c, idx) => {
-
-        const medal = idx === 0 ? '🥇' : (idx === 1 ? '🥈' : (idx === 2 ? '🥉' : `#${idx + 1}`));
-
-        return `
-
-          <div class="leaderboard-chip ${idx < 3 ? 'top' : ''}" title="${escapeHtml(c.author)}: ${c.count} messages">
-
-            <span class="lb-medal">${medal}</span>
-
-            <span class="lb-author">${escapeHtml(c.author)}</span>
-
-            <span class="lb-count">${c.count} msgs</span>
-
-          </div>
-
-        `;
-
-      }).join('');
-
-    } else if (el.leaderboardCard) {
-
-      el.leaderboardCard.style.display = 'none';
-
-    }
+    renderLeaderboardChips();
 
 
 
@@ -6529,13 +6488,8 @@
         if (m.badges.includes('VERIFIED')) authorBadgesHtml += `<span class="author-badge-icon badge-verified" title="Verified">✓</span>`;
       }
 
-      const secs = parseTimestampToSeconds(m.time);
-      const timeHtml = (secs !== null && m.stream_id) ? `
-        <a href="https://www.youtube.com/watch?v=${m.stream_id}&t=${secs}s" target="_blank" class="timestamp-badge" title="Jump to ${m.time} in Video">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-          <span>${m.time || '0:00'}</span>
-        </a>
-      ` : `<span class="timestamp-badge">${m.time || '0:00'}</span>`;
+      const timeHtml = formatTimestampBadgeHtml(m.time, m.stream_id);
+      const streamCellHtml = formatStreamBadgeHtml(m, false);
 
       return `
         <tr class="${rowClass}">
@@ -6552,9 +6506,7 @@
             <span class="msg-text">${escapeHtml(m.message || '-')}</span>
           </td>
           <td>
-            <a href="https://www.youtube.com/watch?v=${m.stream_id}" target="_blank" class="stream-vid-badge" title="Open Stream">
-              ${m.stream_id || '-'} ↗
-            </a>
+            ${streamCellHtml}
           </td>
         </tr>
       `;
@@ -6775,6 +6727,86 @@
 
 
 
+  const KNOWN_CHAT_BOTS = new Set([
+    'nightbot', 'streamelements', 'streamlabs', 'moobot', 'fossabot',
+    'wizebot', 'botrix', 'coebot', 'phantombot', 'songlistbot',
+    'streamavatars', 'soundalerts', 'kofibot', 'wisebot'
+  ]);
+
+  function isBotAuthor(author) {
+    if (!author) return false;
+    const normalized = String(author).trim().toLowerCase().replace(/^@/, '');
+    return KNOWN_CHAT_BOTS.has(normalized);
+  }
+
+  function renderLeaderboardChips() {
+    const allTop = state.liveChatData?.top_chatters || [];
+    if (!allTop.length || !el.leaderboardCard || !el.leaderboardChips) {
+      if (el.leaderboardCard) el.leaderboardCard.style.display = 'none';
+      return;
+    }
+
+    el.leaderboardCard.style.display = 'block';
+    if (el.toggleExcludeBotsBtn) {
+      el.toggleExcludeBotsBtn.textContent = state.excludeBotsFromLeaderboard ? '🚫 Bots Hidden' : '🤖 Bots Shown';
+      el.toggleExcludeBotsBtn.setAttribute('aria-pressed', state.excludeBotsFromLeaderboard ? 'true' : 'false');
+    }
+
+    const visibleList = (state.excludeBotsFromLeaderboard ? allTop.filter((c) => !isBotAuthor(c.author)) : allTop).slice(0, 10);
+    if (!visibleList.length) {
+      el.leaderboardChips.innerHTML = '<div style="color:var(--text-muted); font-size:0.85rem; padding:6px 0;">Only known chat bots found in top chatters. Click "Bots Hidden" to show them.</div>';
+      return;
+    }
+
+    el.leaderboardChips.innerHTML = visibleList.map((c, idx) => {
+      const medal = idx === 0 ? '🥇' : (idx === 1 ? '🥈' : (idx === 2 ? '🥉' : `#${idx + 1}`));
+      return `
+        <div class="leaderboard-chip ${idx < 3 ? 'top' : ''}" title="${escapeHtml(c.author)}: ${c.count} messages">
+          <span class="lb-medal">${medal}</span>
+          <span class="lb-author">${escapeHtml(c.author)}</span>
+          <span class="lb-count">${c.count} msgs</span>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function formatTimestampBadgeHtml(timeStr, streamId) {
+    const labelTime = timeStr || '0:00';
+    const secs = parseTimestampToSeconds(timeStr);
+    if (secs !== null && secs < 0) {
+      return `<span class="timestamp-badge" style="background:rgba(148,163,184,0.14); color:var(--text-secondary);" title="Pre-stream chat message before broadcast started (${escapeHtml(labelTime)})">⏱ Pre-stream (${escapeHtml(labelTime)})</span>`;
+    }
+    if (secs !== null && streamId && String(streamId).length === 11) {
+      return `
+        <a href="https://www.youtube.com/watch?v=${streamId}&t=${secs}s" target="_blank" class="timestamp-badge" title="Jump to ${escapeHtml(labelTime)} in Video">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          <span>${escapeHtml(labelTime)}</span>
+        </a>
+      `;
+    }
+    return `<span class="timestamp-badge">${escapeHtml(labelTime)}</span>`;
+  }
+
+  function formatStreamBadgeHtml(m, isModal = false) {
+    const sid = m?.stream_id || '';
+    if (!sid) return '-';
+    const rawTitle = String(
+      m.stream_title ||
+      (state.liveChatData && state.liveChatData.stream_id === sid ? state.liveChatData.title : '') ||
+      ''
+    ).trim();
+    const shortTitle = rawTitle ? (rawTitle.length > 24 ? `${rawTitle.slice(0, 24).trimEnd()}…` : rawTitle) : '';
+    const displayText = shortTitle ? `${shortTitle} (${sid})` : sid;
+    const tooltip = rawTitle ? `${rawTitle} [${sid}]` : `Open YouTube stream ${sid}`;
+    const cls = isModal ? 'stream-id-badge' : 'stream-vid-badge';
+    return `
+      <a href="https://www.youtube.com/watch?v=${sid}" target="_blank" class="${cls}" title="${escapeHtml(tooltip)}">
+        <span>${escapeHtml(displayText)}</span>
+        <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+      </a>
+    `;
+  }
+
   // ─────────────────────────────────────────────
 
   // 8. EVENT LISTENERS FOR FILTERS & EXPORTS
@@ -6840,6 +6872,13 @@
     }
 
 
+
+    if (el.toggleExcludeBotsBtn) {
+      el.toggleExcludeBotsBtn.addEventListener('click', () => {
+        state.excludeBotsFromLeaderboard = !state.excludeBotsFromLeaderboard;
+        renderLeaderboardChips();
+      });
+    }
 
     // Chat exports
 
@@ -6959,11 +6998,77 @@
 
 
 
+  function buildXlsxBytes(aoa, sheetName) {
+    if (!(window.XLSX && window.XLSX.utils && typeof window.XLSX.write === 'function')) return null;
+    const ws = window.XLSX.utils.aoa_to_sheet(aoa);
+    const wb = window.XLSX.utils.book_new();
+    window.XLSX.utils.book_append_sheet(wb, ws, String(sheetName || 'Export').slice(0, 31));
+    const arr = window.XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+    return new Uint8Array(arr);
+  }
+
+  function exportAoaToXlsx(aoa, sheetName, fileStem, fallbackHtmlFn) {
+    if (window.XLSX && window.XLSX.utils && typeof window.XLSX.writeFile === 'function') {
+      const ws = window.XLSX.utils.aoa_to_sheet(aoa);
+      const wb = window.XLSX.utils.book_new();
+      window.XLSX.utils.book_append_sheet(wb, ws, String(sheetName || 'Export').slice(0, 31));
+      window.XLSX.writeFile(wb, `${fileStem}.xlsx`);
+      return;
+    }
+    if (typeof fallbackHtmlFn === 'function') {
+      downloadBlob(fallbackHtmlFn(), `${fileStem}.xls`, 'application/vnd.ms-excel');
+    }
+  }
+
+  function buildChatAoa(messagesList, metaData) {
+    const msgs = Array.isArray(messagesList) ? messagesList : [];
+    const fallbackTitle = (metaData && metaData.title) || '';
+    const rows = [['Count', 'Timestamp', 'Author', 'Badges', 'EventType', 'Details', 'Message', 'StreamTitle', 'StreamID']];
+    msgs.forEach((m) => {
+      rows.push([
+        m.idx,
+        m.time || '',
+        m.author || '',
+        (m.badges || []).join('; '),
+        m.event_type || 'CHAT',
+        m.details || '',
+        m.message || '',
+        m.stream_title || fallbackTitle,
+        m.stream_id || ''
+      ]);
+    });
+    return rows;
+  }
+
+  function buildCommAoa(commentsList, metaData) {
+    const comms = Array.isArray(commentsList) ? commentsList : [];
+    const fallbackTitle = (metaData && metaData.title) || '';
+    const rows = [['Count', 'Author', 'ChannelID', 'PublishedTime', 'Likes', 'Replies', 'IsPinned', 'IsHearted', 'Text', 'VideoTitle', 'VideoID']];
+    comms.forEach((c) => {
+      rows.push([
+        c.idx,
+        c.author || '',
+        c.author_id || '',
+        c.published_time || '',
+        Number(c.likes || 0),
+        Number(c.reply_count || 0),
+        Boolean(c.is_pinned),
+        Boolean(c.is_hearted),
+        c.text || '',
+        c.video_title || fallbackTitle,
+        c.video_id || c.stream_id || ''
+      ]);
+    });
+    return rows;
+  }
+
   function buildChatExcelHtml(messagesList, metaData) {
 
     const msgs = Array.isArray(messagesList) ? messagesList : [];
 
     const title = (metaData && metaData.stream_id) ? metaData.stream_id : 'stream_chat';
+
+    const fallbackTitle = (metaData && metaData.title) || '';
 
     return `
 
@@ -6975,13 +7080,13 @@
 
       <h2>TubeMetrix — YouTube Live Chat Report</h2>
 
-      <p>Stream: ${escapeHtml(title)} | Total Messages: ${msgs.length}</p>
+      <p>Stream: ${escapeHtml(fallbackTitle || title)} | Total Messages: ${msgs.length}</p>
 
       <table border="1">
 
         <tr style="background:#cc0000; color:#fff; font-weight:bold;">
 
-          <th># Count</th><th>Time</th><th>Author</th><th>Badges</th><th>Event Type</th><th>Details</th><th>Message Content</th><th>Stream ID</th>
+          <th># Count</th><th>Time</th><th>Author</th><th>Badges</th><th>Event Type</th><th>Details</th><th>Message Content</th><th>Stream Title</th><th>Stream ID</th>
 
         </tr>
 
@@ -7002,6 +7107,8 @@
             <td>${escapeHtml(m.details || '')}</td>
 
             <td>${escapeHtml(m.message)}</td>
+
+            <td>${escapeHtml(m.stream_title || fallbackTitle)}</td>
 
             <td>${escapeHtml(m.stream_id || '')}</td>
 
@@ -7029,7 +7136,7 @@
 
     const title = (metaData && metaData.stream_id) ? metaData.stream_id : 'stream_chat';
 
-    downloadBlob(buildChatExcelHtml(messagesList, metaData), `TubeMetrix_Chat_${title}.xls`, 'application/vnd.ms-excel');
+    exportAoaToXlsx(buildChatAoa(messagesList, metaData), 'Live Chat', `TubeMetrix_Chat_${title}`, () => buildChatExcelHtml(messagesList, metaData));
 
   }
 
@@ -7089,11 +7196,13 @@
 
 
 
-  function buildChatCsvText(messagesList) {
+  function buildChatCsvText(messagesList, metaData) {
 
     const msgs = Array.isArray(messagesList) ? messagesList : [];
 
-    const csv = ['Count,Timestamp,Author,Badges,EventType,Details,Message,StreamID'];
+    const fallbackTitle = (metaData && metaData.title) || '';
+
+    const csv = ['Count,Timestamp,Author,Badges,EventType,Details,Message,StreamTitle,StreamID'];
 
     msgs.forEach(m => {
 
@@ -7113,6 +7222,8 @@
 
         `"${(m.message || '').replace(/"/g, '""')}"`,
 
+        `"${(m.stream_title || fallbackTitle).replace(/"/g, '""')}"`,
+
         m.stream_id || ''
 
       ];
@@ -7121,7 +7232,7 @@
 
     });
 
-    return csv.join('\n');
+    return '\uFEFF' + csv.join('\n');
 
   }
 
@@ -7139,7 +7250,7 @@
 
     const title = (metaData && metaData.stream_id) ? metaData.stream_id : 'stream_chat';
 
-    downloadBlob(buildChatCsvText(messagesList), `TubeMetrix_Chat_${title}.csv`, 'text/csv;charset=utf-8');
+    downloadBlob(buildChatCsvText(messagesList, metaData), `TubeMetrix_Chat_${title}.csv`, 'text/csv;charset=utf-8');
 
   }
 
@@ -7163,6 +7274,8 @@
 
     const title = (metaData && metaData.video_id) ? metaData.video_id : 'comments';
 
+    const fallbackTitle = (metaData && metaData.title) || '';
+
     return `
 
     <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
@@ -7173,13 +7286,13 @@
 
       <h2>TubeMetrix — YouTube Video Comments Export</h2>
 
-      <p>Video: ${escapeHtml((metaData && metaData.title) || title)} | Total Comments: ${comms.length}</p>
+      <p>Video: ${escapeHtml(fallbackTitle || title)} | Total Comments: ${comms.length}</p>
 
       <table border="1">
 
         <tr style="background:#cc0000; color:#fff; font-weight:bold;">
 
-          <th># Count</th><th>Author</th><th>Channel ID</th><th>Published</th><th>Likes</th><th>Replies</th><th>Comment Text</th>
+          <th># Count</th><th>Author</th><th>Channel ID</th><th>Published</th><th>Likes</th><th>Replies</th><th>Is Pinned</th><th>Is Hearted</th><th>Comment Text</th><th>Video Title</th><th>Video ID</th>
 
         </tr>
 
@@ -7199,7 +7312,15 @@
 
             <td>${c.reply_count || 0}</td>
 
+            <td>${c.is_pinned ? 'Yes' : 'No'}</td>
+
+            <td>${c.is_hearted ? 'Yes' : 'No'}</td>
+
             <td>${escapeHtml(c.text || '')}</td>
+
+            <td>${escapeHtml(c.video_title || fallbackTitle)}</td>
+
+            <td>${escapeHtml(c.video_id || c.stream_id || '')}</td>
 
           </tr>
 
@@ -7227,7 +7348,7 @@
 
     const title = state.commentsData.video_id || 'comments';
 
-    downloadBlob(buildCommExcelHtml(comms, state.commentsData), `TubeMetrix_Comments_${title}.xls`, 'application/vnd.ms-excel');
+    exportAoaToXlsx(buildCommAoa(comms, state.commentsData), 'Video Comments', `TubeMetrix_Comments_${title}`, () => buildCommExcelHtml(comms, state.commentsData));
 
   }
 
@@ -7259,7 +7380,12 @@
 
     comms.forEach(c => {
 
-      lines.push(`[#${c.idx}] [${c.published_time}] ${c.author} (Likes: ${c.likes_display || c.likes}, Replies: ${c.reply_count}):`);
+      const flags = [];
+      if (c.is_pinned) flags.push('📌 Pinned');
+      if (c.is_hearted) flags.push('❤️ Heart');
+      const flagSuffix = flags.length ? ` [${flags.join(' | ')}]` : '';
+
+      lines.push(`[#${c.idx}] [${c.published_time}] ${c.author} (Likes: ${c.likes_display || c.likes}, Replies: ${c.reply_count})${flagSuffix}:`);
 
       lines.push(`${c.text}`);
 
@@ -7287,11 +7413,13 @@
 
 
 
-  function buildCommCsvText(commentsList) {
+  function buildCommCsvText(commentsList, metaData) {
 
     const comms = Array.isArray(commentsList) ? commentsList : [];
 
-    const csv = ['Count,Author,ChannelID,PublishedTime,Likes,Replies,Text,VideoID'];
+    const fallbackTitle = (metaData && metaData.title) || '';
+
+    const csv = ['Count,Author,ChannelID,PublishedTime,Likes,Replies,IsPinned,IsHearted,Text,VideoTitle,VideoID'];
 
     comms.forEach(c => {
 
@@ -7301,23 +7429,29 @@
 
         `"${(c.author || '').replace(/"/g, '""')}"`,
 
-        c.author_id,
+        c.author_id || '',
 
         `"${(c.published_time || '').replace(/"/g, '""')}"`,
 
-        c.likes,
+        c.likes || 0,
 
-        c.reply_count,
+        c.reply_count || 0,
+
+        c.is_pinned ? 'true' : 'false',
+
+        c.is_hearted ? 'true' : 'false',
 
         `"${(c.text || '').replace(/"/g, '""')}"`,
 
-        c.video_id
+        `"${(c.video_title || fallbackTitle).replace(/"/g, '""')}"`,
+
+        c.video_id || c.stream_id || ''
 
       ].join(','));
 
     });
 
-    return csv.join('\n');
+    return '\uFEFF' + csv.join('\n');
 
   }
 
@@ -7331,7 +7465,7 @@
 
     const title = state.commentsData.video_id || 'comments';
 
-    downloadBlob(buildCommCsvText(comms), `TubeMetrix_Comments_${title}.csv`, 'text/csv;charset=utf-8');
+    downloadBlob(buildCommCsvText(comms, state.commentsData), `TubeMetrix_Comments_${title}.csv`, 'text/csv;charset=utf-8');
 
   }
 
@@ -7371,15 +7505,19 @@
 
       };
 
+      const xlsxBytes = buildXlsxBytes(buildCommAoa(comms, safeReport), 'Video Comments');
+
       return [
 
         { name: 'TubeMetrix_Comments_Report.json', content: JSON.stringify(safeReport, null, 2) },
 
-        { name: 'TubeMetrix_Comments_Report.xls', content: buildCommExcelHtml(comms, safeReport) },
+        xlsxBytes
+          ? { name: 'TubeMetrix_Comments_Report.xlsx', content: xlsxBytes }
+          : { name: 'TubeMetrix_Comments_Report.xls', content: buildCommExcelHtml(comms, safeReport) },
 
         { name: 'TubeMetrix_Comments_Log.txt', content: buildCommTxtText(comms, safeReport) },
 
-        { name: 'TubeMetrix_Comments_Data.csv', content: buildCommCsvText(comms) },
+        { name: 'TubeMetrix_Comments_Data.csv', content: buildCommCsvText(comms, safeReport) },
 
       ];
 
@@ -7401,15 +7539,19 @@
 
     };
 
+    const chatXlsxBytes = buildXlsxBytes(buildChatAoa(msgs, safeReport), 'Live Chat');
+
     return [
 
       { name: 'TubeMetrix_LiveChat_Report.json', content: JSON.stringify(safeReport, null, 2) },
 
-      { name: 'TubeMetrix_LiveChat_Report.xls', content: buildChatExcelHtml(msgs, safeReport) },
+      chatXlsxBytes
+        ? { name: 'TubeMetrix_LiveChat_Report.xlsx', content: chatXlsxBytes }
+        : { name: 'TubeMetrix_LiveChat_Report.xls', content: buildChatExcelHtml(msgs, safeReport) },
 
       { name: 'TubeMetrix_LiveChat_Log.txt', content: buildChatTxtText(msgs, safeReport) },
 
-      { name: 'TubeMetrix_LiveChat_Data.csv', content: buildChatCsvText(msgs) },
+      { name: 'TubeMetrix_LiveChat_Data.csv', content: buildChatCsvText(msgs, safeReport) },
 
     ];
 
@@ -8083,19 +8225,27 @@
 
     if (!tStr) return null;
 
-    const clean = String(tStr).trim();
+    let clean = String(tStr).trim();
 
     if (!clean) return null;
+
+    const isNeg = clean.startsWith('-');
+
+    if (isNeg) clean = clean.slice(1).trim();
 
     const parts = clean.split(':').map(p => parseInt(p, 10));
 
     if (parts.some(isNaN)) return null;
 
-    if (parts.length === 2) return parts[0] * 60 + parts[1];
+    let secs = null;
 
-    if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+    if (parts.length === 2) secs = parts[0] * 60 + parts[1];
 
-    return null;
+    else if (parts.length === 3) secs = parts[0] * 3600 + parts[1] * 60 + parts[2];
+
+    if (secs === null) return null;
+
+    return isNeg ? -secs : secs;
 
   }
 
