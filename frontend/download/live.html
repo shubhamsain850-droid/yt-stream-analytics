@@ -29,8 +29,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=10.4" />
-  <link rel="stylesheet" href="/blog/blog.css?v=1.1" />
+  <link rel="stylesheet" href="/styles.css?v=10.9" />
+  <link rel="stylesheet" href="/blog/blog.css?v=1.2" />
   <style>
     .micro-shell { max-width: 960px; margin: 0 auto; padding: 1.75rem 1rem 3.5rem; }
     .micro-hero { text-align: center; margin-bottom: 1.5rem; }
@@ -46,22 +46,40 @@
     .micro-spec-card p { font-size: 0.88rem; color: var(--text-secondary, #94a3b8); margin: 0; line-height: 1.5; }
     @media (max-width: 640px) { .micro-quota-bar { flex-direction: column; align-items: flex-start; } }
   </style>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 
 <body>
-  <header class="header">
-    <div class="header-content">
-      <a href="/" class="logo" style="text-decoration: none;">
-        <img src="/assets/logo.png" alt="TubeMetrix Logo" class="logo-icon-img" onerror="this.style.display='none'">
-        <div class="logo-text">Tube<span style="color: var(--accent-red, #ff0033);">Metrix</span></div>
+  <header class="top-nav">
+    <div class="nav-container">
+      <a href="/" class="logo" title="TubeMetrix Home">
+        <div class="logo-icon">
+          <svg viewBox="0 0 100 100" fill="none" style="width:100%;height:100%;">
+            <rect x="2" y="2" width="96" height="96" rx="26" fill="#ff0033"/>
+            <rect x="18" y="22" width="64" height="15" rx="7.5" fill="#ffffff"/>
+            <rect x="33.5" y="48" width="9" height="28" rx="4.5" fill="#ffffff" opacity="0.82"/>
+            <rect x="57.5" y="32" width="9" height="44" rx="4.5" fill="#00f2fe"/>
+            <path d="M 22 74 L 75 24" stroke="#00f2fe" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M 57 24 L 75 24 L 75 42" fill="none" stroke="#00f2fe" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="logo-text"><div class="logo-title">Tube<span>Metrix</span></div></div>
       </a>
-      <nav class="nav-links">
-        <a href="/stream-earnings" class="nav-link"><span class="nav-icon">💰</span><span>Stream Earnings</span></a>
-        <a href="/" class="nav-link active"><span class="nav-icon">💬</span><span>Live Chat &amp; Comments</span></a>
-        <a href="/revenue" class="nav-link"><span class="nav-icon">📊</span><span>Channel Analytics</span></a>
-        <a href="/blog/" class="nav-link"><span class="nav-icon">📝</span><span>Blog</span></a>
-      </nav>
-      <div class="header-actions" id="headerAuthContainer"></div>
+      <div class="page-nav-wrapper">
+        <nav class="page-nav" id="mainPageNav">
+          <a href="/" class="nav-tab-link active"><span class="nav-tab-icon">💬</span><span class="nav-text-full">Live Chat &amp; Comments</span><span class="nav-text-short">Live Chat</span></a>
+          <a href="/stream-earnings" class="nav-tab-link"><span class="nav-tab-icon">💰</span><span class="nav-text-full">Stream Earnings</span><span class="nav-text-short">Earnings</span></a>
+          <a href="/revenue" class="nav-tab-link"><span class="nav-tab-icon">📊</span><span class="nav-text-full">Channel Analytics</span><span class="nav-text-short">Analytics</span></a>
+          <a href="/blog/" class="nav-tab-link"><span class="nav-tab-icon">📚</span><span class="nav-text-full">Blog</span><span class="nav-text-short">Blog</span></a>
+        </nav>
+      </div>
+      <div class="nav-actions">
+        <div id="authNavContainer"></div>
+        <button class="theme-toggle-btn" id="themeToggleBtn" type="button" title="Switch Theme (Light / Dark)">
+          <span class="theme-icon" id="themeIcon">☀️</span>
+          <span class="theme-text" id="themeText">Light</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -185,7 +203,9 @@
       }
     });
   </script>
-  <script src="/auth.js?v=5.6"></script>
+  <script src="/cloud-backup.js?v=1.2"></script>
+  <script src="/auth.js?v=5.8"></script>
+  <script src="/blog/blog-tools.js?v=1.1"></script>
   <script src="/maintenance.js?v=4.0"></script>
 </body>
 

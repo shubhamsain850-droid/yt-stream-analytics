@@ -897,11 +897,37 @@
   .tm-shot-grid {
     grid-template-columns: 1fr;
   }
-  .blog-quota-pillbar {
+  .blog-quota-pillbar,
+  .micro-quota-bar {
     flex-direction: column;
     align-items: flex-start;
+  }
+  .blog-mini-form {
+    flex-direction: column !important;
+  }
+  .blog-mini-form input,
+  .blog-mini-form select,
+  .blog-mini-form .blog-mini-btn {
+    width: 100% !important;
+    flex: 1 1 auto !important;
+    max-width: 100% !important;
   }
   .blog-prompt-box {
     padding: 0.95rem;
   }
+}
+
+[data-theme="light"] .article-prose a[style*="#00f2fe"],
+[data-theme="light"] .article-prose a[style*="#60a5fa"],
+[data-theme="light"] .micro-spec-card a[style*="#00f2fe"],
+[data-theme="light"] .blog-hero a[style*="#00f2fe"] {
+  color: #0284c7 !important;
+}
+
+.blog-table-wrap,
+.micro-shell .table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }

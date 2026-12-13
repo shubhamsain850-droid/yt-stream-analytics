@@ -100,10 +100,35 @@
     });
   }
 
+  function syncBlogTheme() {
+    var saved = localStorage.getItem('TubeMetrix_theme') || localStorage.getItem('theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', saved);
+    if (saved === 'light') document.body.classList.add('light-mode');
+    else document.body.classList.remove('light-mode');
+    var icon = document.getElementById('themeIcon');
+    var label = document.getElementById('themeText');
+    if (icon) icon.textContent = saved === 'light' ? '🌙' : '☀️';
+    if (label) label.textContent = saved === 'light' ? 'Dark' : 'Light';
+  }
+
+  function wireThemeButton() {
+    syncBlogTheme();
+    var btn = document.getElementById('themeToggleBtn');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var cur = document.documentElement.getAttribute('data-theme') || 'dark';
+      var next = cur === 'light' ? 'dark' : 'light';
+      localStorage.setItem('TubeMetrix_theme', next);
+      localStorage.setItem('theme', next);
+      syncBlogTheme();
+    });
+  }
+
   window.refreshSingleQuotaBars = injectQuotaIndicator;
   window.addEventListener('tubemetrix:auth-updated', injectQuotaIndicator);
 
   document.addEventListener('DOMContentLoaded', function () {
+    wireThemeButton();
     attachCopyButtons();
     injectQuotaIndicator();
     if (window.TubeMetrixAuth && window.TubeMetrixAuth.whenReady) {
