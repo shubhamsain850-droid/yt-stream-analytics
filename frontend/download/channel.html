@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YouTube Channel Live Chat &amp; Super Chat Date-Range Downloader — TubeMetrix</title>
-  <meta name="description" content="Scan any YouTube channel handle by date range (7d, 30d, 90d) to bulk download live chat replays, Super Chats, and Jewels into consolidated Excel or CSV files." />
+  <title>YouTube Channel Live Chat History Downloader (By Date Range) — TubeMetrix</title>
+  <meta name="description" content="Scan any YouTube @handle by date range (7d, 30d, 90d, or custom dates) to export live chat replays, StreamTitle, Super Chats &amp; Jewels to .xlsx or CSV." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://tubemetrix.net/download/channel" />
   <link rel="icon" type="image/png" href="/assets/logo.png" />
@@ -16,6 +16,9 @@
   <meta property="og:url" content="https://tubemetrix.net/download/channel" />
   <meta property="og:site_name" content="TubeMetrix" />
   <meta property="og:image" content="https://tubemetrix.net/assets/screenshots/tubemetrix-earnings-results.jpg" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"TubeMetrix YouTube Channel Date-Range Live Chat Downloader","url":"https://tubemetrix.net/download/channel","description":"Discover a creator channel's past live streams automatically within a From/To date window and export consolidated live chat replays, Super Chats, and Jewels to .xlsx, UTF-8 BOM CSV, TXT, and JSON.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"AggregateOffer","lowPrice":"0","highPrice":"49","priceCurrency":"USD"}}
+  </script>
 
   <script>
     if (window.location.hostname.endsWith('.pages.dev')) {
@@ -66,9 +69,9 @@
     <section class="micro-hero">
       <span class="blog-cat-pill">📅 Automated Channel Date-Range Scanner</span>
       <h1>Download &amp; Audit Any YouTube Channel's Stream History by Date Window</h1>
-      <p>
-        Enter a creator's <code>@handle</code> or channel URL to sweep recent 7-day, 30-day, or custom broadcast windows into one Excel or CSV ledger.
-      </p>
+        <p>
+          Enter a creator's <code>@handle</code> or channel URL to sweep recent 7-day, 30-day, or custom broadcast date windows into one real Excel (<code>.xlsx</code>) or UTF-8 BOM CSV ledger.
+        </p>
     </section>
 
     <section class="blog-mini-tool" aria-label="Channel Scanner Preloader">
@@ -101,6 +104,27 @@
       <div class="micro-spec-card">
         <h3>🚀 Need Curated Playlists Instead?</h3>
         <p>Stack hand-picked stream URLs from multiple creators cleanly inside the <a href="/download/bulk" style="color: #00f2fe;">Multi-URL Batch Downloader</a>.</p>
+      </div>
+    </section>
+
+    <section style="margin-top: 2rem; display: grid; gap: 1.25rem;" aria-label="Channel Discovery Guide">
+      <div class="micro-spec-card">
+        <h2 style="font-size: 1.2rem; margin: 0 0 0.65rem;">How Channel Date-Range Discovery Differs From Multi-URL Batching</h2>
+        <p style="margin-bottom: 0.65rem;">
+          Unlike the <a href="/download/bulk" style="color: #00f2fe;">Multi-URL Batch Queue</a> (where you paste individual video IDs across different creators), the <strong>Channel Date-Range Scanner</strong> automatically enumerates a single channel's public <code>/streams</code> archive, filters broadcasts inside your chosen <code>From</code> and <code>To</code> dates, and exports consolidated chat or revenue ledgers.
+        </p>
+        <p style="margin: 0;">
+          Want to pull regular uploaded video comments for a single video instead of live broadcasts? Switch to <a href="/chats?mode=comments" style="color: #00f2fe;">Video &amp; Shorts Comments Mode</a> inside the main downloader.
+        </p>
+      </div>
+
+      <div class="micro-spec-card">
+        <h2 style="font-size: 1.2rem; margin: 0 0 0.65rem;">Stream Types, Failure Handling &amp; Backup Guarantees</h2>
+        <ul style="margin: 0; padding-left: 1.2rem; color: var(--text-secondary, #94a3b8); font-size: 0.9rem; line-height: 1.65;">
+          <li><strong>Status Breakdown Table:</strong> During a channel scan, every discovered broadcast is categorized transparently as <em>Processed</em>, <em>Members-Only / Private</em>, <em>Chat Disabled</em>, or <em>Failed</em>. Only streams yielding extractable chat replay messages consume credits.</li>
+          <li><strong>Output Fields:</strong> Consolidated downloads include <code>Count</code>, <code>Timestamp</code>, <code>Author</code>, <code>Badges</code>, <code>EventType</code>, <code>Details</code>, <code>Message</code>, <code>StreamTitle</code>, and <code>StreamID</code> in <code>.xlsx</code>, UTF-8 BOM <code>.csv</code>, <code>.txt</code>, and <code>.json</code>.</li>
+          <li><strong>Interruption Safety:</strong> If credits run out mid-scan or you click Pause, TubeMetrix saves a checkpoint and 14-day Cloud ZIP Backup so completed streams export right away. Learn more in our <a href="/blog/bulk-download-youtube-channel-comments-live-streams" style="color: #00f2fe;">Channel Date-Range Walkthrough</a>.</li>
+        </ul>
       </div>
     </section>
   </main>

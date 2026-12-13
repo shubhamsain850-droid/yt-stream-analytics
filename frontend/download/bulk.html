@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bulk YouTube Comments &amp; Multi-Stream Batch Downloader (Up to 1,000 URLs) — TubeMetrix</title>
-  <meta name="description" content="Queue up to 1,000 YouTube stream or video links for consolidated Excel, CSV, TXT, and JSON exports. Includes pause checkpoints and 14-day Cloud Backups." />
+  <title>Bulk YouTube Chat &amp; Comments Downloader — TubeMetrix</title>
+  <meta name="description" content="Queue up to 1,000 YouTube URLs for consolidated .xlsx, UTF-8 BOM CSV, TXT &amp; JSON exports with pause checkpoints and 14-day Cloud Backups." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://tubemetrix.net/download/bulk" />
   <link rel="icon" type="image/png" href="/assets/logo.png" />
@@ -16,6 +16,9 @@
   <meta property="og:url" content="https://tubemetrix.net/download/bulk" />
   <meta property="og:site_name" content="TubeMetrix" />
   <meta property="og:image" content="https://tubemetrix.net/assets/screenshots/tubemetrix-earnings-results.jpg" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"TubeMetrix Bulk Multi-URL YouTube Batch Downloader","url":"https://tubemetrix.net/download/bulk","description":"Queue up to 1,000 pasted YouTube live stream or video URLs across multiple creators with stream-by-stream credit metering, crash-safe checkpoints, and consolidated .xlsx/CSV exports.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"AggregateOffer","lowPrice":"0","highPrice":"49","priceCurrency":"USD"}}
+  </script>
 
   <script>
     if (window.location.hostname.endsWith('.pages.dev')) {
@@ -101,7 +104,29 @@
       </div>
       <div class="micro-spec-card">
         <h3>📊 Consolidated Reporting</h3>
-        <p>Merged Excel, CSV, TXT, and JSON files tag every message cleanly by <code>stream_id</code> for multi-video PivotTables and AI prompts.</p>
+        <p>Merged real Excel (<code>.xlsx</code>), UTF-8 BOM CSV, TXT, and JSON files tag every message cleanly by <code>StreamTitle</code> and <code>StreamID</code> for multi-video PivotTables and AI prompts.</p>
+      </div>
+    </section>
+
+    <section style="margin-top: 2rem; display: grid; gap: 1.25rem;" aria-label="Multi-URL Batch Workflow Details">
+      <div class="micro-spec-card">
+        <h2 style="font-size: 1.2rem; margin: 0 0 0.65rem;">When to Use Custom URL Batch vs. Channel or Playlist Scanners</h2>
+        <ul style="margin: 0; padding-left: 1.2rem; color: var(--text-secondary, #94a3b8); font-size: 0.9rem; line-height: 1.65;">
+          <li><strong>Multi-URL Batch Queue (This Page):</strong> Designed when you have a hand-picked list of up to <code>1,000</code> live stream URLs across <em>different</em> channels (e.g., an esports tournament, creator collab week, or MCN roster campaign). Verified live limit: <code>MAX_CUSTOM_URLS = 1000</code> inside the queue builder.</li>
+          <li><strong>Channel Date-Range Scanner (<a href="/download/channel" style="color: #00f2fe;">/download/channel</a>):</strong> Use this instead when you only have one creator's <code>@handle</code> and want recent 7-day, 30-day, or custom date windows auto-discovered.</li>
+          <li><strong>Playlist Stream Importer (<a href="/download/playlist" style="color: #00f2fe;">/download/playlist</a>):</strong> Best when streams live inside a single public YouTube <code>?list=PL...</code> URL.</li>
+          <li><strong>All-in-One Workspace (<a href="/chats" style="color: #00f2fe;">/chats</a>):</strong> Need single-video comments (up to 50,000/video) or want to inspect rows first? Launch directly from the main exporter.</li>
+        </ul>
+      </div>
+
+      <div class="micro-spec-card">
+        <h2 style="font-size: 1.2rem; margin: 0 0 0.65rem;">Accepted Links, Credit Metering &amp; Worked Example</h2>
+        <p style="margin-bottom: 0.55rem;">
+          Paste one link or ID per line using standard <code>youtube.com/live/ID</code>, <code>youtube.com/watch?v=ID</code>, <code>youtu.be/ID</code>, or raw 11-character IDs. Duplicate URLs are automatically deduplicated before queueing so you never pay twice for the same broadcast.
+        </p>
+        <p style="margin: 0;">
+          <strong>Batch Metering Rule:</strong> Custom Multi-URL Batches deduct prepaid Credits stream-by-stream as workers finish (up to 3,000 live chat messages per stream unit; Members-Only, Private, or No-Chat streams deduct zero credits). Read our full <a href="/blog/bulk-download-youtube-channel-comments-live-streams" style="color: #00f2fe;">Bulk Channel &amp; Batch Playbook</a> or compare against <a href="/alternatives/exportcomments" style="color: #00f2fe;">ExportComments</a>.
+        </p>
       </div>
     </section>
   </main>

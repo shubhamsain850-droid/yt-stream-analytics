@@ -4,18 +4,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YouTube Playlist &amp; Multi-Stream Bulk Comments Downloader — TubeMetrix</title>
-  <meta name="description" content="Download consolidated live chat logs and Super Chats across an entire YouTube playlist URL or multi-link queue into Excel, CSV, TXT, or JSON safely." />
+  <title>YouTube Playlist Live Chat &amp; Stream Series Downloader — TubeMetrix</title>
+  <meta name="description" content="Export live chat replays, StreamTitle tags &amp; Super Chats from a public YouTube playlist (?list=...) or stacked stream links into .xlsx or CSV." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://tubemetrix.net/download/playlist" />
   <link rel="icon" type="image/png" href="/assets/logo.png" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="YouTube Playlist &amp; Multi-Stream Downloader — TubeMetrix" />
-  <meta property="og:description" content="Paste any YouTube playlist URL or stacked video links to extract consolidated UTF-8 BOM CSV, Excel, JSON, and TXT exports." />
+  <meta property="og:title" content="YouTube Playlist Live Chat &amp; Stream Series Exporter — TubeMetrix" />
+  <meta property="og:description" content="Paste a public YouTube playlist URL (?list=...) or stacked stream links to extract consolidated UTF-8 BOM CSV, real Excel (.xlsx), JSON, and TXT exports." />
   <meta property="og:url" content="https://tubemetrix.net/download/playlist" />
   <meta property="og:site_name" content="TubeMetrix" />
   <meta property="og:image" content="https://tubemetrix.net/assets/screenshots/tubemetrix-earnings-results.jpg" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"TubeMetrix YouTube Playlist Stream Chat Exporter","url":"https://tubemetrix.net/download/playlist","description":"Import a public YouTube playlist URL (?list=...) or stacked stream links to export consolidated live chat replays, Super Chats, and Jewels into .xlsx, UTF-8 BOM CSV, TXT, and JSON.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"AggregateOffer","lowPrice":"0","highPrice":"49","priceCurrency":"USD"}}
+  </script>
 
   <script>
     if (window.location.hostname.endsWith('.pages.dev')) {
@@ -66,10 +69,10 @@
 
   <main class="micro-shell">
     <section class="micro-hero">
-      <span class="blog-cat-pill">🗂️ Playlist &amp; Multi-Video Exporter</span>
-      <h1>Export Entire YouTube Playlists &amp; Video Series Into One Consolidated File</h1>
+      <span class="blog-cat-pill">🗂️ Playlist &amp; Series Live Chat Exporter</span>
+      <h1>Export Live Chat Logs From a YouTube Playlist or Series Queue</h1>
       <p>
-        Paste a public YouTube Playlist URL (<code>?list=...</code>) or stack multiple video/stream links from any playlist to extract consolidated Excel, CSV, TXT, and JSON logs.
+        Paste a public YouTube Playlist URL (<code>?list=...</code>) or stack multiple live stream links from any playlist to extract consolidated real Excel (<code>.xlsx</code>), UTF-8 BOM CSV, TXT, and JSON chat replays.
       </p>
     </section>
 
@@ -93,7 +96,7 @@
     <section class="micro-spec-grid" aria-label="Playlist Features">
       <div class="micro-spec-card">
         <h3>📊 Single Unified Spreadsheet</h3>
-        <p>Rows across every broadcast in your playlist or multi-link queue tag cleanly by <code>stream_id</code> for instant Excel PivotTables.</p>
+        <p>Rows across every broadcast in your playlist or multi-link queue tag cleanly by <code>StreamTitle</code> and <code>StreamID</code> for instant Excel PivotTables.</p>
       </div>
       <div class="micro-spec-card">
         <h3>🛡️ Zero Double-Charge Check</h3>
@@ -102,6 +105,27 @@
       <div class="micro-spec-card">
         <h3>💎 Audit Playlist Earnings Too</h3>
         <p>Pair live chat pulls with <a href="/" style="color: #00f2fe;">Stream Earnings</a> to audit Super Chats &amp; 208 Jewels gifts across a full marathon series.</p>
+      </div>
+    </section>
+
+    <section style="margin-top: 2rem; display: grid; gap: 1.25rem;" aria-label="Playlist Import Mechanics and Scope">
+      <div class="micro-spec-card">
+        <h2 style="font-size: 1.2rem; margin: 0 0 0.65rem;">Playlist Live Chats vs. Regular Video Comments</h2>
+        <p style="margin-bottom: 0.65rem;">
+          This tool specializes in <strong>Playlist &amp; Series Live Chat Replays</strong>: pasting a single <code>?list=PL...</code> URL routes into TubeMetrix's automated scanner to fetch every public live stream in that playlist, while pasting stacked individual links loads the <a href="/download/bulk" style="color: #00f2fe;">Multi-URL Batch Queue</a>.
+        </p>
+        <p style="margin: 0;">
+          Looking for regular non-live <strong>VOD Video Comments</strong> (<code>Author</code>, <code>Likes</code>, <code>Replies</code>, <code>IsPinned</code>, <code>IsHearted</code>)? Open <a href="/chats?mode=comments" style="color: #00f2fe;">Video &amp; Shorts Comments Mode on /chats</a> (supports 100 to 50,000 comments per video) or inspect threads online via the <a href="/youtube-comment-viewer" style="color: #00f2fe;">YouTube Comment Viewer</a>.
+        </p>
+      </div>
+
+      <div class="micro-spec-card">
+        <h2 style="font-size: 1.2rem; margin: 0 0 0.65rem;">Playlist Requirements, Limits &amp; Troubleshooting</h2>
+        <ul style="margin: 0; padding-left: 1.2rem; color: var(--text-secondary, #94a3b8); font-size: 0.9rem; line-height: 1.65;">
+          <li><strong>Public / Unlisted Playlists:</strong> Set the playlist visibility to Public so TubeMetrix's backend can expand entries cleanly without OAuth tokens. Private playlists cannot be read.</li>
+          <li><strong>Mixed Playlists (Regular Videos + Live Streams):</strong> Non-live uploads or chat-disabled broadcasts automatically report <em>No Chat Available</em> and consume zero credits, while public live replays export normally.</li>
+          <li><strong>Need Date Filters on One Creator?</strong> Use the <a href="/download/channel" style="color: #00f2fe;">Channel Date-Range Scanner</a> instead, or review our <a href="/blog/bulk-download-youtube-channel-comments-live-streams" style="color: #00f2fe;">Playlist &amp; Bulk Export Guide</a>.</li>
+        </ul>
       </div>
     </section>
   </main>

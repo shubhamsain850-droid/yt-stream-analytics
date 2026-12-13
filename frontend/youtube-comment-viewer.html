@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YouTube Comment Viewer Online — Search, Sort &amp; Filter Before Export | TubeMetrix</title>
-  <meta name="description" content="View, search by keyword or @author, filter Super Chats/Hearts, and sort YouTube video comments or live chats in your browser before exporting CSV or Excel." />
+  <title>YouTube Comment Viewer: Search &amp; Filter Comments — TubeMetrix</title>
+  <meta name="description" content="Search YouTube comments and live chats online by keyword, @author, Likes, or Super Chats before downloading .xlsx, UTF-8 BOM CSV, TXT, or JSON." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://tubemetrix.net/youtube-comment-viewer" />
   <link rel="icon" type="image/png" href="/assets/logo.png" />
@@ -16,6 +16,9 @@
   <meta property="og:url" content="https://tubemetrix.net/youtube-comment-viewer" />
   <meta property="og:site_name" content="TubeMetrix" />
   <meta property="og:image" content="https://tubemetrix.net/assets/screenshots/tubemetrix-comments-export.jpg" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"TubeMetrix YouTube Comment Viewer Online","url":"https://tubemetrix.net/youtube-comment-viewer","description":"Interactive browser-based YouTube comment and live chat viewer to search by keyword or @author, filter pinned/hearted threads and Super Chats, sort by Likes or Replies, and export filtered slices to .xlsx, UTF-8 BOM CSV, TXT, or JSON.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"AggregateOffer","lowPrice":"0","highPrice":"49","priceCurrency":"USD"}}
+  </script>
 
   <script>
     if (window.location.hostname.endsWith('.pages.dev')) {
@@ -101,6 +104,28 @@
       <div class="micro-spec-card">
         <h3>📥 Export Filtered Slice Only</h3>
         <p>Click Excel (.xlsx), UTF-8 BOM CSV, Notepad (.txt), or JSON directly from your filtered viewer state for instant client sharing or AI prompts.</p>
+      </div>
+    </section>
+
+    <section style="margin-top: 2rem; display: grid; gap: 1.25rem;" aria-label="Viewer Workflow and Data Reference">
+      <div class="micro-spec-card">
+        <h2 style="font-size: 1.2rem; margin: 0 0 0.65rem;">Viewer vs. Full Downloader: Which Should You Open?</h2>
+        <p style="margin-bottom: 0.65rem;">
+          The <strong>YouTube Comment Viewer</strong> is built for reading, filtering, and isolating specific conversations inside the browser modal before exporting. If you already want bulk automation across channels or multi-URL queues without browsing first, open <a href="/chats" style="color: #00f2fe;">the main YouTube Comments &amp; Live Chat Downloader</a>, <a href="/download/bulk" style="color: #00f2fe;">Multi-URL Batch Queue</a>, or <a href="/download/channel" style="color: #00f2fe;">Channel Date-Range Scanner</a>.
+        </p>
+        <p style="margin: 0;">
+          Every comment row displays <code>Count</code>, <code>Author</code>, <code>ChannelID</code>, <code>PublishedTime</code>, <code>Likes</code>, <code>Replies</code>, <code>IsPinned</code>, <code>IsHearted</code>, <code>Text</code>, <code>VideoTitle</code>, and <code>VideoID</code>. Live chat rows also include clickable timestamps (with <code>Pre-stream</code> badges before broadcast start), an optional <strong>Exclude Bots</strong> toggle hiding bots such as Nightbot and StreamElements on the top chatters leaderboard, and Super Chat/Jewels/Membership event badges.
+        </p>
+      </div>
+
+      <div class="micro-spec-card">
+        <h2 style="font-size: 1.2rem; margin: 0 0 0.65rem;">Supported URLs, Free Limits &amp; Privacy</h2>
+        <ul style="margin: 0; padding-left: 1.2rem; color: var(--text-secondary, #94a3b8); font-size: 0.9rem; line-height: 1.65;">
+          <li><strong>Inputs Supported:</strong> Standard <code>youtube.com/watch?v=</code> videos, <code>youtube.com/shorts/</code> clips, <code>youtube.com/live/</code> archives, and 11-character video IDs.</li>
+          <li><strong>Weekly Free Quota:</strong> Signed-in Google accounts get <strong>3 free single runs per week</strong> (up to 1,000 video comments or 5,000 live chat messages per run). Paid Credit packs (from ₹49 / $2.99, never expire) load up to 50,000 comments or uncapped live replays at 1 CR per 1,000 comments or 3,000 live chats.</li>
+          <li><strong>Public Data Only:</strong> TubeMetrix reads publicly visible YouTube comment threads and live chat replays. Private, deleted, or chat-disabled broadcasts return transparent status counts and consume zero credits.</li>
+          <li><strong>Clean Next Step:</strong> Once your slice is filtered, send it into an LLM workflow via our <a href="/analyze-with-ai" style="color: #00f2fe;">Analyze YouTube Comments With AI Workspace</a>.</li>
+        </ul>
       </div>
     </section>
   </main>

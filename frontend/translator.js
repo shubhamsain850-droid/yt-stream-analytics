@@ -71,11 +71,13 @@
     return localStorage.getItem('tm_user_lang') || 'en';
   }
 
-  // Insert Hidden Google Translate Element
+  // Insert Hidden Google Translate Element (lazily mounted only when translating)
   function initGoogleScript() {
     if (!document.getElementById('google_translate_element')) {
       const gdiv = document.createElement('div');
       gdiv.id = 'google_translate_element';
+      gdiv.setAttribute('aria-hidden', 'true');
+      gdiv.inert = true;
       document.body.appendChild(gdiv);
     }
 
@@ -269,7 +271,17 @@
       combo.dispatchEvent(new Event('change'));
       updateButtonUI(langCode);
     } else {
-      window.location.reload();
+      initGoogleScript();
+      setTimeout(() => {
+        const delayedCombo = document.querySelector('.goog-te-combo');
+        if (delayedCombo) {
+          delayedCombo.value = langCode;
+          delayedCombo.dispatchEvent(new Event('change'));
+          updateButtonUI(langCode);
+        } else {
+          window.location.reload();
+        }
+      }, 900);
     }
   }
 
@@ -292,14 +304,17 @@
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => {
+  function bootstrapTranslator() {
+    if (getCurrentLang() !== 'en') {
       initGoogleScript();
-      mountLanguageSelector();
-    });
-  } else {
-    initGoogleScript();
+    }
     mountLanguageSelector();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootstrapTranslator);
+  } else {
+    bootstrapTranslator();
   }
 
 })();

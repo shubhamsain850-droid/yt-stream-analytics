@@ -622,7 +622,7 @@
           <p>Purchase even the starter pack (₹49 / $2.99) once to permanently unlock:</p>
           <ul>
             <li>⚡ Per-stream online auto-save (continue seamlessly after power cuts or device switches)</li>
-            <li>📦 14-Day date-wise Cloud ZIP Archive (CSV + Excel .xls + Notepad .txt + JSON in one bundle)</li>
+            <li>📦 14-Day date-wise Cloud ZIP Archive (UTF-8 BOM CSV + Excel .xlsx/.xls + Notepad .txt + JSON in one bundle)</li>
             <li>🛡️ Duplicate stream check so you never accidentally spend credits twice</li>
           </ul>
           <button type="button" class="btn-upgrade-pack" id="backupsUnlockBtn">💎 Buy Starter Credit Pack</button>

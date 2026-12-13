@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Analyze YouTube Comments &amp; Live Chat With AI (ChatGPT, Claude &amp; Gemini) — TubeMetrix</title>
-  <meta name="description" content="Export clean UTF-8 CSV and TXT YouTube comments or live chats for ChatGPT, Claude, and Gemini. Includes 3 free weekly Google Sign-In runs." />
+  <title>Analyze YouTube Comments With ChatGPT, Claude &amp; Gemini — TubeMetrix</title>
+  <meta name="description" content="Export clean UTF-8 BOM CSV, real Excel (.xlsx), TXT, and JSON YouTube comments or live chats for ChatGPT, Claude, and Gemini AI analysis." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://tubemetrix.net/analyze-with-ai" />
   <link rel="icon" type="image/png" href="/assets/logo.png" />
@@ -16,6 +16,9 @@
   <meta property="og:url" content="https://tubemetrix.net/analyze-with-ai" />
   <meta property="og:site_name" content="TubeMetrix" />
   <meta property="og:image" content="https://tubemetrix.net/assets/screenshots/tubemetrix-comments-export.jpg" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"TubeMetrix AI YouTube Comment & Chat Workspace","url":"https://tubemetrix.net/analyze-with-ai","description":"Prepare structured UTF-8 BOM CSV, real Excel (.xlsx), JSON, and Notepad (.txt) YouTube comment and live chat datasets ready to analyze with ChatGPT, Claude, or Gemini.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"AggregateOffer","lowPrice":"0","highPrice":"49","priceCurrency":"USD"}}
+  </script>
 
   <script>
     if (window.location.hostname.endsWith('.pages.dev')) {
@@ -106,6 +109,30 @@
         <h3>3️⃣ Livestream Clip Finder</h3>
         <p>Upload TXT live chat logs to locate exact timestamp spikes where viewers spammed clips, laughs, or Super Chats.</p>
         <button type="button" class="micro-copy-btn" onclick="copyAiPrompt('clips', this)">Copy Clipping Prompt</button>
+      </div>
+    </section>
+
+    <section style="margin-top: 2rem; display: grid; gap: 1.25rem;" aria-label="AI Export Workflow and Privacy">
+      <div class="micro-spec-card">
+        <h2 style="font-size: 1.2rem; margin: 0 0 0.65rem;">Choosing the Right File Format for LLMs</h2>
+        <p style="margin-bottom: 0.65rem;">
+          Not every AI model reads spreadsheets equally well. Use this rule when downloading from <a href="/chats" style="color: #00f2fe;">TubeMetrix Comments &amp; Live Chat Exporter</a>:
+        </p>
+        <ul style="margin: 0; padding-left: 1.2rem; color: var(--text-secondary, #94a3b8); font-size: 0.9rem; line-height: 1.65;">
+          <li><strong>Notepad (<code>.txt</code>):</strong> Highest signal-to-token efficiency for ChatGPT, Claude Projects, and Gemini long-context prompts when you want narrative themes, clip timestamps, or viewer Q&amp;A synthesis without column headers burning tokens.</li>
+          <li><strong>UTF-8 BOM CSV (<code>.csv</code>):</strong> Preserves structured columns (<code>Likes</code>, <code>Replies</code>, <code>IsPinned</code>, <code>IsHearted</code>, <code>EventType</code>) alongside Hindi Devanagari, Arabic, CJK, and emojis so Python Data Analyst / Code Interpreter tools weigh upvotes accurately.</li>
+          <li><strong>Real Excel (<code>.xlsx</code>) &amp; JSON (<code>.json</code>):</strong> Best when sending spreadsheets to clients or ingesting typed records into Python scripts or n8n workflows. Need only top upvoted rows first? Filter inside the <a href="/youtube-comment-viewer" style="color: #00f2fe;">Online Comment Viewer</a> before saving.</li>
+        </ul>
+      </div>
+
+      <div class="micro-spec-card">
+        <h2 style="font-size: 1.2rem; margin: 0 0 0.65rem;">Responsible Handling &amp; Related Playbooks</h2>
+        <p style="margin-bottom: 0.55rem;">
+          TubeMetrix exports public creator comments and handles as shown on YouTube. For B2B research, academic publishing, or EU client engagements, drop or hash public handle columns before storing or uploading datasets to third-party LLM chats (see our walkthrough in the compliance guide below).
+        </p>
+        <p style="margin: 0;">
+          Recommended reading: <a href="/blog/youtube-comments-chatgpt-claude-viral-video-ideas-prompts" style="color: #00f2fe;">5 Ready ChatGPT &amp; Claude Prompts for YouTube Ideas</a> • <a href="/blog/extract-youtube-comments-sentiment-analysis-research" style="color: #00f2fe;">Python &amp; VADER Sentiment Analysis Guide</a> • <a href="/blog/scrape-competitor-youtube-comments-audience-pain-points-agencies" style="color: #00f2fe;">Agency Competitor Pain-Point Playbook</a>.
+        </p>
       </div>
     </section>
   </main>

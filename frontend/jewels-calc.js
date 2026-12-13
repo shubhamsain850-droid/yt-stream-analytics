@@ -10,7 +10,7 @@
 
   const API_ENDPOINT = 'https://tubemetrix-ap.onrender.com/api/youtube/analyze-stream';
   let usdToInrRate = 86.85; // Live fallback, synced with open.er-api.com
-  const INR_PER_JEWEL_CREATOR = 0.42; // Standard ~Rs. 0.42 net creator rate
+  const USD_PER_JEWEL_CREATOR = 0.005; // 2 Jewels = 1 Ruby = $0.01 USD => $0.005/Jewel (~₹0.43 at ₹86.85/USD)
   const INR_PER_JEWEL_VIEWER = 1.20;  // Approx. retail bundle price in India
 
   // Active state for current audit result

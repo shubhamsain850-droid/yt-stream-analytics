@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YouTube Live Chat Replay &amp; Super Chat Downloader (Excel, CSV, TXT, JSON) — TubeMetrix</title>
-  <meta name="description" content="Download YouTube live chat replays, Super Chats, memberships, and Jewels gifts to Excel, CSV, TXT, or JSON. Includes 3 free weekly 5k-chat runs." />
+  <title>YouTube Live Chat Replay Downloader — TubeMetrix</title>
+  <meta name="description" content="Download YouTube live chat replays, Super Chats, memberships, and Jewels gifts with timestamps to real Excel (.xlsx), UTF-8 BOM CSV, TXT, or JSON." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://tubemetrix.net/download/live" />
   <link rel="icon" type="image/png" href="/assets/logo.png" />
@@ -16,6 +16,9 @@
   <meta property="og:url" content="https://tubemetrix.net/download/live" />
   <meta property="og:site_name" content="TubeMetrix" />
   <meta property="og:image" content="https://tubemetrix.net/assets/screenshots/tubemetrix-livechat-exports.jpg" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"TubeMetrix YouTube Live Chat Replay Downloader","url":"https://tubemetrix.net/download/live","description":"Extract timestamped YouTube live chat replays, pre-stream chat, Super Chats, memberships, and Jewels gifts across vertical and horizontal streams to real Excel (.xlsx), UTF-8 BOM CSV, TXT, and JSON.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"AggregateOffer","lowPrice":"0","highPrice":"49","priceCurrency":"USD"}}
+  </script>
 
   <script>
     if (window.location.hostname.endsWith('.pages.dev')) {
@@ -66,9 +69,7 @@
     <section class="micro-hero">
       <span class="blog-cat-pill">💬 Live Stream Chat Replay Exporter</span>
       <h1>Download YouTube Live Chat Replays, Super Chats &amp; Jewels Instantly</h1>
-      <p>
-        Extract timestamped live messages, Top Active Chatters, creator Memberships, and all 208 YouTube Jewels gifts into Excel, CSV, TXT, or JSON.
-      </p>
+        <p>Extract timestamped live messages, Top Active Chatters, creator Memberships, and all 208 YouTube Jewels gifts on eligible vertical and horizontal streams into real Excel (.xlsx), UTF-8 BOM CSV, TXT, or JSON.</p>
     </section>
 
     <section class="blog-mini-tool" aria-label="Live Chat Downloader">
@@ -92,11 +93,32 @@
       </div>
       <div class="micro-spec-card">
         <h3>💎 Super Chats &amp; 208 Jewels</h3>
-        <p>Filter messages directly inside the browser by Super Chat donations, channel memberships, moderator status, or YouTube Jewels gifts.</p>
+        <p>Filter messages directly inside the browser by Super Chat donations, channel memberships, moderator badges, bot exclusion toggle, or eligible vertical &amp; horizontal Jewels gifts.</p>
       </div>
       <div class="micro-spec-card">
         <h3>💰 Want Net Payout Math?</h3>
-        <p>Audit gross vs 70% creator take-home and Apple iOS cut directly inside the <a href="/" style="color: #00f2fe;">Super Chat Earnings Calculator</a>.</p>
+        <p>Audit gross vs 70% creator take-home and iOS App Store deduction scenarios inside the <a href="/" style="color: #00f2fe;">Super Chat Earnings Calculator</a>.</p>
+      </div>
+    </section>
+
+    <section style="margin-top: 2rem; display: grid; gap: 1.25rem;" aria-label="Live Chat Schema and Troubleshooting">
+      <div class="micro-spec-card">
+        <h2 style="font-size: 1.2rem; margin: 0 0 0.65rem;">Export Columns, Timestamps &amp; Pre-Stream Handling</h2>
+        <p style="margin-bottom: 0.65rem;">
+          This dedicated route focuses specifically on single live broadcast replays (<code>youtube.com/live/...</code> or stream watch URLs). Need regular non-live VOD comments as well? Use the all-in-one <a href="/chats?mode=comments" style="color: #00f2fe;">YouTube Video &amp; Shorts Comments Downloader</a>, or use <a href="/download/channel" style="color: #00f2fe;">Channel Date-Range Scanner</a> for multiple streams from one creator.
+        </p>
+        <p style="margin: 0;">
+          Every live chat export (.xlsx and UTF-8 BOM CSV) outputs <code>Count</code>, <code>Timestamp</code> (messages posted before broadcast go-live display as <code>Pre-stream (-m:ss)</code> in the browser table without broken video jump links), <code>Author</code>, <code>Badges</code> (Owner, Moderator, Member, Verified), <code>EventType</code> (<code>CHAT</code>, <code>SUPERCHAT</code>, <code>MEMBERSHIP</code>, <code>JEWELS</code>), <code>Details</code>, <code>Message</code>, <code>StreamTitle</code>, and <code>StreamID</code>.
+        </p>
+      </div>
+
+      <div class="micro-spec-card">
+        <h2 style="font-size: 1.2rem; margin: 0 0 0.65rem;">Troubleshooting Missing Replays &amp; Credit Rates</h2>
+        <ul style="margin: 0; padding-left: 1.2rem; color: var(--text-secondary, #94a3b8); font-size: 0.9rem; line-height: 1.65;">
+          <li><strong>Why some ended streams have no replay:</strong> YouTube disables chat replay when a creator turns off live chat replay in YouTube Studio, trims a stream immediately after ending, or sets the archive to Members-Only/Private. Unavailable streams automatically skip credit deduction.</li>
+          <li><strong>Free Tier vs. Paid Credits:</strong> Google Sign-In grants 3 free weekly runs (up to 5,000 live chats per run, max 15,000 chats/week). Paid packs (from ₹49 / $2.99, never expire) unlock 3,000 live chats per Credit for marathon 4–12 hour replays, with automatic pause/resume checkpoints and 14-day Cloud Backups.</li>
+          <li><strong>Learn More:</strong> Follow our <a href="/blog/how-to-export-youtube-live-chat-comments-to-excel" style="color: #00f2fe;">Step-by-Step Live Chat to Excel Guide</a> or open the <a href="/youtube-jewels-calculator" style="color: #00f2fe;">208-Gift Jewels Calculator</a>.</li>
+        </ul>
       </div>
     </section>
   </main>

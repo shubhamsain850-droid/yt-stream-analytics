@@ -178,9 +178,12 @@ const state = {
 };
 
 // ── YouTube Jewels Economics ──
-// Creator Revenue Rate: 1 Ruby = $0.01 USD (~Rs. 0.84 INR).
-// Viewers spend ~2 Jewels per Ruby => Net Creator Earnings = ~Rs. 0.42 per Jewel.
-const INR_PER_JEWEL = 0.42;
+// Official formula: 2 Jewels = 1 Ruby = $0.01 USD ($0.005 USD / Jewel).
+// At default fallback FX (₹86.85/USD), 1 Jewel = ₹0.43425 (~₹0.43 net creator rate).
+function getInrPerJewel() {
+  const usdInr = Number((typeof FX_RATES !== 'undefined' && FX_RATES && FX_RATES.INR) || 86.85);
+  return 0.005 * usdInr;
+}
 
 // ── DOM Elements ──
 const elements = {
@@ -1375,7 +1378,7 @@ function parseClientSideJson(lines, vid) {
           const jId = vm.id || `fp_jwl:${author}:${gname}:${qty}:${jAmt}:${i}`;
           if (seenIds.has(jId)) return;
           seenIds.add(jId);
-          const inrVal = jAmt * INR_PER_JEWEL;
+          const inrVal = jAmt * getInrPerJewel();
 
           jewels.push({
             giftName: gname,
@@ -2545,7 +2548,8 @@ function renderAllResults(data) {
   elements.kpiSuperchat.textContent = formatCurrency(totalScInr);
   elements.kpiSuperchatCount.textContent = `${data.superchats.length} Superchats recorded`;
   elements.kpiJewels.textContent = formatCurrency(totalJewelsInr);
-  elements.kpiJewelsCount.textContent = `${totalJewelsCount.toLocaleString()} Jewels (₹0.42/jewel creator rate)`;
+  const jewelPerInrRate = getInrPerJewel();
+  elements.kpiJewelsCount.textContent = `${totalJewelsCount.toLocaleString()} Jewels (~₹${jewelPerInrRate.toFixed(2)}/jewel creator rate)`;
   elements.kpiMemberships.textContent = formatCurrency(totalMemInr);
   elements.kpiMemberCount.textContent = `${data.memberships.length} Member joins & gifts`;
   elements.kpiUniqueDonors.textContent = data.uniqueDonors.size.toString();

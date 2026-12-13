@@ -254,10 +254,10 @@ Exclude obvious spam, promo links, or single-emoji filler comments.</pre>
 
       <h2 id="ethics-privacy">6. Academic Citation, Code-Mixed Multilingual Data &amp; Privacy Hygiene</h2>
       <p>
-        When publishing university papers or public benchmarks derived from YouTube discussions, follow standard digital research hygiene: hash or drop public <code>@handles</code> before sharing public supplemental datasets on GitHub, document the exact collection date window, and specify whether nested replies were included alongside top-level comments. Keeping these fields explicit makes your methodology reproducible during peer review.
+        When publishing university papers or public benchmarks derived from YouTube discussions, follow standard digital research hygiene (e.g., <a href="https://aoir.org/ethics/" target="_blank" rel="noopener nofollow" style="color:#00f2fe;">AoIR Internet Research Ethics</a>): hash or drop public <code>@handles</code> before sharing supplemental datasets on GitHub, document the exact collection date window, and specify whether nested replies were included alongside top-level comments. Keeping these fields explicit makes your methodology reproducible during peer review.
       </p>
       <p>
-        Additionally, global creators receive massive volumes of <strong>code-mixed comments</strong>—for example, Romanized Hinglish (<em>"Bahut sahi video bhai 🔥 price thoda high hai"</em>) or Spanglish threads where dictionary-based tools like VADER default straight to <code>0.0 Neutral</code>. When studying regional brands or multilingual creators, swap VADER for multilingual transformer embeddings (such as <code>cardiffnlp/twitter-xlm-roberta-base-sentiment</code>) or send balanced batches of 150 comments into an LLM pipeline instructed to interpret vernacular slang and emojis together. Keeping UTF-8 BOM integrity via TubeMetrix guarantees mixed-script Devanagari, Arabic, CJK, and Latin text arrives uncorrupted at training or inference time.
+        Additionally, global creators receive massive volumes of <strong>code-mixed comments</strong>—for example, Romanized Hinglish (<em>"Bahut sahi video bhai 🔥 price thoda high hai"</em>) or Spanglish threads where dictionary-based tools like <a href="https://github.com/cjhutto/vaderSentiment" target="_blank" rel="noopener nofollow" style="color:#00f2fe;">VADER</a> (Hutto &amp; Gilbert, ICWSM 2014) default straight to <code>0.0 Neutral</code>. When studying regional brands or multilingual creators, swap VADER for multilingual transformer embeddings (such as <a href="https://huggingface.co/cardiffnlp/twitter-xlm-roberta-base-sentiment" target="_blank" rel="noopener nofollow" style="color:#00f2fe;"><code>cardiffnlp/twitter-xlm-roberta-base-sentiment</code></a>) or send balanced batches of 150 comments into an LLM pipeline instructed to interpret vernacular slang and emojis together. Keeping UTF-8 BOM integrity via TubeMetrix guarantees mixed-script Devanagari, Arabic, CJK, and Latin text arrives uncorrupted at training or inference time.
       </p>
 
       <h3>Reproducible Export Schema for Pandas &amp; LLM Pipelines</h3>
@@ -302,7 +302,7 @@ Exclude obvious spam, promo links, or single-emoji filler comments.</pre>
         </ul>
       </section>
 
-      <h2 id="faq">7. Frequently Asked Questions</h2>
+      <h2 id="faq">8. Frequently Asked Questions</h2>
       <div class="article-faq-list">
         <details open>
           <summary>How many YouTube comments can the official Data API v3 fetch per day?</summary>

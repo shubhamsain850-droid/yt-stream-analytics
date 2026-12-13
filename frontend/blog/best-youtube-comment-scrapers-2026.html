@@ -145,12 +145,12 @@
         Type <em>"YouTube comment scraper"</em> into a search engine in 2026 and you will face two frustrating extremes: browser extensions that crash Chrome tabs once a thread passes 3,000 replies, or SaaS suites demanding <strong>$19 to $49 per month</strong> even if you only export two streams before a quarterly sponsor report. Worse, nearly 80% of generic comment pickers silently fail the moment you paste a completed YouTube Live stream replay URL.
       </p>
       <p>
-        To produce an honest benchmark, we ran standardized extraction tests across <strong>6 widely used YouTube comment and live chat downloaders</strong>—evaluating extraction speed, nested reply integrity, live chat replay timestamps, Super Chat currency capture, Microsoft Excel emoji hygiene, and real cost per 10,000 exported rows.
+        To produce a transparent hands-on feature and pricing comparison, we tested <strong>6 widely used YouTube comment and live chat downloaders</strong> (published by TubeMetrix; pricing and limits verified December 2026 against public vendor pages)—evaluating extraction speed, nested reply integrity, live chat replay timestamps, Super Chat currency capture, Microsoft Excel encoding, and cost per 10,000 exported rows.
       </p>
 
-      <h2 id="testing-methodology">1. How We Tested 6 YouTube Scrapers in 2026</h2>
+      <h2 id="testing-methodology">1. How We Tested 6 YouTube Scrapers in 2026 (Scoring &amp; Sources)</h2>
       <p>
-        Every tool was benchmarked against the same three public test targets so pricing tiers and edge cases couldn't hide behind marketing claims:
+        Disclosure: this comparison is published by <strong>TubeMetrix</strong> (included and ranked in row #1 based on weighted multi-feature coverage: 40% live chat + monetization support, 30% pay-as-you-go pricing &amp; free quota, 30% Excel UTF-8 encoding &amp; browser filtering). Every tool was checked on December 6, 2026 against public vendor docs and tested against the same three targets so edge cases stayed comparable:
       </p>
       <ul>
         <li><strong>Test Asset A (Standard Discussion Video):</strong> An 8,400-comment tech review containing nested creator replies, timestamps, and non-Latin scripts (Hindi + Japanese emojis).</li>
@@ -240,7 +240,7 @@
         </figure>
         <figure class="tm-shot-figure">
           <img src="/assets/screenshots/tubemetrix-comments-export.jpg" alt="TubeMetrix Video Comments output showing 940 comments, likes, replies, and Excel CSV TXT JSON export buttons" loading="lazy">
-          <figcaption><strong>Video Comments Output:</strong> Extracted sorted comments with Likes, Replies, Creator Hearts &amp; one-click Excel (.xls), CSV, TXT, and JSON downloads.</figcaption>
+          <figcaption><strong>Video Comments Output:</strong> Extracted sorted comments with Likes, Replies, Creator Hearts &amp; one-click Excel (.xlsx), CSV, TXT, and JSON downloads.</figcaption>
         </figure>
       </div>
 
@@ -289,7 +289,7 @@
         Creators often ask why free Chrome store extensions stall endlessly on long gaming streams or viral music videos. Local extensions operate inside your personal browser tab: every time the extension scrolls down to trigger another YouTube continuation chunk, Chrome appends live DOM nodes into browser RAM while firing unthrottled requests from your single residential IP address.
       </p>
       <p>
-        Past roughly 4,000–6,000 comments, browser memory spikes past 1.5 GB, YouTube temporarily throttles continuation tokens with HTTP 429 challenges, and the tab locks up without saving partial rows. Cloud-side serverless fetchers like TubeMetrix stream records off isolated edge workers directly into clean downloadable <code>.xls</code>, UTF-8 BOM <code>.csv</code>, or <code>.json</code> files so your laptop memory never chokes mid-export.
+        Past roughly 4,000–6,000 comments, browser memory spikes past 1.5 GB, YouTube temporarily throttles continuation tokens with HTTP 429 challenges, and the tab locks up without saving partial rows. Cloud-side serverless fetchers like TubeMetrix stream records off isolated edge workers directly into clean downloadable <code>.xlsx</code>, UTF-8 BOM <code>.csv</code>, or <code>.json</code> files so your laptop memory never chokes mid-export.
       </p>
 
       <h2>7. Quick UTF-8 BOM Verification Snippet (Copy-Paste Check)</h2>
@@ -313,9 +313,13 @@ print("Rows:", len(df), "| Non-ASCII intact sample:", df.iloc[:3].to_dict("recor
         <a href="/chats" class="inline-tool-btn">Launch Live Chat &amp; Comments →</a>
       </div>
 
-      <h2 id="faq">6. Frequently Asked Questions</h2>
+      <h2 id="faq">8. Frequently Asked Questions</h2>
       <div class="article-faq-list">
         <details open>
+          <summary>What are the primary vendor sources behind this 2026 scraper comparison?</summary>
+          <p>Pricing and free caps were checked Dec 6, 2026 on <a href="https://exportcomments.com/pricing" target="_blank" rel="noopener nofollow" style="color:#00f2fe;">ExportComments</a>, <a href="https://youtubecommentsdownloader.com/" target="_blank" rel="noopener nofollow" style="color:#00f2fe;">YouTubeCommentsDownloader</a>, <a href="https://github.com/yt-dlp/yt-dlp" target="_blank" rel="noopener nofollow" style="color:#00f2fe;">yt-dlp</a>, and <a href="https://streamscharts.com/" target="_blank" rel="noopener nofollow" style="color:#00f2fe;">Streams Charts</a>. Readers wanting multi-network social giveaways (Instagram/TikTok) should prefer ExportComments; coders running local batch scripts should prefer yt-dlp.</p>
+        </details>
+        <details>
           <summary>What is the best free YouTube comment &amp; live chat scraper in 2026?</summary>
           <p>TubeMetrix provides <strong>3 free weekly single-stream runs</strong> (after Google Sign-In) with full Excel/CSV downloads, timestamped live chat replays, and Super Chat audits, while open-source CLI tools like <code>yt-dlp</code> work well for coders.</p>
         </details>

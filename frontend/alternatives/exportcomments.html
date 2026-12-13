@@ -55,7 +55,7 @@
         "@type": "FAQPage",
         "mainEntity": [
           {"@type": "Question", "name": "How does TubeMetrix compare to ExportComments for YouTube exports?", "acceptedAnswer": {"@type": "Answer", "text": "ExportComments caps its free tier at 100 comments and charges ~$50/month for larger exports while excluding creator monetization analytics. TubeMetrix includes 3 free weekly single-stream runs with Google Sign-In (up to 1,000 video comments or 5,000 live chats per run = 15,000 weekly chats), pay-as-you-go packs from ₹49 / $2.99, and complete Super Chat + Jewels earnings audits."}},
-          {"@type": "Question", "name": "Are nested comment replies, Likes, and Shorts included in TubeMetrix exports?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Video Comments mode exports regular videos and YouTube Shorts with author handles, timestamps, exact like counts, reply counts, and pinned/creator-heart badges into Excel (.xls), UTF-8 BOM CSV, TXT, and JSON."}},
+          {"@type": "Question", "name": "Are nested comment replies, Likes, and Shorts included in TubeMetrix exports?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Video Comments mode exports regular videos and YouTube Shorts with author handles, timestamps, exact like counts, reply counts, IsPinned, and IsHearted badges into real Excel (.xlsx), UTF-8 BOM CSV, TXT, and JSON."}},
           {"@type": "Question", "name": "Do TubeMetrix credits expire like monthly subscriptions?", "acceptedAnswer": {"@type": "Answer", "text": "No. Prepaid credits bought from ₹49 / $2.99 stay in your Google account forever and never reset on monthly billing cycles."}}
         ]
       }
@@ -111,7 +111,7 @@
         <span class="blog-mini-tool-badge">3/wk Free (Google Sign-In) • Up to 50k Comments</span>
       </div>
       <p class="blog-mini-tool-sub">
-        Don't hit a 100-row wall or pay $50/month for one campaign. Paste any YouTube Video, Shorts, or Live Replay URL below to launch Excel (.xls), UTF-8 BOM CSV, TXT, or JSON exports immediately.
+        Don't hit a 100-row wall or pay $50/month for one campaign. Paste any YouTube Video, Shorts, or Live Replay URL below to launch real Excel (.xlsx), UTF-8 BOM CSV, TXT, or JSON exports immediately.
       </p>
       <form class="blog-mini-form" onsubmit="return launchEcAlt(event)">
         <input id="ecAltUrl" class="blog-mini-input" type="text" placeholder="Paste YouTube Video, Shorts, or Live Stream URL..." required>
@@ -176,7 +176,7 @@
             </tr>
             <tr>
               <td><strong>Export Formats</strong></td>
-              <td>Excel (.xls), UTF-8 BOM CSV, Notepad (.txt), JSON</td>
+              <td>Excel (.xlsx), UTF-8 BOM CSV, Notepad (.txt), JSON</td>
               <td>Excel (XLSX), CSV, JSON</td>
             </tr>
           </tbody>
@@ -185,7 +185,7 @@
 
       <h2>2. Visual Proof: Live Chat + Video Comments Workflow</h2>
       <p>
-        Whether you are pulling a fast-moving 9,000-message gaming stream replay or sorting top-liked replies beneath a viral upload, TubeMetrix gives you instant searchable previews plus 1-click **Excel (.xls), Notepad (.txt), CSV, and JSON** downloads:
+        Whether you are pulling a fast-moving 9,000-message gaming stream replay or sorting top-liked replies beneath a viral upload, TubeMetrix gives you instant searchable previews plus 1-click **Excel (.xlsx), Notepad (.txt), UTF-8 BOM CSV, and JSON** downloads:
       </p>
 
       <div class="tm-shot-grid">
@@ -212,9 +212,13 @@
 
       <h2>4. TubeMetrix Free Weekly Quota &amp; Credit Rules Explained</h2>
       <ul>
-        <li><strong>Google Sign-In Unlocks 3 Free Runs Every Week:</strong> Zero credit card required. Each free run processes up to <strong>5,000 live chat messages</strong> (`15,000/week` total across 3 runs using in-page continuation) or up to <strong>1,000 video/Shorts comments</strong> with Likes and Replies.</li>
-        <li><strong>On-Demand Credit Packs (From ₹49 / $2.99):</strong> Need 10,000–50,000 comments in one click or Multi-URL channel batches? `1 Credit = 1,000 Video Comments` or `3,000 Live Chats` or `1 Full Super Chat Audit`, and credits <strong>never expire</strong>.</li>
+        <li><strong>Google Sign-In Unlocks 3 Free Runs Every Week:</strong> Zero credit card required. Each free run processes up to <strong>5,000 live chat messages</strong> (15,000/week total across 3 runs using in-page continuation) or up to <strong>1,000 video/Shorts comments</strong> with Likes and Replies.</li>
+        <li><strong>On-Demand Credit Packs (From ₹49 / $2.99):</strong> Need 10,000–50,000 comments in one click or Multi-URL channel batches? <code>1 Credit = 1,000 Video Comments</code> or <code>3,000 Live Chats</code> or <code>1 Full Super Chat Audit</code>, and credits <strong>never expire</strong>.</li>
       </ul>
+
+      <div style="background: rgba(15,23,42,0.45); border: 1px solid rgba(148,163,184,0.22); border-radius: 12px; padding: 14px 18px; margin: 1.5rem 0; font-size: 0.86rem; color: var(--text-secondary); line-height: 1.55;">
+        <strong>Disclosure &amp; Source Check (Dec 6, 2026):</strong> This comparison is published by <strong>TubeMetrix</strong> (RedFire Corporation). ExportComments free cap (100 comments), 3-day pass (~$30), and recurring ~$50/month pricing were verified against <a href="https://exportcomments.com/pricing" target="_blank" rel="noopener nofollow" style="color:#00f2fe;">ExportComments.com public pricing</a> on December 6, 2026 and are subject to vendor updates. If your team primarily exports Instagram Reels, TikTok, or Facebook giveaways rather than YouTube comments, ExportComments remains the multi-network specialist.
+      </div>
 
       <div class="inline-tool-cta">
         <div class="inline-tool-cta-text">

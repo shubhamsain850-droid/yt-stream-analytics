@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>YouTube Comment Export Formats: CSV vs. Excel vs. JSON vs. TXT Explained (2026)</title>
   <meta name="description"
-    content="CSV vs. Excel (.xls) vs. JSON vs. TXT for YouTube comments &amp; live chats: UTF-8 BOM emoji support, file sizes, ChatGPT uploads, and Python ingestion.">
+    content="CSV vs. Excel (.xlsx) vs. JSON vs. TXT for YouTube comments &amp; live chats: UTF-8 BOM emoji support, file sizes, ChatGPT uploads, and Python ingestion.">
   <meta name="keywords"
     content="youtube comment export formats, youtube comments csv vs json vs excel, export youtube live chat txt json, utf-8 bom csv youtube comments, best file format youtube comments chatgpt">
   <meta name="author" content="TubeMetrix Engineering">
@@ -39,7 +39,7 @@
       {
         "@type": "BlogPosting",
         "headline": "YouTube Comment Export Formats: CSV vs. Excel vs. JSON vs. TXT Explained (2026)",
-        "description": "CSV vs. Excel (.xls) vs. JSON vs. TXT for YouTube comments & live chats: UTF-8 BOM emoji support, file sizes, ChatGPT uploads, and Python ingestion.",
+        "description": "CSV vs. Excel (.xlsx) vs. JSON vs. TXT for YouTube comments & live chats: UTF-8 BOM emoji support, file sizes, ChatGPT uploads, and Python ingestion.",
         "datePublished": "2026-12-06",
         "dateModified": "2026-12-06",
         "author": {"@type": "Organization", "name": "TubeMetrix Engineering"},
@@ -58,7 +58,7 @@
       {
         "@type": "FAQPage",
         "mainEntity": [
-          {"@type": "Question", "name": "Which export format is best for opening YouTube comments in Microsoft Excel?", "acceptedAnswer": {"@type": "Answer", "text": "Both Excel (.xls) and UTF-8 BOM CSV open cleanly in Microsoft Excel without garbling emojis or non-Latin languages. Pick Excel (.xls) when sharing executive workbooks directly, or UTF-8 BOM CSV for fast uploads into Google Sheets, ChatGPT, and Pandas."}},
+          {"@type": "Question", "name": "Which export format is best for opening YouTube comments in Microsoft Excel?", "acceptedAnswer": {"@type": "Answer", "text": "Both native Excel (.xlsx) and UTF-8 BOM CSV open cleanly in Microsoft Excel without garbling emojis or non-Latin languages. Pick Excel (.xlsx) when sharing executive workbooks directly, or UTF-8 BOM CSV for fast uploads into Google Sheets, ChatGPT, and Pandas."}},
           {"@type": "Question", "name": "When should I download JSON instead of CSV for YouTube comments?", "acceptedAnswer": {"@type": "Answer", "text": "Choose JSON when building automated software pipelines, preserving strict data types (numeric Likes, nested Super Chat currency metadata, and boolean flags) without delimiter escaping quirks."}},
           {"@type": "Question", "name": "Why does TubeMetrix include a Notepad (.txt) export button?", "acceptedAnswer": {"@type": "Answer", "text": "TXT produces clean, human-readable line-by-line chat transcripts stripped of spreadsheet syntax overhead—ideal for video editors scanning reactions or pasting compact excerpts directly into Claude prompts."}}
         ]
@@ -150,7 +150,7 @@
     <article class="article-prose">
       <p>
         Once you extract 5,000 live chat messages or 25,000 YouTube video comments, TubeMetrix presents four instant
-        download buttons: <strong>Excel (.xls)</strong>, <strong>CSV</strong>, <strong>Notepad (.txt)</strong>, and
+        download buttons: <strong>Excel (.xlsx)</strong>, <strong>CSV</strong>, <strong>Notepad (.txt)</strong>, and
         <strong>JSON</strong>. Picking the wrong format downstream creates unnecessary friction—like waiting for
         Microsoft Excel to choke on a 60,000-row rich workbook, or wrestling with escaped commas inside a plain text
         script.
@@ -174,7 +174,7 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>Excel (<code>.xls</code>)</strong></td>
+              <td><strong>Excel (<code>.xlsx</code>)</strong></td>
               <td>~2.8 – 4.5 MB</td>
               <td>Microsoft Excel, LibreOffice</td>
               <td>✅ Formatted cells natively</td>
@@ -207,7 +207,7 @@
 
       <figure class="tm-shot-figure tm-shot-single">
         <img src="/assets/screenshots/tubemetrix-livechat-exports.jpg"
-          alt="TubeMetrix Live Chat download bar featuring Excel (.xls), Notepad (.txt), CSV, and JSON buttons"
+          alt="TubeMetrix Live Chat download bar featuring Excel (.xlsx), Notepad (.txt), CSV, and JSON buttons"
           loading="lazy">
         <figcaption><strong>One Scrape, Four Instant Exports:</strong> After fetching your filtered results, switch
           seamlessly between Excel, Notepad, CSV, and JSON without re-running or paying extra credits.</figcaption>
@@ -226,7 +226,7 @@
           Sheets, or reading cleanly into Python via <code>pd.read_csv("file.csv", encoding="utf-8-sig")</code>.</li>
       </ul>
 
-      <h2>3. Excel (<code>.xls</code>) — Presentation &amp; Sponsor Audits</h2>
+      <h2>3. Excel (<code>.xlsx</code>) — Presentation &amp; Sponsor Audits</h2>
       <p>
         If a sponsor, agency client, or co-streamer wants to double-click a file directly and explore formatted columns,
         Super Chat totals, and Top Chatters without thinking about text-import wizards, <strong>Excel</strong> wins
@@ -352,8 +352,8 @@
       </p>
       <ul>
         <li><strong>ChatGPT Code Interpreter (GPT-4o / o3):</strong> Always upload <strong>UTF-8 CSV</strong>. ChatGPT
-          executes Python <code>pandas</code> inside a sandbox; reading CSV requires less memory than <code>.xls</code>
-          XML/BIFF parsing and keeps column names predictable.</li>
+          executes Python <code>pandas</code> inside a sandbox; reading CSV requires less memory than <code>.xlsx</code>
+          workbook parsing and keeps column names predictable.</li>
         <li><strong>Claude Projects &amp; Direct Prompting:</strong> For 100 to 600 top comments sorted by <em>Most
             Liked First</em>, export <strong>Notepad (<code>.txt</code>)</strong> and paste directly. Stripping CSV
           quotes and JSON keys gives you dramatically higher comment density per token budget.</li>
@@ -361,7 +361,7 @@
           through Python <code>json.load()</code> or <code>polars.read_json()</code>. JSON prevents nested newline
           characters inside multi-paragraph YouTube comments from misaligning row counts during automated ETL runs.</li>
         <li><strong>Client Sponsorship Proofs &amp; Financial Audits:</strong> Export <strong>Excel
-            (<code>.xls</code>)</strong> so marketing managers, talent accountants, and brand buyers can verify Super
+            (<code>.xlsx</code>)</strong> so marketing managers, talent accountants, and brand buyers can verify Super
           Chat counts, creator Hearts, and comment tables inside familiar workbook tabs without installing developer
           tools.</li>
       </ul>
@@ -404,7 +404,7 @@ print(df_csv.shape, df_json.columns.tolist())</pre>
       <div class="article-faq-list">
         <div class="article-faq-item">
           <h4>Do I have to pay extra credits to download multiple formats for the same video?</h4>
-          <p>No. Once your extraction finishes inside TubeMetrix, you can click Excel (.xls), CSV, Notepad (.txt), and
+          <p>No. Once your extraction finishes inside TubeMetrix, you can click Excel (.xlsx), CSV, Notepad (.txt), and
             JSON as many times as you like—and even re-filter by Super Chats, Jewels, or keyword—at zero additional
             credit cost.</p>
         </div>
