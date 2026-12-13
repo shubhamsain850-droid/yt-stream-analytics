@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Export YouTube Community Post Comments to Excel &amp; AI — TubeMetrix</title>
+  <meta name="description"
+    content="How to download YouTube Community Post &amp; poll comments (/post/Ugkx...) to real .xlsx, UTF-8 BOM CSV &amp; AI prompts even when Data API v3 lacks support.">
+  <meta name="keywords"
+    content="youtube community post comments downloader, export youtube community poll comments to excel, scrape youtube post comments csv, youtube data api community post comments, download youtube poll replies">
+  <meta name="author" content="TubeMetrix Editorial">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tubemetrix.net/blog/how-to-export-youtube-community-post-comments">
+  <script>
+    if (window.location.hostname.endsWith('.pages.dev')) {
+      window.location.replace('https://tubemetrix.net' + window.location.pathname + window.location.search + window.location.hash);
+    }
+  </script>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5.1">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta property="og:image" content="https://tubemetrix.net/assets/screenshots/tubemetrix-comments-export.jpg">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://tubemetrix.net/blog/how-to-export-youtube-community-post-comments">
+  <meta property="og:title" content="How to Export YouTube Community Post Comments to Excel &amp; AI (2026)">
+  <meta property="og:description"
+    content="Mine YouTube Community Polls, product teasers &amp; creator Q&amp;As by exporting comments directly to real Excel (.xlsx), UTF-8 BOM CSV, TXT, and JSON.">
+  <meta property="og:site_name" content="TubeMetrix">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "headline": "How to Export YouTube Community Post Comments to Excel, CSV & AI (2026)",
+        "description": "Step-by-step guide to downloading comments from YouTube Community Posts and polls into real .xlsx, UTF-8 BOM CSV, JSON, and Notepad TXT without API limits.",
+        "datePublished": "2026-12-13",
+        "dateModified": "2026-12-13",
+        "author": {"@type": "Organization", "name": "TubeMetrix Editorial"},
+        "publisher": {"@type": "Organization", "name": "TubeMetrix", "logo": {"@type": "ImageObject", "url": "https://tubemetrix.net/icon-512.png"}},
+        "mainEntityOfPage": "https://tubemetrix.net/blog/how-to-export-youtube-community-post-comments",
+        "image": "https://tubemetrix.net/assets/screenshots/tubemetrix-comments-export.jpg"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tubemetrix.net/"},
+          {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tubemetrix.net/blog/"},
+          {"@type": "ListItem", "position": 3, "name": "Export YouTube Community Post Comments", "item": "https://tubemetrix.net/blog/how-to-export-youtube-community-post-comments"}
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {"@type": "Question", "name": "Can the official YouTube Data API v3 fetch Community Post comments?", "acceptedAnswer": {"@type": "Answer", "text": "No. YouTube Data API v3 exposes commentThreads.list for videos and channels but has no official endpoint for Community Posts (/post/Ugkx...). TubeMetrix handles Community Post links natively in the browser."}},
+          {"@type": "Question", "name": "What URL formats work for YouTube Community Post extraction?", "acceptedAnswer": {"@type": "Answer", "text": "Paste any direct post link such as youtube.com/post/Ugkx..., legacy channel community?lb=Ugkx... links, or the standalone 36-character Ugkx... post ID."}},
+          {"@type": "Question", "name": "How much does exporting Community Post comments cost on TubeMetrix?", "acceptedAnswer": {"@type": "Answer", "text": "It uses the exact same pricing as Video Comments: 3 free weekly single runs (up to 1,000 comments each) after Google Sign-In, and 1 Credit per 1,000 comments (packs from ₹49 / $2.99, up to 50,000 comments/run, never expire)."}}
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=10.4">
+  <link rel="stylesheet" href="/blog/blog.css?v=1.2">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+
+<body>
+  <header class="top-nav">
+    <div class="nav-container">
+      <a href="/" class="logo" title="TubeMetrix Home">
+        <div class="logo-icon"><svg viewBox="0 0 100 100" fill="none" style="width:100%;height:100%;"><rect x="2" y="2" width="96" height="96" rx="26" fill="#ff0033"/><rect x="18" y="22" width="64" height="15" rx="7.5" fill="#ffffff"/><rect x="33.5" y="48" width="9" height="28" rx="4.5" fill="#ffffff" opacity="0.82"/><rect x="57.5" y="32" width="9" height="44" rx="4.5" fill="#00f2fe"/><path d="M 22 74 L 75 24" stroke="#00f2fe" stroke-width="5.5" stroke-linecap="round"/><path d="M 57 24 L 75 24 L 75 42" fill="none" stroke="#00f2fe" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="logo-text"><div class="logo-title">TubeMetrix</div><div class="logo-tagline">YouTube Intelligence Suite</div></div>
+      </a>
+      <div class="page-nav-wrapper">
+        <nav class="page-nav">
+          <a href="/" class="nav-tab-link"><span class="nav-tab-icon">💰</span><span class="nav-text-full">Stream Earnings</span><span class="nav-text-short">Earnings</span></a>
+          <a href="/chats" class="nav-tab-link active"><span class="nav-tab-icon">💬</span><span class="nav-text-full">Live Chat &amp; Comments</span><span class="nav-text-short">Live Chat</span></a>
+          <a href="/revenue" class="nav-tab-link"><span class="nav-tab-icon">📊</span><span class="nav-text-full">Channel Analytics</span><span class="nav-text-short">Analytics</span></a>
+        </nav>
+      </div>
+      <div class="nav-actions"><div id="authNavContainer"></div></div>
+    </div>
+  </header>
+
+  <main class="article-wrapper">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>/</span> <a href="/blog/">Blog</a> <span>/</span> <span>Export Community Post Comments</span>
+    </nav>
+
+    <header class="article-header">
+      <span class="blog-cat-pill">Community &amp; Poll Intelligence • Dec 2026</span>
+      <h1>How to Export YouTube Community Post Comments to Excel, CSV &amp; AI (2026)</h1>
+      <div class="article-meta-bar">
+        <span>✍️ By <strong>TubeMetrix Editorial</strong></span>
+        <span>⏱️ 10 min read</span>
+        <span>📅 December 13, 2026</span>
+      </div>
+    </header>
+
+    <!-- Smart Community Post Mini-Launcher -->
+    <section class="blog-mini-tool" aria-label="Export Community Post Comments Now">
+      <div class="blog-mini-tool-header">
+        <span class="blog-mini-tool-title">📝 Extract Community Post Comments Right Now</span>
+        <span class="blog-mini-tool-badge">3/wk Free (1,000 Comments) • Up to 50k w/ Credits</span>
+      </div>
+      <p class="blog-mini-tool-sub">
+        Paste any direct YouTube Community Post URL (<code>youtube.com/post/Ugkx...</code> or <code>?lb=Ugkx...</code>) below to download real Excel (<code>.xlsx</code>), UTF-8 BOM CSV, TXT, and JSON immediately.
+      </p>
+      <form class="blog-mini-form" onsubmit="return launchCommunityBlogTool(event)">
+        <input id="commBlogUrl" class="blog-mini-input" type="text" placeholder="https://www.youtube.com/post/Ugkx..." required>
+        <button type="submit" class="blog-mini-btn">Extract Post Comments →</button>
+      </form>
+    </section>
+
+    <div class="toc-box">
+      <div class="toc-title">Table of Contents</div>
+      <ul>
+        <li><a href="#why-posts-matter">1. Why YouTube Community Posts Hold Cleaner Feedback Than Video Threads</a></li>
+        <li><a href="#copy-post-url">2. How to Copy a Direct Community Post Link (Common <code>/@handle/posts</code> Mistake)</a></li>
+        <li><a href="#step-by-step">3. Step-by-Step: Export Community Post Comments to Excel (.xlsx) &amp; CSV</a></li>
+        <li><a href="#schema-columns">4. Exact Output Schema: Likes, Replies, IsHearted &amp; Post Title</a></li>
+        <li><a href="#ai-poll-prompts">5. Copy-Paste Excel Formula &amp; ChatGPT/Claude Poll-Mining Prompt</a></li>
+        <li><a href="#python-pandas">6. Copy-Paste Python Script: Clean Analysis With <code>utf-8-sig</code></a></li>
+        <li><a href="#quota-pricing">7. Free Weekly Runs vs. Prepaid Credits (Identical to Video Comments)</a></li>
+        <li><a href="#faq">8. Frequently Asked Questions</a></li>
+      </ul>
+    </div>
+
+    <article class="article-prose">
+      <p>
+        YouTube creators publish millions of text updates, quiz polls, image teasers, and sponsorship feedback threads inside their channel <strong>Posts / Community tab</strong> every month. Yet when product teams, channel strategists, or academic researchers try to download the discussion underneath a viral YouTube poll, they hit two brick walls immediately: <strong>YouTube Studio offers zero spreadsheet export</strong>, and even the official <a href="https://developers.google.com/youtube/v3/docs/commentThreads/list" target="_blank" rel="noopener nofollow" style="color: #00f2fe;">YouTube Data API v3 <code>commentThreads.list</code> endpoint</a> only accepts video or channel IDs—leaving standalone <code>/post/Ugkx...</code> links completely unsupported!
+      </p>
+      <p>
+        Inside <a href="/download/community" style="color: #00f2fe;">TubeMetrix Community Post Comments Downloader</a> (built natively into Option D on <a href="/chats?mode=comments" style="color: #00f2fe;">/chats</a>), you can extract up to 50,000 replies from any public Community Post directly into Microsoft Excel (<code>.xlsx</code>), UTF-8 BOM CSV, Notepad (<code>.txt</code>), or JSON without touching API keys or writing code.
+      </p>
+
+      <h2 id="why-posts-matter">1. Why YouTube Community Posts Hold Cleaner Feedback Than Video Threads</h2>
+      <p>
+        Standard video comments skew heavily toward reactions about a specific thumbnail, editing pace, or video hook. By contrast, Community Posts reach loyal returning subscribers on YouTube's Home feed and generate concentrated strategic signal:
+      </p>
+      <ul>
+        <li><strong>Poll Voter Rationale:</strong> A 4-option poll (<em>"Which video should we film next?"</em>) tells you percentages, whereas the 2,000 comments underneath explain <em>why</em> subscribers rejected Option B or what specific camera/software test they want included.</li>
+        <li><strong>Sponsor &amp; Merch Testing:</strong> Creators routinely gauge audience appetite for courses, Discord tiers, or merch drops on Community Posts—exposing exact price sensitivity before spending production capital.</li>
+        <li><strong>Algorithmic Pulse Updates Without Video Overhead:</strong> Creators use text announcements to apologize for upload delays, share studio behind-the-scenes photos, or ask viewers about channel direction, yielding unusually thoughtful long-form replies.</li>
+      </ul>
+
+      <h2 id="copy-post-url">2. How to Copy a Direct Community Post Link (Common Mistake)</h2>
+      <p>
+        Before launching extraction, make sure you copy the link to a <em>specific post</em> rather than the channel's entire Posts feed:
+      </p>
+      <div class="prose-table-wrap">
+        <table class="prose-table">
+          <thead>
+            <tr>
+              <th>URL Type</th>
+              <th>Example Format</th>
+              <th>Works for Comment Export?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Direct Post Permalink</strong></td>
+              <td><code>https://www.youtube.com/post/UgkxT6eubHI9...</code></td>
+              <td>✅ Yes (Recommended)</td>
+            </tr>
+            <tr>
+              <td><strong>Legacy Community Parameter</strong></td>
+              <td><code>youtube.com/channel/UC.../community?lb=Ugkx...</code></td>
+              <td>✅ Yes (Automatically resolved)</td>
+            </tr>
+            <tr>
+              <td><strong>Raw 36-Char Post ID</strong></td>
+              <td><code>UgkxT6eubHI9UYeH5-L6vK8dUA2-jxeVpz5K</code></td>
+              <td>✅ Yes</td>
+            </tr>
+            <tr>
+              <td><strong>Channel Posts Feed URL</strong></td>
+              <td><code>https://www.youtube.com/@Channel/posts</code></td>
+              <td>❌ No single post ID &mdash; click the post's timestamp first</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <strong>2-Second Tip:</strong> Open the creator's <em>Posts</em> tab on desktop or mobile YouTube, hover or tap the date label right next to their channel name (for example <em>"3 days ago"</em>), and copy that URL—or tap <em>Share → Copy Link</em>.
+      </p>
+
+      <h2 id="step-by-step">3. Step-by-Step: Export Community Post Comments to Excel (.xlsx) &amp; CSV</h2>
+      <ol>
+        <li><strong>Open Video &amp; Post Comments Mode:</strong> Visit <a href="/download/community" style="color: #00f2fe;">/download/community</a> or open <a href="/chats?mode=comments" style="color: #00f2fe;">TubeMetrix Video &amp; Post Comments</a> and sign in with Google to activate your <strong>3 free weekly runs</strong>.</li>
+        <li><strong>Paste the <code>/post/Ugkx...</code> URL &amp; Choose Limit:</strong> Pick <code>100</code>, <code>500</code>, or <code>1,000</code> comments for a free weekly run, or select <code>2,000</code> up to <code>50,000</code> comments when using prepaid Credits (<code>1 CR = 1,000 comments</code>).</li>
+        <li><strong>Inspect &amp; Sort Online:</strong> Preview extracted threads sorted by <em>Most Liked First</em>, <em>Most Replies</em>, or keyword inside our <a href="/youtube-comment-viewer" style="color: #00f2fe;">Interactive Comment Viewer</a> before saving.</li>
+        <li><strong>Download 4 Formats in One Click:</strong> Click <strong>Excel (<code>.xlsx</code>)</strong>, <strong>CSV (UTF-8 BOM)</strong>, <strong>Notepad (<code>.txt</code>)</strong>, or <strong>JSON</strong> with zero extra format upcharges.</li>
+      </ol>
+
+      <figure class="tm-shot-figure tm-shot-single">
+        <img src="/assets/screenshots/tubemetrix-comments-export.jpg" alt="TubeMetrix Comments Extraction summary showing likes, replies, creator hearts, and .xlsx/CSV/TXT/JSON download toolbar" loading="lazy">
+        <figcaption><strong>Clean Tabular Extraction:</strong> Sort extracted post comments by Likes or Replies in-browser and export native <code>.xlsx</code> or UTF-8 BOM CSV without garbled emojis.</figcaption>
+      </figure>
+
+      <h2 id="schema-columns">4. Exact Output Schema: Likes, Replies, IsHearted &amp; Post Title</h2>
+      <p>
+        Every downloaded spreadsheet uses the standardized <a href="/blog/youtube-comment-export-formats-csv-excel-json-txt" style="color: #00f2fe;">TubeMetrix Comments Schema</a> so automated templates and Excel macros work identically across Videos, Shorts, and Community Posts:
+      </p>
+      <ul>
+        <li><code>Count</code> &amp; <code>Author</code> &amp; <code>ChannelID</code> — comment index, handle/display name, and unique channel identifier.</li>
+        <li><code>PublishedTime</code>, <code>Likes</code>, &amp; <code>Replies</code> — relative date text plus numeric upvote &amp; reply counts for ranking consensus.</li>
+        <li><code>IsPinned</code> &amp; <code>IsHearted</code> — boolean flags indicating whether the creator highlighted or hearted the reply.</li>
+        <li><code>Text</code>, <code>VideoTitle</code> (auto-populated with Creator Name + opening Post text snippet), &amp; <code>VideoID</code> (stores the <code>Ugkx...</code> Post ID).</li>
+      </ul>
+
+      <h2 id="ai-poll-prompts">5. Copy-Paste Excel Formula &amp; ChatGPT/Claude Poll-Mining Prompt</h2>
+      <p>
+        Most creators run a YouTube Poll asking viewers which product, game, or tutorial to cover next—and then only read the vote bar instead of mining nuanced conditions inside comments. Drop this Excel formula into your exported workbook to surface conditional votes (<code>"only if"</code>, <code>"please"</code>, or <code>"instead"</code>):
+      </p>
+      <div class="blog-prompt-box">
+        <pre>/* Col E = Likes, Col I = Text (UTF-8 BOM CSV / .xlsx) */
+=IF(AND(E2>=5, (ISNUMBER(SEARCH("please", I2)) + ISNUMBER(SEARCH("instead", I2)) + ISNUMBER(SEARCH("?", I2)))>0), "🎯 HIGH-SIGNAL POLL VOTE", "Standard")</pre>
+      </div>
+      <p>
+        Want an executive synthesis? Upload the Notepad (<code>.txt</code>) or CSV output into <a href="/analyze-with-ai" style="color: #00f2fe;">TubeMetrix AI Workspace</a> and run this prompt in ChatGPT or Claude:
+      </p>
+      <div class="blog-prompt-box">
+        <button type="button" class="blog-copy-btn" onclick="copyCommunityPrompt(this)">Copy AI Prompt</button>
+        <pre>I exported comments from a YouTube Community Post / Poll. Group replies into:
+1. Main option supporters vs. dissenters (with exact reasons fans preferred or rejected each option).
+2. Repeated feature requests, price thresholds, or format objections weighted by Likes.
+3. Three concrete follow-up actions for the next video or broadcast.
+Ignore one-word votes and preserve minority edge-case warnings.</pre>
+      </div>
+
+      <h2 id="python-pandas">6. Copy-Paste Python Script: Clean Analysis With <code>utf-8-sig</code></h2>
+      <p>
+        For researchers analyzing multi-post subscriber sentiment or Hinglish/multilingual code-switching, load the CSV in Pandas using <code>encoding="utf-8-sig"</code> so emojis and Devanagari stay lossless:
+      </p>
+      <div class="blog-prompt-box">
+        <pre>import pandas as pd
+
+df = pd.read_csv("TubeMetrix_Comments_UgkxPost.csv", encoding="utf-8-sig")
+top_consensus = df[df["Text"].str.len() &gt; 25].sort_values("Likes", ascending=False).head(25)
+print(f"Loaded {len(df)} post comments | Hearted by creator: {df['IsHearted'].sum()}")
+print(top_consensus[["Author", "Likes", "Replies", "Text"]].to_string(index=False))</pre>
+      </div>
+
+      <h2 id="quota-pricing">7. Free Weekly Runs vs. Prepaid Credits (Identical to Video Comments)</h2>
+      <p>
+        Community Post extraction follows the exact same transparent billing rules as <a href="/chats?mode=comments" style="color: #00f2fe;">Video &amp; Shorts Comments</a>:
+      </p>
+      <ul>
+        <li><strong>3 Free Runs / Week (Google Sign-In):</strong> Extract up to <strong>1,000 Community Post comments per run</strong> (or up to 5,000 live chats per run) every week without adding a payment card.</li>
+        <li><strong>Pay-As-You-Go Credits (From ₹49 / $2.99):</strong> Need 2,000 to 50,000 replies from a massive viral poll? Every <strong>1 Credit = 1,000 Comments</strong>, credits <strong>never expire</strong>, and any paid run saves automatically to your <strong>14-day Cloud Backup Vault</strong> with duplicate-fetch protection.</li>
+        <li><strong>Compare Vendors:</strong> Check why <a href="/alternatives/exportcomments" style="color: #00f2fe;">ExportComments</a> caps free trials at 100 rows while <a href="/blog/youtube-data-api-v3-10000-quota-limit-alternatives" style="color: #00f2fe;">YouTube Data API v3</a> lacks Community Post comment endpoints altogether.</li>
+      </ul>
+
+      <h3>Community Posts vs. Regular Video Comments vs. Live Chat Replays</h3>
+      <p>
+        If your research project spans multiple creator formats across YouTube, knowing how each data surface behaves prevents incomplete reporting and wasted extraction runs:
+      </p>
+      <div class="prose-table-wrap">
+        <table class="prose-table">
+          <thead>
+            <tr>
+              <th>Data Surface</th>
+              <th>Primary Audience Signal</th>
+              <th>YouTube Data API v3 Access</th>
+              <th>TubeMetrix Tool Route</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Community Posts &amp; Polls</strong> (<code>/post/Ugkx...</code>)</td>
+              <td>Returning subscriber poll reasoning &amp; launch teasers</td>
+              <td>❌ No official endpoint</td>
+              <td><a href="/download/community" style="color:#00f2fe;">/download/community</a> (1 CR / 1,000 rows)</td>
+            </tr>
+            <tr>
+              <td><strong>Regular Videos &amp; Shorts</strong> (<code>watch?v=</code> / <code>/shorts/</code>)</td>
+              <td>Viewer objections, tutorials &amp; evergreen buying feedback</td>
+              <td>⚠️ 10k units/day quota limit</td>
+              <td><a href="/chats?mode=comments" style="color:#00f2fe;">/chats?mode=comments</a> (1 CR / 1,000 rows)</td>
+            </tr>
+            <tr>
+              <td><strong>Live Chat Replays</strong> (<code>/live/</code>)</td>
+              <td>Timestamped reactions, Super Chats, Memberships &amp; 208 Jewels</td>
+              <td>❌ Unavailable after stream ends</td>
+              <td><a href="/download/live" style="color:#00f2fe;">/download/live</a> (1 CR / 3,000 chats)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Troubleshooting Scheduled Posts, Disabled Polls &amp; Duplicate Prevention</h3>
+      <ul>
+        <li><strong>Channel <code>/@handle/posts</code> Tab Pasted by Mistake:</strong> Channel overview tabs list multiple posts without identifying a single thread ID. Always open the specific poll or update by clicking its relative timestamp (e.g., <em>"5 hours ago"</em>) so the URL switches to <code>youtube.com/post/Ugkx...</code> before running extraction.</li>
+        <li><strong>Image Quizzes &amp; Multi-Image Carousel Polls:</strong> Whether a post attaches a 4-option image quiz, a vertical poll, or plain text, YouTube stores the discussion inside the exact same <code>FEpost_detail</code> comment continuation stream—meaning all replies, likes, and creator Hearts export cleanly without format changes.</li>
+        <li><strong>Duplicate-Run Protection &amp; Monetization Context:</strong> Paid extractions automatically store encrypted snapshots inside your 14-day Cloud Backups. Re-running the same <code>Ugkx...</code> post prompts you to restore previously pulled comments at zero cost. And if a creator announces a live stream schedule inside that Community Post, you can immediately follow up post-stream inside our <a href="/" style="color: #00f2fe;">Super Chat 70/30 &amp; iOS Net Payout Auditor</a> or the <a href="/youtube-jewels-calculator" style="color: #00f2fe;">208-Gift YouTube Jewels Calculator</a>.</li>
+      </ul>
+
+      <div class="inline-tool-cta">
+        <div class="inline-tool-cta-text">
+          <h4>Download Any YouTube Community Post Thread Now</h4>
+          <p>Paste a <code>/post/Ugkx...</code> URL and export clean <code>.xlsx</code> or UTF-8 BOM CSV with 3 free weekly runs.</p>
+        </div>
+        <a href="/download/community" class="inline-tool-btn">Open Community Post Downloader →</a>
+      </div>
+
+      <section aria-label="Related Comment Guides" style="margin: 2rem 0;">
+        <h3>Next Recommended Comment &amp; Research Guides</h3>
+        <ul>
+          <li><a href="/blog/youtube-comment-export-formats-csv-excel-json-txt" style="color: #00f2fe;">CSV vs. Excel (.xlsx) vs. JSON vs. TXT: Choosing the Best Format</a></li>
+          <li><a href="/blog/youtube-comments-chatgpt-claude-viral-video-ideas-prompts" style="color: #00f2fe;">ChatGPT &amp; Claude Prompts for YouTube Comments &amp; Live Chats</a></li>
+          <li><a href="/blog/analyze-youtube-shorts-comments-viral-ideas" style="color: #00f2fe;">How to Analyze YouTube Shorts Comments for Viral Video Ideas</a></li>
+        </ul>
+      </section>
+
+      <h2 id="faq">8. Frequently Asked Questions</h2>
+      <div class="article-faq-list">
+        <details open>
+          <summary>Why do some tools fail when I paste a YouTube <code>/post/Ugkx...</code> link?</summary>
+          <p>Most basic scrapers only inspect the classic 11-character <code>watch?v=</code> pattern via the <code>/next</code> API endpoint. TubeMetrix resolves the underlying <code>FEpost_detail</code> route cleanly so both <code>/post/Ugkx...</code> and <code>?lb=Ugkx...</code> URLs extract reliably.</p>
+        </details>
+        <details>
+          <summary>Can I download comments from Members-Only YouTube Community Posts?</summary>
+          <p>No. TubeMetrix strictly accesses public posts and public comments without requesting personal session cookies, keeping your channel and viewer privacy safe.</p>
+        </details>
+        <details>
+          <summary>Do Community Post exports share the exact same 1,000-comment credit rate as videos?</summary>
+          <p>Yes—signed-in accounts get 3 free single runs weekly (up to 1,000 comments per run), and high-volume pulls up to 50,000 comments deduct 1 Credit per 1,000 comments using never-expiring credit packs starting at ₹49 / $2.99.</p>
+        </details>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand-col">
+        <div class="logo-text" style="font-size: 1.15rem; font-weight: 800;">Tube<span style="color: var(--accent-red, #ff0033);">Metrix</span></div>
+        <p class="footer-desc">Professional YouTube creator analytics, live stream Super Chat auditor, comments downloader &amp; channel revenue intelligence.</p>
+      </div>
+      <div class="footer-links-group">
+        <div class="footer-link-col">
+          <span class="footer-col-title">Tools &amp; Calculators</span>
+          <a href="/" class="footer-link">Live Stream Earnings Calculator</a>
+          <a href="/chats" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
+          <a href="/revenue" class="footer-link">Channel Statistics &amp; Analytics</a>
+          <a href="/youtube-jewels-calculator" class="footer-link">YouTube Jewels &amp; Rubies Calculator</a>
+        </div>
+        <div class="footer-link-col">
+          <span class="footer-col-title">Resources</span>
+          <a href="/blog/" class="footer-link">TubeMetrix Blog</a>
+          <a href="/download/community" class="footer-link">Community Post Comments Tool</a>
+          <a href="/privacy" class="footer-link">Privacy Policy</a>
+          <a href="/terms" class="footer-link">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom-bar">
+      <p>© 2026 TubeMetrix — A <a href="https://redfire-corporation.pages.dev/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">RedFire Corporation</a> Product. All YouTube data sourced publicly.</p>
+    </div>
+  </footer>
+
+  <script>
+    function launchCommunityBlogTool(e) {
+      e.preventDefault();
+      var url = (document.getElementById('commBlogUrl').value || '').trim();
+      if (!url) return false;
+      window.location.href = '/chats?mode=community&url=' + encodeURIComponent(url);
+      return false;
+    }
+    function copyCommunityPrompt(btn) {
+      var pre = btn.parentElement.querySelector('pre');
+      if (pre && navigator.clipboard) {
+        navigator.clipboard.writeText(pre.textContent.trim()).then(function() {
+          var prev = btn.textContent;
+          btn.textContent = '✅ Copied!';
+          setTimeout(function() { btn.textContent = prev; }, 1600);
+        });
+      }
+    }
+  </script>
+  <script src="/auth.js?v=5.6"></script>
+  <script src="/blog/blog-tools.js?v=1.1"></script>
+  <script src="/maintenance.js?v=4.0"></script>
+  <script src="/translator.js?v=1.0"></script>
+</body>
+
+</html>

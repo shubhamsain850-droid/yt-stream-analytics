@@ -15,12 +15,14 @@ from pathlib import Path
 
 from youtube_engine import (
     extract_video_id,
+    extract_comment_target,
     parse_chat_json_lines,
     parse_all_chat_messages,
     get_channel_streams,
     get_cookie_arg,
     fetch_innertube_stream_data,
     fetch_video_comments,
+    fetch_community_post_comments,
     get_video_metadata,
     get_channel_metadata,
     search_youtube_channels,
@@ -79,7 +81,7 @@ def yt_analytics_health():
     return {
         "status": "healthy",
         "service": "YouTube Stream Analytics Engine",
-        "version": "1.3.0"
+        "version": "1.4.0"
     }
 
 @router.post("/channel-streams")
@@ -281,19 +283,26 @@ def fetch_chat_endpoint(req: FetchChatRequest):
 @router.post("/fetch-comments")
 def fetch_comments_endpoint(req: FetchCommentsRequest):
     """
-    Directly extracts comments from an uploaded or saved YouTube video.
+    Directly extracts comments from a YouTube video, Shorts, or Community Post URL/ID.
     Extracts comment text, author name, avatar, relative date, likes, and reply counts.
     """
     url = req.url.strip()
     if not url:
-        raise HTTPException(status_code=400, detail="YouTube URL or Video ID is required.")
+        raise HTTPException(status_code=400, detail="YouTube Video, Shorts, or Community Post URL is required.")
 
-    vid = extract_video_id(url)
-    if not vid:
-        raise HTTPException(status_code=400, detail="Invalid YouTube URL or Video ID.")
+    target_id, target_kind = extract_comment_target(url)
+    if target_kind == "channel_posts_tab":
+        raise HTTPException(
+            status_code=400,
+            detail="Please paste a direct Community Post URL (e.g. youtube.com/post/Ugkx... or ?lb=Ugkx...). Click the post timestamp on YouTube to copy its direct post link."
+        )
+    if not target_id:
+        raise HTTPException(status_code=400, detail="Invalid YouTube Video, Shorts, or Community Post URL / ID.")
 
     max_c = min(max(1, req.max_comments or 300), 100000)
-    return fetch_video_comments(vid, max_comments=max_c, continuation_token=req.continuation_token)
+    if target_kind == "community_post":
+        return fetch_community_post_comments(target_id, max_comments=max_c, continuation_token=req.continuation_token)
+    return fetch_video_comments(target_id, max_comments=max_c, continuation_token=req.continuation_token)
 
 
 @router.post("/upload-json")

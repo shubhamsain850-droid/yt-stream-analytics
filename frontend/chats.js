@@ -681,8 +681,8 @@
     try {
       const urlParams = new URLSearchParams(window.location.search);
       const reqMode = document.body.dataset.defaultMode || urlParams.get('mode') || (window.location.hash ? window.location.hash.replace('#', '') : null);
-      if (reqMode && ['single', 'channel', 'multi', 'comments'].includes(reqMode)) {
-        switchMode(reqMode);
+      if (reqMode && ['single', 'channel', 'multi', 'comments', 'community'].includes(reqMode)) {
+        switchMode(reqMode === 'community' ? 'comments' : reqMode);
       }
       const prefillUrl = (urlParams.get('url') || urlParams.get('v') || urlParams.get('stream') || '').trim();
       const prefillChannel = (urlParams.get('channel') || '').trim();
@@ -1440,6 +1440,40 @@
     const m = clean.match(/(?:v=|\/|be\/|shorts\/|live\/)([0-9A-Za-z_-]{11})/);
 
     return m ? m[1] : (clean.length === 11 ? clean : '');
+
+  }
+
+  function extractCommentTargetId(urlOrId) {
+
+    if (!urlOrId) return { id: '', kind: '' };
+
+    const clean = urlOrId.trim();
+
+    const postMatch =
+      clean.match(/(?:\/post\/|[?&]lb=)([0-9A-Za-z_-]{20,50})/) ||
+      clean.match(/\b(Ugk[0-9A-Za-z_-]{20,50})\b/);
+
+    if (postMatch && postMatch[1]) {
+
+      return { id: postMatch[1], kind: 'community_post' };
+
+    }
+
+    if (/youtube\.com\/(?:@[^/]+|channel\/[^/]+|c\/[^/]+)\/(?:posts|community)(?:[/?#]|$)/i.test(clean)) {
+
+      return { id: '', kind: 'channel_posts_tab' };
+
+    }
+
+    const vid = extractVideoId(clean);
+
+    if (vid && vid.length === 11) {
+
+      return { id: vid, kind: 'video' };
+
+    }
+
+    return { id: '', kind: '' };
 
   }
 
@@ -4675,17 +4709,28 @@
 
 
 
-  // Option D: Video Comments Downloader
+  // Option D: Video, Shorts & Community Post Comments Downloader
 
   async function startCommentsDownload(options = {}) {
 
     const raw = el.commentsUrlInput.value.trim();
 
-    const vid = extractVideoId(raw);
+    const target = extractCommentTargetId(raw);
+
+    if (target.kind === 'channel_posts_tab') {
+
+      alert('Please paste a direct Community Post URL (e.g. youtube.com/post/Ugkx... or ?lb=Ugkx...). Click the post timestamp on YouTube to copy its link.');
+
+      return;
+
+    }
+
+    const vid = target.id;
+    const isCommunityPost = target.kind === 'community_post';
 
     if (!vid) {
 
-      alert('Please enter a valid YouTube Video URL or Video ID.');
+      alert('Please enter a valid YouTube Video, Shorts, or Community Post URL / ID.');
 
       return;
 
@@ -4719,9 +4764,9 @@
 
     if (window.TubeMetrixAuth) {
 
-      if (isHighVolume) {
+      if (window.TubeMetrixAuth.whenReady) await window.TubeMetrixAuth.whenReady();
 
-        if (window.TubeMetrixAuth.whenReady) await window.TubeMetrixAuth.whenReady();
+      if (isHighVolume) {
 
         if (!window.TubeMetrixAuth.isLoggedIn?.()) {
 
@@ -4769,7 +4814,7 @@
 
     if (el.labelExtracted) el.labelExtracted.textContent = 'Comments Downloaded';
 
-    setProgress(20, `Fetching Video Comments [${vid}]...`, 'Connecting to YouTube video comments engine...');
+    setProgress(20, `Fetching ${isCommunityPost ? 'Community Post' : 'Video'} Comments [${vid}]...`, 'Connecting to YouTube comments extraction engine...');
 
 
 
@@ -4789,7 +4834,7 @@
 
 
 
-      let videoTitle = `Video [${vid}]`;
+      let videoTitle = `${isCommunityPost ? 'Community Post' : 'Video'} [${vid}]`;
 
       let unlockedComments = [];
 

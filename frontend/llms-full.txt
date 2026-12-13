@@ -17,7 +17,7 @@ TubeMetrix is a specialized YouTube creator finance auditor and audience data ex
 
 ## 2. Export Column Schemas
 
-### Video Comments Export Schema (`/chats?mode=comments`)
+### Video, Shorts & Community Post Comments Export Schema (`/chats?mode=comments` & `/download/community`)
 - `Count`: Row index (`1..N`)
 - `Author`: Public commenter channel display tag (strip or SHA-256 hash prior to external EU GDPR AI uploads)
 - `ChannelID`: Author YouTube channel ID (`UC...`)
@@ -27,8 +27,8 @@ TubeMetrix is a specialized YouTube creator finance auditor and audience data ex
 - `IsPinned`: Boolean (`TRUE` / `FALSE`) indicating creator-pinned comment
 - `IsHearted`: Boolean (`TRUE` / `FALSE`) indicating creator heart endorsement
 - `Text`: Full UTF-8 comment body
-- `VideoID`: 11-character YouTube video or Shorts ID
-- `VideoTitle`: Public YouTube video title
+- `VideoID`: 11-character YouTube Video/Shorts ID or Community Post ID (`Ugkx...`)
+- `VideoTitle`: Public YouTube video title or Community Post creator + snippet
 
 ### Live Chat Replay Export Schema (`/chats?mode=single`)
 - `Count`: Message sequence index
@@ -56,6 +56,8 @@ TubeMetrix is a specialized YouTube creator finance auditor and audience data ex
 - `https://tubemetrix.net/download/bulk` — Custom Multi-URL Batch Queue (Up to 1,000 URLs)
 - `https://tubemetrix.net/download/channel` — Channel Handle Date-Range Scanner (7d, 30d, 90d)
 - `https://tubemetrix.net/download/playlist` — Playlist & Multi-Video Consolidated Exporter
+- `https://tubemetrix.net/download/community` — Community Post & Poll Comments Exporter (`/post/Ugkx...` or `?lb=...`)
+- `https://tubemetrix.net/blog/how-to-export-youtube-community-post-comments` — Export YouTube Community Post Comments Guide
 
 ### Competitor Comparison Pages
 - `https://tubemetrix.net/alternatives/youtube-comments-downloader` — Comparison vs YouTubeCommentsDownloader

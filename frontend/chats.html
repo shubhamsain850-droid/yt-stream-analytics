@@ -371,9 +371,9 @@
         </div>
       </div>
 
-      <!-- Mode D: Video Comments Downloader -->
+      <!-- Mode D: Video, Shorts & Community Post Comments Downloader -->
       <div class="mode-panel" id="panel-comments">
-        <label class="input-label" for="commentsUrlInput">Paste YouTube Video / Shorts URL or Video ID</label>
+        <label class="input-label" for="commentsUrlInput">Paste YouTube Video, Shorts, or Community Post URL</label>
         <div class="input-row">
           <div class="input-wrapper">
             <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -382,7 +382,7 @@
               </path>
               <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
             </svg>
-            <input type="text" id="commentsUrlInput" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off">
+            <input type="text" id="commentsUrlInput" placeholder="youtube.com/watch?v=... or youtube.com/post/Ugkx..." autocomplete="off">
             <button class="btn-paste" id="pasteCommentsBtn" type="button">Paste</button>
           </div>
 
@@ -449,7 +449,7 @@
                   d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
                 </path>
               </svg>
-              <span>Video Comments</span>
+              <span>Video &amp; Post Comments</span>
             </button>
           </div>
           <div class="scroll-edge-hint" id="modeTabsHint" title="Slide for more modes" role="button"
@@ -952,8 +952,8 @@
         </div>
         <div class="info-box">
           <div class="info-icon">💭</div>
-          <h4>Video &amp; Shorts Comments</h4>
-          <p>Download comments, <code>IsPinned</code> &amp; <code>IsHearted</code> flags (1,000 free/run) or filter live in the <a href="/youtube-comment-viewer" style="color: #00f2fe;">Online Comment Viewer</a>.</p>
+          <h4>Video, Shorts &amp; Community Posts</h4>
+          <p>Download comments, <code>IsPinned</code> &amp; <code>IsHearted</code> flags (1,000 free/run) including <a href="/download/community" style="color: #00f2fe;">Community Post comments</a> or filter live in the <a href="/youtube-comment-viewer" style="color: #00f2fe;">Online Comment Viewer</a>.</p>
         </div>
         <div class="info-box">
           <div class="info-icon">☁️</div>
@@ -1186,7 +1186,7 @@
   <script src="auth.js?v=5.6"></script>
   <script src="cloud-backup.js?v=1.1"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/xlsx.full.min.js"></script>
-  <script src="chats.js?v=10.7"></script>
+  <script src="chats.js?v=10.8"></script>
   <script src="maintenance.js?v=4.0"></script>
   <script src="translator.js?v=1.0"></script>
 </body>
