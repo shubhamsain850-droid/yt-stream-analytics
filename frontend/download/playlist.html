@@ -91,23 +91,30 @@
 
   <main class="micro-shell">
     <section class="micro-hero">
-      <span class="blog-cat-pill">🗂️ Playlist &amp; Series Live Chat Exporter</span>
-      <h1>Export Live Chat Logs From a YouTube Playlist or Series Queue</h1>
+      <span class="blog-cat-pill">🗂️ Playlist Live Chat &amp; Video Comments Exporter</span>
+      <h1>Export Live Chats &amp; Video Comments From Any YouTube Playlist</h1>
       <p>
-        Paste a public YouTube Playlist URL (<code>?list=...</code>) or stack multiple live stream links from any playlist to extract consolidated real Excel (<code>.xlsx</code>), UTF-8 BOM CSV, TXT, and JSON chat replays.
+        Paste a public YouTube Playlist URL (<code>?list=PL...</code>) or stack episode links, choose <strong>Live Chat Replays</strong> or <strong>Video Comments</strong>, and export consolidated real Excel (<code>.xlsx</code>), UTF-8 BOM CSV, TXT, and JSON logs.
       </p>
     </section>
 
     <section class="blog-mini-tool" aria-label="Playlist Extractor Form">
       <div class="blog-mini-tool-header">
         <span class="blog-mini-tool-title">⚡ Paste YouTube Playlist URL or Stacked Video Links</span>
-        <span class="blog-mini-tool-badge">Pause / Resume Safe • 14-Day Cloud Backups</span>
+        <span class="blog-mini-tool-badge">Live Chats OR Comments • 14-Day Cloud Backups</span>
       </div>
       <form onsubmit="return launchPlaylistExport(event)">
         <textarea id="playlistInput" class="micro-textarea" placeholder="https://www.youtube.com/playlist?list=PL...&#10;-- OR paste individual video/stream URLs from the playlist (one per line) --" required></textarea>
-        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: flex-end;">
-          <a href="/download/channel" class="inline-tool-btn" style="background: #1e293b; border: 1px solid rgba(148,163,184,0.3); box-shadow: none;">📅 Channel Date Range</a>
-          <button type="submit" class="blog-mini-btn">Load Playlist Extractor →</button>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between;">
+          <select id="playlistTargetMode" class="blog-mini-input" style="flex: 1 1 240px; max-width: 340px;">
+            <option value="chats" selected>💬 Download Playlist Live Chat Replays</option>
+            <option value="comments">🗨️ Download Playlist Video Comments</option>
+            <option value="earnings">💰 Audit Playlist Super Chat Revenue</option>
+          </select>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+            <a href="/download/channel" class="inline-tool-btn" style="background: #1e293b; border: 1px solid rgba(148,163,184,0.3); box-shadow: none;">📅 Channel Date Range</a>
+            <button type="submit" class="blog-mini-btn">Load Playlist Extractor →</button>
+          </div>
         </div>
       </form>
       <div id="microQuotaStatusBar" class="micro-quota-bar">
@@ -185,11 +192,20 @@
     function launchPlaylistExport(e) {
       e.preventDefault();
       var lines = (document.getElementById('playlistInput').value || '').split(/[\n,]+/).map(function(s) { return s.trim(); }).filter(Boolean);
+      var target = (document.getElementById('playlistTargetMode')?.value || 'chats');
       if (!lines.length) return false;
+      if (target === 'earnings') {
+        if (lines.length === 1 && lines[0].indexOf('list=') !== -1) {
+          window.location.href = '/stream-earnings?playlist=' + encodeURIComponent(lines[0]);
+        } else {
+          window.location.href = '/stream-earnings?url=' + encodeURIComponent(lines[0]);
+        }
+        return false;
+      }
       if (lines.length === 1 && lines[0].indexOf('list=') !== -1) {
-        window.location.href = '/?mode=multi&playlist=' + encodeURIComponent(lines[0]);
+        window.location.href = '/?mode=multi&target=' + encodeURIComponent(target) + '&playlist=' + encodeURIComponent(lines[0]);
       } else {
-        window.location.href = '/?mode=multi&urls=' + encodeURIComponent(lines.join(','));
+        window.location.href = '/?mode=multi&target=' + encodeURIComponent(target) + '&urls=' + encodeURIComponent(lines.join(','));
       }
       return false;
     }

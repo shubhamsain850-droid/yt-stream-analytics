@@ -154,8 +154,9 @@
       </p>
       <form class="blog-mini-form" onsubmit="return launchPlaylistBlogTool(event)">
         <input id="plBlogInput" class="blog-mini-input" type="text" placeholder="https://www.youtube.com/playlist?list=PL..." required>
-        <select id="plBlogTarget" class="blog-mini-input" style="flex: 0 0 220px;">
+        <select id="plBlogTarget" class="blog-mini-input" style="flex: 0 0 240px;">
           <option value="chats">💬 Export Playlist Live Chats</option>
+          <option value="comments">🗨️ Export Playlist Video Comments</option>
           <option value="earnings">💰 Audit Playlist Super Chat Revenue</option>
         </select>
         <button type="submit" class="blog-mini-btn">Import Playlist →</button>
@@ -206,7 +207,7 @@
       <ol>
         <li><strong>Confirm Playlist Visibility Is Public or Unlisted:</strong> Copy the full browser URL from YouTube containing <code>list=PL...</code> (or <code>youtube.com/playlist?list=...</code>). Private playlists hidden behind an individual Google login cannot be indexed by cloud extractors.</li>
         <li><strong>Paste Directly Into Custom URL Batch Export:</strong> Open <a href="/download/playlist" style="color: #00f2fe;">/download/playlist</a> or select <strong>Custom URL Batch Export</strong> on the <a href="/" style="color: #00f2fe;">TubeMetrix Homepage</a> and paste the playlist link into the batch field. Clicking <strong>Add Stream</strong> detects <code>?list=</code> automatically, queries TubeMetrix's playlist expansion endpoint, and populates up to 500 playlist items cleanly into your queue without duplicates.</li>
-        <li><strong>Choose Live Chat Export or Super Chat Revenue Audit:</strong> Need raw audience chat messages, mod actions, Super Chat currency strings, and 208 YouTube Jewels gift logs across the series? Run extraction directly inside <a href="/" style="color: #00f2fe;">Live Chat &amp; Comments</a>. Want 70% creator net take-home payout audits (comparing Web/Android vs. Apple iOS 30% cuts)? Paste the exact same playlist into <a href="/stream-earnings" style="color: #00f2fe;">TubeMetrix Stream Earnings</a>.</li>
+        <li><strong>Choose Live Chats, Video Comments, or Super Chat Revenue Audit:</strong> Right inside the Playlist / Batch target dropdown (on <a href="/download/playlist" style="color: #00f2fe;">/download/playlist</a> or Custom URL Batch on <a href="/" style="color: #00f2fe;">tubemetrix.net</a>), pick <strong>Live Chat Replays</strong> (<code>1 CR / 3,000 chats</code>) for gaming/stream series, <strong>Video Comments</strong> (<code>1 CR / 1,000 comments/video</code> up to 5,000 per episode) for regular VOD review/tutorial playlists, or open <a href="/stream-earnings" style="color: #00f2fe;">TubeMetrix Stream Earnings</a> for 70% payout audits.</li>
         <li><strong>Continuous Auto-Run &amp; Pause/Resume Checkpoints:</strong> Once started, TubeMetrix processes your queued streams continuously without popping up mid-run free-limit interruptions. If your Credit balance reaches zero mid-playlist—or if you manually click <strong>Pause &amp; Save</strong>—partial episodes save automatically inside local checkpoints and <strong>14-day encrypted Cloud Backups</strong>, ready to resume cleanly with zero double-charging.</li>
         <li><strong>Download Real Excel (<code>.xlsx</code>), UTF-8 BOM CSV, TXT, or JSON:</strong> Preview rows first inside the interactive Chat Viewer (filtering out <code>@nightbot</code> or isolating paid donors), then download one unified spreadsheet.</li>
       </ol>
@@ -325,8 +326,8 @@ print(summary.to_string(index=False))</code>
       <h2 id="faq">7. YouTube Playlist Export FAQ</h2>
       <div class="article-faq-list">
         <details open>
-          <summary>Can I export both regular VOD video playlists and Live Stream playlists?</summary>
-          <p>TubeMetrix's <code>?list=PL...</code> Batch Importer automatically detects and loads every public video/stream ID from a playlist into Custom URL Batch Export on <a href="/" style="color: #00f2fe;">tubemetrix.net</a> (for Live Chat Replays) and <a href="/stream-earnings" style="color: #00f2fe;">/stream-earnings</a> (for Super Chat &amp; Jewels Revenue Audits). Non-live episodes skip safely with zero credit deduction. For regular non-live VOD video comments, use Option D (Video &amp; Post Comments) up to 50,000 comments per video.</p>
+          <summary>Can I export both regular VOD video playlist comments and Live Stream playlist chats?</summary>
+          <p>Yes! TubeMetrix's <code>?list=PL...</code> Batch Importer expands every public episode ID from your playlist into Custom URL Batch Export on <a href="/" style="color: #00f2fe;">tubemetrix.net</a> (or via <a href="/download/playlist" style="color: #00f2fe;">/download/playlist</a>). Simply switch the <strong>Playlist / Batch Target</strong> dropdown between <strong>💬 Live Chat Replays</strong> (for broadcasts) and <strong>🗨️ Video Comments</strong> (for non-live VODs, courses, and product review playlists)—every episode merges cleanly into one <code>.xlsx</code>, UTF-8 BOM CSV, TXT, or JSON export.</p>
         </details>
         <details>
           <summary>Why do some episodes in a playlist report "Chat Unavailable"?</summary>
@@ -377,7 +378,7 @@ print(summary.to_string(index=False))</code>
       if (target === 'earnings') {
         window.location.href = '/stream-earnings?playlist=' + encodeURIComponent(url);
       } else {
-        window.location.href = '/?mode=multi&playlist=' + encodeURIComponent(url);
+        window.location.href = '/?mode=multi&target=' + encodeURIComponent(target) + '&playlist=' + encodeURIComponent(url);
       }
       return false;
     }

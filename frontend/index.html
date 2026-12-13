@@ -363,6 +363,25 @@
           </div>
         </div>
 
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:12px 0 10px;padding:10px 12px;border-radius:10px;background:var(--bg-subtle,rgba(255,255,255,0.03));border:1px solid var(--border-color);">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <label for="chatBatchTargetSelect" class="limit-label" style="margin:0;font-weight:700;">Playlist / Batch Target:</label>
+            <select id="chatBatchTargetSelect" class="limit-select">
+              <option value="chats" selected>💬 Live Chat Replays (1 CR / 3k chats)</option>
+              <option value="comments">🗨️ Video Comments (1 CR / 1k comments/vid)</option>
+            </select>
+          </div>
+          <div id="chatBatchCommLimitWrap" style="display:none;align-items:center;gap:8px;">
+            <label for="chatBatchCommLimitSelect" class="limit-label" style="margin:0;font-weight:700;">Per Video Limit:</label>
+            <select id="chatBatchCommLimitSelect" class="limit-select">
+              <option value="500">Up to 500 / Video (1 CR/vid)</option>
+              <option value="1000" selected>Up to 1,000 / Video (1 CR/vid)</option>
+              <option value="2000">Up to 2,000 / Video (2 CR/vid)</option>
+              <option value="5000">Up to 5,000 / Video (5 CR/vid)</option>
+            </select>
+          </div>
+        </div>
+
         <div class="tm-preflight-cost-bar" id="chatBatchCostBar" style="display: none;"></div>
 
         <div class="action-row">
@@ -1439,7 +1458,7 @@
   <script src="auth.js?v=5.8"></script>
   <script src="cloud-backup.js?v=1.2"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/xlsx.full.min.js"></script>
-  <script src="chats.js?v=11.0"></script>
+  <script src="chats.js?v=11.1"></script>
   <script src="maintenance.js?v=4.0"></script>
   <script src="translator.js?v=1.0"></script>
 </body>

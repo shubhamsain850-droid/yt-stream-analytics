@@ -269,6 +269,12 @@
 
     multiTabBadge: document.getElementById('multiTabBadge'),
 
+    chatBatchTargetSelect: document.getElementById('chatBatchTargetSelect'),
+
+    chatBatchCommLimitWrap: document.getElementById('chatBatchCommLimitWrap'),
+
+    chatBatchCommLimitSelect: document.getElementById('chatBatchCommLimitSelect'),
+
 
 
     // Mode D: Comments
@@ -689,6 +695,12 @@
       const prefillChannel = (urlParams.get('channel') || '').trim();
       const prefillUrls = (urlParams.get('urls') || '').trim();
       const prefillPlaylist = (urlParams.get('playlist') || '').trim();
+      const reqTarget = (urlParams.get('target') || '').trim().toLowerCase();
+
+      if (reqTarget === 'comments' || reqTarget === 'chats') {
+        if (el.chatBatchTargetSelect) el.chatBatchTargetSelect.value = reqTarget;
+        if (el.chatBatchCommLimitWrap) el.chatBatchCommLimitWrap.style.display = reqTarget === 'comments' ? 'flex' : 'none';
+      }
 
       if (prefillUrl) {
         if (el.chatSingleUrlInput) el.chatSingleUrlInput.value = prefillUrl;
@@ -707,6 +719,16 @@
           }
         });
         if (typeof updateMultiChatQueueUI === 'function') updateMultiChatQueueUI();
+      }
+      if (el.chatBatchTargetSelect) {
+        el.chatBatchTargetSelect.addEventListener('change', () => {
+          const isComm = el.chatBatchTargetSelect.value === 'comments';
+          if (el.chatBatchCommLimitWrap) el.chatBatchCommLimitWrap.style.display = isComm ? 'flex' : 'none';
+          updateMultiChatQueueUI();
+        });
+      }
+      if (el.chatBatchCommLimitSelect) {
+        el.chatBatchCommLimitSelect.addEventListener('change', () => updateMultiChatQueueUI());
       }
       if (prefillPlaylist) {
         switchMode('multi');
@@ -1095,6 +1117,13 @@
 
 
 
+  function getBatchTargetConfig() {
+    const target = el.chatBatchTargetSelect?.value === 'comments' ? 'comments' : 'chats';
+    const perVideoLimit = target === 'comments' ? (parseInt(el.chatBatchCommLimitSelect?.value, 10) || 1000) : 3000;
+    const perVideoCredits = target === 'comments' ? Math.max(1, Math.ceil(perVideoLimit / 1000)) : 1;
+    return { target, perVideoLimit, perVideoCredits };
+  }
+
   function updateMultiChatQueueUI() {
 
     const auth = window.TubeMetrixAuth;
@@ -1105,11 +1134,23 @@
 
     const count = state.multiUrlQueue.length;
 
+    const { target, perVideoLimit, perVideoCredits } = getBatchTargetConfig();
+
+    const estimatedCredits = count * perVideoCredits;
+
     if (el.chatQueueCount) el.chatQueueCount.textContent = `${count} Added`;
 
     if (el.multiTabBadge) el.multiTabBadge.textContent = `${count} Added`;
 
-    if (el.startChatMultiBtn) el.startChatMultiBtn.disabled = count === 0;
+    if (el.startChatMultiBtn) {
+      el.startChatMultiBtn.disabled = count === 0;
+      const btnSpan = el.startChatMultiBtn.querySelector('span');
+      if (btnSpan) {
+        btnSpan.textContent = target === 'comments'
+          ? 'Start Batch Video Comments Extraction'
+          : 'Start Batch Chat Extraction';
+      }
+    }
 
     if (el.clearAllChatUrlsBtn) el.clearAllChatUrlsBtn.style.display = count > 0 ? 'inline-block' : 'none';
 
@@ -1123,7 +1164,9 @@
 
         batchNotice.className = 'batch-limit-pill pro-pill';
 
-        batchNotice.textContent = `💎 ${credits} Credits Available (1 Cr / 3k chats)`;
+        batchNotice.textContent = target === 'comments'
+          ? `💎 ${credits} Credits Available (${perVideoCredits} Cr / ${perVideoLimit.toLocaleString()} comments)`
+          : `💎 ${credits} Credits Available (1 Cr / 3k chats)`;
 
       } else {
 
@@ -1137,7 +1180,9 @@
 
     if (el.chatBatchQueueLimitText) {
 
-      el.chatBatchQueueLimitText.textContent = `Streams in Batch (${count} Added • ${count} Credit${count === 1 ? '' : 's'} Base)`;
+      el.chatBatchQueueLimitText.textContent = target === 'comments'
+        ? `Videos in Batch (${count} Added • ${estimatedCredits} Credit${estimatedCredits === 1 ? '' : 's'} Est.)`
+        : `Streams in Batch (${count} Added • ${estimatedCredits} Credit${estimatedCredits === 1 ? '' : 's'} Base)`;
 
     }
 
@@ -1273,65 +1318,71 @@
 
     }
 
+    const { target, perVideoLimit, perVideoCredits } = getBatchTargetConfig();
+    const totalNeeded = count * perVideoCredits;
+    const modeDesc = target === 'comments'
+      ? `Bulk playlist/batch comments extraction does not use free quota. ${perVideoCredits} CR unlocks up to ${perVideoLimit.toLocaleString()} comments per video.`
+      : 'Bulk batch chat extraction does not use free quota. 1 CR unlocks stream + up to 3,000 chats (1 CR / extra 3k chats).';
+
     if (!loggedIn) {
 
       return renderChatPreflightBar(el.chatBatchCostBar, 'chatBatchPreflightBuyBtn', {
 
         toneClass: 'is-warn',
 
-        title: `🔒 Sign in & Credits Required (${count} CR Base + Extra Volume)`,
+        title: `🔒 Sign in & Credits Required (${totalNeeded} CR${target === 'chats' ? ' Base + Extra Volume' : ''})`,
 
-        sub: 'Bulk batch chat extraction does not use free quota. 1 CR unlocks stream + up to 3,000 chats (1 CR / extra 3k chats).',
+        sub: modeDesc,
 
         btnLabel: '🔑 Sign In / Buy Credits',
 
         btnAction: 'auth',
 
-        neededCredits: count,
+        neededCredits: totalNeeded,
 
-        modalSubtitle: `Sign in with Google and buy Credits for your ${count}-stream chat batch.`
+        modalSubtitle: `Sign in with Google and buy Credits for your ${count}-video ${target === 'comments' ? 'comments' : 'chat'} batch.`
 
       });
 
     }
 
-    if (credits === 0) {
+    if (credits < perVideoCredits) {
 
       return renderChatPreflightBar(el.chatBatchCostBar, 'chatBatchPreflightBuyBtn', {
 
         toneClass: 'is-danger',
 
-        title: `⚠️ Insufficient Credits: 0 CR Available (Batch Needs ${count}+ CR)`,
+        title: `⚠️ Insufficient Credits: ${credits} CR Available (Needs ${totalNeeded} CR)`,
 
-        sub: 'Top up Credits before starting — otherwise batch runs cannot unlock the first stream.',
+        sub: `Top up Credits before starting — needs at least ${perVideoCredits} CR for the first item.`,
 
         btnLabel: '💎 Recharge Credits',
 
-        neededCredits: count,
+        neededCredits: totalNeeded,
 
-        modalSubtitle: `Your ${count}-stream batch needs at least ${count} CR (currently 0 CR). Recharge below.`
+        modalSubtitle: `Your ${count}-item batch needs ${totalNeeded} CR (currently ${credits} CR). Recharge below.`
 
       });
 
     }
 
-    if (credits < count) {
+    if (credits < totalNeeded) {
 
-      const missing = count - credits;
+      const missing = totalNeeded - credits;
 
       return renderChatPreflightBar(el.chatBatchCostBar, 'chatBatchPreflightBuyBtn', {
 
         toneClass: 'is-warn',
 
-        title: `⚠️ Partial Balance: ${credits} CR Available vs ${count}+ CR Estimated`,
+        title: `⚠️ Partial Balance: ${credits} CR Available vs ${totalNeeded} CR Estimated`,
 
         sub: `We'll extract as far as ${credits} CR reaches, pause cleanly at 0 CR with progress saved, and let you resume.`,
 
         btnLabel: `💎 Top Up +${missing} CR`,
 
-        neededCredits: count,
+        neededCredits: totalNeeded,
 
-        modalSubtitle: `Your ${count}-stream batch needs at least ${count} CR (balance: ${credits} CR). Top up to finish in one pass.`
+        modalSubtitle: `Your ${count}-item batch needs ${totalNeeded} CR (balance: ${credits} CR). Top up to finish in one pass.`
 
       });
 
@@ -1339,9 +1390,11 @@
 
     return renderChatPreflightBar(el.chatBatchCostBar, 'chatBatchPreflightBuyBtn', {
 
-      title: `✅ Ready: ${count} CR Base + Volume Metered • ${credits} CR Available`,
+      title: `✅ Ready: ${totalNeeded} CR Estimated • ${credits} CR Available`,
 
-      sub: 'Fair billing: 1 CR per stream (up to 3,000 chats) + 1 CR per extra 3,000 chats actually returned.'
+      sub: target === 'comments'
+        ? `Fair billing: ${perVideoCredits} CR per video (up to ${perVideoLimit.toLocaleString()} comments/video, merged cleanly into 1 export).`
+        : 'Fair billing: 1 CR per stream (up to 3,000 chats) + 1 CR per extra 3,000 chats actually returned.'
 
     });
 
@@ -4042,6 +4095,101 @@
 
 
 
+  async function batchExtractVideoComments(vids, { perVideoLimit = 1000, perVideoCredits = 1, title = '' } = {}) {
+    activeChatPauseRequested = false;
+    setChatRunningFlag(true);
+    const totalPlanned = vids.length;
+    const runBackupId = `comm_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    const allComments = [];
+    const completedVids = [];
+    let pauseReason = '';
+    let nextIdx = 0;
+
+    updateChatLiveCreditBar(true, `Done 0/${totalPlanned} videos • Auto-stops cleanly at Pause or 0 CR`);
+
+    for (; nextIdx < vids.length; nextIdx++) {
+      if (activeChatPauseRequested) {
+        pauseReason = 'manual';
+        break;
+      }
+      const vid = vids[nextIdx];
+      if (window.TubeMetrixAuth?.authorizeRun) {
+        const ok = await window.TubeMetrixAuth.authorizeRun(perVideoCredits, {
+          mode: 'batch',
+          credits: perVideoCredits,
+          silent: true,
+        });
+        if (!ok) {
+          pauseReason = 'credits_exhausted';
+          break;
+        }
+      }
+      const pct = Math.min(95, Math.round((nextIdx / Math.max(1, totalPlanned)) * 100));
+      setProgress(
+        pct,
+        `Fetching Video Comments (${nextIdx + 1}/${totalPlanned})...`,
+        `Extracting up to ${perVideoLimit.toLocaleString()} comments from ${vid}...`,
+        allComments.length,
+        new Set(allComments.map(c => c.author).filter(Boolean)).size,
+        0
+      );
+      try {
+        const res = await fetchJsonWithRetry(`${API_BASE}/fetch-comments`, {
+          url: vid,
+          max_comments: perVideoLimit,
+        });
+        if (res && res.success && Array.isArray(res.comments)) {
+          const vTitle = res.title || `Video [${vid}]`;
+          res.comments.forEach((c) => {
+            allComments.push({
+              ...c,
+              idx: allComments.length + 1,
+              stream_id: c.stream_id || vid,
+              video_title: c.video_title || vTitle,
+            });
+          });
+        }
+      } catch (e) {
+        console.warn(`Batch comment error for ${vid}:`, e);
+      }
+      completedVids.push(vid);
+      updateChatLiveCreditBar(true, `Completed ${completedVids.length}/${totalPlanned} videos (${allComments.length.toLocaleString()} comments)`);
+    }
+
+    setChatRunningFlag(false);
+    const remainingVids = vids.slice(completedVids.length);
+    const stoppedEarly = remainingVids.length > 0;
+    const stats = buildCommentsStatsFromList(allComments, `batch_${totalPlanned}`, title || `Playlist Comments (${totalPlanned} Videos)`);
+
+    if (!stoppedEarly) {
+      await clearChatCheckpoint();
+    } else if (pauseReason !== 'manual' && (window.TubeMetrixAuth?.getCreditsBalance?.() ?? 0) === 0) {
+      window.TubeMetrixAuth?.openCreditsModal?.(
+        `Extracted ${allComments.length.toLocaleString()} comments across ${completedVids.length}/${totalPlanned} videos before reaching 0 CR. Recharge Credits to extract the rest!`,
+        { neededCredits: remainingVids.length * perVideoCredits }
+      );
+    }
+
+    if (allComments.length > 0 && window.TubeMetrixBackups?.isEligible?.()) {
+      await syncCloudChatOrCommentsBackup({
+        backupId: runBackupId,
+        toolKind: 'comments',
+        mode: 'batch',
+        title: stats.title,
+        status: stoppedEarly ? 'paused' : 'completed',
+        completedCount: completedVids.length,
+        totalCount: totalPlanned,
+        itemsCount: allComments.length,
+        streamKeys: vids,
+        resumePayload: null,
+        reportData: stats,
+        isComments: true,
+      });
+    }
+
+    return stats;
+  }
+
   // Option C: Multi-URL Batch
 
   async function startMultiChatExtraction(options = {}) {
@@ -4054,13 +4202,15 @@
 
     }
 
+    const { target, perVideoLimit, perVideoCredits } = getBatchTargetConfig();
+
     if (!options?.skipDupCheck) {
 
       const dupHandled = await checkChatOrCommentsDuplicate({
 
         videoIds: state.multiUrlQueue,
 
-        toolKind: 'chats',
+        toolKind: target === 'comments' ? 'comments' : 'chats',
 
         onRefetchFresh: () => startMultiChatExtraction({ skipDupCheck: true }),
 
@@ -4070,13 +4220,13 @@
 
     }
 
-    // Require at least 1 credit to start; claims stream-by-stream and pauses cleanly if balance hits 0
+    // Require at least minimum credits to start the first item; claims seamlessly item-by-item
 
     if (window.TubeMetrixAuth) {
 
       if (typeof window.TubeMetrixAuth.authorizeRun === 'function') {
 
-        if (!(await window.TubeMetrixAuth.authorizeRun(1, { mode: 'batch', credits: 1, checkOnly: true }))) return;
+        if (!(await window.TubeMetrixAuth.authorizeRun(perVideoCredits, { mode: 'batch', credits: perVideoCredits, checkOnly: true }))) return;
 
       } else if (typeof window.TubeMetrixAuth.checkQuota === 'function') {
 
@@ -4086,9 +4236,34 @@
 
     }
 
-
-
     const queue = [...state.multiUrlQueue];
+
+    if (target === 'comments') {
+      const reportTitle = `Playlist / Batch Comments (${queue.length} Videos)`;
+      el.startChatMultiBtn.disabled = true;
+      renderChatCloudBadge('comments', 'idle');
+      if (el.resultsCommentsSection) el.resultsCommentsSection.style.display = 'none';
+      if (el.labelExtracted) el.labelExtracted.textContent = 'Comments Downloaded';
+      setProgress(12, `Starting Batch Comments (${queue.length} Videos)...`, 'Extracting comments across playlist/batch URLs...');
+      try {
+        const commReport = await batchExtractVideoComments(queue, { perVideoLimit, perVideoCredits, title: reportTitle });
+        hideProgress();
+        updateChatLiveCreditBar(false);
+        if (commReport.total_comments > 0) {
+          state.lastExtractionType = 'comments';
+          renderCommentsReport(commReport);
+        } else {
+          alert('No comments were found across the queued public videos.');
+        }
+      } catch (err) {
+        hideProgress();
+        updateChatLiveCreditBar(false);
+        alert(`Batch Comments Error: ${err.message}`);
+      } finally {
+        el.startChatMultiBtn.disabled = false;
+      }
+      return;
+    }
 
     const reportTitle = `Custom URL Batch (${queue.length} Streams)`;
 
