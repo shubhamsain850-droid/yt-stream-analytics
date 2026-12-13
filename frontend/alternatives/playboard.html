@@ -80,8 +80,8 @@
       </a>
       <div class="page-nav-wrapper">
         <nav class="page-nav">
-          <a href="/" class="nav-tab-link active"><span class="nav-tab-icon">💰</span><span class="nav-text-full">Stream Earnings</span><span class="nav-text-short">Earnings</span></a>
-          <a href="/chats" class="nav-tab-link"><span class="nav-tab-icon">💬</span><span class="nav-text-full">Live Chat &amp; Comments</span><span class="nav-text-short">Live Chat</span></a>
+          <a href="/stream-earnings" class="nav-tab-link active"><span class="nav-tab-icon">💰</span><span class="nav-text-full">Stream Earnings</span><span class="nav-text-short">Earnings</span></a>
+          <a href="/" class="nav-tab-link"><span class="nav-tab-icon">💬</span><span class="nav-text-full">Live Chat &amp; Comments</span><span class="nav-text-short">Live Chat</span></a>
           <a href="/revenue" class="nav-tab-link"><span class="nav-tab-icon">📊</span><span class="nav-text-full">Channel Analytics</span><span class="nav-text-short">Analytics</span></a>
         </nav>
       </div>
@@ -210,7 +210,7 @@
       <h2>3. Three Workflows Where Creators Ditch Playboard for TubeMetrix</h2>
       <ul>
         <li><strong>Reconciling Streamer Splits &amp; Co-Host Payouts:</strong> When two creators host a charity marathon or custom tournament stream, agencies audit exact INR/USD/EUR Super Chats + Memberships + Jewels and download an auditable Excel log in 15 seconds.</li>
-        <li><strong>Mining Timestamped Highlight Clips Alongside Donations:</strong> Editors export the live chat log via <a href="/chats" style="color: #00f2fe;">TubeMetrix Live Chat &amp; Comments</a> to see exact seconds where Super Chats triggered explosive viewer hype—something Playboard rankings can never show.</li>
+        <li><strong>Mining Timestamped Highlight Clips Alongside Donations:</strong> Editors export the live chat log via <a href="/" style="color: #00f2fe;">TubeMetrix Live Chat &amp; Comments</a> to see exact seconds where Super Chats triggered explosive viewer hype—something Playboard rankings can never show.</li>
         <li><strong>Zero Wasted Monthly Subscription Bills:</strong> Most indie creators and small agencies only audit channels after special streams or before quarterly sponsor pitches. Paying ₹49 / $2.99 once for never-expiring credits beats losing $30–$99 every month.</li>
       </ul>
 
@@ -228,7 +228,7 @@
           <h4>Try the Free Playboard Alternative Now</h4>
           <p>Sign in with Google for 3 free weekly stream audits &mdash; Super Chats, Memberships &amp; YouTube Jewels in one dashboard.</p>
         </div>
-        <a href="/" class="inline-tool-btn">Audit Stream Earnings Free →</a>
+        <a href="/stream-earnings" class="inline-tool-btn">Audit Stream Earnings Free →</a>
       </div>
 
       <section aria-label="Compare Other Tools" style="margin: 2rem 0;">
@@ -267,8 +267,8 @@
       <div class="footer-links-group">
         <div class="footer-link-col">
           <span class="footer-col-title">Tools &amp; Calculators</span>
-          <a href="/" class="footer-link">Live Stream Earnings Calculator</a>
-          <a href="/chats" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
+          <a href="/stream-earnings" class="footer-link">Live Stream Earnings Calculator</a>
+          <a href="/" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
           <a href="/revenue" class="footer-link">Channel Statistics &amp; Analytics</a>
           <a href="/youtube-jewels-calculator" class="footer-link">YouTube Jewels &amp; Rubies Calculator</a>
         </div>
@@ -293,7 +293,7 @@
       var tool = (document.getElementById('pbAltTool').value || 'earnings');
       if (!url) return false;
       window.location.href = tool === 'chats'
-        ? '/chats?url=' + encodeURIComponent(url)
+        ? '/?url=' + encodeURIComponent(url)
         : '/?url=' + encodeURIComponent(url);
       return false;
     }

@@ -58,8 +58,8 @@
         <div class="logo-text">Tube<span style="color: var(--accent-red, #ff0033);">Metrix</span></div>
       </a>
       <nav class="nav-links">
-        <a href="/" class="nav-link"><span class="nav-icon">💰</span><span>Stream Earnings</span></a>
-        <a href="/chats" class="nav-link active"><span class="nav-icon">💬</span><span>Live Chat &amp; Comments</span></a>
+        <a href="/stream-earnings" class="nav-link"><span class="nav-icon">💰</span><span>Stream Earnings</span></a>
+        <a href="/" class="nav-link active"><span class="nav-icon">💬</span><span>Live Chat &amp; Comments</span></a>
         <a href="/revenue" class="nav-link"><span class="nav-icon">📊</span><span>Channel Analytics</span></a>
         <a href="/blog/" class="nav-link"><span class="nav-icon">📝</span><span>Blog</span></a>
       </nav>
@@ -115,7 +115,7 @@
           <li><strong>Multi-URL Batch Queue (This Page):</strong> Designed when you have a hand-picked list of up to <code>1,000</code> live stream URLs across <em>different</em> channels (e.g., an esports tournament, creator collab week, or MCN roster campaign). Verified live limit: <code>MAX_CUSTOM_URLS = 1000</code> inside the queue builder.</li>
           <li><strong>Channel Date-Range Scanner (<a href="/download/channel" style="color: #00f2fe;">/download/channel</a>):</strong> Use this instead when you only have one creator's <code>@handle</code> and want recent 7-day, 30-day, or custom date windows auto-discovered.</li>
           <li><strong>Playlist Stream Importer (<a href="/download/playlist" style="color: #00f2fe;">/download/playlist</a>):</strong> Best when streams live inside a single public YouTube <code>?list=PL...</code> URL.</li>
-          <li><strong>All-in-One Workspace (<a href="/chats" style="color: #00f2fe;">/chats</a>):</strong> Need single-video comments (up to 50,000/video) or want to inspect rows first? Launch directly from the main exporter.</li>
+          <li><strong>All-in-One Workspace (<a href="/" style="color: #00f2fe;">/</a>):</strong> Need single-video comments (up to 50,000/video) or want to inspect rows first? Launch directly from the main exporter.</li>
         </ul>
       </div>
 
@@ -140,8 +140,8 @@
       <div class="footer-links-group">
         <div class="footer-link-col">
           <span class="footer-col-title">Tools &amp; Calculators</span>
-          <a href="/" class="footer-link">Live Stream Earnings Calculator</a>
-          <a href="/chats" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
+          <a href="/stream-earnings" class="footer-link">Live Stream Earnings Calculator</a>
+          <a href="/" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
           <a href="/revenue" class="footer-link">Channel Statistics &amp; Analytics</a>
           <a href="/youtube-jewels-calculator" class="footer-link">YouTube Jewels &amp; Rubies Calculator</a>
         </div>
@@ -164,7 +164,7 @@
       e.preventDefault();
       var lines = (document.getElementById('bulkUrlsBox').value || '').split(/[\n,]+/).map(function(s) { return s.trim(); }).filter(Boolean);
       if (!lines.length) return false;
-      window.location.href = '/chats?mode=multi&urls=' + encodeURIComponent(lines.join(','));
+      window.location.href = '/?mode=multi&urls=' + encodeURIComponent(lines.join(','));
       return false;
     }
     function renderMicroQuota() {

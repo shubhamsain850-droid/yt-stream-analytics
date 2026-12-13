@@ -504,12 +504,12 @@
   }
 
   function getToolPagePath(toolKind) {
-    return toolKind === 'earnings' ? '/' : '/chats';
+    return toolKind === 'earnings' ? '/stream-earnings' : '/';
   }
 
   function isOnToolPage(toolKind) {
     const path = window.location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
-    return toolKind === 'earnings' ? path === '/' : path === '/chats';
+    return toolKind === 'earnings' ? path === '/stream-earnings' : (path === '/' || path === '/chats');
   }
 
   async function triggerBackupAction(backup, action) {

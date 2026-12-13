@@ -84,8 +84,8 @@
       </a>
       <div class="page-nav-wrapper">
         <nav class="page-nav">
-          <a href="/" class="nav-tab-link"><span class="nav-tab-icon">💰</span><span class="nav-text-full">Stream Earnings</span><span class="nav-text-short">Earnings</span></a>
-          <a href="/chats" class="nav-tab-link active"><span class="nav-tab-icon">💬</span><span class="nav-text-full">Live Chat &amp; Comments</span><span class="nav-text-short">Live Chat</span></a>
+          <a href="/stream-earnings" class="nav-tab-link"><span class="nav-tab-icon">💰</span><span class="nav-text-full">Stream Earnings</span><span class="nav-text-short">Earnings</span></a>
+          <a href="/" class="nav-tab-link active"><span class="nav-tab-icon">💬</span><span class="nav-text-full">Live Chat &amp; Comments</span><span class="nav-text-short">Live Chat</span></a>
           <a href="/revenue" class="nav-tab-link"><span class="nav-tab-icon">📊</span><span class="nav-text-full">Channel Analytics</span><span class="nav-text-short">Analytics</span></a>
         </nav>
       </div>
@@ -142,7 +142,7 @@
         YouTube creators publish millions of text updates, quiz polls, image teasers, and sponsorship feedback threads inside their channel <strong>Posts / Community tab</strong> every month. Yet when product teams, channel strategists, or academic researchers try to download the discussion underneath a viral YouTube poll, they hit two brick walls immediately: <strong>YouTube Studio offers zero spreadsheet export</strong>, and even the official <a href="https://developers.google.com/youtube/v3/docs/commentThreads/list" target="_blank" rel="noopener nofollow" style="color: #00f2fe;">YouTube Data API v3 <code>commentThreads.list</code> endpoint</a> only accepts video or channel IDs—leaving standalone <code>/post/Ugkx...</code> links completely unsupported!
       </p>
       <p>
-        Inside <a href="/download/community" style="color: #00f2fe;">TubeMetrix Community Post Comments Downloader</a> (built natively into Option D on <a href="/chats?mode=comments" style="color: #00f2fe;">/chats</a>), you can extract up to 50,000 replies from any public Community Post directly into Microsoft Excel (<code>.xlsx</code>), UTF-8 BOM CSV, Notepad (<code>.txt</code>), or JSON without touching API keys or writing code.
+        Inside <a href="/download/community" style="color: #00f2fe;">TubeMetrix Community Post Comments Downloader</a> (built natively into Option D on <a href="/?mode=comments" style="color: #00f2fe;">/</a>), you can extract up to 50,000 replies from any public Community Post directly into Microsoft Excel (<code>.xlsx</code>), UTF-8 BOM CSV, Notepad (<code>.txt</code>), or JSON without touching API keys or writing code.
       </p>
 
       <h2 id="why-posts-matter">1. Why YouTube Community Posts Hold Cleaner Feedback Than Video Threads</h2>
@@ -198,7 +198,7 @@
 
       <h2 id="step-by-step">3. Step-by-Step: Export Community Post Comments to Excel (.xlsx) &amp; CSV</h2>
       <ol>
-        <li><strong>Open Video &amp; Post Comments Mode:</strong> Visit <a href="/download/community" style="color: #00f2fe;">/download/community</a> or open <a href="/chats?mode=comments" style="color: #00f2fe;">TubeMetrix Video &amp; Post Comments</a> and sign in with Google to activate your <strong>3 free weekly runs</strong>.</li>
+        <li><strong>Open Video &amp; Post Comments Mode:</strong> Visit <a href="/download/community" style="color: #00f2fe;">/download/community</a> or open <a href="/?mode=comments" style="color: #00f2fe;">TubeMetrix Video &amp; Post Comments</a> and sign in with Google to activate your <strong>3 free weekly runs</strong>.</li>
         <li><strong>Paste the <code>/post/Ugkx...</code> URL &amp; Choose Limit:</strong> Pick <code>100</code>, <code>500</code>, or <code>1,000</code> comments for a free weekly run, or select <code>2,000</code> up to <code>50,000</code> comments when using prepaid Credits (<code>1 CR = 1,000 comments</code>).</li>
         <li><strong>Inspect &amp; Sort Online:</strong> Preview extracted threads sorted by <em>Most Liked First</em>, <em>Most Replies</em>, or keyword inside our <a href="/youtube-comment-viewer" style="color: #00f2fe;">Interactive Comment Viewer</a> before saving.</li>
         <li><strong>Download 4 Formats in One Click:</strong> Click <strong>Excel (<code>.xlsx</code>)</strong>, <strong>CSV (UTF-8 BOM)</strong>, <strong>Notepad (<code>.txt</code>)</strong>, or <strong>JSON</strong> with zero extra format upcharges.</li>
@@ -255,7 +255,7 @@ print(top_consensus[["Author", "Likes", "Replies", "Text"]].to_string(index=Fals
 
       <h2 id="quota-pricing">7. Free Weekly Runs vs. Prepaid Credits (Identical to Video Comments)</h2>
       <p>
-        Community Post extraction follows the exact same transparent billing rules as <a href="/chats?mode=comments" style="color: #00f2fe;">Video &amp; Shorts Comments</a>:
+        Community Post extraction follows the exact same transparent billing rules as <a href="/?mode=comments" style="color: #00f2fe;">Video &amp; Shorts Comments</a>:
       </p>
       <ul>
         <li><strong>3 Free Runs / Week (Google Sign-In):</strong> Extract up to <strong>1,000 Community Post comments per run</strong> (or up to 5,000 live chats per run) every week without adding a payment card.</li>
@@ -288,7 +288,7 @@ print(top_consensus[["Author", "Likes", "Replies", "Text"]].to_string(index=Fals
               <td><strong>Regular Videos &amp; Shorts</strong> (<code>watch?v=</code> / <code>/shorts/</code>)</td>
               <td>Viewer objections, tutorials &amp; evergreen buying feedback</td>
               <td>⚠️ 10k units/day quota limit</td>
-              <td><a href="/chats?mode=comments" style="color:#00f2fe;">/chats?mode=comments</a> (1 CR / 1,000 rows)</td>
+              <td><a href="/?mode=comments" style="color:#00f2fe;">/?mode=comments</a> (1 CR / 1,000 rows)</td>
             </tr>
             <tr>
               <td><strong>Live Chat Replays</strong> (<code>/live/</code>)</td>
@@ -304,7 +304,7 @@ print(top_consensus[["Author", "Likes", "Replies", "Text"]].to_string(index=Fals
       <ul>
         <li><strong>Channel <code>/@handle/posts</code> Tab Pasted by Mistake:</strong> Channel overview tabs list multiple posts without identifying a single thread ID. Always open the specific poll or update by clicking its relative timestamp (e.g., <em>"5 hours ago"</em>) so the URL switches to <code>youtube.com/post/Ugkx...</code> before running extraction.</li>
         <li><strong>Image Quizzes &amp; Multi-Image Carousel Polls:</strong> Whether a post attaches a 4-option image quiz, a vertical poll, or plain text, YouTube stores the discussion inside the exact same <code>FEpost_detail</code> comment continuation stream—meaning all replies, likes, and creator Hearts export cleanly without format changes.</li>
-        <li><strong>Duplicate-Run Protection &amp; Monetization Context:</strong> Paid extractions automatically store encrypted snapshots inside your 14-day Cloud Backups. Re-running the same <code>Ugkx...</code> post prompts you to restore previously pulled comments at zero cost. And if a creator announces a live stream schedule inside that Community Post, you can immediately follow up post-stream inside our <a href="/" style="color: #00f2fe;">Super Chat 70/30 &amp; iOS Net Payout Auditor</a> or the <a href="/youtube-jewels-calculator" style="color: #00f2fe;">208-Gift YouTube Jewels Calculator</a>.</li>
+        <li><strong>Duplicate-Run Protection &amp; Monetization Context:</strong> Paid extractions automatically store encrypted snapshots inside your 14-day Cloud Backups. Re-running the same <code>Ugkx...</code> post prompts you to restore previously pulled comments at zero cost. And if a creator announces a live stream schedule inside that Community Post, you can immediately follow up post-stream inside our <a href="/stream-earnings" style="color: #00f2fe;">Super Chat 70/30 &amp; iOS Net Payout Auditor</a> or the <a href="/youtube-jewels-calculator" style="color: #00f2fe;">208-Gift YouTube Jewels Calculator</a>.</li>
       </ul>
 
       <div class="inline-tool-cta">
@@ -351,8 +351,8 @@ print(top_consensus[["Author", "Likes", "Replies", "Text"]].to_string(index=Fals
       <div class="footer-links-group">
         <div class="footer-link-col">
           <span class="footer-col-title">Tools &amp; Calculators</span>
-          <a href="/" class="footer-link">Live Stream Earnings Calculator</a>
-          <a href="/chats" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
+          <a href="/stream-earnings" class="footer-link">Live Stream Earnings Calculator</a>
+          <a href="/" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
           <a href="/revenue" class="footer-link">Channel Statistics &amp; Analytics</a>
           <a href="/youtube-jewels-calculator" class="footer-link">YouTube Jewels &amp; Rubies Calculator</a>
         </div>
@@ -375,7 +375,7 @@ print(top_consensus[["Author", "Likes", "Replies", "Text"]].to_string(index=Fals
       e.preventDefault();
       var url = (document.getElementById('commBlogUrl').value || '').trim();
       if (!url) return false;
-      window.location.href = '/chats?mode=community&url=' + encodeURIComponent(url);
+      window.location.href = '/?mode=community&url=' + encodeURIComponent(url);
       return false;
     }
     function copyCommunityPrompt(btn) {

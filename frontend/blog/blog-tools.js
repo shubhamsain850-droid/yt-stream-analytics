@@ -16,7 +16,7 @@
 
     var auth = window.TubeMetrixAuth;
     if (!auth) {
-      bar.innerHTML = '<span>⚡ <strong>3 Free Weekly Runs</strong> with Google Sign-In (up to 5,000 live chats or 1,000 comments/run).</span><a href="/chats" class="blog-quota-cta">Open Tool →</a>';
+      bar.innerHTML = '<span>⚡ <strong>3 Free Weekly Runs</strong> with Google Sign-In (up to 5,000 live chats or 1,000 comments/run).</span><a href="/" class="blog-quota-cta">Open Tool →</a>';
       return;
     }
 

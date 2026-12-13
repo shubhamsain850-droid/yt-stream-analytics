@@ -84,8 +84,8 @@
       </a>
       <div class="page-nav-wrapper">
         <nav class="page-nav">
-          <a href="/" class="nav-tab-link"><span class="nav-tab-icon">💰</span><span class="nav-text-full">Stream Earnings</span><span class="nav-text-short">Earnings</span></a>
-          <a href="/chats" class="nav-tab-link active"><span class="nav-tab-icon">💬</span><span class="nav-text-full">Live Chat &amp; Comments</span><span class="nav-text-short">Live Chat</span></a>
+          <a href="/stream-earnings" class="nav-tab-link"><span class="nav-tab-icon">💰</span><span class="nav-text-full">Stream Earnings</span><span class="nav-text-short">Earnings</span></a>
+          <a href="/" class="nav-tab-link active"><span class="nav-tab-icon">💬</span><span class="nav-text-full">Live Chat &amp; Comments</span><span class="nav-text-short">Live Chat</span></a>
           <a href="/revenue" class="nav-tab-link"><span class="nav-tab-icon">📊</span><span class="nav-text-full">Channel Analytics</span><span class="nav-text-short">Analytics</span></a>
         </nav>
       </div>
@@ -154,7 +154,7 @@
         <li><strong>Live Chat Historical Blindspot:</strong> The Data API provides no historical live chat replay endpoint once a broadcast ends, forcing political, gaming, or livestream researchers toward alternative replay continuations.</li>
       </ul>
       <p>
-        Using a cloud extractor like <a href="/chats?mode=comments" style="color: #00f2fe;">TubeMetrix Video Comments</a> eliminates API key setup entirely. Sign in with Google to get <strong>3 free weekly single-video runs</strong>, or stack credits starting at $2.99 (₹49) for bulk multi-URL exports up to 20 videos in one queue.
+        Using a cloud extractor like <a href="/?mode=comments" style="color: #00f2fe;">TubeMetrix Video Comments</a> eliminates API key setup entirely. Sign in with Google to get <strong>3 free weekly single-video runs</strong>, or stack credits starting at $2.99 (₹49) for bulk multi-URL exports up to 20 videos in one queue.
       </p>
 
       <h2 id="dataset-cleaning">2. Cleaning Raw Comments: Spam, Timestamps &amp; Hinglish/Emoji Normalization</h2>
@@ -208,7 +208,7 @@
 
       <h2 id="python-code">4. Copy-Paste Python Script: Load TubeMetrix CSV into Pandas &amp; Score Polarity</h2>
       <p>
-        Once you export your clean UTF-8 BOM <code>.csv</code> from <a href="/chats?mode=comments" style="color: #00f2fe;">TubeMetrix</a>, run this lightweight Python pipeline to deduplicate bots, apply VADER compound polarity scores, and compute a like-weighted approval score:
+        Once you export your clean UTF-8 BOM <code>.csv</code> from <a href="/?mode=comments" style="color: #00f2fe;">TubeMetrix</a>, run this lightweight Python pipeline to deduplicate bots, apply VADER compound polarity scores, and compute a like-weighted approval score:
       </p>
 
       <div class="blog-prompt-box">
@@ -262,7 +262,7 @@ Exclude obvious spam, promo links, or single-emoji filler comments.</pre>
 
       <h3>Reproducible Export Schema for Pandas &amp; LLM Pipelines</h3>
       <p>
-        Consistent schema types prevent brittle ETL bugs across multi-video longitudinal datasets. When pulling comments through <a href="/chats?mode=comments" style="color: #00f2fe;">TubeMetrix Video Comments</a>, exported CSV and JSON records normalize cleanly into core metadata fields—<code>Timestamp</code>, <code>Author</code>, <code>Handle</code>, <code>Likes</code>, <code>ReplyCount</code>, <code>IsPinned</code>, <code>IsCreatorHeart</code>, and UTF-8 <code>Message</code> text. Retaining upvote counts and creator-heart endorsements alongside raw text lets researchers test whether pinned remarks bias viewer polarity on product launch videos versus controversial documentaries without extra API calls.
+        Consistent schema types prevent brittle ETL bugs across multi-video longitudinal datasets. When pulling comments through <a href="/?mode=comments" style="color: #00f2fe;">TubeMetrix Video Comments</a>, exported CSV and JSON records normalize cleanly into core metadata fields—<code>Timestamp</code>, <code>Author</code>, <code>Handle</code>, <code>Likes</code>, <code>ReplyCount</code>, <code>IsPinned</code>, <code>IsCreatorHeart</code>, and UTF-8 <code>Message</code> text. Retaining upvote counts and creator-heart endorsements alongside raw text lets researchers test whether pinned remarks bias viewer polarity on product launch videos versus controversial documentaries without extra API calls.
       </p>
 
       <figure class="tm-shot-grid">
@@ -281,7 +281,7 @@ Exclude obvious spam, promo links, or single-emoji filler comments.</pre>
         Pure positive/negative percentages often flatten high-value behavioral nuance. Inside YouTube datasets, combining semantic sentiment with two platform-native indicators dramatically raises explanatory precision for consumer research and academic papers:
       </p>
       <ul>
-        <li><strong>Live Monetization Correlation (<a href="/" style="color: #00f2fe;">Super Chats</a> &amp; <a href="/youtube-jewels-calculator" style="color: #00f2fe;">208 Jewels Tiers</a>):</strong> Test whether real-money donations track joyful hype spikes or urgent viewer correction/protest messages during controversial livestreams.</li>
+        <li><strong>Live Monetization Correlation (<a href="/stream-earnings" style="color: #00f2fe;">Super Chats</a> &amp; <a href="/youtube-jewels-calculator" style="color: #00f2fe;">208 Jewels Tiers</a>):</strong> Test whether real-money donations track joyful hype spikes or urgent viewer correction/protest messages during controversial livestreams.</li>
         <li><strong>Multi-Tool Pricing Sanity Check:</strong> Unlike recurring SaaS tools such as <a href="/alternatives/exportcomments" style="color: #00f2fe;">ExportComments</a> or API-first brokers like <a href="/blog/outscraper-vs-tubemetrix-youtube-scraper" style="color: #00f2fe;">Outscraper</a>, TubeMetrix renews <strong>3 free weekly runs</strong> (up to 5,000 live chats or 1,000 comments each) for classroom assignments and scales seamlessly with non-expiring packs from <strong>₹49 / $2.99</strong> backed by 14-day Cloud Backups.</li>
       </ul>
 
@@ -290,7 +290,7 @@ Exclude obvious spam, promo links, or single-emoji filler comments.</pre>
           <h4>Need Clean YouTube Comment Datasets in CSV or JSON?</h4>
           <p>Sign in with Google for 3 free weekly runs—no API keys, zero broken emojis, and full likes/replies metadata.</p>
         </div>
-        <a href="/chats?mode=comments" class="inline-tool-btn">Export Research Dataset →</a>
+        <a href="/?mode=comments" class="inline-tool-btn">Export Research Dataset →</a>
       </div>
 
       <section aria-label="Related Research Guides" style="margin: 2rem 0;">
@@ -318,7 +318,7 @@ Exclude obvious spam, promo links, or single-emoji filler comments.</pre>
         </details>
         <details>
           <summary>Can I export comments from up to 20 research videos at once?</summary>
-          <p>Yes. Switch to <strong>Custom URL Batch Export</strong> inside <a href="/chats" style="color: #00f2fe;">TubeMetrix Live Chat &amp; Comments</a> using pay-as-you-go packs (starting at $2.99 / ₹49, never expires) to extract unified datasets across multi-video cohorts in a single queue.</p>
+          <p>Yes. Switch to <strong>Custom URL Batch Export</strong> inside <a href="/" style="color: #00f2fe;">TubeMetrix Live Chat &amp; Comments</a> using pay-as-you-go packs (starting at $2.99 / ₹49, never expires) to extract unified datasets across multi-video cohorts in a single queue.</p>
         </details>
       </div>
     </article>
@@ -333,8 +333,8 @@ Exclude obvious spam, promo links, or single-emoji filler comments.</pre>
       <div class="footer-links-group">
         <div class="footer-link-col">
           <span class="footer-col-title">Tools &amp; Calculators</span>
-          <a href="/" class="footer-link">Live Stream Earnings Calculator</a>
-          <a href="/chats" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
+          <a href="/stream-earnings" class="footer-link">Live Stream Earnings Calculator</a>
+          <a href="/" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
           <a href="/revenue" class="footer-link">Channel Statistics &amp; Analytics</a>
           <a href="/youtube-jewels-calculator" class="footer-link">YouTube Jewels &amp; Rubies Calculator</a>
           <a href="/alternatives/youtube-comments-downloader" class="footer-link">YouTubeCommentsDownloader Alternative</a>
@@ -358,7 +358,7 @@ Exclude obvious spam, promo links, or single-emoji filler comments.</pre>
       e.preventDefault();
       var url = (document.getElementById('researchUrl').value || '').trim();
       if (!url) return false;
-      window.location.href = '/chats?mode=comments&url=' + encodeURIComponent(url);
+      window.location.href = '/?mode=comments&url=' + encodeURIComponent(url);
       return false;
     }
     function copyCodeBlock(btn) {

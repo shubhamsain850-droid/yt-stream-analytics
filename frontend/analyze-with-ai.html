@@ -58,8 +58,8 @@
         <div class="logo-text">Tube<span style="color: var(--accent-red, #ff0033);">Metrix</span></div>
       </a>
       <nav class="nav-links">
-        <a href="/" class="nav-link"><span class="nav-icon">💰</span><span>Stream Earnings</span></a>
-        <a href="/chats" class="nav-link active"><span class="nav-icon">💬</span><span>Live Chat &amp; Comments</span></a>
+        <a href="/stream-earnings" class="nav-link"><span class="nav-icon">💰</span><span>Stream Earnings</span></a>
+        <a href="/" class="nav-link active"><span class="nav-icon">💬</span><span>Live Chat &amp; Comments</span></a>
         <a href="/revenue" class="nav-link"><span class="nav-icon">📊</span><span>Channel Analytics</span></a>
         <a href="/blog/" class="nav-link"><span class="nav-icon">📝</span><span>Blog</span></a>
       </nav>
@@ -116,7 +116,7 @@
       <div class="micro-spec-card">
         <h2 style="font-size: 1.2rem; margin: 0 0 0.65rem;">Choosing the Right File Format for LLMs</h2>
         <p style="margin-bottom: 0.65rem;">
-          Not every AI model reads spreadsheets equally well. Use this rule when downloading from <a href="/chats" style="color: #00f2fe;">TubeMetrix Comments &amp; Live Chat Exporter</a>:
+          Not every AI model reads spreadsheets equally well. Use this rule when downloading from <a href="/" style="color: #00f2fe;">TubeMetrix Comments &amp; Live Chat Exporter</a>:
         </p>
         <ul style="margin: 0; padding-left: 1.2rem; color: var(--text-secondary, #94a3b8); font-size: 0.9rem; line-height: 1.65;">
           <li><strong>Notepad (<code>.txt</code>):</strong> Highest signal-to-token efficiency for ChatGPT, Claude Projects, and Gemini long-context prompts when you want narrative themes, clip timestamps, or viewer Q&amp;A synthesis without column headers burning tokens.</li>
@@ -146,8 +146,8 @@
       <div class="footer-links-group">
         <div class="footer-link-col">
           <span class="footer-col-title">Tools &amp; Calculators</span>
-          <a href="/" class="footer-link">Live Stream Earnings Calculator</a>
-          <a href="/chats" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
+          <a href="/stream-earnings" class="footer-link">Live Stream Earnings Calculator</a>
+          <a href="/" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
           <a href="/revenue" class="footer-link">Channel Statistics &amp; Analytics</a>
           <a href="/youtube-jewels-calculator" class="footer-link">YouTube Jewels &amp; Rubies Calculator</a>
         </div>
@@ -185,7 +185,7 @@
       var url = (document.getElementById('aiUrlInput').value || '').trim();
       var mode = (document.getElementById('aiModeSelect').value || 'comments');
       if (!url) return false;
-      window.location.href = '/chats?mode=' + encodeURIComponent(mode) + '&url=' + encodeURIComponent(url);
+      window.location.href = '/?mode=' + encodeURIComponent(mode) + '&url=' + encodeURIComponent(url);
       return false;
     }
     function renderMicroQuota() {

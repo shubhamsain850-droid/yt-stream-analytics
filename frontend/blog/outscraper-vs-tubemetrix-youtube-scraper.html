@@ -54,8 +54,8 @@
         <div class="logo-text">Tube<span style="color: var(--accent-red, #ff0033);">Metrix</span></div>
       </a>
       <nav class="nav-links">
-        <a href="/" class="nav-link"><span class="nav-icon">💰</span><span>Stream Earnings</span></a>
-        <a href="/chats" class="nav-link"><span class="nav-icon">💬</span><span>Live Chat &amp; Comments</span></a>
+        <a href="/stream-earnings" class="nav-link"><span class="nav-icon">💰</span><span>Stream Earnings</span></a>
+        <a href="/" class="nav-link"><span class="nav-icon">💬</span><span>Live Chat &amp; Comments</span></a>
         <a href="/revenue" class="nav-link"><span class="nav-icon">📊</span><span>Channel Analytics</span></a>
         <a href="/blog/" class="nav-link active"><span class="nav-icon">📝</span><span>Blog</span></a>
       </nav>
@@ -195,7 +195,7 @@
       </p>
       <p>
         Because Outscraper behaves primarily as a generic web extraction broker, it is not designed as a creator
-        livestream financial auditor. By contrast, <a href="/" style="color: #00f2fe;">TubeMetrix</a> automatically
+        livestream financial auditor. By contrast, <a href="/stream-earnings" style="color: #00f2fe;">TubeMetrix</a> automatically
         pairs chat logs with monetization telemetry: identifying Super Chat currencies, distinguishing direct web
         donations (70% creator split) vs. Apple iOS App Store tax deductions, tallying sponsor joins, and mapping
         vertical/landscape <strong>YouTube Jewels</strong> into net USD/INR payouts.
@@ -259,16 +259,16 @@
         spam replies.
       </p>
       <p>
-        With <a href="/chats" style="color: #00f2fe;">TubeMetrix</a>, creators, brand managers, and academic analysts
+        With <a href="/" style="color: #00f2fe;">TubeMetrix</a>, creators, brand managers, and academic analysts
         start inspecting live messages immediately inside the browser tab. You do not configure a Google Cloud Console
         project, handle OAuth token quotas, or write Python deserialization code before reading your first dataset.
         Everything runs directly over secure HTTPS and exports cleanly into Excel, UTF-8 BOM CSV, Notepad TXT, or JSON
         for instant downstream modeling.
-        With <a href="/chats" style="color: #00f2fe;">TubeMetrix</a>, creators, brand managers, and academic analysts
+        With <a href="/" style="color: #00f2fe;">TubeMetrix</a>, creators, brand managers, and academic analysts
         start inspecting live messages immediately inside the browser tab. You do not configure a Google Cloud Console
         project, handle OAuth token quotas, or write Python deserialization code before reading your first dataset.
         Everything runs directly over secure HTTPS and exports cleanly into Excel, UTF-8 BOM CSV, Notepad TXT, or JSON
-        for instant downstream modeling, alongside direct audits for <a href="/" style="color: #00f2fe;">Super Chat
+        for instant downstream modeling, alongside direct audits for <a href="/stream-earnings" style="color: #00f2fe;">Super Chat
           70/30 net splits</a> and <a href="/youtube-jewels-calculator" style="color: #00f2fe;">208 YouTube Jewels gift
           payouts</a>.
       </p>
@@ -313,7 +313,7 @@
           <h4>Compare Live With Your Own YouTube URL</h4>
           <p>Sign in with Google for 3 free runs per week or grab non-expiring starter credits from ₹49 / $2.99.</p>
         </div>
-        <a href="/chats" class="inline-tool-btn">Open TubeMetrix Extractor →</a>
+        <a href="/" class="inline-tool-btn">Open TubeMetrix Extractor →</a>
       </div>
 
       <h2 id="faq">8. Frequently Asked Questions</h2>
@@ -367,8 +367,8 @@
       <div class="footer-links-group">
         <div class="footer-link-col">
           <span class="footer-col-title">Tools &amp; Calculators</span>
-          <a href="/" class="footer-link">Live Stream Earnings Calculator</a>
-          <a href="/chats" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
+          <a href="/stream-earnings" class="footer-link">Live Stream Earnings Calculator</a>
+          <a href="/" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
           <a href="/revenue" class="footer-link">Channel Statistics &amp; Analytics</a>
           <a href="/youtube-jewels-calculator" class="footer-link">YouTube Jewels &amp; Rubies Calculator</a>
         </div>
@@ -393,7 +393,7 @@
       e.preventDefault();
       var url = (document.getElementById('vsUrl').value || '').trim();
       if (!url) return false;
-      window.location.href = '/chats?mode=comments&url=' + encodeURIComponent(url);
+      window.location.href = '/?mode=comments&url=' + encodeURIComponent(url);
       return false;
     }
   </script>

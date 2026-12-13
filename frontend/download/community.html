@@ -57,8 +57,8 @@
         <div class="logo-text">Tube<span style="color: var(--accent-red, #ff0033);">Metrix</span></div>
       </a>
       <nav class="nav-links">
-        <a href="/" class="nav-link"><span class="nav-icon">💰</span><span>Stream Earnings</span></a>
-        <a href="/chats" class="nav-link active"><span class="nav-icon">💬</span><span>Live Chat &amp; Comments</span></a>
+        <a href="/stream-earnings" class="nav-link"><span class="nav-icon">💰</span><span>Stream Earnings</span></a>
+        <a href="/" class="nav-link active"><span class="nav-icon">💬</span><span>Live Chat &amp; Comments</span></a>
         <a href="/revenue" class="nav-link"><span class="nav-icon">📊</span><span>Channel Analytics</span></a>
         <a href="/blog/" class="nav-link"><span class="nav-icon">📝</span><span>Blog</span></a>
       </nav>
@@ -111,7 +111,7 @@
           A creator's <code>/@handle/posts</code> feed displays all posts together. To target one specific poll or announcement, click or tap the relative timestamp right next to the channel name (e.g., <em>"2 days ago"</em>) or use Share → Copy Link. YouTube opens the dedicated permalink formatted like <code>https://www.youtube.com/post/Ugkx...</code>.
         </p>
         <p style="margin: 0;">
-          Need video or Shorts discussions instead? Switch directly on <a href="/chats?mode=comments" style="color: #00f2fe;">Video &amp; Post Comments (/chats)</a>, or open our <a href="/download/live" style="color: #00f2fe;">Live Chat Replay Downloader</a> for broadcast logs.
+          Need video or Shorts discussions instead? Switch directly on <a href="/?mode=comments" style="color: #00f2fe;">Video &amp; Post Comments</a>, or open our <a href="/download/live" style="color: #00f2fe;">Live Chat Replay Downloader</a> for broadcast logs.
         </p>
       </div>
 
@@ -135,8 +135,8 @@
       <div class="footer-links-group">
         <div class="footer-link-col">
           <span class="footer-col-title">Tools &amp; Calculators</span>
-          <a href="/" class="footer-link">Live Stream Earnings Calculator</a>
-          <a href="/chats" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
+          <a href="/stream-earnings" class="footer-link">Live Stream Earnings Calculator</a>
+          <a href="/" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
           <a href="/revenue" class="footer-link">Channel Statistics &amp; Analytics</a>
           <a href="/youtube-jewels-calculator" class="footer-link">YouTube Jewels &amp; Rubies Calculator</a>
         </div>
@@ -159,7 +159,7 @@
       e.preventDefault();
       var url = (document.getElementById('communityUrlInput').value || '').trim();
       if (!url) return false;
-      window.location.href = '/chats?mode=community&url=' + encodeURIComponent(url);
+      window.location.href = '/?mode=community&url=' + encodeURIComponent(url);
       return false;
     }
     function renderMicroQuota() {

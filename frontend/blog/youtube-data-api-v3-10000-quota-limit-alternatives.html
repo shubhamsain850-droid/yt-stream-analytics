@@ -51,8 +51,8 @@
         <div class="logo-text">Tube<span style="color: var(--accent-red, #ff0033);">Metrix</span></div>
       </a>
       <nav class="nav-links">
-        <a href="/" class="nav-link"><span class="nav-icon">💰</span><span>Stream Earnings</span></a>
-        <a href="/chats" class="nav-link"><span class="nav-icon">💬</span><span>Live Chat &amp; Comments</span></a>
+        <a href="/stream-earnings" class="nav-link"><span class="nav-icon">💰</span><span>Stream Earnings</span></a>
+        <a href="/" class="nav-link"><span class="nav-icon">💬</span><span>Live Chat &amp; Comments</span></a>
         <a href="/revenue" class="nav-link"><span class="nav-icon">📊</span><span>Channel Analytics</span></a>
         <a href="/blog/" class="nav-link active"><span class="nav-icon">📝</span><span>Blog</span></a>
       </nav>
@@ -110,7 +110,7 @@
         Almost every data analyst, marketing team, or graduate student trying to analyze YouTube discussions starts by opening Google Cloud Console, enabling the <strong>YouTube Data API v3</strong>, generating an API key, and copying a Python loop from StackOverflow. Ten minutes into running a multi-video discovery script, the script crashes with an abrupt HTTP 403 wall: <code>quotaExceeded — The request cannot be completed because you have exceeded your quota</code>.
       </p>
       <p>
-        Even worse, teams building livestream analytics quickly hit an undocumented brick wall that extra API quota increases cannot fix: once a creator hits "End Stream," Google's Data API permanently removes <code>activeLiveChatId</code>, locking teams out of historical <strong>Live Chat Replays, Super Chat breakdowns, and regional YouTube Jewels gifts</strong> completely! Understanding how API unit math works helps engineers choose when to write custom Python scripts versus opening a zero-config browser studio like <a href="/chats" style="color: #00f2fe;">TubeMetrix</a>.
+        Even worse, teams building livestream analytics quickly hit an undocumented brick wall that extra API quota increases cannot fix: once a creator hits "End Stream," Google's Data API permanently removes <code>activeLiveChatId</code>, locking teams out of historical <strong>Live Chat Replays, Super Chat breakdowns, and regional YouTube Jewels gifts</strong> completely! Understanding how API unit math works helps engineers choose when to write custom Python scripts versus opening a zero-config browser studio like <a href="/" style="color: #00f2fe;">TubeMetrix</a>.
       </p>
 
       <h2 id="quota-math">1. How Google's 10,000 Daily Quota Units Disappear So Fast</h2>
@@ -240,7 +240,7 @@ print("Top 10 Active Viewers:\n", top_users)</pre>
       </p>
       <ul>
         <li><strong>Instant Channel Date-Range Sweeps (<a href="/download/channel" style="color: #00f2fe;">/download/channel</a>):</strong> Instead of burning 100 quota units per <code>search.list</code> call just to gather video IDs for a channel's last 30 days, scan <code>@handles</code> directly with automatic Pause/Resume checkpoints.</li>
-        <li><strong>Native Super Chat 70/30 vs. Apple iOS &amp; 208 Jewels Math:</strong> Built straight into our <a href="/" style="color: #00f2fe;">Stream Earnings Calculator</a> and <a href="/youtube-jewels-calculator" style="color: #00f2fe;">Jewels Calculator</a>—saving engineers weeks of currency-parsing regex work.</li>
+        <li><strong>Native Super Chat 70/30 vs. Apple iOS &amp; 208 Jewels Math:</strong> Built straight into our <a href="/stream-earnings" style="color: #00f2fe;">Stream Earnings Calculator</a> and <a href="/youtube-jewels-calculator" style="color: #00f2fe;">Jewels Calculator</a>—saving engineers weeks of currency-parsing regex work.</li>
         <li><strong>Duplicate Guard &amp; 14-Day Cloud Backups:</strong> Paid extractions cache safely for 14 days across devices so analysts never double-pay or repeat downloads across spreadsheets.</li>
       </ul>
 
@@ -265,7 +265,7 @@ print("Top 10 Active Viewers:\n", top_users)</pre>
           <h4>Skip Google Cloud Quota Limits in 10 Seconds</h4>
           <p>Sign in free with Google for 3 weekly runs (up to 5,000 live chats = 15,000/wk max, or 1,000 comments/run) and export clean UTF-8 CSV or JSON immediately.</p>
         </div>
-        <a href="/chats" class="inline-tool-btn">Launch No-Code Extractor →</a>
+        <a href="/" class="inline-tool-btn">Launch No-Code Extractor →</a>
       </div>
 
       <section aria-label="Related Engineering Guides" style="margin: 2rem 0;">
@@ -304,8 +304,8 @@ print("Top 10 Active Viewers:\n", top_users)</pre>
       <div class="footer-links-group">
         <div class="footer-link-col">
           <span class="footer-col-title">Tools &amp; Calculators</span>
-          <a href="/" class="footer-link">Live Stream Earnings Calculator</a>
-          <a href="/chats" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
+          <a href="/stream-earnings" class="footer-link">Live Stream Earnings Calculator</a>
+          <a href="/" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
           <a href="/revenue" class="footer-link">Channel Statistics &amp; Analytics</a>
           <a href="/youtube-jewels-calculator" class="footer-link">YouTube Jewels &amp; Rubies Calculator</a>
         </div>
@@ -329,7 +329,7 @@ print("Top 10 Active Viewers:\n", top_users)</pre>
       var url = (document.getElementById('apiBypassUrl').value || '').trim();
       var mode = (document.getElementById('apiBypassMode').value || 'comments');
       if (!url) return false;
-      window.location.href = '/chats?mode=' + encodeURIComponent(mode) + '&url=' + encodeURIComponent(url);
+      window.location.href = '/?mode=' + encodeURIComponent(mode) + '&url=' + encodeURIComponent(url);
       return false;
     }
   </script>

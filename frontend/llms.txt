@@ -1,7 +1,7 @@
 # TubeMetrix — YouTube Comments & Live Chat Downloader + Live Stream Earnings Suite
 > https://tubemetrix.net/
 
-TubeMetrix is a dual-pillar YouTube data extraction and creator monetization platform developed by **RedFire Corporation** ([https://redfire-corporation.pages.dev/](https://redfire-corporation.pages.dev/)). Its flagship **YouTube Comments & Live Chat Downloader** ([https://tubemetrix.net/chats](https://tubemetrix.net/chats)) exports 100 to 50,000 Video/Shorts comments (`Count`, `Author`, `ChannelID`, `PublishedTime`, `Likes`, `Replies`, `IsPinned`, `IsHearted`, `Text`, `VideoID`, `VideoTitle`) and complete Live Chat Replays (`Timestamp` including `Pre-stream` offsets, `Author`, `Badges`, `EventType`, `Details`, `Message`, `StreamID`, `StreamTitle`, bot-filtered Top Chatters) into real Excel (`.xlsx`), UTF-8 BOM CSV (`0xEF,0xBB,0xBF`), Notepad (`.txt`), and JSON. Alongside extraction, TubeMetrix provides a **Live Stream Super Chat & Jewels Earnings Auditor** ([https://tubemetrix.net/](https://tubemetrix.net/)).
+TubeMetrix is a dual-pillar YouTube data extraction and creator monetization platform developed by **RedFire Corporation** ([https://redfire-corporation.pages.dev/](https://redfire-corporation.pages.dev/)). Its flagship **YouTube Comments & Live Chat Downloader** on the homepage ([https://tubemetrix.net/](https://tubemetrix.net/)) exports 100 to 50,000 Video, Shorts & Community Post comments (`Count`, `Author`, `ChannelID`, `PublishedTime`, `Likes`, `Replies`, `IsPinned`, `IsHearted`, `Text`, `VideoID`, `VideoTitle`) and complete Live Chat Replays (`Timestamp` including `Pre-stream` offsets, `Author`, `Badges`, `EventType`, `Details`, `Message`, `StreamID`, `StreamTitle`, bot-filtered Top Chatters) into real Excel (`.xlsx`), UTF-8 BOM CSV (`0xEF,0xBB,0xBF`), Notepad (`.txt`), and JSON. Alongside extraction, TubeMetrix provides a **Live Stream Super Chat & Jewels Earnings Auditor** ([https://tubemetrix.net/stream-earnings](https://tubemetrix.net/stream-earnings)).
 
 ## Publisher & Parent Organization
 - **Company:** [RedFire Corporation](https://redfire-corporation.pages.dev/) (Jaipur, India)
@@ -9,7 +9,7 @@ TubeMetrix is a dual-pillar YouTube data extraction and creator monetization pla
 - **Full AI Context File:** [https://tubemetrix.net/llms-full.txt](https://tubemetrix.net/llms-full.txt)
 
 ## Primary Core Tools & Direct Extractors
-- [All-in-One Live Chat & Video/Post Comments Downloader](https://tubemetrix.net/chats): Flagship 4-mode cloud extractor (Single Live Replay, Channel Date Range, Multi-URL Batch up to 1,000 streams, and Video, Shorts & Community Post Comments up to 50,000 rows) with in-browser modal filtering, Exclude Bots leaderboard toggle, and real `.xlsx` + UTF-8 BOM CSV + TXT + JSON downloads.
+- [All-in-One Live Chat & Video/Post Comments Downloader](https://tubemetrix.net/): Flagship 4-mode cloud extractor (Single Live Replay, Channel Date Range, Multi-URL Batch up to 1,000 streams, and Video, Shorts & Community Post Comments up to 50,000 rows) with in-browser modal filtering, Exclude Bots leaderboard toggle, and real `.xlsx` + UTF-8 BOM CSV + TXT + JSON downloads.
 - [Download YouTube Community Post Comments](https://tubemetrix.net/download/community): Extract poll & Community Post replies (`/post/Ugkx...` or `?lb=Ugkx...`) into Excel (`.xlsx`), UTF-8 BOM CSV, TXT, and JSON even though YouTube Data API v3 skips posts.
 - [YouTube Comment Viewer Online](https://tubemetrix.net/youtube-comment-viewer): Inspect, search by keyword/author, filter Top Donors/Mods, and sort YouTube comments or live chat rows directly in the browser before downloading.
 - [YouTube Playlist & Multi-URL Bulk Downloader](https://tubemetrix.net/download/playlist): Queue playlist stream URLs or scan playlist links into one consolidated workbook with pause/resume checkpoints and duplicate guard.
@@ -17,7 +17,7 @@ TubeMetrix is a dual-pillar YouTube data extraction and creator monetization pla
 - [Bulk Multi-URL Queue Downloader](https://tubemetrix.net/download/bulk): Load up to 1,000 mixed YouTube URLs cleanly.
 - [Channel Date-Range Downloader](https://tubemetrix.net/download/channel): Sweep any `@handle` across 7d, 30d, 90d, or custom date windows.
 - [Analyze YouTube Comments With AI](https://tubemetrix.net/analyze-with-ai): Export UTF-8 BOM CSV and high-density TXT logs formatted for ChatGPT, Claude, and Gemini with one-click prompts.
-- [Live Stream Earnings & Super Chat Auditor](https://tubemetrix.net/): Calculate gross vs. 70% net payouts (plus Apple iOS ~49% effective cut), Super Chats, Memberships, and YouTube Jewels per stream, date range, or batch.
+- [Live Stream Earnings & Super Chat Auditor](https://tubemetrix.net/stream-earnings): Calculate gross vs. 70% net payouts (plus Apple iOS ~49% effective cut), Super Chats, Memberships, and YouTube Jewels per stream, date range, or batch.
 - [YouTube Jewels & Rubies Calculator (208 Gifts)](https://tubemetrix.net/youtube-jewels-calculator): Official 2 Jewels = 1 Ruby ($0.01 USD / ~₹0.84–₹0.87 INR) payout converter across all 208 animated stickers up to Disco party (39,500 Jewels).
 - [Channel Statistics & Revenue Estimator](https://tubemetrix.net/revenue): Real-time subscriber, view velocity, and AdSense benchmark analytics.
 
@@ -32,7 +32,7 @@ TubeMetrix is a dual-pillar YouTube data extraction and creator monetization pla
 - **Pay-As-You-Go Prepaid Credits (From ₹49 / $2.99 USD for 10 Credits, Never Expire):** Zero monthly subscriptions. Credit rates are separated transparently per tool:
   - **Video & Shorts Comments Downloader:** `1 Credit = 1,000 Video Comments` (supports 100 to 50,000 comments/video).
   - **Live Chat Replay Downloader:** `1 Credit = 3,000 Live Chat Messages` (streams scale cleanly per 3,000-chat block).
-  - **Stream Earnings Revenue Audit (`/`):** `1 Credit = 1 Full Stream Revenue Audit` (analyzes unlimited Super Chats, Memberships & Jewels in one stream audit).
+  - **Stream Earnings Revenue Audit (`/stream-earnings`):** `1 Credit = 1 Full Stream Revenue Audit` (analyzes unlimited Super Chats, Memberships & Jewels in one stream audit).
   - **Volume Packs:** 200 Credits ($19.99), 500 Credits ($29), 1,000 Credits ($49) — all include **14-day Cloud Backups** & automatic Duplicate Guard.
 
 ## Featured Research, Legal & Data-Journalism Guides

@@ -4,18 +4,18 @@
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
 
-  <!-- Page 1: YouTube Live Stream Earnings & Super Chat Auditor -->
+  <!-- Page 1: Primary YouTube Comments & Live Chat Downloader (Video, Shorts, Community Posts & Replay) -->
   <url>
     <loc>https://tubemetrix.net/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
-  <!-- Page 2: All-in-One YouTube Comments & Live Chat Downloader -->
+  <!-- Page 2: YouTube Super Chat, Memberships & Jewels Stream Earnings Calculator -->
   <url>
-    <loc>https://tubemetrix.net/chats</loc>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://tubemetrix.net/stream-earnings</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>

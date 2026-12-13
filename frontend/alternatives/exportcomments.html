@@ -80,8 +80,8 @@
       </a>
       <div class="page-nav-wrapper">
         <nav class="page-nav">
-          <a href="/" class="nav-tab-link"><span class="nav-tab-icon">💰</span><span class="nav-text-full">Stream Earnings</span><span class="nav-text-short">Earnings</span></a>
-          <a href="/chats" class="nav-tab-link active"><span class="nav-tab-icon">💬</span><span class="nav-text-full">Live Chat &amp; Comments</span><span class="nav-text-short">Live Chat</span></a>
+          <a href="/stream-earnings" class="nav-tab-link"><span class="nav-tab-icon">💰</span><span class="nav-text-full">Stream Earnings</span><span class="nav-text-short">Earnings</span></a>
+          <a href="/" class="nav-tab-link active"><span class="nav-tab-icon">💬</span><span class="nav-text-full">Live Chat &amp; Comments</span><span class="nav-text-short">Live Chat</span></a>
           <a href="/revenue" class="nav-tab-link"><span class="nav-tab-icon">📊</span><span class="nav-text-full">Channel Analytics</span><span class="nav-text-short">Analytics</span></a>
         </nav>
       </div>
@@ -225,7 +225,7 @@
           <h4>Stop Paying $50/Month for Occasional YouTube Exports</h4>
           <p>Start free with 3 weekly runs (up to 5,000 live chats or 1,000 comments each) &mdash; scale anytime from ₹49 / $2.99.</p>
         </div>
-        <a href="/chats" class="inline-tool-btn">Launch TubeMetrix Exporter →</a>
+        <a href="/" class="inline-tool-btn">Launch TubeMetrix Exporter →</a>
       </div>
 
       <section aria-label="More Comparisons & Workflows" style="margin: 2rem 0;">
@@ -246,7 +246,7 @@
         </details>
         <details>
           <summary>Can I export up to 50,000 comments from a single viral YouTube video?</summary>
-          <p>Yes! Switch to the Video Comments tab on <a href="/chats?mode=comments" style="color: #00f2fe;">/chats</a> and pick anywhere from 100 up to 50,000 comments (`1 Credit = 1,000 Video Comments`). Emojis, Hindi, and multilingual scripts export cleanly via UTF-8 BOM CSV and Excel.</p>
+          <p>Yes! Switch to the Video Comments tab on <a href="/?mode=comments" style="color: #00f2fe;">/</a> and pick anywhere from 100 up to 50,000 comments (`1 Credit = 1,000 Video Comments`). Emojis, Hindi, and multilingual scripts export cleanly via UTF-8 BOM CSV and Excel.</p>
         </details>
         <details>
           <summary>What happens when my 3 free weekly runs run out?</summary>
@@ -265,8 +265,8 @@
       <div class="footer-links-group">
         <div class="footer-link-col">
           <span class="footer-col-title">Tools &amp; Calculators</span>
-          <a href="/" class="footer-link">Live Stream Earnings Calculator</a>
-          <a href="/chats" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
+          <a href="/stream-earnings" class="footer-link">Live Stream Earnings Calculator</a>
+          <a href="/" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
           <a href="/revenue" class="footer-link">Channel Statistics &amp; Analytics</a>
           <a href="/youtube-jewels-calculator" class="footer-link">YouTube Jewels &amp; Rubies Calculator</a>
         </div>
@@ -291,8 +291,8 @@
       var mode = (document.getElementById('ecAltMode').value || 'comments');
       if (!url) return false;
       if (mode === 'earnings') window.location.href = '/?url=' + encodeURIComponent(url);
-      else if (mode === 'comments') window.location.href = '/chats?mode=comments&url=' + encodeURIComponent(url);
-      else window.location.href = '/chats?url=' + encodeURIComponent(url);
+      else if (mode === 'comments') window.location.href = '/?mode=comments&url=' + encodeURIComponent(url);
+      else window.location.href = '/?url=' + encodeURIComponent(url);
       return false;
     }
 

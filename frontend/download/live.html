@@ -56,8 +56,8 @@
         <div class="logo-text">Tube<span style="color: var(--accent-red, #ff0033);">Metrix</span></div>
       </a>
       <nav class="nav-links">
-        <a href="/" class="nav-link"><span class="nav-icon">💰</span><span>Stream Earnings</span></a>
-        <a href="/chats" class="nav-link active"><span class="nav-icon">💬</span><span>Live Chat &amp; Comments</span></a>
+        <a href="/stream-earnings" class="nav-link"><span class="nav-icon">💰</span><span>Stream Earnings</span></a>
+        <a href="/" class="nav-link active"><span class="nav-icon">💬</span><span>Live Chat &amp; Comments</span></a>
         <a href="/revenue" class="nav-link"><span class="nav-icon">📊</span><span>Channel Analytics</span></a>
         <a href="/blog/" class="nav-link"><span class="nav-icon">📝</span><span>Blog</span></a>
       </nav>
@@ -97,7 +97,7 @@
       </div>
       <div class="micro-spec-card">
         <h3>💰 Want Net Payout Math?</h3>
-        <p>Audit gross vs 70% creator take-home and iOS App Store deduction scenarios inside the <a href="/" style="color: #00f2fe;">Super Chat Earnings Calculator</a>.</p>
+        <p>Audit gross vs 70% creator take-home and iOS App Store deduction scenarios inside the <a href="/stream-earnings" style="color: #00f2fe;">Super Chat Earnings Calculator</a>.</p>
       </div>
     </section>
 
@@ -105,7 +105,7 @@
       <div class="micro-spec-card">
         <h2 style="font-size: 1.2rem; margin: 0 0 0.65rem;">Export Columns, Timestamps &amp; Pre-Stream Handling</h2>
         <p style="margin-bottom: 0.65rem;">
-          This dedicated route focuses specifically on single live broadcast replays (<code>youtube.com/live/...</code> or stream watch URLs). Need regular non-live VOD comments as well? Use the all-in-one <a href="/chats?mode=comments" style="color: #00f2fe;">YouTube Video &amp; Shorts Comments Downloader</a>, or use <a href="/download/channel" style="color: #00f2fe;">Channel Date-Range Scanner</a> for multiple streams from one creator.
+          This dedicated route focuses specifically on single live broadcast replays (<code>youtube.com/live/...</code> or stream watch URLs). Need regular non-live VOD comments as well? Use the all-in-one <a href="/?mode=comments" style="color: #00f2fe;">YouTube Video &amp; Shorts Comments Downloader</a>, or use <a href="/download/channel" style="color: #00f2fe;">Channel Date-Range Scanner</a> for multiple streams from one creator.
         </p>
         <p style="margin: 0;">
           Every live chat export (.xlsx and UTF-8 BOM CSV) outputs <code>Count</code>, <code>Timestamp</code> (messages posted before broadcast go-live display as <code>Pre-stream (-m:ss)</code> in the browser table without broken video jump links), <code>Author</code>, <code>Badges</code> (Owner, Moderator, Member, Verified), <code>EventType</code> (<code>CHAT</code>, <code>SUPERCHAT</code>, <code>MEMBERSHIP</code>, <code>JEWELS</code>), <code>Details</code>, <code>Message</code>, <code>StreamTitle</code>, and <code>StreamID</code>.
@@ -132,8 +132,8 @@
       <div class="footer-links-group">
         <div class="footer-link-col">
           <span class="footer-col-title">Tools &amp; Calculators</span>
-          <a href="/" class="footer-link">Live Stream Earnings Calculator</a>
-          <a href="/chats" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
+          <a href="/stream-earnings" class="footer-link">Live Stream Earnings Calculator</a>
+          <a href="/" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
           <a href="/revenue" class="footer-link">Channel Statistics &amp; Analytics</a>
           <a href="/youtube-jewels-calculator" class="footer-link">YouTube Jewels &amp; Rubies Calculator</a>
         </div>
@@ -156,7 +156,7 @@
       e.preventDefault();
       var url = (document.getElementById('liveUrlInput').value || '').trim();
       if (!url) return false;
-      window.location.href = '/chats?mode=single&url=' + encodeURIComponent(url);
+      window.location.href = '/?mode=single&url=' + encodeURIComponent(url);
       return false;
     }
     function renderMicroQuota() {

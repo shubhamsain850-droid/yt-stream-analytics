@@ -152,15 +152,15 @@ export function buildWelcomeEmailHtml({ name, givenName, email }) {
               <table role="presentation" border="0" cellspacing="0" cellpadding="0" style="margin: 0 auto;">
                 <tr>
                   <td style="padding: 0 10px;">
-                    <a href="https://tubemetrix.net/" target="_blank" style="font-size: 13px; color: #93c5fd; text-decoration: none; font-weight: 500;">📊 Stream Earnings</a>
+                    <a href="https://tubemetrix.net/stream-earnings" target="_blank" style="font-size: 13px; color: #93c5fd; text-decoration: none; font-weight: 500;">📊 Stream Earnings</a>
                   </td>
                   <td style="color: #475569;">&bull;</td>
                   <td style="padding: 0 10px;">
-                    <a href="https://tubemetrix.net/chats" target="_blank" style="font-size: 13px; color: #93c5fd; text-decoration: none; font-weight: 500;">💬 Chat Replay & Comments</a>
+                    <a href="https://tubemetrix.net/" target="_blank" style="font-size: 13px; color: #93c5fd; text-decoration: none; font-weight: 500;">💬 Chat Replay & Comments</a>
                   </td>
                   <td style="color: #475569;">&bull;</td>
                   <td style="padding: 0 10px;">
-                    <a href="https://tubemetrix.net/jewels" target="_blank" style="font-size: 13px; color: #93c5fd; text-decoration: none; font-weight: 500;">💎 Jewels & Gifts</a>
+                    <a href="https://tubemetrix.net/youtube-jewels-calculator" target="_blank" style="font-size: 13px; color: #93c5fd; text-decoration: none; font-weight: 500;">💎 Jewels & Gifts</a>
                   </td>
                 </tr>
               </table>

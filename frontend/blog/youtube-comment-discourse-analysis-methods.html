@@ -84,8 +84,8 @@
       </a>
       <div class="page-nav-wrapper">
         <nav class="page-nav">
-          <a href="/" class="nav-tab-link"><span class="nav-tab-icon">💰</span><span class="nav-text-full">Stream Earnings</span><span class="nav-text-short">Earnings</span></a>
-          <a href="/chats" class="nav-tab-link active"><span class="nav-tab-icon">💬</span><span class="nav-text-full">Live Chat &amp; Comments</span><span class="nav-text-short">Live Chat</span></a>
+          <a href="/stream-earnings" class="nav-tab-link"><span class="nav-tab-icon">💰</span><span class="nav-text-full">Stream Earnings</span><span class="nav-text-short">Earnings</span></a>
+          <a href="/" class="nav-tab-link active"><span class="nav-tab-icon">💬</span><span class="nav-text-full">Live Chat &amp; Comments</span><span class="nav-text-short">Live Chat</span></a>
           <a href="/revenue" class="nav-tab-link"><span class="nav-tab-icon">📊</span><span class="nav-text-full">Channel Analytics</span><span class="nav-text-short">Analytics</span></a>
         </nav>
       </div>
@@ -314,7 +314,7 @@
         Qualitative researchers frequently hit technical friction right at the acquisition-to-CAQDAS boundary (importing into NVivo, ATLAS.ti, MAXQDA, or Taguette). Follow this reproducible four-stage engineering pipeline:
       </p>
       <ol>
-        <li><strong>Extract Clean Tabular &amp; JSON Outputs via <a href="/chats?mode=comments" style="color: #00f2fe;">TubeMetrix</a>:</strong> Sign in with Google to activate <strong>3 free weekly runs</strong> (covering up to 5,000 live chat replay rows per run / 15,000 weekly max, or 1,000 video comments per run; scale to 50,000 comments per video with pay-as-you-go credits starting at $2.99 / ₹49). Download <strong>UTF-8 BOM CSV</strong> for CAQDAS/Excel and <strong>JSON</strong> if preserving programmatic thread structure in Python.</li>
+        <li><strong>Extract Clean Tabular &amp; JSON Outputs via <a href="/?mode=comments" style="color: #00f2fe;">TubeMetrix</a>:</strong> Sign in with Google to activate <strong>3 free weekly runs</strong> (covering up to 5,000 live chat replay rows per run / 15,000 weekly max, or 1,000 video comments per run; scale to 50,000 comments per video with pay-as-you-go credits starting at $2.99 / ₹49). Download <strong>UTF-8 BOM CSV</strong> for CAQDAS/Excel and <strong>JSON</strong> if preserving programmatic thread structure in Python.</li>
         <li><strong>Apply Immediate Pseudonymization Before Team Distribution:</strong> Never email raw spreadsheets containing thousands of public <code>@handles</code> to student research assistants or store raw PII in shared Google Drive folders if avoidable. Hash handles deterministically using SHA-256 with a project-only salt (<code>User_8f3a1c</code>)—allowing researchers to track repeat commenters across a stream without exposing real display identities!</li>
         <li><strong>Sanitize Delimiters Before NVivo / MAXQDA Import:</strong> Older CAQDAS importers break when viewer comments contain unescaped line breaks or quotes. Opening the UTF-8 BOM file via Python Pandas and saving strictly quoted <code>.xlsx</code> avoids column misalignment completely.</li>
         <li><strong>Preserve Metadata Attributes for Mixed-Methods Cross-Tabs:</strong> Map <code>Likes</code>, <code>ReplyCount</code>, <code>IsPinned</code>, <code>EventType</code> (<code>SUPERCHAT</code> / <code>MEMBERSHIP</code> / <code>JEWELS</code>), and <code>Timestamp</code> as <em>Classification Attributes</em> inside NVivo or ATLAS.ti. This enables mixed-methods queries such as: <em>"Do Epistemic Challenges receive higher median Likes on corporate channels than independent creator channels?"</em></li>
@@ -350,7 +350,7 @@
       </p>
       <h3>Python Script: Compute Cohen's Kappa &amp; Krippendorff-Ready Cross-Tab From Exported CSVs</h3>
       <p>
-        After extracting your dataset from <a href="/chats?mode=comments" style="color: #00f2fe;">TubeMetrix</a> (in UTF-8 BOM CSV format), export a stratified 200-row subset—100 high-like exemplar comments plus 100 chronological replies—for two researchers to tag independently. Run the reproducible audit script below to verify Cohen's Kappa (&kappa;) and generate a confusion matrix revealing exactly where coders diverge:
+        After extracting your dataset from <a href="/?mode=comments" style="color: #00f2fe;">TubeMetrix</a> (in UTF-8 BOM CSV format), export a stratified 200-row subset—100 high-like exemplar comments plus 100 chronological replies—for two researchers to tag independently. Run the reproducible audit script below to verify Cohen's Kappa (&kappa;) and generate a confusion matrix revealing exactly where coders diverge:
       </p>
       <div class="blog-prompt-box">
         <pre>import pandas as pd
@@ -412,7 +412,7 @@ Rules:
           <h4>Build Your Research Corpus Cleanly Today</h4>
           <p>Sign in with Google for 3 free weekly runs (up to 5,000 live chats = 15,000/wk max, or 1,000 comments each) — scale anytime from ₹49 / $2.99 with zero subscriptions.</p>
         </div>
-        <a href="/chats?mode=comments" class="inline-tool-btn">Extract Research Corpus →</a>
+        <a href="/?mode=comments" class="inline-tool-btn">Extract Research Corpus →</a>
       </div>
 
       <section aria-label="Related Academic & Compliance Guides" style="margin: 2rem 0;">
@@ -437,7 +437,7 @@ Rules:
         </details>
         <details>
           <summary>How can university researchers collect large corpora without YouTube Data API v3 quota exhaustion?</summary>
-          <p>Google Data API v3 restricts free projects to 10,000 daily quota units and blocks access to historical Live Chat Replays once live streams conclude. Signing into <a href="/chats?mode=comments" style="color: #00f2fe;">TubeMetrix</a> with Google grants 3 free weekly extractions immediately (up to 5,000 live chats or 1,000 comments per run), while affordable non-expiring credit packs starting at $2.99 / ₹49 scale smoothly up to 50,000 rows and custom 1,000-URL multi-channel corpora in clean UTF-8 BOM CSV or JSON.</p>
+          <p>Google Data API v3 restricts free projects to 10,000 daily quota units and blocks access to historical Live Chat Replays once live streams conclude. Signing into <a href="/?mode=comments" style="color: #00f2fe;">TubeMetrix</a> with Google grants 3 free weekly extractions immediately (up to 5,000 live chats or 1,000 comments per run), while affordable non-expiring credit packs starting at $2.99 / ₹49 scale smoothly up to 50,000 rows and custom 1,000-URL multi-channel corpora in clean UTF-8 BOM CSV or JSON.</p>
         </details>
         <details>
           <summary>How do I clean emojis and multilingual Hindi/Arabic replies before importing into NVivo or ATLAS.ti?</summary>
@@ -456,8 +456,8 @@ Rules:
       <div class="footer-links-group">
         <div class="footer-link-col">
           <span class="footer-col-title">Tools &amp; Calculators</span>
-          <a href="/" class="footer-link">Live Stream Earnings Calculator</a>
-          <a href="/chats" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
+          <a href="/stream-earnings" class="footer-link">Live Stream Earnings Calculator</a>
+          <a href="/" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
           <a href="/revenue" class="footer-link">Channel Statistics &amp; Analytics</a>
           <a href="/youtube-jewels-calculator" class="footer-link">YouTube Jewels &amp; Rubies Calculator</a>
         </div>
@@ -482,8 +482,8 @@ Rules:
       var mode = (document.getElementById('discourseMode').value || 'comments');
       if (!url) return false;
       window.location.href = mode === 'comments'
-        ? '/chats?mode=comments&url=' + encodeURIComponent(url)
-        : '/chats?url=' + encodeURIComponent(url);
+        ? '/?mode=comments&url=' + encodeURIComponent(url)
+        : '/?url=' + encodeURIComponent(url);
       return false;
     }
   </script>

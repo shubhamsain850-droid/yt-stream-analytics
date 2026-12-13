@@ -56,8 +56,8 @@
         <div class="logo-text">Tube<span style="color: var(--accent-red, #ff0033);">Metrix</span></div>
       </a>
       <nav class="nav-links">
-        <a href="/" class="nav-link"><span class="nav-icon">💰</span><span>Stream Earnings</span></a>
-        <a href="/chats" class="nav-link active"><span class="nav-icon">💬</span><span>Live Chat &amp; Comments</span></a>
+        <a href="/stream-earnings" class="nav-link"><span class="nav-icon">💰</span><span>Stream Earnings</span></a>
+        <a href="/" class="nav-link active"><span class="nav-icon">💬</span><span>Live Chat &amp; Comments</span></a>
         <a href="/revenue" class="nav-link"><span class="nav-icon">📊</span><span>Channel Analytics</span></a>
         <a href="/blog/" class="nav-link"><span class="nav-icon">📝</span><span>Blog</span></a>
       </nav>
@@ -114,7 +114,7 @@
           Unlike the <a href="/download/bulk" style="color: #00f2fe;">Multi-URL Batch Queue</a> (where you paste individual video IDs across different creators), the <strong>Channel Date-Range Scanner</strong> automatically enumerates a single channel's public <code>/streams</code> archive, filters broadcasts inside your chosen <code>From</code> and <code>To</code> dates, and exports consolidated chat or revenue ledgers.
         </p>
         <p style="margin: 0;">
-          Want to pull regular uploaded video comments for a single video instead of live broadcasts? Switch to <a href="/chats?mode=comments" style="color: #00f2fe;">Video &amp; Shorts Comments Mode</a> inside the main downloader.
+          Want to pull regular uploaded video comments for a single video instead of live broadcasts? Switch to <a href="/?mode=comments" style="color: #00f2fe;">Video &amp; Shorts Comments Mode</a> inside the main downloader.
         </p>
       </div>
 
@@ -138,8 +138,8 @@
       <div class="footer-links-group">
         <div class="footer-link-col">
           <span class="footer-col-title">Tools &amp; Calculators</span>
-          <a href="/" class="footer-link">Live Stream Earnings Calculator</a>
-          <a href="/chats" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
+          <a href="/stream-earnings" class="footer-link">Live Stream Earnings Calculator</a>
+          <a href="/" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
           <a href="/revenue" class="footer-link">Channel Statistics &amp; Analytics</a>
           <a href="/youtube-jewels-calculator" class="footer-link">YouTube Jewels &amp; Rubies Calculator</a>
         </div>
@@ -166,7 +166,7 @@
       if (target === 'earnings') {
         window.location.href = '/?channel=' + encodeURIComponent(ch);
       } else {
-        window.location.href = '/chats?mode=channel&channel=' + encodeURIComponent(ch);
+        window.location.href = '/?mode=channel&channel=' + encodeURIComponent(ch);
       }
       return false;
     }

@@ -97,9 +97,9 @@
       </a>
       <div class="page-nav-wrapper">
         <nav class="page-nav">
-          <a href="/" class="nav-tab-link"><span class="nav-tab-icon">💰</span><span class="nav-text-full">Stream
+          <a href="/stream-earnings" class="nav-tab-link"><span class="nav-tab-icon">💰</span><span class="nav-text-full">Stream
               Earnings</span><span class="nav-text-short">Earnings</span></a>
-          <a href="/chats" class="nav-tab-link active"><span class="nav-tab-icon">💬</span><span
+          <a href="/" class="nav-tab-link active"><span class="nav-tab-icon">💬</span><span
               class="nav-text-full">Live Chat &amp; Comments</span><span class="nav-text-short">Live Chat</span></a>
           <a href="/revenue" class="nav-tab-link"><span class="nav-tab-icon">📊</span><span
               class="nav-text-full">Channel Analytics</span><span class="nav-text-short">Analytics</span></a>
@@ -253,7 +253,7 @@
 
       <h2>6. Filtered Exports Save Time: Clean Before Downloading</h2>
       <p>
-        Notice one superpower inside <a href="/chats" style="color: #00f2fe;">TubeMetrix</a>: before hitting any of
+        Notice one superpower inside <a href="/" style="color: #00f2fe;">TubeMetrix</a>: before hitting any of
         those four download buttons, you can click filter pills (<strong>All Messages</strong>, <strong>Super
           Chats</strong>, <strong>Memberships</strong>, <strong>Jewels Gifts</strong>, or <strong>Mods &amp;
           Members</strong>) or type keywords and sort modes (<em>Most Liked First</em> or <em>Chronological</em>) right
@@ -385,7 +385,7 @@ print(df_csv.shape, df_json.columns.tolist())</pre>
       <p>
         Notice why creators and agencies upgrade from legacy scrapers like <a href="/alternatives/exportcomments"
           style="color: #00f2fe;">ExportComments</a>: TubeMetrix gives you all four formats at zero extra credit charge
-        per scrape, plus direct audits for <a href="/" style="color: #00f2fe;">Super Chat 70/30 vs. Apple iOS taxes</a>
+        per scrape, plus direct audits for <a href="/stream-earnings" style="color: #00f2fe;">Super Chat 70/30 vs. Apple iOS taxes</a>
         and all <a href="/youtube-jewels-calculator" style="color: #00f2fe;">208 YouTube Jewels gift tiers</a>—starting
         at <strong>3 free weekly runs</strong> (5k live chats / 1k comments) and lifetime packs from <strong>₹49 /
           $2.99</strong> with 14-day Cloud Backups.
@@ -397,7 +397,7 @@ print(df_csv.shape, df_json.columns.tolist())</pre>
           <p>Sign in with Google for 3 free weekly runs (up to 5,000 live chats or 1,000 comments each) and test all
             four formats free.</p>
         </div>
-        <a href="/chats" class="inline-tool-btn">Export in All 4 Formats →</a>
+        <a href="/" class="inline-tool-btn">Export in All 4 Formats →</a>
       </div>
 
       <h2>10. Frequently Asked Questions About YouTube Export Formats</h2>
@@ -453,8 +453,8 @@ print(df_csv.shape, df_json.columns.tolist())</pre>
       <div class="footer-links-group">
         <div class="footer-link-col">
           <span class="footer-col-title">Tools &amp; Calculators</span>
-          <a href="/" class="footer-link">Live Stream Earnings Calculator</a>
-          <a href="/chats" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
+          <a href="/stream-earnings" class="footer-link">Live Stream Earnings Calculator</a>
+          <a href="/" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
           <a href="/revenue" class="footer-link">Channel Statistics &amp; Analytics</a>
           <a href="/youtube-jewels-calculator" class="footer-link">YouTube Jewels &amp; Rubies Calculator</a>
         </div>
@@ -481,8 +481,8 @@ print(df_csv.shape, df_json.columns.tolist())</pre>
       var mode = (document.getElementById('formatMode').value || 'comments');
       if (!url) return false;
       window.location.href = mode === 'comments'
-        ? '/chats?mode=comments&url=' + encodeURIComponent(url)
-        : '/chats?url=' + encodeURIComponent(url);
+        ? '/?mode=comments&url=' + encodeURIComponent(url)
+        : '/?url=' + encodeURIComponent(url);
       return false;
     }
   </script>

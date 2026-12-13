@@ -54,8 +54,8 @@
         <div class="logo-text">Tube<span style="color: var(--accent-red, #ff0033);">Metrix</span></div>
       </a>
       <nav class="nav-links">
-        <a href="/" class="nav-link"><span class="nav-icon">💰</span><span>Stream Earnings</span></a>
-        <a href="/chats" class="nav-link"><span class="nav-icon">💬</span><span>Live Chat &amp; Comments</span></a>
+        <a href="/stream-earnings" class="nav-link"><span class="nav-icon">💰</span><span>Stream Earnings</span></a>
+        <a href="/" class="nav-link"><span class="nav-icon">💬</span><span>Live Chat &amp; Comments</span></a>
         <a href="/revenue" class="nav-link"><span class="nav-icon">📊</span><span>Channel Analytics</span></a>
         <a href="/blog/" class="nav-link active"><span class="nav-icon">📝</span><span>Blog</span></a>
       </nav>
@@ -203,7 +203,7 @@
           interest (e.g., <em>"AI automation"</em>, <em>"home espresso"</em>, <em>"freelance accounting"</em>), and pick
           3 videos published in the last 90 days that have high view counts relative to channel size and 300–2,000
           comments.</li>
-        <li><strong>Extract Sorted Comments via TubeMetrix:</strong> Open <a href="/chats?mode=comments"
+        <li><strong>Extract Sorted Comments via TubeMetrix:</strong> Open <a href="/?mode=comments"
             style="color: #00f2fe;">TubeMetrix Video Comments</a>, sign in with Google (giving you <strong>3 free
             extractions every week</strong>, up to 1,000 comments per video free), paste Video #1, and download the
           <strong>UTF-8 CSV</strong> or <strong>Notepad (.txt)</strong> export.
@@ -229,7 +229,7 @@
           estimated sponsor/AdSense ceilings.
         </li>
         <li><strong>Check Live Community Spending Power:</strong> If your niche supports live Q&amp;A, trading, tech
-          support, gaming, or study streams, paste a competitor's recent stream URL into the <a href="/"
+          support, gaming, or study streams, paste a competitor's recent stream URL into the <a href="/stream-earnings"
             style="color: #00f2fe;">TubeMetrix Live Stream Earnings Calculator</a>. Seeing real verified Super Chats,
           channel memberships, and Jewels gifts proves viewers actually pull out credit cards in that vertical—not just
           passively consume free Shorts.</li>
@@ -266,7 +266,7 @@
           <p>Sign in free for 3 weekly extractions (up to 1,000 comments or 5,000 live chats per run) and inspect
             competitors in seconds.</p>
         </div>
-        <a href="/chats?mode=comments" class="inline-tool-btn">Extract Competitor Comments →</a>
+        <a href="/?mode=comments" class="inline-tool-btn">Extract Competitor Comments →</a>
       </div>
 
       <h2 id="excel-demand-formula">7. Excel Demand Filtering Formula + Monetization Check</h2>
@@ -283,7 +283,7 @@
       </div>
       <p>
         Next, benchmark creator monetization depth in that candidate niche before scripting Episode 1: check Super Chat
-        take-home payouts (accounting for 70/30 vs. Apple iOS deductions) via <a href="/"
+        take-home payouts (accounting for 70/30 vs. Apple iOS deductions) via <a href="/stream-earnings"
           style="color: #00f2fe;">TubeMetrix Stream Earnings</a>, check <a href="/youtube-jewels-calculator"
           style="color: #00f2fe;">208 YouTube Jewels gift tiers</a> on eligible vertical and horizontal streams, and compare creator revenue
         momentum without <a href="/alternatives/playboard" style="color: #00f2fe;">Playboard paywalls</a>—all backed by
@@ -342,8 +342,8 @@
       <div class="footer-links-group">
         <div class="footer-link-col">
           <span class="footer-col-title">Tools &amp; Calculators</span>
-          <a href="/" class="footer-link">Live Stream Earnings Calculator</a>
-          <a href="/chats" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
+          <a href="/stream-earnings" class="footer-link">Live Stream Earnings Calculator</a>
+          <a href="/" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
           <a href="/revenue" class="footer-link">Channel Statistics &amp; Analytics</a>
           <a href="/youtube-jewels-calculator" class="footer-link">YouTube Jewels &amp; Rubies Calculator</a>
         </div>
@@ -368,7 +368,7 @@
       e.preventDefault();
       var url = (document.getElementById('nicheUrl').value || '').trim();
       if (!url) return false;
-      window.location.href = '/chats?mode=comments&url=' + encodeURIComponent(url);
+      window.location.href = '/?mode=comments&url=' + encodeURIComponent(url);
       return false;
     }
   </script>

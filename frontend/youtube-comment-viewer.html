@@ -56,8 +56,8 @@
         <div class="logo-text">Tube<span style="color: var(--accent-red, #ff0033);">Metrix</span></div>
       </a>
       <nav class="nav-links">
-        <a href="/" class="nav-link"><span class="nav-icon">💰</span><span>Stream Earnings</span></a>
-        <a href="/chats" class="nav-link active"><span class="nav-icon">💬</span><span>Live Chat &amp; Comments</span></a>
+        <a href="/stream-earnings" class="nav-link"><span class="nav-icon">💰</span><span>Stream Earnings</span></a>
+        <a href="/" class="nav-link active"><span class="nav-icon">💬</span><span>Live Chat &amp; Comments</span></a>
         <a href="/revenue" class="nav-link"><span class="nav-icon">📊</span><span>Channel Analytics</span></a>
         <a href="/blog/" class="nav-link"><span class="nav-icon">📝</span><span>Blog</span></a>
       </nav>
@@ -111,7 +111,7 @@
       <div class="micro-spec-card">
         <h2 style="font-size: 1.2rem; margin: 0 0 0.65rem;">Viewer vs. Full Downloader: Which Should You Open?</h2>
         <p style="margin-bottom: 0.65rem;">
-          The <strong>YouTube Comment Viewer</strong> is built for reading, filtering, and isolating specific conversations inside the browser modal before exporting. If you already want bulk automation across channels or multi-URL queues without browsing first, open <a href="/chats" style="color: #00f2fe;">the main YouTube Comments &amp; Live Chat Downloader</a>, <a href="/download/bulk" style="color: #00f2fe;">Multi-URL Batch Queue</a>, or <a href="/download/channel" style="color: #00f2fe;">Channel Date-Range Scanner</a>.
+          The <strong>YouTube Comment Viewer</strong> is built for reading, filtering, and isolating specific conversations inside the browser modal before exporting. If you already want bulk automation across channels or multi-URL queues without browsing first, open <a href="/" style="color: #00f2fe;">the main YouTube Comments &amp; Live Chat Downloader</a>, <a href="/download/bulk" style="color: #00f2fe;">Multi-URL Batch Queue</a>, or <a href="/download/channel" style="color: #00f2fe;">Channel Date-Range Scanner</a>.
         </p>
         <p style="margin: 0;">
           Every comment row displays <code>Count</code>, <code>Author</code>, <code>ChannelID</code>, <code>PublishedTime</code>, <code>Likes</code>, <code>Replies</code>, <code>IsPinned</code>, <code>IsHearted</code>, <code>Text</code>, <code>VideoTitle</code>, and <code>VideoID</code>. Live chat rows also include clickable timestamps (with <code>Pre-stream</code> badges before broadcast start), an optional <strong>Exclude Bots</strong> toggle hiding bots such as Nightbot and StreamElements on the top chatters leaderboard, and Super Chat/Jewels/Membership event badges.
@@ -139,8 +139,8 @@
       <div class="footer-links-group">
         <div class="footer-link-col">
           <span class="footer-col-title">Tools &amp; Calculators</span>
-          <a href="/" class="footer-link">Live Stream Earnings Calculator</a>
-          <a href="/chats" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
+          <a href="/stream-earnings" class="footer-link">Live Stream Earnings Calculator</a>
+          <a href="/" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
           <a href="/revenue" class="footer-link">Channel Statistics &amp; Analytics</a>
           <a href="/youtube-jewels-calculator" class="footer-link">YouTube Jewels &amp; Rubies Calculator</a>
         </div>
@@ -164,7 +164,7 @@
       var url = (document.getElementById('viewerUrlInput').value || '').trim();
       var mode = (document.getElementById('viewerModeSelect').value || 'comments');
       if (!url) return false;
-      window.location.href = '/chats?mode=' + encodeURIComponent(mode) + '&url=' + encodeURIComponent(url);
+      window.location.href = '/?mode=' + encodeURIComponent(mode) + '&url=' + encodeURIComponent(url);
       return false;
     }
     function renderMicroQuota() {

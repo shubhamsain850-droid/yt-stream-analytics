@@ -58,8 +58,8 @@
         <div class="logo-text">Tube<span style="color: var(--accent-red, #ff0033);">Metrix</span></div>
       </a>
       <nav class="nav-links">
-        <a href="/" class="nav-link"><span class="nav-icon">💰</span><span>Stream Earnings</span></a>
-        <a href="/chats" class="nav-link active"><span class="nav-icon">💬</span><span>Live Chat &amp; Comments</span></a>
+        <a href="/stream-earnings" class="nav-link"><span class="nav-icon">💰</span><span>Stream Earnings</span></a>
+        <a href="/" class="nav-link active"><span class="nav-icon">💬</span><span>Live Chat &amp; Comments</span></a>
         <a href="/revenue" class="nav-link"><span class="nav-icon">📊</span><span>Channel Analytics</span></a>
         <a href="/blog/" class="nav-link"><span class="nav-icon">📝</span><span>Blog</span></a>
       </nav>
@@ -104,7 +104,7 @@
       </div>
       <div class="micro-spec-card">
         <h3>💎 Audit Playlist Earnings Too</h3>
-        <p>Pair live chat pulls with <a href="/" style="color: #00f2fe;">Stream Earnings</a> to audit Super Chats &amp; 208 Jewels gifts across a full marathon series.</p>
+        <p>Pair live chat pulls with <a href="/stream-earnings" style="color: #00f2fe;">Stream Earnings</a> to audit Super Chats &amp; 208 Jewels gifts across a full marathon series.</p>
       </div>
     </section>
 
@@ -115,7 +115,7 @@
           This tool specializes in <strong>Playlist &amp; Series Live Chat Replays</strong>: pasting a single <code>?list=PL...</code> URL routes into TubeMetrix's automated scanner to fetch every public live stream in that playlist, while pasting stacked individual links loads the <a href="/download/bulk" style="color: #00f2fe;">Multi-URL Batch Queue</a>.
         </p>
         <p style="margin: 0;">
-          Looking for regular non-live <strong>VOD Video Comments</strong> (<code>Author</code>, <code>Likes</code>, <code>Replies</code>, <code>IsPinned</code>, <code>IsHearted</code>)? Open <a href="/chats?mode=comments" style="color: #00f2fe;">Video &amp; Shorts Comments Mode on /chats</a> (supports 100 to 50,000 comments per video) or inspect threads online via the <a href="/youtube-comment-viewer" style="color: #00f2fe;">YouTube Comment Viewer</a>.
+          Looking for regular non-live <strong>VOD Video Comments</strong> (<code>Author</code>, <code>Likes</code>, <code>Replies</code>, <code>IsPinned</code>, <code>IsHearted</code>)? Open <a href="/?mode=comments" style="color: #00f2fe;">Video &amp; Post Comments Mode</a> (supports 100 to 50,000 comments per video) or inspect threads online via the <a href="/youtube-comment-viewer" style="color: #00f2fe;">YouTube Comment Viewer</a>.
         </p>
       </div>
 
@@ -139,8 +139,8 @@
       <div class="footer-links-group">
         <div class="footer-link-col">
           <span class="footer-col-title">Tools &amp; Calculators</span>
-          <a href="/" class="footer-link">Live Stream Earnings Calculator</a>
-          <a href="/chats" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
+          <a href="/stream-earnings" class="footer-link">Live Stream Earnings Calculator</a>
+          <a href="/" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
           <a href="/revenue" class="footer-link">Channel Statistics &amp; Analytics</a>
           <a href="/youtube-jewels-calculator" class="footer-link">YouTube Jewels &amp; Rubies Calculator</a>
         </div>
@@ -164,9 +164,9 @@
       var lines = (document.getElementById('playlistInput').value || '').split(/[\n,]+/).map(function(s) { return s.trim(); }).filter(Boolean);
       if (!lines.length) return false;
       if (lines.length === 1 && lines[0].indexOf('list=') !== -1) {
-        window.location.href = '/chats?mode=channel&channel=' + encodeURIComponent(lines[0]);
+        window.location.href = '/?mode=channel&channel=' + encodeURIComponent(lines[0]);
       } else {
-        window.location.href = '/chats?mode=multi&urls=' + encodeURIComponent(lines.join(','));
+        window.location.href = '/?mode=multi&urls=' + encodeURIComponent(lines.join(','));
       }
       return false;
     }

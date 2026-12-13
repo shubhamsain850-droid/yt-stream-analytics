@@ -84,8 +84,8 @@
       </a>
       <div class="page-nav-wrapper">
         <nav class="page-nav">
-          <a href="/" class="nav-tab-link"><span class="nav-tab-icon">💰</span><span class="nav-text-full">Stream Earnings</span><span class="nav-text-short">Earnings</span></a>
-          <a href="/chats" class="nav-tab-link active"><span class="nav-tab-icon">💬</span><span class="nav-text-full">Live Chat &amp; Comments</span><span class="nav-text-short">Live Chat</span></a>
+          <a href="/stream-earnings" class="nav-tab-link"><span class="nav-tab-icon">💰</span><span class="nav-text-full">Stream Earnings</span><span class="nav-text-short">Earnings</span></a>
+          <a href="/" class="nav-tab-link active"><span class="nav-tab-icon">💬</span><span class="nav-text-full">Live Chat &amp; Comments</span><span class="nav-text-short">Live Chat</span></a>
           <a href="/revenue" class="nav-tab-link"><span class="nav-tab-icon">📊</span><span class="nav-text-full">Channel Analytics</span><span class="nav-text-short">Analytics</span></a>
         </nav>
       </div>
@@ -209,7 +209,7 @@
         From both technical ethics and case law perspectives, <em>how</em> and <em>where</em> data is collected changes risk levels dramatically:
       </p>
       <ul>
-        <li><strong>Clean Zone (Public Unauthenticated Views):</strong> Reading publicly accessible comments, likes, and completed public live chat replays using unauthenticated web endpoints respects YouTube access boundaries and avoids credential misuse. That is precisely how <a href="/chats" style="color: #00f2fe;">TubeMetrix</a> operates: if a video is Private or Members-Only, TubeMetrix refuses access and marks the row as restricted rather than attempting auth bypasses.</li>
+        <li><strong>Clean Zone (Public Unauthenticated Views):</strong> Reading publicly accessible comments, likes, and completed public live chat replays using unauthenticated web endpoints respects YouTube access boundaries and avoids credential misuse. That is precisely how <a href="/" style="color: #00f2fe;">TubeMetrix</a> operates: if a video is Private or Members-Only, TubeMetrix refuses access and marks the row as restricted rather than attempting auth bypasses.</li>
         <li><strong>High-Risk Red Zone (Never Do This):</strong> Injecting personal session cookies to scrape paid Members-Only chats, closed community tabs, children's COPPA-designated streams for behavioral profiling, or private email/DM enrichment lists violates user trust, platform integrity, and privacy statutes simultaneously.</li>
       </ul>
 
@@ -225,7 +225,7 @@
 
       <h2 id="data-minimization">5. Privacy-by-Design Pipeline: Anonymizing &amp; Hashing Exported YouTube CSVs (Python Script)</h2>
       <p>
-        The gold-standard compliance control is fast and technical: treat the raw downloaded CSV from <a href="/chats?mode=comments" style="color: #00f2fe;">TubeMetrix</a> as a short-lived raw staging file, run a 5-second local Python script to strip/hash PII columns (<code>Author</code>, <code>Handle</code>), and feed <em>only</em> the anonymized file into Excel dashboards, Notion decks, or LLMs!
+        The gold-standard compliance control is fast and technical: treat the raw downloaded CSV from <a href="/?mode=comments" style="color: #00f2fe;">TubeMetrix</a> as a short-lived raw staging file, run a 5-second local Python script to strip/hash PII columns (<code>Author</code>, <code>Handle</code>), and feed <em>only</em> the anonymized file into Excel dashboards, Notion decks, or LLMs!
       </p>
 
       <figure class="tm-shot-grid">
@@ -336,7 +336,7 @@ print(f"Saved {len(df_clean)} compliant rows cleanly.")</pre>
 
       <h3>Why Legal Teams Dislike Browser Extensions Using Logged-In Cookies</h3>
       <p>
-        Installing a Chrome extension that extracts comments directly inside an analyst's logged-in YouTube browser session introduces subtle security and compliance blind spots. First, logged-in extensions execute under the employee's personal Google credentials, inadvertently mixing personal recommendation history or paid Channel Membership access if the analyst forgets which channel tab is active. Second, unverified third-party Chrome extensions occasionally request broad read permissions across every browser tab. Separating extraction into a dedicated public-view web studio (<a href="/chats" style="color: #00f2fe;">TubeMetrix Live Chat &amp; Comments</a>) guarantees clean credential isolation across agencies and universities.
+        Installing a Chrome extension that extracts comments directly inside an analyst's logged-in YouTube browser session introduces subtle security and compliance blind spots. First, logged-in extensions execute under the employee's personal Google credentials, inadvertently mixing personal recommendation history or paid Channel Membership access if the analyst forgets which channel tab is active. Second, unverified third-party Chrome extensions occasionally request broad read permissions across every browser tab. Separating extraction into a dedicated public-view web studio (<a href="/" style="color: #00f2fe;">TubeMetrix Live Chat &amp; Comments</a>) guarantees clean credential isolation across agencies and universities.
       </p>
 
       <h2 id="ai-llm-governance">7. Feeding Public Comments Into ChatGPT, Claude &amp; EU AI Act Workflows Safely</h2>
@@ -353,7 +353,7 @@ print(f"Saved {len(df_clean)} compliant rows cleanly.")</pre>
 
       <h2 id="ai-bias-transparency">8. Auditing Monetized Events (Super Chats 70/30 &amp; Jewels) &amp; EU Database Rights</h2>
       <p>
-        Notice one distinct compliance nuance for MCN accountants and talent agencies: unlike pure text scrapers, <a href="/" style="color: #00f2fe;">TubeMetrix Stream Earnings</a> and our <a href="/youtube-jewels-calculator" style="color: #00f2fe;">YouTube Jewels Calculator</a> parse publicly broadcast Super Chat amounts, iOS tax splits, and 208 regional YouTube Jewels tiers into revenue accounting tables. Treat aggregate donation sums strictly as public broadcast telemetry and scrub donor handles before sharing sponsor pitch decks externally!
+        Notice one distinct compliance nuance for MCN accountants and talent agencies: unlike pure text scrapers, <a href="/stream-earnings" style="color: #00f2fe;">TubeMetrix Stream Earnings</a> and our <a href="/youtube-jewels-calculator" style="color: #00f2fe;">YouTube Jewels Calculator</a> parse publicly broadcast Super Chat amounts, iOS tax splits, and 208 regional YouTube Jewels tiers into revenue accounting tables. Treat aggregate donation sums strictly as public broadcast telemetry and scrub donor handles before sharing sponsor pitch decks externally!
       </p>
       <h3>Separating Copyright / Database Rights From Personal Data Privacy</h3>
       <p>
@@ -365,7 +365,7 @@ print(f"Saved {len(df_clean)} compliant rows cleanly.")</pre>
       </ul>
       <h3>Working With External Marketing Agencies (Data Controller vs. Processor Boundaries)</h3>
       <p>
-        When a brand commissions an external agency to audit 10,000 competitor YouTube comments using <a href="/chats?mode=comments" style="color: #00f2fe;">TubeMetrix</a>, document clearly inside your agency Statement of Work who serves as Data Controller vs. Data Processor. Have the agency execute the local Python or Excel handle-pseudonymization step <em>prior</em> to uploading any deliverable into client Slack, Notion, or Google Workspace drives—ensuring raw viewer handles never leave temporary agency staging storage.
+        When a brand commissions an external agency to audit 10,000 competitor YouTube comments using <a href="/?mode=comments" style="color: #00f2fe;">TubeMetrix</a>, document clearly inside your agency Statement of Work who serves as Data Controller vs. Data Processor. Have the agency execute the local Python or Excel handle-pseudonymization step <em>prior</em> to uploading any deliverable into client Slack, Notion, or Google Workspace drives—ensuring raw viewer handles never leave temporary agency staging storage.
       </p>
       <p>
         In addition, require external vendors to record the exact collection date, public channel identifier, and row cap inside a central Data Processing Register (Article 30 GDPR record). Because TubeMetrix operates purely against public endpoints—charging pay-as-you-go credits from ₹49 / $2.99 with automatic 14-day backup expiration rather than locking client teams into sprawling third-party data warehouses—compliance officers can trace and purge staging data cleanly within days once insights enter aggregate executive slide decks.
@@ -387,7 +387,7 @@ print(f"Saved {len(df_clean)} compliant rows cleanly.")</pre>
           <h4>Need Clean, Public-Only YouTube Comment Exports?</h4>
           <p>Start with 3 free weekly runs (up to 5,000 live chats = 15,000/wk max, or 1,000 comments each) — never touches private or Members-only streams.</p>
         </div>
-        <a href="/chats?mode=comments" class="inline-tool-btn">Launch Public Extractor →</a>
+        <a href="/?mode=comments" class="inline-tool-btn">Launch Public Extractor →</a>
       </div>
 
       <section aria-label="Related Governance & Research Guides" style="margin: 2rem 0;">
@@ -436,8 +436,8 @@ print(f"Saved {len(df_clean)} compliant rows cleanly.")</pre>
       <div class="footer-links-group">
         <div class="footer-link-col">
           <span class="footer-col-title">Tools &amp; Calculators</span>
-          <a href="/" class="footer-link">Live Stream Earnings Calculator</a>
-          <a href="/chats" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
+          <a href="/stream-earnings" class="footer-link">Live Stream Earnings Calculator</a>
+          <a href="/" class="footer-link">YouTube Comments &amp; Live Chat Downloader</a>
           <a href="/revenue" class="footer-link">Channel Statistics &amp; Analytics</a>
           <a href="/youtube-jewels-calculator" class="footer-link">YouTube Jewels &amp; Rubies Calculator</a>
         </div>
@@ -460,7 +460,7 @@ print(f"Saved {len(df_clean)} compliant rows cleanly.")</pre>
       e.preventDefault();
       var url = (document.getElementById('complianceUrl').value || '').trim();
       if (!url) return false;
-      window.location.href = '/chats?mode=comments&url=' + encodeURIComponent(url);
+      window.location.href = '/?mode=comments&url=' + encodeURIComponent(url);
       return false;
     }
     function copyGdprScript(btn) {
