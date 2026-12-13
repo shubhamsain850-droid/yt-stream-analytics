@@ -681,8 +681,9 @@
     try {
       const urlParams = new URLSearchParams(window.location.search);
       const reqMode = document.body.dataset.defaultMode || urlParams.get('mode') || (window.location.hash ? window.location.hash.replace('#', '') : null);
-      if (reqMode && ['single', 'channel', 'multi', 'comments', 'community'].includes(reqMode)) {
-        switchMode(reqMode === 'community' ? 'comments' : reqMode);
+      if (reqMode && ['single', 'channel', 'multi', 'batch', 'comments', 'community'].includes(reqMode)) {
+        const mappedMode = reqMode === 'community' ? 'comments' : (reqMode === 'batch' ? 'multi' : reqMode);
+        switchMode(mappedMode);
       }
       const prefillUrl = (urlParams.get('url') || urlParams.get('v') || urlParams.get('stream') || '').trim();
       const prefillChannel = (urlParams.get('channel') || '').trim();
@@ -691,7 +692,7 @@
       if (prefillUrl) {
         if (el.chatSingleUrlInput) el.chatSingleUrlInput.value = prefillUrl;
         if (el.commentsUrlInput) el.commentsUrlInput.value = prefillUrl;
-        if (reqMode === 'multi' && el.chatMultiUrlInput) el.chatMultiUrlInput.value = prefillUrl;
+        if ((reqMode === 'multi' || reqMode === 'batch') && el.chatMultiUrlInput) el.chatMultiUrlInput.value = prefillUrl;
         if (reqMode === 'channel' && el.chatChannelUrlInput && !prefillChannel) el.chatChannelUrlInput.value = prefillUrl;
       }
       if (prefillChannel && el.chatChannelUrlInput) {
