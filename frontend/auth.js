@@ -102,7 +102,7 @@
             sub: '$0.058 / credit (Save 42%) • Never expires',
             desc: 'Growth pack: 500 Stream Audits, 1.5 Million Live Chats, or 500,000 Comments.',
             extra1: '✓ Custom URL Batch &amp; Full Channel History',
-            extra2: '✓ 14-Day Cloud Backups + Priority Queue',
+            extra2: '✓ 14-Day Cloud Backups &amp; Resume Checkpoints',
           },
           mini: {
             packId: 'usd_30',
@@ -116,7 +116,7 @@
             sub: '$0.23 / credit (Save 23%) • Never expires',
             desc: 'Creator mini: 30 Stream Audits, 90,000 Live Chats, or 30,000 Comments.',
             extra1: '✓ Custom URL Batch &amp; Full Channel History',
-            extra2: '✓ 14-Day Cloud Backups + Priority Queue',
+            extra2: '✓ 14-Day Cloud Backups &amp; Resume Checkpoints',
           },
         },
         INR: {
@@ -146,7 +146,7 @@
             sub: '₹2.60 / credit • Massive Creator Savings',
             desc: 'Growth pack: 500 Stream Audits, 15 Lakh Live Chats, or 5 Lakh Comments.',
             extra1: '✓ Custom URL Batch &amp; Full Channel History',
-            extra2: '✓ 14-Day Cloud Backups + Priority Queue',
+            extra2: '✓ 14-Day Cloud Backups &amp; Resume Checkpoints',
           },
         },
       },
@@ -168,7 +168,7 @@
             sub: '$0.049 / credit (Save 51%) • Never expires',
             desc: 'Agency volume: 1,000 Stream Audits, 3 Million Live Chats, or 1 Million Comments.',
             extra1: '✓ Bulk Parallel Batch Engine &amp; Exports',
-            extra2: '✓ 14-Day Cloud Backups + VIP Queue Speed',
+            extra2: '✓ 14-Day Cloud Backups &amp; Parallel Batch',
           },
           mini: {
             packId: 'credits_200',
@@ -198,7 +198,7 @@
             sub: '₹4.99 / credit • India UPI &amp; Cards',
             desc: 'Power pack: 100 Stream Audits, 3 Lakh Live Chats, or 1 Lakh Comments.',
             extra1: '✓ Parallel Batch Engine &amp; All Exports',
-            extra2: '✓ 14-Day Cloud Backups + Priority Queue',
+            extra2: '✓ 14-Day Cloud Backups &amp; Resume Checkpoints',
           },
           volume: {
             packId: 'in_1000',
@@ -212,7 +212,7 @@
             sub: '₹1.80 / credit (Save 64%) • Never expires',
             desc: 'Massive 1,000 Stream Audits, 30 Lakh (3M) Live Chats, or 10 Lakh Comments volume.',
             extra1: '✓ Bulk Parallel Batch Engine &amp; Exports',
-            extra2: '✓ 14-Day Cloud Backups + VIP Queue Speed',
+            extra2: '✓ 14-Day Cloud Backups &amp; Parallel Batch',
           },
         },
       },
@@ -385,6 +385,17 @@
     root.querySelectorAll('[data-tm-region-btn]').forEach((btn) => {
       const r = btn.getAttribute('data-tm-region-btn');
       btn.classList.toggle('active', r === currentPricingRegion);
+    });
+
+    root.querySelectorAll('[data-tm-mini-cta]').forEach((btn) => {
+      btn.textContent = isIndia ? '⚡ Buy 10 Credits (₹49 UPI)' : '⚡ Buy 10 Credits ($2.99)';
+      btn.dataset.resolvedPack = isIndia ? 'in_10' : 'usd_10';
+    });
+
+    root.querySelectorAll('[data-tm-mini-copy]').forEach((node) => {
+      node.innerHTML = isIndia
+        ? '<strong>Quick Entry Pack: ₹49 for 10 Credits (India UPI &amp; Cards)</strong> — export up to 10 Videos (1k comments each), 30,000 Live Chats, or 10 Full Stream Audits. Never expires.'
+        : '<strong>Quick Entry Pack: $2.99 for 10 Credits (India UPI: ₹49)</strong> — export up to 10 Videos (1k comments each), 30,000 Live Chats, or 10 Full Stream Audits. Never expires.';
     });
   }
 

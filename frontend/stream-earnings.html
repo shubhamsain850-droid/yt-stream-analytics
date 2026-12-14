@@ -90,7 +90,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=10.9">
+  <link rel="stylesheet" href="styles.css?v=11.0">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 
@@ -890,6 +890,16 @@
         <button class="tm-free-strip-btn" type="button" onclick="window.TubeMetrixAuth && (window.TubeMetrixAuth.isLoggedIn() ? window.TubeMetrixAuth.openCreditsModal() : window.TubeMetrixAuth.openAuthModal('Sign in with Google to get 3 free single streams every week!'))">Sign In Free (3/Wk)</button>
       </div>
 
+      <div class="tm-free-strip tm-mini-trial-strip">
+        <div class="tm-free-strip-left">
+          <span class="tm-free-strip-badge">MINI TRIAL • FROM ₹49 / $2.99</span>
+          <div class="tm-free-strip-text" data-tm-mini-copy>
+            <strong>Quick Entry Pack: $2.99 for 10 Credits (India UPI: ₹49)</strong> — covers 10 Full Stream Audits, 10 Video Comment exports (1k each), or 30,000 Live Chats. Never expires.
+          </div>
+        </div>
+        <button class="tm-free-strip-btn" type="button" data-tm-mini-cta onclick="window.TubeMetrixAuth && window.TubeMetrixAuth.startCheckout(window.TubeMetrixAuth.getPricingRegion() === 'INR' ? 'in_10' : 'usd_10')">⚡ Buy 10 Credits ($2.99)</button>
+      </div>
+
       <div class="public-pricing-grid public-credits-grid">
         <div class="pricing-card">
           <div class="pricing-card-top">
@@ -929,7 +939,7 @@
           <ul class="pricing-features">
             <li data-tm-pack-chats-bullet="credits_30">✓ <strong>500 Credits</strong> (= 500 Full Streams • 1.5M Live Chats • 500k Comments)</li>
             <li data-tm-pack-extra1="credits_30">✓ Custom URL Batch &amp; Full Channel History</li>
-            <li data-tm-pack-extra2="credits_30">✓ 14-Day Cloud Backups + Priority Queue</li>
+            <li data-tm-pack-extra2="credits_30">✓ 14-Day Cloud Backups &amp; Resume Checkpoints</li>
           </ul>
           <button class="btn-checkout-plan btn-checkout-featured" type="button" data-tm-pack-cta="credits_30" onclick="window.TubeMetrixAuth && window.TubeMetrixAuth.startCheckout(this.dataset.resolvedPack || 'credits_30')">Buy 500 Credits ($29)</button>
         </div>
@@ -951,7 +961,7 @@
           <ul class="pricing-features">
             <li data-tm-pack-chats-bullet="credits_100">✓ <strong>1,000 Credits</strong> (= 1,000 Full Streams • 3M Live Chats • 1M Comments)</li>
             <li data-tm-pack-extra1="credits_100">✓ Bulk Parallel Batch Engine &amp; Exports</li>
-            <li data-tm-pack-extra2="credits_100">✓ 14-Day Cloud Backups + VIP Queue Speed</li>
+            <li data-tm-pack-extra2="credits_100">✓ 14-Day Cloud Backups &amp; Parallel Batch</li>
           </ul>
           <button class="btn-checkout-plan" type="button" data-tm-pack-cta="credits_100" onclick="window.TubeMetrixAuth && window.TubeMetrixAuth.startCheckout(this.dataset.resolvedPack || 'credits_100')">Buy 1,000 Credits ($49)</button>
         </div>
@@ -1257,7 +1267,7 @@
     </div>
   </footer>
 
-  <script src="auth.js?v=5.8"></script>
+  <script src="auth.js?v=5.9"></script>
   <script src="cloud-backup.js?v=1.3"></script>
   <script src="app.js?v=10.6"></script>
   <script src="maintenance.js?v=4.1"></script>

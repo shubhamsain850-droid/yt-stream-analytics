@@ -12681,4 +12681,93 @@ body.light-mode .tm-smart-dismiss-btn {
   }
 }
 
+/* Free-vs-Credits Comparison Matrix & Direct Mini Trial Strip */
+.tm-mini-trial-strip {
+  margin-top: 14px;
+  border-color: rgba(56, 189, 248, 0.35);
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(99, 102, 241, 0.08));
+}
+
+.tm-mini-trial-strip .tm-free-strip-badge {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.4);
+  color: #38bdf8;
+}
+
+.tm-mini-trial-strip .tm-free-strip-btn {
+  background: linear-gradient(135deg, #0284c7, #2563eb);
+  border-color: rgba(56, 189, 248, 0.5);
+  color: #ffffff;
+}
+
+[data-theme="light"] .tm-mini-trial-strip,
+body.light-mode .tm-mini-trial-strip {
+  background: linear-gradient(135deg, #f0f9ff, #eef2ff);
+  border-color: #7dd3fc;
+}
+
+[data-theme="light"] .tm-mini-trial-strip .tm-free-strip-badge,
+body.light-mode .tm-mini-trial-strip .tm-free-strip-badge {
+  background: #e0f2fe;
+  border-color: #38bdf8;
+  color: #0369a1;
+}
+
+.tm-pricing-matrix-wrap {
+  max-width: 960px;
+  margin: 18px auto 6px;
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  overflow: hidden;
+  text-align: left;
+}
+
+.tm-pricing-matrix-head {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tm-pricing-matrix-head h3 {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.tm-pricing-matrix-sub {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.tm-pricing-matrix-wrap .table-responsive {
+  margin: 0;
+}
+
+.tm-pricing-matrix-wrap .data-table th,
+.tm-pricing-matrix-wrap .data-table td {
+  padding: 10px 14px;
+  font-size: 0.82rem;
+}
+
+.tm-pricing-matrix-foot {
+  margin: 0;
+  padding: 9px 16px;
+  font-size: 0.77rem;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-color);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+[data-theme="light"] .tm-pricing-matrix-foot,
+body.light-mode .tm-pricing-matrix-foot {
+  background: #f8fafc;
+}
+
+
 
