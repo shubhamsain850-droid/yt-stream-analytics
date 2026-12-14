@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Download YouTube Transcripts (TXT, SRT, VTT &amp; CSV)</title>
+  <meta name="description"
+    content="Extract YouTube video &amp; Shorts transcripts free without login or limits. Compare Plain TXT, SRT, VTT, Excel (.xlsx) &amp; CSV formats plus AI prompts.">
+  <meta name="author" content="TubeMetrix Editorial">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tubemetrix.net/blog/how-to-download-youtube-transcript-txt-srt-csv">
+  <script>
+    if (window.location.hostname.endsWith('.pages.dev')) {
+      window.location.replace('https://tubemetrix.net' + window.location.pathname + window.location.search + window.location.hash);
+    }
+  </script>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5.1">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta property="og:image" content="https://tubemetrix.net/assets/screenshots/tubemetrix-transcript-formats.jpg">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://tubemetrix.net/blog/how-to-download-youtube-transcript-txt-srt-csv">
+  <meta property="og:title" content="How to Download YouTube Transcripts (TXT, SRT, VTT &amp; CSV) — TubeMetrix">
+  <meta property="og:description"
+    content="Step-by-step workflow to extract clean YouTube video &amp; Shorts transcripts free without sign-in across TXT, SRT, VTT, XLSX, CSV &amp; JSON.">
+  <meta property="og:site_name" content="TubeMetrix">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "headline": "How to Download YouTube Transcripts in TXT, SRT, VTT, Excel & CSV (Free Unlimited Guide)",
+        "description": "Complete guide to extracting YouTube video and Shorts transcripts without sign-in, choosing between TXT, SRT, VTT, Excel (.xlsx), CSV, and JSON, and turning lectures into AI study notes.",
+        "datePublished": "2026-12-14",
+        "dateModified": "2026-12-14",
+        "author": {"@type": "Organization", "name": "TubeMetrix Editorial"},
+        "publisher": {"@type": "Organization", "name": "TubeMetrix", "logo": {"@type": "ImageObject", "url": "https://tubemetrix.net/icon-512.png"}},
+        "mainEntityOfPage": "https://tubemetrix.net/blog/how-to-download-youtube-transcript-txt-srt-csv",
+        "image": [
+          "https://tubemetrix.net/assets/screenshots/tubemetrix-transcript-formats.jpg",
+          "https://tubemetrix.net/assets/screenshots/tubemetrix-transcript-ai-workflow.jpg"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tubemetrix.net/"},
+          {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tubemetrix.net/blog/"},
+          {"@type": "ListItem", "position": 3, "name": "Download YouTube Transcripts Guide", "item": "https://tubemetrix.net/blog/how-to-download-youtube-transcript-txt-srt-csv"}
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I download YouTube transcripts without installing Chrome extensions or signing in?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. TubeMetrix YouTube Transcript Downloader runs directly in desktop and mobile browsers without requiring Google Sign-In, credits, extensions, or API keys."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I export Plain TXT, SRT, or WebVTT for ChatGPT vs. video editing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use Plain TXT or Timestamped TXT when pasting transcripts into ChatGPT, Claude, or study documents so token budget goes to spoken words rather than formatting syntax. Export SRT for Premiere Pro, CapCut, and DaVinci Resolve, and VTT for HTML5 web players."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do manual captions produce cleaner transcripts than auto-generated ASR captions?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Manual captions are edited by the creator with accurate punctuation, speaker terms, and brand spellings, whereas auto-generated ASR tracks come from YouTube speech recognition and can merge or omit punctuation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does TubeMetrix support Hindi, Japanese, and non-English YouTube transcripts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can switch to any caption track published on the video, and CSV exports include UTF-8 BOM encoding so Devanagari, kanji, Arabic, and emojis open without garbled characters in Excel."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=10.9">
+  <link rel="stylesheet" href="/blog/blog.css?v=1.2">
+  <style>
+    .tr-blog-launcher {
+      background: linear-gradient(135deg, rgba(255, 0, 51, 0.08), rgba(0, 242, 254, 0.08));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 16px;
+      padding: 1.25rem;
+      margin: 1.5rem 0 2rem;
+    }
+    .tr-blog-launcher-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 0.75rem;
+    }
+    .tr-blog-launcher-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 242, 254, 0.14);
+      color: #00f2fe;
+      border: 1px solid rgba(0, 242, 254, 0.3);
+    }
+    [data-theme="light"] .tr-blog-launcher-pill {
+      color: #0369a1;
+      background: #e0f2fe;
+      border-color: #7dd3fc;
+    }
+    .tr-blog-shot {
+      margin: 1.65rem 0;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background: #0b0f19;
+    }
+    .tr-blog-shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .tr-blog-shot figcaption {
+      padding: 0.75rem 1rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+
+<body>
+  <header class="top-nav">
+    <div class="nav-container">
+      <a href="/" class="logo" title="TubeMetrix Home">
+        <div class="logo-icon"><svg viewBox="0 0 100 100" fill="none" style="width:100%;height:100%;"><rect x="2" y="2" width="96" height="96" rx="26" fill="#ff0033"/><rect x="18" y="22" width="64" height="15" rx="7.5" fill="#ffffff"/><rect x="33.5" y="48" width="9" height="28" rx="4.5" fill="#ffffff" opacity="0.82"/><rect x="57.5" y="32" width="9" height="44" rx="4.5" fill="#00f2fe"/><path d="M 22 74 L 75 24" stroke="#00f2fe" stroke-width="5.5" stroke-linecap="round"/><path d="M 57 24 L 75 24 L 75 42" fill="none" stroke="#00f2fe" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="logo-text"><div class="logo-title">Tube<span>Metrix</span></div></div>
+      </a>
+      <div class="page-nav-wrapper">
+        <nav class="page-nav">
+          <a href="/" class="nav-tab-link"><span class="nav-tab-icon">💬</span><span class="nav-text-full">Live Chat &amp; Comments</span><span class="nav-text-short">Comments</span></a>
+          <a href="/youtube-transcript-downloader" class="nav-tab-link"><span class="nav-tab-icon">📝</span><span class="nav-text-full">Transcript</span><span class="nav-text-short">Transcript</span></a>
+          <a href="/stream-earnings" class="nav-tab-link"><span class="nav-tab-icon">💰</span><span class="nav-text-full">Stream Earnings</span><span class="nav-text-short">Earnings</span></a>
+          <a href="/revenue" class="nav-tab-link"><span class="nav-tab-icon">📊</span><span class="nav-text-full">Channel Analytics</span><span class="nav-text-short">Analytics</span></a>
+          <a href="/blog/" class="nav-tab-link active"><span class="nav-tab-icon">📚</span><span class="nav-text-full">Blog</span><span class="nav-text-short">Blog</span></a>
+        </nav>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" id="themeToggleBtn" type="button" title="Switch Theme (Light / Dark)">
+          <span class="theme-icon" id="themeIcon">☀️</span>
+          <span class="theme-text" id="themeText">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="blog-article-shell">
+    <nav class="blog-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><span>/</span>
+      <a href="/blog/">Blog</a><span>/</span>
+      <span>YouTube Transcript Downloader Guide</span>
+    </nav>
+
+    <header class="article-hero">
+      <div class="blog-card-meta">
+        <span class="blog-cat-pill">📝 Transcripts &amp; Subtitles</span>
+        <span class="blog-meta-dot">•</span>
+        <span>Updated December 14, 2026</span>
+        <span class="blog-meta-dot">•</span>
+        <span>8 min read</span>
+      </div>
+      <h1>How to Download YouTube Video &amp; Shorts Transcripts in TXT, SRT, VTT, Excel &amp; CSV</h1>
+      <p class="article-lead">
+        Stop highlighting tiny lines inside YouTube's built-in transcript panel. Learn how to extract full, punctuation-cleaned transcripts and subtitle tracks from any public YouTube video or Shorts clip—100% free without signing in—in TXT, SRT, VTT, Excel (<code>.xlsx</code>), UTF-8 BOM CSV, and JSON formats.
+      </p>
+    </header>
+
+    <div class="tr-blog-launcher" aria-label="Launch Free YouTube Transcript Downloader">
+      <div class="tr-blog-launcher-head">
+        <strong>⚡ Extract Any YouTube Video Transcript Free (Unlimited • No Sign-In)</strong>
+        <span class="tr-blog-launcher-pill">TXT • SRT • VTT • XLSX • CSV • JSON</span>
+      </div>
+      <form class="blog-mini-row" onsubmit="return launchTranscriptTool(event)">
+        <input id="transcriptBlogUrlInput" class="blog-mini-input" type="text" placeholder="Paste youtube.com/watch?v=... or youtube.com/shorts/..." required>
+        <button type="submit" class="blog-mini-btn">Extract Free →</button>
+      </form>
+      <p style="margin:0.65rem 0 0;font-size:0.84rem;color:var(--text-secondary);">
+        Zero login wall, zero credits required—switch between manual captions and auto-generated speech tracks instantly inside <a href="/youtube-transcript-downloader" style="color:#00f2fe;">TubeMetrix Transcript Downloader</a>.
+      </p>
+    </div>
+
+    <article class="article-prose">
+      <h2 id="why-youtube-sidebar-fails">1. Why Copying From YouTube's Native Transcript Box Wastes Time</h2>
+      <p>
+        YouTube technically lets desktop viewers click <em>More → Show transcript</em> underneath a video description. Yet anyone who tries using that built-in sidebar for serious research, video editing, or AI study notes quickly runs into four practical walls:
+      </p>
+      <ul>
+        <li><strong>Broken Line Breaks:</strong> Drag-selecting across YouTube's sidebar places timestamps on separate lines every 4–6 words. Pasting an hour-long lecture into Google Docs or Notion requires tedious regex cleanup before you can read a smooth paragraph.</li>
+        <li><strong>No Subtitle File Exports (<code>.srt</code> / <code>.vtt</code>):</strong> Video editors working in Adobe Premiere Pro, CapCut, or DaVinci Resolve cannot save YouTube's HTML panel as valid SubRip (<code>.srt</code>) or WebVTT (<code>.vtt</code>) subtitle files.</li>
+        <li><strong>No Spreadsheet Columns:</strong> Marketers auditing product mentions, timestamped sponsor reads, or keyword density need numeric start/end seconds alongside clean text in Excel (<code>.xlsx</code>) or UTF-8 BOM CSV—not plain unsearchable text blobs.</li>
+        <li><strong>Mobile App Friction:</strong> On iOS and Android browsers, copy-selecting long transcript panels reliably stalls or truncates halfway through a 45-minute podcast.</li>
+      </ul>
+      <p>
+        A dedicated browser tool like the <a href="/youtube-transcript-downloader" style="color:#00f2fe;">TubeMetrix YouTube Transcript Downloader</a> solves all four bottlenecks in one pass without asking for a Google login, browser extension, or API key.
+      </p>
+
+      <h2 id="choosing-right-format">2. Choosing the Right Transcript Format: Plain TXT vs. SRT vs. VTT vs. XLSX</h2>
+      <p>
+        Before exporting captions, pick the file type built for your downstream app. Sending raw <code>.srt</code> index counters into ChatGPT wastes roughly 20–30% of your prompt context window on numeric timecodes instead of ideas, whereas importing plain <code>.txt</code> into CapCut loses every sync point on your video timeline.
+      </p>
+
+      <figure class="tr-blog-shot">
+        <img src="/assets/screenshots/tubemetrix-transcript-formats.jpg" alt="YouTube video flowing into 5 export formats: TXT Plain, TXT [00:12], SRT Subtitles, VTT Web, and XLSX CSV JSON" loading="lazy">
+        <figcaption><strong>Seven Output Formats, One Paste:</strong> TubeMetrix structures the same YouTube caption track cleanly into plain prose, timestamped logs, video editor subtitles, and spreadsheet workbooks.</figcaption>
+      </figure>
+
+      <div class="prose-table-wrap">
+        <table class="prose-table">
+          <thead>
+            <tr>
+              <th>Export Format</th>
+              <th>Sample Syntax Inside File</th>
+              <th>Best Workflow Match</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>TXT (Plain Paragraphs)</strong></td>
+              <td>Clean spoken prose grouped cleanly without numbers</td>
+              <td>ChatGPT, Claude, NotebookLM, Obsidian &amp; blog drafting</td>
+            </tr>
+            <tr>
+              <td><strong>TXT (Timestamped)</strong></td>
+              <td><code>[1:42] Here is the exact checklist...</code></td>
+              <td>YouTube chapters, podcast show notes &amp; citation logs</td>
+            </tr>
+            <tr>
+              <td><strong>SubRip (<code>.srt</code>)</strong></td>
+              <td><code>00:01:42,150 --&gt; 00:01:45,800</code> (comma ms)</td>
+              <td>Premiere Pro, CapCut, DaVinci Resolve, VLC &amp; Descript</td>
+            </tr>
+            <tr>
+              <td><strong>WebVTT (<code>.vtt</code>)</strong></td>
+              <td><code>WEBVTT</code> header + dot ms (<code>.150</code>)</td>
+              <td>HTML5 <code>&lt;track&gt;</code> players, Teachable/Kajabi &amp; LMS</td>
+            </tr>
+            <tr>
+              <td><strong>Excel (<code>.xlsx</code>) &amp; CSV</strong></td>
+              <td><code>Index, Timestamp, StartSec, EndSec, Text</code></td>
+              <td>Excel keyword filters, Pandas scripts &amp; multi-language sheets</td>
+            </tr>
+            <tr>
+              <td><strong>JSON (<code>.json</code>)</strong></td>
+              <td>Millisecond timings + video metadata + full text</td>
+              <td>Custom RAG search, vector embeddings &amp; AI pipelines</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="manual-vs-asr">3. Manual Captions vs. Auto-Generated (ASR) &amp; Non-Overlapping Subtitles</h2>
+      <p>
+        Almost every public YouTube video carries at least one speech track inside its player metadata, usually divided into two tiers:
+      </p>
+      <ol>
+        <li><strong>Manual Creator Subtitles:</strong> Uploaded or reviewed by the channel owner. They contain real punctuation, technical jargon (e.g., library names, brand SKUs), and clean sentence casing. Whenever both manual and auto-generated English tracks exist, TubeMetrix automatically prioritizes the manual track first.</li>
+        <li><strong>Auto-Generated Captions (ASR):</strong> Generated automatically by YouTube speech recognition when a creator skips uploading subtitles. ASR captions often include overlapping rolling display windows in YouTube's raw XML (where line #1 officially runs for 7.1 seconds even though line #2 already starts at 3.0 seconds).</li>
+      </ol>
+      <p>
+        <strong>How TubeMetrix Cleans Overlapping Cues:</strong> If you export raw un-trimmed YouTube ASR timing straight to <code>.srt</code>, editing software stacks two overlapping lines on screen at once. Our parser automatically trims consecutive cue end-timestamps so line #1 closes cleanly the instant line #2 begins—keeping captions flicker-free inside CapCut, Premiere Pro, and VLC.
+      </p>
+
+      <h2 id="step-by-step-desktop-mobile">4. Step-by-Step: How to Download a YouTube Transcript (Desktop &amp; Mobile)</h2>
+      <p>
+        Whether you are reviewing a 2-hour coding lecture on a phone or prepping translated subtitles at a workstation, extracting any public transcript takes less than five seconds:
+      </p>
+      <ol>
+        <li><strong>Copy the Video Link:</strong> Open any public YouTube video, Shorts link (<code>youtube.com/shorts/...</code>), or archived live stream (<code>youtube.com/live/...</code>) and tap <em>Share → Copy link</em>.</li>
+        <li><strong>Paste &amp; Extract Free:</strong> Open the <a href="/youtube-transcript-downloader" style="color:#00f2fe;">YouTube Transcript Downloader</a>, click <strong>Paste</strong>, and hit <strong>Extract Transcript</strong>. No Google account or credit balance is checked.</li>
+        <li><strong>Switch Language Track (If Available):</strong> If the creator published multiple tracks (such as English, German, Japanese, Hindi, or Spanish), pick the desired language in the <strong>Caption Track</strong> dropdown to reload immediately.</li>
+        <li><strong>Search Inside or Toggle View Mode:</strong> Type any keyword in the in-browser reader box to jump straight to relevant lines—clicking any timestamp badge like <code>04:12</code> opens YouTube right at that second—or switch to <strong>Paragraphs Mode</strong> for distraction-free reading.</li>
+        <li><strong>Copy or Export:</strong> Choose <strong>Copy Plain Text</strong>, <strong>Download TXT</strong>, <strong>SRT Subtitles</strong>, <strong>VTT Web</strong>, <strong>Excel (.xlsx)</strong>, <strong>CSV (UTF-8 BOM)</strong>, or <strong>JSON</strong>.</li>
+      </ol>
+
+      <h2 id="ai-workflows-chatgpt-claude">5. Turning Long YouTube Transcripts Into Study Notes, Articles &amp; Video Clips With AI</h2>
+      <p>
+        The fastest-growing use case for YouTube transcript extraction isn't reading raw captions—it's turning 60-minute podcasts, university lectures, and SaaS product demos into structured assets inside ChatGPT, Claude, or Gemini in under two minutes.
+      </p>
+
+      <figure class="tr-blog-shot">
+        <img src="/assets/screenshots/tubemetrix-transcript-ai-workflow.jpg" alt="3-step AI workflow: Paste YouTube URL, Extract Clean Transcript & Language, and generate ChatGPT Claude Notes, Blog SEO Summary, and SRT Captions" loading="lazy">
+        <figcaption><strong>Built-In AI Workflow Pipeline:</strong> Pair clean timestamped transcripts with structured prompts to extract verified timestamps without hallucinated quotes.</figcaption>
+      </figure>
+
+      <p>
+        Right below the extracted transcript inside our tool, one-click buttons automatically package the transcript alongside tested prompts. You can also copy any of these three templates directly:
+      </p>
+
+      <h3>Prompt 1: Timestamped Study Notes &amp; Key Moments</h3>
+      <div class="blog-prompt-box">
+        <button type="button" class="blog-copy-btn" onclick="copyTrPrompt(this)">Copy AI Prompt</button>
+        <pre>Analyze this timestamped YouTube transcript. Output:
+1. Core thesis in 2 plain sentences.
+2. Top 6 actionable insights or frameworks explained, citing exact [MM:SS] timestamps so I can verify each point in the video.
+3. Unresolved caveats or prerequisites the speaker assumed viewers already knew.
+Do not invent numbers or quotes not present in the transcript.</pre>
+      </div>
+
+      <h3>Prompt 2: YouTube-to-Blog Article Outline With Proof Points</h3>
+      <div class="blog-prompt-box">
+        <button type="button" class="blog-copy-btn" onclick="copyTrPrompt(this)">Copy AI Prompt</button>
+        <pre>Convert this YouTube video transcript into a crisp, readable article structure:
+- 1 descriptive title (under 60 characters)
+- 4 to 6 logical H2 subheadings following a tutorial order rather than conversational tangents
+- Bullet key steps under each H2 with real metrics/tools named by the speaker
+- Strip filler greetings, sponsor transitions, and repetitive verbal pauses.</pre>
+      </div>
+
+      <h3>Prompt 3: Combined Transcript + Audience Comments Content-Gap Finder</h3>
+      <p>
+        Smart creators go one step further: extract the video's spoken <strong>transcript</strong> using the <a href="/youtube-transcript-downloader" style="color:#00f2fe;">Transcript Downloader</a> AND export the viewer <strong>comments</strong> (including nested <code>ParentCommentID</code> replies) using the main <a href="/?mode=comments" style="color:#00f2fe;">TubeMetrix Comments Downloader</a>, then paste both into Claude or ChatGPT using <a href="/analyze-with-ai" style="color:#00f2fe;">TubeMetrix AI Workspace</a>:
+      </p>
+      <div class="blog-prompt-box">
+        <button type="button" class="blog-copy-btn" onclick="copyTrPrompt(this)">Copy AI Prompt</button>
+        <pre>I have attached BOTH (A) the speaker's YouTube video transcript and (B) the top audience comments with reply threads. Identify:
+1. Confusions: topics the speaker rushed through in the transcript that triggered repeated viewer questions in the comments.
+2. Objections: viewers disagreeing with a claim made at a specific timestamp.
+3. Three high-CTR follow-up video titles tailored to those exact unresolved questions.</pre>
+      </div>
+
+      <h2 id="unicode-excel-hindi">6. Fixing Garbled Hindi, Japanese &amp; Emoji Characters in CSV / Excel</h2>
+      <p>
+        Creators working across Indian, Japanese, Korean, or European markets frequently complain that exporting subtitles into <code>.csv</code> turns Hinglish/Devanagari (नमस्ते), Japanese kanji (文字化けなし), or emojis into broken symbols when double-clicked inside Microsoft Excel.
+      </p>
+      <p>
+        That happens when tools save raw UTF-8 text without a leading Byte Order Mark (<code>\uFEFF</code>). Excel on Windows defaults to legacy Windows-1252 encoding unless that invisible BOM header is present. TubeMetrix automatically prepends UTF-8 BOM to every transcript <code>.csv</code> file—and also builds native <code>.xlsx</code> workbooks—so multilingual captions, mathematical symbols, and exact <code>StartSec</code> / <code>EndSec</code> columns open cleanly with zero manual import wizards.
+      </p>
+
+      <h2 id="faq">7. Frequently Asked Questions</h2>
+      <div class="article-faq-list">
+        <details open>
+          <summary>Is the TubeMetrix Transcript Downloader really unlimited and login-free?</summary>
+          <p>Yes. Unlike our high-volume batch comment pipelines, the YouTube Transcript Downloader requires zero sign-in, deducts zero credits, and imposes no weekly run counter on public videos and Shorts.</p>
+        </details>
+        <details>
+          <summary>Why do some videos say no captions or transcripts are available?</summary>
+          <p>A video returns no transcript only when the uploader explicitly disabled subtitles/captions on YouTube, the track is still processing on a brand-new upload or ended live stream, or the video contains purely instrumental music without speech.</p>
+        </details>
+        <details>
+          <summary>Can I convert a downloaded SRT file cleanly to Plain Text?</summary>
+          <p>Even simpler: there is no need to convert manually. After extracting the video once, click both <strong>Download SRT Subtitles</strong> for your video editor and <strong>Download TXT (Plain)</strong> for ChatGPT, docs, or reading notes from the same toolbar.</p>
+        </details>
+        <details>
+          <summary>Which TubeMetrix tools pair best with video transcripts?</summary>
+          <p>Pair transcripts with our <a href="/" style="color:#00f2fe;">YouTube Comments &amp; Live Chat Downloader</a> (with <code>ParentCommentID</code> nested replies), inspect replies in the <a href="/youtube-comment-viewer" style="color:#00f2fe;">Online Comment Viewer</a>, or audit live stream creator payouts inside our <a href="/stream-earnings" style="color:#00f2fe;">Super Chat &amp; Jewels Earnings Auditor</a>.</p>
+        </details>
+      </div>
+
+      <div class="inline-tool-cta">
+        <div class="inline-tool-cta-text">
+          <h4>Ready to Download Your First Transcript?</h4>
+          <p>Paste any public YouTube video or Shorts URL—zero sign-in, instant TXT, SRT, VTT, Excel (.xlsx), CSV &amp; JSON.</p>
+        </div>
+        <a href="/youtube-transcript-downloader" class="inline-tool-btn">Open Free Transcript Downloader →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand-col">
+        <div class="logo-text" style="font-size: 1.15rem; font-weight: 800;">Tube<span style="color: var(--accent-red, #ff0033);">Metrix</span></div>
+        <p class="footer-desc">YouTube creator intelligence suite by RedFire Corporation: free unlimited transcripts, comment archives, live chats &amp; revenue audits.</p>
+      </div>
+      <div class="footer-links-group">
+        <div class="footer-link-col">
+          <span class="footer-col-title">Tools &amp; Calculators</span>
+          <a href="/" class="footer-link">Comments &amp; Live Chat Downloader</a>
+          <a href="/youtube-transcript-downloader" class="footer-link">YouTube Transcript Downloader</a>
+          <a href="/stream-earnings" class="footer-link">Stream Earnings Calculator</a>
+          <a href="/revenue" class="footer-link">Channel Statistics &amp; Analytics</a>
+        </div>
+        <div class="footer-link-col">
+          <span class="footer-col-title">Resources</span>
+          <a href="/blog/" class="footer-link">TubeMetrix Blog</a>
+          <a href="/blog/youtube-comments-chatgpt-claude-viral-video-ideas-prompts" class="footer-link">ChatGPT &amp; Claude Prompt Guide</a>
+          <a href="/privacy" class="footer-link">Privacy Policy</a>
+          <a href="/terms" class="footer-link">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom-bar">
+      <p>© 2026 TubeMetrix — A RedFire Corporation Product • <a href="mailto:support@tubemetrix.net" style="color:inherit;text-decoration:underline;">support@tubemetrix.net</a></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var saved = localStorage.getItem('TubeMetrix_theme') || localStorage.getItem('theme') || 'dark';
+      var t = saved === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+      var btn = document.getElementById('themeToggleBtn');
+      var icon = document.getElementById('themeIcon');
+      var txt = document.getElementById('themeText');
+      if (icon) icon.textContent = t === 'dark' ? '☀️' : '🌙';
+      if (txt) txt.textContent = t === 'dark' ? 'Light' : 'Dark';
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', next);
+          localStorage.setItem('TubeMetrix_theme', next);
+          localStorage.setItem('theme', next);
+          if (icon) icon.textContent = next === 'dark' ? '☀️' : '🌙';
+          if (txt) txt.textContent = next === 'dark' ? 'Light' : 'Dark';
+        });
+      }
+    })();
+    function launchTranscriptTool(e) {
+      e.preventDefault();
+      var val = (document.getElementById('transcriptBlogUrlInput').value || '').trim();
+      if (!val) return false;
+      window.location.href = '/youtube-transcript-downloader?url=' + encodeURIComponent(val);
+      return false;
+    }
+    function copyTrPrompt(btn) {
+      var pre = btn.parentElement.querySelector('pre');
+      if (pre && navigator.clipboard) {
+        navigator.clipboard.writeText(pre.textContent.trim()).then(function () {
+          var prev = btn.textContent;
+          btn.textContent = '✅ Copied!';
+          setTimeout(function () { btn.textContent = prev; }, 1600);
+        });
+      }
+    }
+  </script>
+  <script src="/maintenance.js?v=4.1"></script>
+  <script src="/translator.js?v=1.0"></script>
+</body>
+
+</html>

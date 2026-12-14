@@ -10,5 +10,7 @@
 /bulk-youtube-comment-downloader /download/bulk 301
 /channel-comments-downloader /download/channel 301
 /export-youtube-comments-to-excel / 301
+/download/transcript /youtube-transcript-downloader 301
+/transcript-downloader /youtube-transcript-downloader 301
 
 

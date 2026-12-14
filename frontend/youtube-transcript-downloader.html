@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Transcript Downloader — Free TXT, SRT, VTT &amp; CSV</title>
+  <meta name="description" content="Download YouTube video &amp; Shorts transcripts free without login or limits. Export TXT, timestamps, SRT, VTT, Excel (.xlsx), UTF-8 BOM CSV &amp; JSON fast." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://tubemetrix.net/youtube-transcript-downloader" />
+  <script>
+    if (window.location.hostname.endsWith('.pages.dev')) {
+      window.location.replace('https://tubemetrix.net' + window.location.pathname + window.location.search + window.location.hash);
+    }
+  </script>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5.1">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="YouTube Transcript Downloader — Free TXT, SRT, VTT, Excel &amp; CSV | TubeMetrix" />
+  <meta property="og:description" content="Extract any YouTube video or Shorts transcript in seconds with zero limits or login. Copy cleanly or export TXT, SRT, VTT, XLSX, CSV &amp; JSON." />
+  <meta property="og:url" content="https://tubemetrix.net/youtube-transcript-downloader" />
+  <meta property="og:site_name" content="TubeMetrix" />
+  <meta property="og:image" content="https://tubemetrix.net/assets/screenshots/tubemetrix-transcript-formats.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "TubeMetrix YouTube Transcript Downloader",
+        "url": "https://tubemetrix.net/youtube-transcript-downloader",
+        "description": "Free unlimited YouTube video and Shorts transcript downloader exporting Plain TXT, Timestamped TXT, SRT, VTT, Excel (.xlsx), UTF-8 BOM CSV, and JSON without login or limits.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tubemetrix.net/"},
+          {"@type": "ListItem", "position": 2, "name": "YouTube Transcript Downloader", "item": "https://tubemetrix.net/youtube-transcript-downloader"}
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is TubeMetrix YouTube Transcript Downloader free without limits or login?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The YouTube Transcript Downloader works completely free without signing in, without credits, and without weekly extraction caps for standard public videos and Shorts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which subtitle and transcript formats can I download?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can copy to clipboard or download Plain Text (.txt), Timestamped Text (.txt), SubRip (.srt), WebVTT (.vtt), real Excel (.xlsx), UTF-8 BOM CSV (.csv), and structured JSON (.json)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it extract both manual captions and auto-generated YouTube transcripts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. TubeMetrix detects both creator-uploaded manual subtitles and YouTube auto-generated speech-to-text (ASR) tracks, and lets you switch between all available caption languages."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between SRT and VTT subtitle files?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "SRT uses comma millisecond separators (00:01:12,400) for video editors like Premiere Pro, CapCut, and DaVinci Resolve, while WebVTT (.vtt) begins with WEBVTT and uses dots (00:01:12.400) for HTML5 web players."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why did Hindi or Japanese text look broken in older CSV tools?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Microsoft Excel misreads raw UTF-8 CSV files without a Byte Order Mark (BOM). TubeMetrix prepends UTF-8 BOM headers cleanly so Hindi Devanagari, Japanese, Arabic, and emojis render accurately in Excel."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=10.9" />
+  <style>
+    .tr-shell {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 2rem 1rem 4rem;
+    }
+    .tr-hero {
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+    .tr-hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: rgba(0, 242, 254, 0.12);
+      color: #00f2fe;
+      border: 1px solid rgba(0, 242, 254, 0.3);
+      margin-bottom: 0.9rem;
+    }
+    [data-theme="light"] .tr-hero-pill {
+      background: rgba(2, 132, 199, 0.1);
+      color: #0369a1;
+      border-color: rgba(2, 132, 199, 0.3);
+    }
+    .tr-hero h1 {
+      font-size: clamp(1.7rem, 4.3vw, 2.65rem);
+      font-weight: 800;
+      line-height: 1.18;
+      margin: 0 0 0.7rem;
+    }
+    .tr-hero p {
+      max-width: 690px;
+      margin: 0 auto;
+      color: var(--text-secondary);
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+    .tr-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.35rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+    }
+    .tr-helper-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-color);
+    }
+    .tr-sample-btn {
+      background: rgba(56, 189, 248, 0.12);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 36px;
+    }
+    .tr-sample-btn:hover { background: rgba(56, 189, 248, 0.22); }
+    [data-theme="light"] .tr-sample-btn {
+      color: #0284c7;
+      background: #e0f2fe;
+      border-color: #7dd3fc;
+    }
+    .tr-lang-wrap {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tr-status-banner {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      margin-top: 1.25rem;
+      padding: 1rem 1.2rem;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      font-weight: 600;
+    }
+    .tr-error-banner {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      margin-top: 1.25rem;
+      padding: 1rem 1.2rem;
+      border-radius: 12px;
+      background: rgba(255, 0, 51, 0.1);
+      border: 1px solid rgba(255, 0, 51, 0.35);
+      color: #ff6b81;
+      font-weight: 600;
+    }
+    [data-theme="light"] .tr-error-banner { color: #be123c; }
+    .tr-spinner {
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(56, 189, 248, 0.3);
+      border-top-color: #38bdf8;
+      border-radius: 50%;
+      animation: trSpin 0.8s linear infinite;
+      flex-shrink: 0;
+    }
+    @keyframes trSpin { to { transform: rotate(360deg); } }
+
+    .tr-results-wrap {
+      display: none;
+      margin-top: 1.5rem;
+    }
+    .tr-meta-card {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    .tr-thumb {
+      width: 150px;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 10px;
+      flex-shrink: 0;
+      border: 1px solid var(--border-color);
+    }
+    .tr-meta-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 0 0 4px;
+      color: var(--text-primary);
+    }
+    .tr-meta-sub {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+    .tr-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+    .tr-kpi-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      text-align: center;
+    }
+    .tr-kpi-label { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 3px; }
+    .tr-kpi-val { font-size: 1.15rem; font-weight: 800; color: var(--text-primary); }
+
+    .tr-toolbar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    .tr-toolbar-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .tr-btn-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tr-fmt-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 13px;
+      min-height: 42px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .tr-fmt-btn:hover {
+      transform: translateY(-1px);
+      border-color: #00f2fe;
+    }
+    .tr-fmt-btn.primary {
+      background: #ff0033;
+      color: #ffffff;
+      border-color: #ff0033;
+    }
+    .tr-fmt-btn.accent {
+      background: rgba(0, 242, 254, 0.14);
+      color: #00f2fe;
+      border-color: rgba(0, 242, 254, 0.35);
+    }
+    [data-theme="light"] .tr-fmt-btn {
+      background: #f8fafc;
+    }
+    [data-theme="light"] .tr-fmt-btn.accent {
+      background: #e0f2fe;
+      color: #0369a1;
+      border-color: #7dd3fc;
+    }
+
+    .tr-reader-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .tr-reader-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .tr-search-box {
+      flex: 1 1 240px;
+      min-width: 0;
+    }
+    .tr-search-box input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-main);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+    }
+    .tr-mode-switch {
+      display: inline-flex;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .tr-mode-btn {
+      padding: 8px 12px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .tr-mode-btn.active {
+      background: #ff0033;
+      color: #ffffff;
+    }
+    .tr-reader-scroll {
+      max-height: 480px;
+      overflow-y: auto;
+      padding: 0.85rem 1rem;
+    }
+    .tr-line-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 8px 6px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .tr-line-row:last-child { border-bottom: none; }
+    .tr-time-chip {
+      display: inline-block;
+      min-width: 56px;
+      text-align: center;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.14);
+      color: #38bdf8;
+      font-family: monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .tr-time-chip:hover { text-decoration: underline; }
+    [data-theme="light"] .tr-time-chip {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    .tr-line-text {
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+    .tr-para-block {
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .tr-para-block p {
+      margin: 6px 0 0;
+      font-size: 0.96rem;
+      line-height: 1.68;
+      color: var(--text-primary);
+    }
+    .tr-highlight {
+      background: rgba(250, 204, 21, 0.35);
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+    .tr-empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+    }
+
+    .tr-ai-bar {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+    }
+
+    .tr-edu-section {
+      margin-top: 2.2rem;
+      display: grid;
+      gap: 1.25rem;
+    }
+    .tr-edu-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.35rem;
+    }
+    .tr-edu-box h2 {
+      font-size: 1.25rem;
+      margin: 0 0 0.75rem;
+    }
+    .tr-edu-box p, .tr-edu-box li {
+      color: var(--text-secondary);
+      line-height: 1.65;
+      font-size: 0.94rem;
+    }
+    .tr-faq-item {
+      border-top: 1px solid var(--border-color);
+      padding-top: 0.9rem;
+      margin-top: 0.9rem;
+    }
+    .tr-faq-item h3 {
+      font-size: 1rem;
+      margin: 0 0 0.35rem;
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 720px) {
+      .tr-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tr-meta-card { flex-direction: column; align-items: flex-start; }
+      .tr-thumb { width: 100%; max-width: 320px; }
+    }
+    @media (max-width: 540px) {
+      .tr-shell { padding: 1.25rem 0.75rem 3rem; }
+      .tr-fmt-btn { flex: 1 1 calc(50% - 4px); font-size: 0.82rem; padding: 9px 8px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="top-nav">
+    <div class="nav-container">
+      <a href="/" class="logo" title="TubeMetrix Home">
+        <div class="logo-icon">
+          <svg viewBox="0 0 100 100" fill="none" style="width:100%;height:100%;">
+            <rect x="2" y="2" width="96" height="96" rx="26" fill="#ff0033"/>
+            <rect x="18" y="22" width="64" height="15" rx="7.5" fill="#ffffff"/>
+            <rect x="33.5" y="48" width="9" height="28" rx="4.5" fill="#ffffff" opacity="0.82"/>
+            <rect x="57.5" y="32" width="9" height="44" rx="4.5" fill="#00f2fe"/>
+            <path d="M 22 74 L 75 24" stroke="#00f2fe" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M 57 24 L 75 24 L 75 42" fill="none" stroke="#00f2fe" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <div class="logo-title">Tube<span>Metrix</span></div>
+        </div>
+      </a>
+
+      <div class="page-nav-wrapper">
+        <nav class="page-nav" id="mainPageNav">
+          <a href="/" class="nav-tab-link"><span class="nav-tab-icon">💬</span><span class="nav-text-full">Live Chat &amp; Comments</span><span class="nav-text-short">Comments</span></a>
+          <a href="/youtube-transcript-downloader" class="nav-tab-link active"><span class="nav-tab-icon">📝</span><span class="nav-text-full">Transcript</span><span class="nav-text-short">Transcript</span></a>
+          <a href="/stream-earnings" class="nav-tab-link"><span class="nav-tab-icon">💰</span><span class="nav-text-full">Stream Earnings</span><span class="nav-text-short">Earnings</span></a>
+          <a href="/revenue" class="nav-tab-link"><span class="nav-tab-icon">📊</span><span class="nav-text-full">Channel Analytics</span><span class="nav-text-short">Analytics</span></a>
+          <a href="/blog/" class="nav-tab-link"><span class="nav-tab-icon">📚</span><span class="nav-text-full">Blog</span><span class="nav-text-short">Blog</span></a>
+        </nav>
+      </div>
+
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" id="themeToggleBtn" type="button" title="Switch Theme (Light / Dark)">
+          <span class="theme-icon" id="themeIcon">☀️</span>
+          <span class="theme-text" id="themeText">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="tr-shell">
+    <section class="tr-hero">
+      <div class="tr-hero-pill">✨ 100% Free Unlimited • No Sign-In Required • No API Key</div>
+      <h1>YouTube Video &amp; Shorts Transcript Downloader</h1>
+      <p>
+        Extract clean captions and transcripts from any public YouTube video, Shorts, or live archive in seconds. Copy cleanly or download Plain TXT, Timestamped TXT, SRT, VTT, Excel (.xlsx), UTF-8 BOM CSV, and JSON.
+      </p>
+    </section>
+
+    <section class="tr-card" aria-label="YouTube Transcript Extractor Form">
+      <label class="input-label" for="transcriptUrlInput">Paste YouTube Video, Shorts, or Live Stream URL</label>
+      <div class="input-row">
+        <div class="input-wrapper">
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+            <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+          </svg>
+          <input type="text" id="transcriptUrlInput" placeholder="https://www.youtube.com/watch?v=... or youtube.com/shorts/..." autocomplete="off">
+          <button class="btn-paste" id="pasteTranscriptBtn" type="button">Paste</button>
+        </div>
+
+        <button class="btn-primary" id="startTranscriptBtn" type="button">
+          <span>Extract Transcript</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <div class="tr-helper-row">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="tr-sample-btn" id="sampleTranscriptBtn">▶ Try Sample Video</button>
+          <span style="font-size:0.83rem;color:var(--text-muted);">Supports manual captions &amp; auto-generated speech tracks</span>
+        </div>
+
+        <div class="tr-lang-wrap" id="transcriptLangWrap">
+          <label for="transcriptLangSelect" class="limit-label" style="margin:0;">Caption Track:</label>
+          <select id="transcriptLangSelect" class="limit-select"></select>
+        </div>
+      </div>
+    </section>
+
+    <div class="tr-status-banner" id="transcriptStatusCard" role="status">
+      <div class="tr-spinner"></div>
+      <span id="transcriptStatusText">Fetching caption tracks &amp; transcript from YouTube...</span>
+    </div>
+
+    <div class="tr-error-banner" id="transcriptErrorCard" role="alert">
+      <span>⚠️</span>
+      <span id="transcriptErrorText">Could not extract captions for this video.</span>
+    </div>
+
+    <section class="tr-results-wrap" id="transcriptResultsSection" aria-label="Extracted Transcript Results">
+      <div class="tr-meta-card">
+        <img id="trVideoThumb" class="tr-thumb" src="" alt="Video Thumbnail">
+        <div style="min-width:0;">
+          <h2 class="tr-meta-title" id="trVideoTitle">Video Title</h2>
+          <p class="tr-meta-sub" id="trVideoMeta">Creator • Duration • Language</p>
+        </div>
+      </div>
+
+      <div class="tr-kpi-grid">
+        <div class="tr-kpi-box">
+          <div class="tr-kpi-label">Caption Lines</div>
+          <div class="tr-kpi-val" id="trStatLines">0</div>
+        </div>
+        <div class="tr-kpi-box">
+          <div class="tr-kpi-label">Word Count</div>
+          <div class="tr-kpi-val" id="trStatWords">0</div>
+        </div>
+        <div class="tr-kpi-box">
+          <div class="tr-kpi-label">Reading Time</div>
+          <div class="tr-kpi-val" id="trStatReadTime">0 min</div>
+        </div>
+        <div class="tr-kpi-box">
+          <div class="tr-kpi-label">Track Type</div>
+          <div class="tr-kpi-val" id="trStatTrackType">Manual CC</div>
+        </div>
+      </div>
+
+      <div class="tr-toolbar">
+        <div class="tr-toolbar-title">Copy or Export in Any Format (Instant • Unlimited Free)</div>
+        <div class="tr-btn-grid">
+          <button type="button" class="tr-fmt-btn accent" id="trCopyPlainBtn">📋 Copy Plain Text</button>
+          <button type="button" class="tr-fmt-btn accent" id="trCopyTimestampsBtn">🕒 Copy With Timestamps</button>
+          <button type="button" class="tr-fmt-btn primary" id="trDlTxtPlainBtn">⬇ TXT (Plain)</button>
+          <button type="button" class="tr-fmt-btn primary" id="trDlTxtTimeBtn">⬇ TXT (Timestamps)</button>
+          <button type="button" class="tr-fmt-btn" id="trDlSrtBtn">🎬 SRT Subtitles</button>
+          <button type="button" class="tr-fmt-btn" id="trDlVttBtn">🌐 VTT Web</button>
+          <button type="button" class="tr-fmt-btn" id="trDlXlsxBtn">📊 Excel (.xlsx)</button>
+          <button type="button" class="tr-fmt-btn" id="trDlCsvBtn">📄 CSV (UTF-8 BOM)</button>
+          <button type="button" class="tr-fmt-btn" id="trDlJsonBtn">{ } JSON</button>
+        </div>
+      </div>
+
+      <div class="tr-reader-card">
+        <div class="tr-reader-controls">
+          <div class="tr-search-box">
+            <input type="text" id="transcriptSearchInput" placeholder="Search keyword or timestamp (e.g. 2:15) inside transcript...">
+          </div>
+          <span id="trMatchCounter" style="font-size:0.84rem;color:var(--text-muted);font-weight:600;">0 lines</span>
+          <div class="tr-mode-switch" role="group" aria-label="Transcript View Mode">
+            <button type="button" class="tr-mode-btn active" id="trViewTimestampsBtn">Timestamps</button>
+            <button type="button" class="tr-mode-btn" id="trViewParagraphBtn">Paragraphs</button>
+          </div>
+        </div>
+        <div class="tr-reader-scroll" id="trBodyContainer"></div>
+      </div>
+
+      <div class="tr-ai-bar">
+        <div class="tr-toolbar-title">One-Click AI Study &amp; Creator Workflows (Copies Transcript + Ready Prompt)</div>
+        <div class="tr-btn-grid">
+          <button type="button" class="tr-fmt-btn accent" id="trAiSummaryBtn">✨ Copy Summary Prompt</button>
+          <button type="button" class="tr-fmt-btn accent" id="trAiTakeawaysBtn">🎓 Copy Study Flashcards Prompt</button>
+          <button type="button" class="tr-fmt-btn accent" id="trAiBlogBtn">✍️ Copy Blog Outline Prompt</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tr-edu-section" aria-label="Supported Export Formats and Guide">
+      <div class="tr-edu-box">
+        <h2>All 7 YouTube Transcript Export Formats Explained</h2>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Format</th>
+                <th>Timestamp Precision</th>
+                <th>Best Used For</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Plain Text (.txt)</strong></td>
+                <td>None (clean paragraphs)</td>
+                <td>ChatGPT, Claude, study notes, Google Docs &amp; proofreading</td>
+              </tr>
+              <tr>
+                <td><strong>Timestamped (.txt)</strong></td>
+                <td><code>[M:SS]</code> line prefixes</td>
+                <td>Video chapter timestamps, quotes verification &amp; research logs</td>
+              </tr>
+              <tr>
+                <td><strong>SubRip (.srt)</strong></td>
+                <td><code>HH:MM:SS,mmm --&gt; HH:MM:SS,mmm</code></td>
+                <td>Premiere Pro, CapCut, DaVinci Resolve, VLC &amp; video editors</td>
+              </tr>
+              <tr>
+                <td><strong>WebVTT (.vtt)</strong></td>
+                <td><code>HH:MM:SS.mmm --&gt; HH:MM:SS.mmm</code></td>
+                <td>HTML5 <code>&lt;track&gt;</code> web players, LMS courses &amp; CMS uploads</td>
+              </tr>
+              <tr>
+                <td><strong>Excel (.xlsx)</strong></td>
+                <td>Timestamp + numeric StartSec/EndSec</td>
+                <td>Content audits, keyword frequency formulas &amp; agency reporting</td>
+              </tr>
+              <tr>
+                <td><strong>CSV (UTF-8 BOM)</strong></td>
+                <td>Timestamp + seconds columns</td>
+                <td>Google Sheets, Excel (Hindi/Japanese/emojis intact) &amp; Python Pandas</td>
+              </tr>
+              <tr>
+                <td><strong>JSON (.json)</strong></td>
+                <td>Millisecond precision + metadata</td>
+                <td>RAG pipelines, vector databases &amp; developer scripts</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:0.9rem;">
+          Looking for audience feedback too? Read our <a href="/blog/how-to-download-youtube-transcript-txt-srt-csv" style="color:#00f2fe;">Complete Guide to Exporting YouTube Transcripts &amp; AI Summaries</a> or pair the transcript with audience questions from our <a href="/" style="color:#00f2fe;">YouTube Comments &amp; Live Chat Downloader</a>.
+        </p>
+      </div>
+
+      <div class="tr-edu-box">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="tr-faq-item">
+          <h3>Is this YouTube Transcript Downloader free without limits or login?</h3>
+          <p>Yes. You do not need to create an account, sign in with Google, or spend credits to extract and download YouTube video or Shorts transcripts.</p>
+        </div>
+
+        <div class="tr-faq-item">
+          <h3>Does it work on auto-generated captions as well as manual subtitles?</h3>
+          <p>Yes. TubeMetrix reads both creator-uploaded manual subtitles and YouTube automatic speech recognition (ASR) captions, and lets you switch between every available language track inside the dropdown.</p>
+        </div>
+
+        <div class="tr-faq-item">
+          <h3>Why are overlapping SRT/VTT timestamps cleaned automatically?</h3>
+          <p>YouTube auto-generated captions often overlap the previous cue by a second or two. TubeMetrix trims consecutive end times cleanly so captions import into CapCut, Premiere Pro, or HTML5 players without double-line flickering.</p>
+        </div>
+
+        <div class="tr-faq-item">
+          <h3>Can I jump directly to a spoken line inside the YouTube video?</h3>
+          <p>Yes. Search any keyword in the transcript reader and click its timestamp chip (for example <code>1:42</code>) to open YouTube at that exact second.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand-col">
+        <div class="logo-text" style="font-size: 1.15rem; font-weight: 800;">Tube<span style="color: var(--accent-red, #ff0033);">Metrix</span></div>
+        <p class="footer-desc">YouTube creator utility suite by RedFire Corporation: free unlimited transcript exports, comment extraction, live chat archives &amp; stream analytics.</p>
+      </div>
+      <div class="footer-links-group">
+        <div class="footer-link-col">
+          <span class="footer-col-title">Tools</span>
+          <a href="/" class="footer-link">Comments &amp; Live Chat Downloader</a>
+          <a href="/youtube-transcript-downloader" class="footer-link">Transcript &amp; Subtitle Downloader</a>
+          <a href="/stream-earnings" class="footer-link">Stream Earnings Calculator</a>
+          <a href="/revenue" class="footer-link">Channel Statistics &amp; Analytics</a>
+        </div>
+        <div class="footer-link-col">
+          <span class="footer-col-title">Resources</span>
+          <a href="/blog/" class="footer-link">Editorial Guides &amp; Blog</a>
+          <a href="/blog/how-to-download-youtube-transcript-txt-srt-csv" class="footer-link">Transcript Export Guide</a>
+          <a href="/youtube-comment-viewer" class="footer-link">Online Comment Viewer</a>
+          <a href="/privacy" class="footer-link">Privacy Policy</a>
+          <a href="/terms" class="footer-link">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TubeMetrix — A RedFire Corporation Product • <a href="mailto:support@tubemetrix.net" style="color:#00f2fe;">support@tubemetrix.net</a></span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/xlsx.full.min.js"></script>
+  <script src="/transcript.js?v=1.0"></script>
+</body>
+
+</html>

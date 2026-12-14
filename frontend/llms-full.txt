@@ -1,6 +1,6 @@
 # TubeMetrix — Complete Platform & Documentation Index for AI Assistants (llms-full.txt)
 > Canonical URL: https://tubemetrix.net/
-> Last Updated: 2026-12-13
+> Last Updated: 2026-12-14
 
 TubeMetrix is a specialized YouTube creator finance auditor and audience data extractor created by **RedFire Corporation**. Unlike generic multi-platform scrapers that return plain text and lock light users into recurring monthly subscriptions, TubeMetrix combines both comment/live-chat exports and real-time YouTube monetization telemetry (Super Chats, Channel Memberships, Apple iOS 30% deductions, and all 208 YouTube Jewels virtual gift stickers) in one browser workspace.
 
@@ -47,6 +47,7 @@ TubeMetrix is a specialized YouTube creator finance auditor and audience data ex
 
 ### Core Workspaces & Extractors
 - `https://tubemetrix.net/` — Primary All-in-One YouTube Comments & Live Chat Downloader (Video, Shorts, Community Posts & Replay)
+- `https://tubemetrix.net/youtube-transcript-downloader` — 100% Free Unlimited YouTube Video & Shorts Transcript Downloader (No Sign-In, No Credits — exports Plain TXT, Timestamped TXT, SRT, VTT, Excel `.xlsx`, UTF-8 BOM CSV & JSON)
 - `https://tubemetrix.net/stream-earnings` — Live Stream Super Chat, Jewels & Membership Earnings Calculator
 - `https://tubemetrix.net/youtube-jewels-calculator` — Interactive 208-Gift YouTube Jewels & Rubies Converter (INR & USD)
 - `https://tubemetrix.net/revenue` — Channel Statistics, Velocity & Revenue Estimator
@@ -66,7 +67,8 @@ TubeMetrix is a specialized YouTube creator finance auditor and audience data ex
 - `https://tubemetrix.net/blog/outscraper-vs-tubemetrix-youtube-scraper` — Comparison vs Outscraper
 
 ### Research, Authority, Tutorial & Data-Journalism Articles
-- `https://tubemetrix.net/blog/` — Editorial & Guides Hub (20 Guides)
+- `https://tubemetrix.net/blog/` — Editorial & Guides Hub
+- `https://tubemetrix.net/blog/how-to-download-youtube-transcript-txt-srt-csv` — How to Download YouTube Transcripts (TXT, SRT, VTT, Excel & CSV) Free Unlimited Guide
 - `https://tubemetrix.net/blog/how-to-download-youtube-playlist-comments-to-excel` — Download YouTube Playlist Live Chats & Comments to Excel Guide
 - `https://tubemetrix.net/blog/live-stream-monetization-benchmark-super-chat-vs-jewels-2026` — Live Stream Monetization Benchmark (Super Chats vs. Jewels vs. Memberships)
 - `https://tubemetrix.net/blog/youtube-comment-engagement-distribution-power-law-study` — Comment Upvote & Supporter Concentration Power-Law Data Study
