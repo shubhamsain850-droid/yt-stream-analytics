@@ -181,39 +181,51 @@
     </div>
   </header>
 
-  <main class="blog-article-shell">
-    <nav class="blog-breadcrumb" aria-label="Breadcrumb">
+  <main class="article-wrapper">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
       <a href="/">Home</a><span>/</span>
       <a href="/blog/">Blog</a><span>/</span>
       <span>YouTube Transcript Downloader Guide</span>
     </nav>
 
-    <header class="article-hero">
-      <div class="blog-card-meta">
-        <span class="blog-cat-pill">📝 Transcripts &amp; Subtitles</span>
-        <span class="blog-meta-dot">•</span>
-        <span>Updated December 14, 2026</span>
-        <span class="blog-meta-dot">•</span>
-        <span>8 min read</span>
-      </div>
+    <header class="article-header">
+      <span class="blog-cat-pill">📝 Transcripts &amp; Subtitles • Dec 2026</span>
       <h1>How to Download YouTube Video &amp; Shorts Transcripts in TXT, SRT, VTT, Excel &amp; CSV</h1>
-      <p class="article-lead">
-        Stop highlighting tiny lines inside YouTube's built-in transcript panel. Learn how to extract full, punctuation-cleaned transcripts and subtitle tracks from any public YouTube video or Shorts clip—with <strong>15,000 free words every week</strong> via Google Sign-In (then 1 Credit = 15,000 words)—in TXT, SRT, VTT, Excel (<code>.xlsx</code>), UTF-8 BOM CSV, and JSON formats.
+      <div class="article-meta-bar">
+        <span>✍️ By <strong>TubeMetrix Editorial</strong></span>
+        <span>⏱️ 8 min read</span>
+        <span>📅 December 14, 2026</span>
+      </div>
+      <p style="margin:0.85rem 0 0;color:var(--text-secondary,#94a3b8);line-height:1.65;">
+        Stop highlighting tiny lines inside YouTube's built-in transcript panel. Learn how to extract full, punctuation-cleaned transcripts and choose any subtitle track from a public YouTube video or Shorts clip—with <strong>15,000 free words every week</strong> via Google Sign-In (then 1 Credit = 15,000 words)—in TXT, SRT, VTT, Excel (<code>.xlsx</code>), UTF-8 BOM CSV, and JSON formats.
       </p>
     </header>
 
-    <div class="tr-blog-launcher" aria-label="Launch YouTube Transcript Downloader">
-      <div class="tr-blog-launcher-head">
-        <strong>⚡ Extract Any YouTube Video Transcript (15,000 Free Words/Wk)</strong>
-        <span class="tr-blog-launcher-pill">15k Words/Wk Free • 1 CR = 15k Words</span>
+    <section class="blog-mini-tool" data-quota-tool="transcript" aria-label="Launch YouTube Transcript Downloader">
+      <div class="blog-mini-tool-header">
+        <span class="blog-mini-tool-title">⚡ Extract Any YouTube Video Transcript</span>
+        <span class="blog-mini-tool-badge">15k Words/Wk Free • Multi-Track + 7 Formats</span>
       </div>
-      <form class="blog-mini-row" onsubmit="return launchTranscriptTool(event)">
-        <input id="transcriptBlogUrlInput" class="blog-mini-input" type="text" placeholder="Paste youtube.com/watch?v=... or youtube.com/shorts/..." required>
+      <p class="blog-mini-tool-sub">
+        Paste any YouTube Video, Shorts, or Live URL below to scan available caption languages, pick TXT / SRT / VTT / Excel / CSV / JSON, and download cleanly inside <a href="/youtube-transcript-downloader" style="color:#00f2fe;">TubeMetrix Transcript Downloader</a>.
+      </p>
+      <form class="blog-mini-form" onsubmit="return launchTranscriptTool(event)">
+        <input id="transcriptBlogUrlInput" class="blog-mini-input" type="text" placeholder="https://www.youtube.com/watch?v=... or youtube.com/shorts/..." required>
         <button type="submit" class="blog-mini-btn">Extract Transcript →</button>
       </form>
-      <p style="margin:0.65rem 0 0;font-size:0.84rem;color:var(--text-secondary);">
-        Sign in free with Google for 15,000 weekly transcript words (~1.5–2 hrs of audio) across all 7 formats inside <a href="/youtube-transcript-downloader" style="color:#00f2fe;">TubeMetrix Transcript Downloader</a>.
-      </p>
+    </section>
+
+    <div class="toc-box">
+      <div class="toc-title">Table of Contents</div>
+      <ul>
+        <li><a href="#why-youtube-sidebar-fails">1. Why Copying From YouTube's Native Transcript Box Wastes Time</a></li>
+        <li><a href="#choosing-right-format">2. Choosing the Right Format: Plain TXT vs. SRT vs. VTT vs. XLSX</a></li>
+        <li><a href="#manual-vs-asr">3. Manual Captions vs. Auto-Generated (ASR) &amp; Multi-Language Tracks</a></li>
+        <li><a href="#step-by-step-desktop-mobile">4. Step-by-Step: How to Download Selected Tracks (Desktop &amp; Mobile)</a></li>
+        <li><a href="#ai-workflows-chatgpt-claude">5. Turning Long YouTube Transcripts Into Study Notes &amp; Articles With AI</a></li>
+        <li><a href="#unicode-excel-hindi">6. Fixing Garbled Hindi, Japanese &amp; Emoji Characters in CSV / Excel</a></li>
+        <li><a href="#faq">7. Frequently Asked Questions</a></li>
+      </ul>
     </div>
 
     <article class="article-prose">
@@ -462,6 +474,7 @@ Do not invent numbers or quotes not present in the transcript.</pre>
   </script>
   <script src="/cloud-backup.js?v=1.3"></script>
   <script src="/auth.js?v=6.2"></script>
+  <script src="/blog/blog-tools.js?v=1.3"></script>
   <script src="/maintenance.js?v=4.1"></script>
   <script src="/translator.js?v=1.0"></script>
 </body>

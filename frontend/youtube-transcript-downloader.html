@@ -239,6 +239,95 @@
       color: #0369a1;
       border-color: #7dd3fc;
     }
+    .tr-track-chooser {
+      display: none;
+      margin-top: 1.25rem;
+      background: var(--bg-card);
+      border: 1px solid rgba(0, 242, 254, 0.35);
+      border-radius: 16px;
+      padding: 1.25rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    }
+    .tr-track-chooser-top {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 1rem;
+    }
+    .tr-track-actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 0.85rem;
+    }
+    .tr-track-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 10px;
+      margin-bottom: 1.1rem;
+    }
+    .tr-track-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.03);
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .tr-track-option.selected {
+      border-color: #00f2fe;
+      background: rgba(0, 242, 254, 0.08);
+    }
+    [data-theme="light"] .tr-track-option { background: #f8fafc; }
+    [data-theme="light"] .tr-track-option.selected { background: #e0f2fe; border-color: #0284c7; }
+    .tr-track-checkbox { width: 17px; height: 17px; accent-color: #ff0033; cursor: pointer; flex-shrink: 0; }
+    .tr-track-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .tr-track-name { font-size: 0.88rem; font-weight: 700; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tr-track-code { font-size: 0.74rem; color: var(--text-muted); font-family: monospace; }
+    .tr-track-badge { font-size: 0.7rem; font-weight: 700; padding: 3px 7px; border-radius: 999px; flex-shrink: 0; }
+    .tr-track-badge.manual { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+    .tr-track-badge.auto { background: rgba(251, 191, 36, 0.15); color: #fbbf24; }
+    [data-theme="light"] .tr-track-badge.manual { color: #047857; }
+    [data-theme="light"] .tr-track-badge.auto { color: #b45309; }
+    .tr-chooser-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-color);
+    }
+    .tr-extracted-tabs {
+      display: none;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 1rem;
+    }
+    .tr-extracted-tab {
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tr-extracted-tab.active {
+      background: #ff0033;
+      color: #ffffff;
+      border-color: #ff0033;
+    }
     .tr-status-banner {
       display: none;
       align-items: center;
@@ -604,6 +693,20 @@
           <button class="btn-paste" id="pasteTranscriptBtn" type="button">Paste</button>
         </div>
 
+        <div class="limit-select-wrapper">
+          <label for="transcriptFormatSelect" class="limit-label">Format:</label>
+          <select id="transcriptFormatSelect" class="limit-select">
+            <option value="viewer" selected>👁️ Reader + All Formats</option>
+            <option value="srt">🎬 SRT Subtitles (.srt)</option>
+            <option value="vtt">🌐 WebVTT (.vtt)</option>
+            <option value="txt-plain">📝 Plain Text (.txt)</option>
+            <option value="txt-time">🕒 Timestamped (.txt)</option>
+            <option value="xlsx">📊 Excel (.xlsx)</option>
+            <option value="csv">📄 CSV (UTF-8 BOM)</option>
+            <option value="json">{ } JSON (.json)</option>
+          </select>
+        </div>
+
         <button class="btn-primary" id="startTranscriptBtn" type="button">
           <span>Extract Transcript</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -615,7 +718,7 @@
       <div class="tr-helper-row">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <button type="button" class="tr-sample-btn" id="sampleTranscriptBtn">▶ Try Sample Video</button>
-          <span style="font-size:0.83rem;color:var(--text-muted);">Supports manual captions &amp; auto-generated speech tracks</span>
+          <span style="font-size:0.83rem;color:var(--text-muted);">Multi-language videos let you choose exact track(s) before billing</span>
         </div>
 
         <div class="tr-lang-wrap" id="transcriptLangWrap">
@@ -626,6 +729,43 @@
 
       <div class="tr-quota-banner" id="transcriptQuotaBanner">
         <span>Loading your weekly transcript allowance &amp; credit balance...</span>
+      </div>
+    </section>
+
+    <section class="tr-track-chooser" id="trTrackChooserCard" aria-label="Choose Subtitle Tracks and Download Format">
+      <div class="tr-track-chooser-top">
+        <img id="trChooserThumb" class="tr-thumb" src="" alt="Video Thumbnail" style="width:128px;">
+        <div style="min-width:0;flex:1;">
+          <h2 class="tr-meta-title" id="trChooserTitle">Video Title</h2>
+          <p class="tr-meta-sub" id="trChooserMeta">Multiple caption tracks found — choose which subtitle language(s) to extract</p>
+        </div>
+      </div>
+
+      <div class="tr-track-actions-bar">
+        <strong style="font-size:0.9rem;">Select Subtitle / Transcript Track(s):</strong>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="tr-sample-btn" id="trBestTrackOnlyBtn">Primary Track Only</button>
+          <button type="button" class="tr-sample-btn" id="trSelectAllTracksBtn">Select All Tracks</button>
+        </div>
+      </div>
+
+      <div class="tr-track-grid" id="trTrackCheckboxes"></div>
+
+      <div class="tr-chooser-footer">
+        <div class="limit-select-wrapper" style="flex:1 1 220px;">
+          <label for="trChooserFormatSelect" class="limit-label">Download Format:</label>
+          <select id="trChooserFormatSelect" class="limit-select">
+            <option value="viewer" selected>👁️ Open in Reader (All 7 Formats)</option>
+            <option value="srt">🎬 SRT Subtitles (.srt)</option>
+            <option value="vtt">🌐 WebVTT (.vtt)</option>
+            <option value="txt-plain">📝 Plain Text (.txt)</option>
+            <option value="txt-time">🕒 Timestamped (.txt)</option>
+            <option value="xlsx">📊 Excel (.xlsx)</option>
+            <option value="csv">📄 CSV (UTF-8 BOM)</option>
+            <option value="json">{ } JSON (.json)</option>
+          </select>
+        </div>
+        <button type="button" class="btn-primary" id="trExtractSelectedBtn">⬇ Extract Selected Track(s) →</button>
       </div>
     </section>
 
@@ -640,6 +780,7 @@
     </div>
 
     <section class="tr-results-wrap" id="transcriptResultsSection" aria-label="Extracted Transcript Results">
+      <div class="tr-extracted-tabs" id="trExtractedTabs" role="tablist" aria-label="Extracted Language Tracks"></div>
       <div class="tr-meta-card">
         <img id="trVideoThumb" class="tr-thumb" src="" alt="Video Thumbnail">
         <div style="min-width:0;">
@@ -821,7 +962,7 @@
 
   <script src="/auth.js?v=6.2"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/xlsx.full.min.js"></script>
-  <script src="/transcript.js?v=1.2"></script>
+  <script src="/transcript.js?v=1.3"></script>
   <script src="/maintenance.js?v=4.1"></script>
   <script src="/translator.js?v=1.0"></script>
 </body>

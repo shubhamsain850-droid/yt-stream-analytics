@@ -14,20 +14,39 @@
       mini.appendChild(bar);
     }
 
+    var toolMode = (mini.getAttribute('data-quota-tool') || '').toLowerCase();
+    var isTranscriptMini = toolMode === 'transcript';
+
     var auth = window.TubeMetrixAuth;
     if (!auth) {
-      bar.innerHTML = '<span>⚡ <strong>15,000 Free Live Chats + 2,000 Free Comments/wk</strong> with Google Sign-In.</span><a href="/" class="blog-quota-cta">Open Tool →</a>';
+      bar.innerHTML = isTranscriptMini
+        ? '<span>⚡ <strong>15,000 Free Transcript Words/wk</strong> with Google Sign-In (all 7 formats).</span><a href="/youtube-transcript-downloader" class="blog-quota-cta">Open Tool →</a>'
+        : '<span>⚡ <strong>15,000 Free Live Chats + 2,000 Free Comments/wk</strong> with Google Sign-In.</span><a href="/" class="blog-quota-cta">Open Tool →</a>';
       return;
     }
 
     if (!auth.isLoggedIn || !auth.isLoggedIn()) {
-      bar.innerHTML = '<span>🔒 <strong>Sign in with Google</strong> for <strong>15,000 FREE live chats + 2,000 FREE comments/week</strong> (exact count deducted) — or lifetime packs from ₹49 / $2.99.</span><button type="button" class="blog-quota-cta" onclick="TubeMetrixAuth.openAuthModal(\'Sign in for 15,000 free live chats + 2,000 free comments weekly\')">Sign in Free →</button>';
+      bar.innerHTML = isTranscriptMini
+        ? '<span>🔒 <strong>Sign in with Google</strong> for <strong>15,000 FREE Transcript Words/week</strong> (TXT, SRT, VTT, XLSX, CSV &amp; JSON) — or packs from ₹49 / $2.99.</span><button type="button" class="blog-quota-cta" onclick="TubeMetrixAuth.openAuthModal(\'Sign in for 15,000 free transcript words weekly\')">Sign in Free →</button>'
+        : '<span>🔒 <strong>Sign in with Google</strong> for <strong>15,000 FREE live chats + 2,000 FREE comments/week</strong> (exact count deducted) — or lifetime packs from ₹49 / $2.99.</span><button type="button" class="blog-quota-cta" onclick="TubeMetrixAuth.openAuthModal(\'Sign in for 15,000 free live chats + 2,000 free comments weekly\')">Sign in Free →</button>';
       return;
     }
 
     var chatsLeft = auth.getFreeLiveChatsRemaining ? auth.getFreeLiveChatsRemaining() : 0;
     var commLeft = auth.getFreeCommentsRemaining ? auth.getFreeCommentsRemaining() : 0;
+    var trLeft = auth.getFreeTranscriptWordsRemaining ? auth.getFreeTranscriptWordsRemaining() : 0;
     var cr = auth.getCreditsBalance ? auth.getCreditsBalance() : 0;
+
+    if (isTranscriptMini) {
+      if (trLeft > 0) {
+        bar.innerHTML = '<span>✅ <strong>Transcript Pool Ready:</strong> ' + trLeft.toLocaleString() + '/15,000 words left this week. Credits: <strong>' + cr + ' CR</strong> (1 CR = 15k words).</span><button type="button" class="blog-quota-cta secondary" onclick="TubeMetrixAuth.openCreditsModal(\'1 Credit = 15,000 Transcript Words (never expire)\')">Top Up Credits</button>';
+      } else if (cr > 0) {
+        bar.innerHTML = '<span>💎 <strong>Account Ready:</strong> Weekly free pool used &bull; <strong>' + cr + ' CR Available</strong> (up to ' + (cr * 15000).toLocaleString() + ' transcript words).</span><button type="button" class="blog-quota-cta secondary" onclick="TubeMetrixAuth.openCreditsModal(\'Add more lifetime Credits from ₹49 / $2.99\')">Buy Credits</button>';
+      } else {
+        bar.innerHTML = '<span>🎟️ <strong>Weekly 15,000 transcript words used.</strong> Unlock 15k words/CR from ₹49 / $2.99.</span><button type="button" class="blog-quota-cta" onclick="TubeMetrixAuth.openCreditsModal(\'Unlock instant Credit packs starting at ₹49 / $2.99\')">Buy Credits →</button>';
+      }
+      return;
+    }
 
     if (chatsLeft > 0 || commLeft > 0) {
       bar.innerHTML = '<span>✅ <strong>Free Pools Ready:</strong> ' + chatsLeft.toLocaleString() + '/15,000 chats &bull; ' + commLeft.toLocaleString() + '/2,000 comments left this week. Credits: <strong>' + cr + ' CR</strong>.</span><button type="button" class="blog-quota-cta secondary" onclick="TubeMetrixAuth.openCreditsModal(\'Credits never expire: 1 CR = 3,000 live chats or 1,000 comments\')">Top Up Credits</button>';
