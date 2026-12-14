@@ -1646,13 +1646,38 @@
       });
     }
 
-    // Export Daily Table Excel (.xls)
+    // Export Daily Table Excel (.xlsx via SheetJS with safe fallback)
     if (el.btnExportTableExcel) {
       el.btnExportTableExcel.addEventListener('click', () => {
         const d = state.activeChannelData;
         if (!d) return;
 
         const rows = d.daily_metrics.slice(0, state.daysFilter);
+        const safeName = d.title.replace(/[^a-zA-Z0-9]/g, '_');
+
+        if (window.XLSX && window.XLSX.utils && typeof window.XLSX.writeFile === 'function') {
+          const aoa = [
+            ['Date', 'Subscribers Gained', 'Cumulative Subs', 'Daily Views', 'Cumulative Views', 'Total Videos', 'Estimated Earnings']
+          ];
+          rows.forEach(r => {
+            aoa.push([
+              r.date,
+              r.sub_gain,
+              r.total_subs,
+              r.views_gained,
+              r.cumulative_views,
+              r.total_videos,
+              `${formatMoney(r.min_earning_usd, true)} - ${formatMoney(r.max_earning_usd, true)}`
+            ]);
+          });
+          const ws = window.XLSX.utils.aoa_to_sheet(aoa);
+          const wb = window.XLSX.utils.book_new();
+          window.XLSX.utils.book_append_sheet(wb, ws, 'Daily Metrics');
+          window.XLSX.writeFile(wb, `${safeName}_Daily_Metrics.xlsx`);
+          showToast('📊 Daily metrics Excel (.xlsx) downloaded!');
+          return;
+        }
+
         let xml = `<?xml version="1.0"?>
 <?mso-application progid="Excel.Sheet"?>
 <Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
@@ -1691,7 +1716,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `${d.title.replace(/[^a-zA-Z0-9]/g, '_')}_Daily_Metrics.xls`;
+        a.download = `${safeName}_Daily_Metrics.xls`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);

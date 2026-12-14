@@ -2909,13 +2909,104 @@ function buildEarningsExcelHtml(r) {
   `;
 }
 
+function buildEarningsWorkbook(r) {
+  if (!(window.XLSX && window.XLSX.utils)) return null;
+  let totalGross = 0, totalSc = 0, totalMem = 0, totalJewels = 0;
+  r.streams.forEach(s => {
+    totalGross += s.grossInr;
+    totalSc += s.superchatsInr;
+    totalMem += s.membershipsInr;
+    totalJewels += s.jewelsInr;
+  });
+  const netTake = totalGross * 0.70;
+  const dateStr = new Date().toISOString().replace('T', ' ').substring(0, 19);
+
+  const wb = window.XLSX.utils.book_new();
+  const overviewAoa = [
+    ['TubeMetrix — YouTube Live Financial Audit Statement (Estimated)'],
+    [`Generated On: ${dateStr}`, 'Estimates ~70% net payout before taxes & App Store fees'],
+    [],
+    ['Metric', 'Value'],
+    ['Total Streams Audited', r.streams.length],
+    ['Gross Revenue (INR)', Number(totalGross.toFixed(2))],
+    ['Estimated Net Creator Take (~70% INR)', Number(netTake.toFixed(2))],
+    ['Superchats & Stickers (INR)', Number(totalSc.toFixed(2))],
+    ['Superchat Transactions', r.superchats.length],
+    ['Channel Memberships (INR)', Number(totalMem.toFixed(2))],
+    ['Channel Membership Events', r.memberships.length],
+    ['YouTube Jewels (INR)', Number(totalJewels.toFixed(2))],
+    ['Unique Supporters', r.uniqueDonors ? r.uniqueDonors.size : 0],
+  ];
+  window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.aoa_to_sheet(overviewAoa), 'Overview');
+
+  const scAoa = [['# Rank', 'Timestamp', 'Donor Name', 'Amount (INR)', 'Currency', 'Message', 'Stream ID']];
+  (r.superchats || []).forEach((s, idx) => {
+    scAoa.push([
+      idx + 1,
+      formatTimestampDisplay(s.timestamp || s.time || ''),
+      s.author || '',
+      Number((s.amount_inr || s.amount || 0).toFixed(2)),
+      s.currency || '',
+      s.message || '[Super Sticker]',
+      s.streamId || '',
+    ]);
+  });
+  window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.aoa_to_sheet(scAoa), 'Super Chats');
+
+  const memAoa = [['Donor / Member', 'Event Type', 'Tier Name / Level', 'Est. Price (INR)', 'Stream ID']];
+  (r.memberships || []).forEach(m => {
+    memAoa.push([
+      m.author || '',
+      m.type || '',
+      `${m.tier || ''}${m.tenure ? ` (${m.tenure})` : ''}`,
+      Number(parseFloat(m.price || 0).toFixed(2)),
+      m.streamId || '',
+    ]);
+  });
+  window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.aoa_to_sheet(memAoa), 'Memberships');
+
+  const jwlAoa = [['Sender', 'Gift Name', 'Qty', 'Jewels', 'Est. Value (INR)', 'Stream ID']];
+  (r.jewels || []).forEach(j => {
+    jwlAoa.push([
+      j.author || '',
+      j.giftName || '',
+      Number(j.quantity || 1),
+      Number(j.jewels || 0),
+      Number(parseFloat(j.inrValue || 0).toFixed(2)),
+      j.streamId || '',
+    ]);
+  });
+  window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.aoa_to_sheet(jwlAoa), 'YouTube Jewels');
+
+  const stAoa = [['Stream Title', 'Date', 'Superchats (INR)', 'Memberships (INR)', 'Total Gross (INR)', 'Video Link']];
+  (r.streams || []).forEach(st => {
+    stAoa.push([
+      st.title || '',
+      st.date || '',
+      Number((st.superchatsInr || 0).toFixed(2)),
+      Number((st.membershipsInr || 0).toFixed(2)),
+      Number((st.grossInr || 0).toFixed(2)),
+      `https://www.youtube.com/watch?v=${st.vid}`,
+    ]);
+  });
+  window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.aoa_to_sheet(stAoa), 'Streams');
+
+  return wb;
+}
+
 function exportToExcel() {
   if (!state.results) {
     alert("Please run an audit first to generate report data.");
     return;
   }
+  const datePart = new Date().toISOString().split('T')[0];
+  const wb = buildEarningsWorkbook(state.results);
+  if (wb && typeof window.XLSX?.writeFile === 'function') {
+    window.XLSX.writeFile(wb, `YouTube_Stream_Earnings_${datePart}.xlsx`);
+    return;
+  }
   const html = buildEarningsExcelHtml(state.results);
-  downloadFile(html, `YouTube_Stream_Earnings_${new Date().toISOString().split('T')[0]}.xls`, 'application/vnd.ms-excel;charset=utf-8');
+  downloadFile(html, `YouTube_Stream_Earnings_${datePart}.xls`, 'application/vnd.ms-excel;charset=utf-8');
 }
 
 // Arranged Notepad Export (.txt monospace aligned statement)
@@ -3086,9 +3177,15 @@ function buildEarningsBundleFiles(r, label = '') {
     tierPrices: { ...(state.tierPrices || {}) },
     metrics: { ...(state.metrics || {}) },
   };
+  const wb = buildEarningsWorkbook(r);
+  const xlsxBytes = wb && typeof window.XLSX?.write === 'function'
+    ? window.XLSX.write(wb, { bookType: 'xlsx', type: 'array' })
+    : null;
   return [
     { name: `${safeBase}_Report.json`, content: JSON.stringify(jsonPayload, null, 2) },
-    { name: `${safeBase}_Statement.xls`, content: buildEarningsExcelHtml(r) },
+    xlsxBytes
+      ? { name: `${safeBase}_Statement.xlsx`, content: new Uint8Array(xlsxBytes) }
+      : { name: `${safeBase}_Statement.xls`, content: buildEarningsExcelHtml(r) },
     { name: `${safeBase}_Summary.txt`, content: buildEarningsNotepadText(r) },
     { name: `${safeBase}_Items.csv`, content: buildEarningsCsvText(r) },
   ];
