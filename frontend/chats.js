@@ -164,6 +164,7 @@
     filteredComments: [],
 
     activeCommSort: 'newest-first',
+    activeCommReplyFilter: 'all',
     excludeBotsFromLeaderboard: true,
     chatCurrentPage: 1,
     chatPageSize: 100,
@@ -313,6 +314,9 @@
     commentsLimitSelect: document.getElementById('commentsLimitSelect'),
 
     commIncludeRepliesCheck: document.getElementById('commIncludeRepliesCheck'),
+    batchIncludeRepliesCheck: document.getElementById('batchIncludeRepliesCheck'),
+    commReplyModeBothBtn: document.getElementById('commReplyModeBothBtn'),
+    commReplyModeMainBtn: document.getElementById('commReplyModeMainBtn'),
 
     startCommentsBtn: document.getElementById('startCommentsBtn'),
 
@@ -548,6 +552,9 @@
 
 
     commSearchInput: document.getElementById('commSearchInput'),
+
+    commRepliesFilterSelect: document.getElementById('commRepliesFilterSelect'),
+    commPreDownloadReplySummary: document.getElementById('commPreDownloadReplySummary'),
 
     commSortSelect: document.getElementById('commSortSelect'),
 
@@ -6090,7 +6097,8 @@
 
       }
 
-      const adapted = adaptCommentsForViewer(state.commentsData);
+      const selected = getSelectedCommentsForExport();
+      const adapted = adaptCommentsForViewer({ ...state.commentsData, comments: selected.length ? selected : state.commentsData.comments });
 
       loadDataIntoViewer(adapted, state.commentsData.video_title || `Video [${state.commentsData.video_id}]`, '💬 Video Comments');
 
@@ -6125,45 +6133,40 @@
 
 
   function adaptCommentsForViewer(commData) {
+    const rawComments = commData.comments || [];
+    const parentAuthorMap = new Map();
+    rawComments.forEach((c) => {
+      if (c.id && !c.parent_comment_id) {
+        parentAuthorMap.set(c.id, c.author || 'Anonymous');
+      }
+    });
 
-    const msgs = (commData.comments || []).map((c, idx) => ({
-
-      idx: idx + 1,
-
-      stream_id: c.stream_id || commData.video_id || '',
-
-      time: c.published_time || 'Uploaded',
-
-      author: c.author || 'Anonymous',
-
-      event_type: 'COMMENT',
-
-      message: c.text || '',
-
-      badges: c.badges || [],
-
-      likes: c.likes || 0,
-
-      reply_count: c.reply_count || 0,
-
-      details: c.likes ? `${c.likes} Likes` : ''
-
-    }));
-
-
+    const msgs = rawComments.map((c, idx) => {
+      const isRep = Boolean(c.parent_comment_id || c.is_reply);
+      const pAuthor = c.parent_comment_id ? parentAuthorMap.get(c.parent_comment_id) : '';
+      const prefix = isRep ? `[↳ Reply${pAuthor ? ` to ${pAuthor}` : ''}] ` : '';
+      return {
+        idx: idx + 1,
+        stream_id: c.stream_id || commData.video_id || '',
+        time: c.published_time || 'Uploaded',
+        author: c.author || 'Anonymous',
+        event_type: isRep ? 'REPLY' : 'COMMENT',
+        message: `${prefix}${c.text || ''}`,
+        badges: c.badges || [],
+        likes: c.likes || 0,
+        reply_count: c.reply_count || 0,
+        parent_comment_id: c.parent_comment_id || '',
+        is_reply: isRep,
+        details: isRep ? `Reply${pAuthor ? ` to ${pAuthor}` : ''}` : (c.likes ? `${c.likes} Likes` : ''),
+      };
+    });
 
     return {
-
       stream_id: commData.video_id || 'comments',
-
-      title: commData.video_title || 'Video Comments Feed',
-
+      title: commData.video_title || commData.title || 'Video Comments Feed',
       total_messages: msgs.length,
-
       messages: msgs
-
     };
-
   }
 
 
@@ -7163,101 +7166,82 @@
   // ─────────────────────────────────────────────
 
   function renderCommentsReport(data) {
-
     state.commentsData = data;
+    state.activeCommReplyFilter = 'all';
+    if (el.commRepliesFilterSelect) el.commRepliesFilterSelect.value = 'all';
 
     if (el.resultsCommentsSection) {
-
       el.resultsCommentsSection.style.display = 'block';
-
       el.resultsCommentsSection.scrollIntoView({ behavior: 'smooth' });
-
     }
-
-
 
     if (el.kpiCommTotal) el.kpiCommTotal.textContent = data.total_comments.toLocaleString();
-
     if (el.kpiCommVideoTitle) el.kpiCommVideoTitle.textContent = data.title || `Video [${data.video_id}]`;
-
     if (el.kpiCommUnique) el.kpiCommUnique.textContent = data.unique_commenters.toLocaleString();
-
     if (el.kpiCommTotalLikes) el.kpiCommTotalLikes.textContent = data.total_likes.toLocaleString();
 
-
-
     if (data.comments && data.comments.length > 0) {
-
       const topLiked = [...data.comments].sort((a, b) => b.likes - a.likes)[0];
-
       if (el.kpiCommTopLikes) el.kpiCommTopLikes.textContent = `${topLiked.likes_display || topLiked.likes} Likes`;
-
       if (el.kpiCommTopAuthor) el.kpiCommTopAuthor.textContent = `${topLiked.author}`;
-
     }
-
-
 
     applyCommentsFiltersAndRender();
-
   }
 
-
-
   function applyCommentsFiltersAndRender() {
-
     if (!state.commentsData) return;
 
-    const all = state.commentsData.comments;
+    const all = state.commentsData.comments || [];
+    const mainCount = all.filter((c) => !c.parent_comment_id && !c.is_reply).length;
+    const replyCount = all.length - mainCount;
 
-    const query = el.commSearchInput ? el.commSearchInput.value.toLowerCase().trim() : '';
-
-
-
-    let filtered = all.filter(c => {
-
-      if (query) {
-
-        return (c.author || '').toLowerCase().includes(query) || (c.text || '').toLowerCase().includes(query);
-
-      }
-
-      return true;
-
-    });
-
-
-
-    const sort = state.activeCommSort;
-
-    if (sort === 'likes-desc') {
-
-      filtered.sort((a, b) => b.likes - a.likes);
-
-    } else if (sort === 'newest-first') {
-
-      filtered.sort((a, b) => a.idx - b.idx);
-
-    } else if (sort === 'author-asc') {
-
-      filtered.sort((a, b) => (a.author || '').localeCompare(b.author || ''));
-
-    } else if (sort === 'replies-desc') {
-
-      filtered.sort((a, b) => b.reply_count - a.reply_count);
-
+    if (el.commRepliesFilterSelect) {
+      const opts = el.commRepliesFilterSelect.options;
+      if (opts[0]) opts[0].textContent = `All (Comments + Replies): ${all.length.toLocaleString()} (${mainCount.toLocaleString()} main + ${replyCount.toLocaleString()} replies)`;
+      if (opts[1]) opts[1].textContent = `Main Comments Only (No Replies): ${mainCount.toLocaleString()}`;
+      if (opts[2]) opts[2].textContent = `Reply Messages Only: ${replyCount.toLocaleString()}`;
     }
 
+    const rFilter = state.activeCommReplyFilter || 'all';
+    const query = el.commSearchInput ? el.commSearchInput.value.toLowerCase().trim() : '';
 
+    let filtered = all.filter((c) => {
+      const isRep = Boolean(c.parent_comment_id || c.is_reply);
+      if (rFilter === 'main' && isRep) return false;
+      if (rFilter === 'replies' && !isRep) return false;
+      if (query) {
+        return (c.author || '').toLowerCase().includes(query) || (c.text || '').toLowerCase().includes(query);
+      }
+      return true;
+    });
+
+    if (el.commPreDownloadReplySummary) {
+      if (rFilter === 'main') {
+        el.commPreDownloadReplySummary.textContent = `Download Ready: ${filtered.length.toLocaleString()} Main Comments Only (Replies Excluded)`;
+      } else if (rFilter === 'replies') {
+        el.commPreDownloadReplySummary.textContent = `Download Ready: ${filtered.length.toLocaleString()} Reply Messages Only`;
+      } else {
+        el.commPreDownloadReplySummary.textContent = `Download Ready: ${filtered.length.toLocaleString()} total (${mainCount.toLocaleString()} main + ${replyCount.toLocaleString()} replies)`;
+      }
+    }
+
+    const sort = state.activeCommSort;
+    if (sort === 'likes-desc') {
+      filtered.sort((a, b) => b.likes - a.likes);
+    } else if (sort === 'newest-first') {
+      filtered.sort((a, b) => a.idx - b.idx);
+    } else if (sort === 'author-asc') {
+      filtered.sort((a, b) => (a.author || '').localeCompare(b.author || ''));
+    } else if (sort === 'replies-desc') {
+      filtered.sort((a, b) => b.reply_count - a.reply_count);
+    }
 
     state.commCurrentPage = 1;
     state.filteredComments = filtered;
 
     renderCommentsTable(filtered);
-
   }
-
-
 
   function renderCommentsTable(comments) {
     if (!el.commentsTableBody) return;
@@ -7266,13 +7250,24 @@
       el.commentsTableBody.innerHTML = `
         <tr>
           <td colspan="7" style="text-align: center; padding: 40px; color: var(--text-muted);">
-            No comments found matching your active search.
+            No comments found matching your active filter.
           </td>
         </tr>
       `;
       if (el.commentsPagination) el.commentsPagination.style.display = 'none';
       return;
     }
+
+    const parentMap = new Map();
+    const loadedReplyCounts = new Map();
+    const sourceAll = (state.commentsData && state.commentsData.comments) || comments;
+    sourceAll.forEach((item) => {
+      if (item.id && !item.parent_comment_id && !item.is_reply) {
+        parentMap.set(item.id, item);
+      } else if (item.parent_comment_id) {
+        loadedReplyCounts.set(item.parent_comment_id, (loadedReplyCounts.get(item.parent_comment_id) || 0) + 1);
+      }
+    });
 
     const pageSize = state.commPageSize || 100;
     const totalPages = Math.ceil(comments.length / pageSize) || 1;
@@ -7282,22 +7277,34 @@
     const startIdx = (state.commCurrentPage - 1) * pageSize;
     const pageSlice = comments.slice(startIdx, startIdx + pageSize);
 
-    el.commentsTableBody.innerHTML = pageSlice.map(c => {
+    el.commentsTableBody.innerHTML = pageSlice.map((c, relIdx) => {
       const avatarHtml = c.author_avatar ? `<img src="${c.author_avatar}" class="comment-avatar" alt="${escapeHtml(c.author)}" loading="lazy">` : `<div class="comment-avatar-placeholder">👤</div>`;
       let badges = '';
-      if (c.parent_comment_id) badges += `<span class="comm-badge" style="background:rgba(56,189,248,0.14);color:#38bdf8;border:1px solid rgba(56,189,248,0.35);" title="Parent Comment ID: ${escapeHtml(c.parent_comment_id)}">↳ Reply</span> `;
+      const isRep = Boolean(c.parent_comment_id || c.is_reply);
+      if (isRep) badges += `<span class="comm-badge" style="background:rgba(56,189,248,0.14);color:#38bdf8;border:1px solid rgba(56,189,248,0.35);" title="Parent Comment ID: ${escapeHtml(c.parent_comment_id || '')}">↳ Reply</span> `;
       if (c.is_pinned) badges += `<span class="comm-badge pinned" title="Pinned by creator">📌 Pinned</span> `;
       if (c.is_hearted) badges += `<span class="comm-badge hearted" title="Hearted by creator">❤️ Heart</span> `;
 
-      const replyPrefix = c.parent_comment_id
-        ? `<div style="font-size:0.74rem;color:var(--text-muted);margin-bottom:2px;">↳ Reply to <code>${escapeHtml(String(c.parent_comment_id).slice(0, 14))}…</code></div>`
-        : '';
+      let replyPrefix = '';
+      if (isRep) {
+        const parentObj = c.parent_comment_id ? parentMap.get(c.parent_comment_id) : null;
+        const pAuthor = parentObj?.author ? escapeHtml(parentObj.author) : escapeHtml(String(c.parent_comment_id || '').slice(0, 14) + '…');
+        const pSnippet = parentObj?.text ? ` — "${escapeHtml(String(parentObj.text).slice(0, 52))}${String(parentObj.text).length > 52 ? '…' : ''}"` : '';
+        replyPrefix = `<div style="font-size:0.76rem;color:#38bdf8;font-weight:600;margin-bottom:3px;">↳ Reply to <strong>${pAuthor}</strong><span style="color:var(--text-muted);font-weight:400;">${pSnippet}</span></div>`;
+      }
+
+      const loadedCount = !isRep && c.id ? (loadedReplyCounts.get(c.id) || 0) : 0;
+      const replyColHtml = isRep
+        ? `<span style="font-size:0.78rem;color:#38bdf8;font-weight:600;">↳ Thread Reply</span>`
+        : `<span class="reply-badge">💬 ${c.reply_count || 0}</span>${loadedCount > 0 ? `<div style="font-size:0.72rem;color:#10b981;font-weight:600;margin-top:2px;">✓ ${loadedCount} loaded</div>` : ''}`;
+
+      const rowStyle = isRep ? ' style="background:rgba(56,189,248,0.045);border-left:3px solid #38bdf8;"' : '';
 
       return `
-        <tr>
-          <td class="cell-num">#${c.idx}</td>
+        <tr${rowStyle}>
+          <td class="cell-num">#${startIdx + relIdx + 1}</td>
           <td>
-            <div class="commenter-cell">
+            <div class="commenter-cell" style="${isRep ? 'padding-left:10px;' : ''}">
               ${avatarHtml}
               <div class="commenter-info">
                 <span class="commenter-name">${escapeHtml(c.author)}</span>
@@ -7308,9 +7315,7 @@
           <td>
             <span class="like-badge">❤️ ${c.likes_display || c.likes}</span>
           </td>
-          <td>
-            <span class="reply-badge">💬 ${c.reply_count}</span>
-          </td>
+          <td>${replyColHtml}</td>
           <td class="comment-text-cell">${replyPrefix}${escapeHtml(c.text)}</td>
           <td>${badges || '<span style="color:var(--text-muted); font-size:0.8rem;">-</span>'}</td>
         </tr>
@@ -7481,20 +7486,52 @@
 
 
 
-    // Comments filters
+    // Pre-fetch & pre-download Reply Thread selection sync
+    const syncReplyCheckUI = (checkedVal) => {
+      const val = Boolean(checkedVal);
+      if (el.commIncludeRepliesCheck) el.commIncludeRepliesCheck.checked = val;
+      if (el.batchIncludeRepliesCheck) el.batchIncludeRepliesCheck.checked = val;
+      if (el.commReplyModeBothBtn) {
+        el.commReplyModeBothBtn.style.borderColor = val ? '#ff0033' : 'var(--border-color)';
+        el.commReplyModeBothBtn.style.background = val ? 'rgba(255,0,51,0.16)' : 'transparent';
+        el.commReplyModeBothBtn.style.color = val ? '#ff4d6d' : 'var(--text-secondary)';
+        el.commReplyModeBothBtn.textContent = val ? '✓ Comments + Replies' : 'Comments + Replies';
+      }
+      if (el.commReplyModeMainBtn) {
+        el.commReplyModeMainBtn.style.borderColor = !val ? '#ff0033' : 'var(--border-color)';
+        el.commReplyModeMainBtn.style.background = !val ? 'rgba(255,0,51,0.16)' : 'transparent';
+        el.commReplyModeMainBtn.style.color = !val ? '#ff4d6d' : 'var(--text-secondary)';
+        el.commReplyModeMainBtn.textContent = !val ? '✓ Main Comments Only' : 'Main Comments Only';
+      }
+    };
+    if (el.commIncludeRepliesCheck) {
+      el.commIncludeRepliesCheck.addEventListener('change', (e) => syncReplyCheckUI(e.target.checked));
+    }
+    if (el.batchIncludeRepliesCheck) {
+      el.batchIncludeRepliesCheck.addEventListener('change', (e) => syncReplyCheckUI(e.target.checked));
+    }
+    if (el.commReplyModeBothBtn) {
+      el.commReplyModeBothBtn.addEventListener('click', () => syncReplyCheckUI(true));
+    }
+    if (el.commReplyModeMainBtn) {
+      el.commReplyModeMainBtn.addEventListener('click', () => syncReplyCheckUI(false));
+    }
 
+    // Comments filters
     if (el.commSearchInput) el.commSearchInput.addEventListener('input', debounceFilter(applyCommentsFiltersAndRender, 180));
 
-    if (el.commSortSelect) {
-
-      el.commSortSelect.addEventListener('change', (e) => {
-
-        state.activeCommSort = e.target.value;
-
+    if (el.commRepliesFilterSelect) {
+      el.commRepliesFilterSelect.addEventListener('change', (e) => {
+        state.activeCommReplyFilter = e.target.value || 'all';
         applyCommentsFiltersAndRender();
-
       });
+    }
 
+    if (el.commSortSelect) {
+      el.commSortSelect.addEventListener('change', (e) => {
+        state.activeCommSort = e.target.value;
+        applyCommentsFiltersAndRender();
+      });
     }
 
 
@@ -7963,22 +8000,21 @@
 
 
 
+  function getSelectedCommentsForExport() {
+    if (!state.commentsData) return [];
+    const base = Array.isArray(state.filteredComments) ? state.filteredComments : (state.commentsData.comments || []);
+    return base.map((c, idx) => ({ ...c, idx: idx + 1 }));
+  }
+
   function exportCommToExcel() {
-
-    if (!state.commentsData || state.commentsData.comments.length === 0) {
-
-      alert('No comments to export.');
-
+    const comms = getSelectedCommentsForExport();
+    if (!comms.length) {
+      alert('No comments match your active selection to export.');
       return;
-
     }
-
-    const comms = state.filteredComments.length > 0 ? state.filteredComments : state.commentsData.comments;
-
     const title = state.commentsData.video_id || 'comments';
-
-    exportAoaToXlsx(buildCommAoa(comms, state.commentsData), 'Video Comments', `TubeMetrix_Comments_${title}`, () => buildCommExcelHtml(comms, state.commentsData));
-
+    const metaOut = { ...state.commentsData, total_comments: comms.length };
+    exportAoaToXlsx(buildCommAoa(comms, metaOut), 'Video Comments', `TubeMetrix_Comments_${title}`, () => buildCommExcelHtml(comms, metaOut));
   }
 
 
@@ -8030,15 +8066,13 @@
 
 
   function exportCommToTxt() {
-
-    if (!state.commentsData) return;
-
-    const comms = state.filteredComments.length > 0 ? state.filteredComments : state.commentsData.comments;
-
+    const comms = getSelectedCommentsForExport();
+    if (!comms.length) {
+      alert('No comments match your active selection to export.');
+      return;
+    }
     const title = state.commentsData.video_id || 'comments';
-
-    downloadBlob(buildCommTxtText(comms, state.commentsData), `TubeMetrix_Comments_${title}.txt`, 'text/plain;charset=utf-8');
-
+    downloadBlob(buildCommTxtText(comms, { ...state.commentsData, total_comments: comms.length }), `TubeMetrix_Comments_${title}.txt`, 'text/plain;charset=utf-8');
   }
 
 
@@ -8090,25 +8124,28 @@
 
 
   function exportCommToCsv() {
-
-    if (!state.commentsData) return;
-
-    const comms = state.filteredComments.length > 0 ? state.filteredComments : state.commentsData.comments;
-
+    const comms = getSelectedCommentsForExport();
+    if (!comms.length) {
+      alert('No comments match your active selection to export.');
+      return;
+    }
     const title = state.commentsData.video_id || 'comments';
-
-    downloadBlob(buildCommCsvText(comms, state.commentsData), `TubeMetrix_Comments_${title}.csv`, 'text/csv;charset=utf-8');
-
+    downloadBlob(buildCommCsvText(comms, { ...state.commentsData, total_comments: comms.length }), `TubeMetrix_Comments_${title}.csv`, 'text/csv;charset=utf-8');
   }
 
-
-
   function exportCommToJson() {
-
-    if (!state.commentsData) return;
-
-    downloadBlob(JSON.stringify(state.commentsData, null, 2), `TubeMetrix_Comments_${state.commentsData.video_id || 'export'}.json`, 'application/json');
-
+    const comms = getSelectedCommentsForExport();
+    if (!comms.length) {
+      alert('No comments match your active selection to export.');
+      return;
+    }
+    const payload = {
+      ...state.commentsData,
+      reply_filter: state.activeCommReplyFilter || 'all',
+      total_comments: comms.length,
+      comments: comms,
+    };
+    downloadBlob(JSON.stringify(payload, null, 2), `TubeMetrix_Comments_${state.commentsData.video_id || 'export'}.json`, 'application/json');
   }
 
 
