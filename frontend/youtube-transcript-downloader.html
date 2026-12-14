@@ -105,6 +105,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css?v=10.9" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     .tr-shell {
       max-width: 1020px;
@@ -520,6 +521,8 @@
       </div>
 
       <div class="nav-actions">
+        <div id="authNavContainer"></div>
+        <div id="langNavContainer" class="lang-nav-container"></div>
         <button class="theme-toggle-btn" id="themeToggleBtn" type="button" title="Switch Theme (Light / Dark)">
           <span class="theme-icon" id="themeIcon">☀️</span>
           <span class="theme-text" id="themeText">Light</span>
@@ -758,8 +761,11 @@
     </div>
   </footer>
 
+  <script src="/auth.js?v=6.1"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/xlsx.full.min.js"></script>
-  <script src="/transcript.js?v=1.0"></script>
+  <script src="/transcript.js?v=1.1"></script>
+  <script src="/maintenance.js?v=4.1"></script>
+  <script src="/translator.js?v=1.0"></script>
 </body>
 
 </html>

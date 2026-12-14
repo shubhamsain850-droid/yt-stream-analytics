@@ -123,6 +123,12 @@
   }
 
   async function ensurePublicToken(force = false) {
+    if (window.TubeMetrixAuth?.ensurePublicRenderToken) {
+      try {
+        const authTok = await window.TubeMetrixAuth.ensurePublicRenderToken(force);
+        if (authTok) return authTok;
+      } catch { }
+    }
     if (!force && state.publicToken && Date.now() < state.publicTokenExp) {
       return state.publicToken;
     }
@@ -133,11 +139,14 @@
         headers: { Accept: 'application/json' },
       });
       if (resp.ok) {
-        const data = await resp.json();
-        if (data?.renderToken) {
-          state.publicToken = data.renderToken;
-          state.publicTokenExp = Date.now() + ((Number(data.ttlSec || 300) - 25) * 1000);
-          return state.publicToken;
+        const ct = String(resp.headers.get('content-type') || '');
+        if (ct.includes('application/json')) {
+          const data = await resp.json();
+          if (data?.renderToken) {
+            state.publicToken = data.renderToken;
+            state.publicTokenExp = Date.now() + ((Number(data.ttlSec || 300) - 25) * 1000);
+            return state.publicToken;
+          }
         }
       }
     } catch { }
@@ -145,22 +154,27 @@
   }
 
   async function callTranscriptApi(payload, retryCount = 1) {
-    let tok = await ensurePublicToken(false);
-    const buildHeaders = (t) => {
+    const getHdrs = async (force = false) => {
+      if (window.TubeMetrixAuth?.getRenderHeaders) {
+        if (force && window.TubeMetrixAuth?.ensurePublicRenderToken) {
+          await window.TubeMetrixAuth.ensurePublicRenderToken(true);
+        }
+        return await window.TubeMetrixAuth.getRenderHeaders('public');
+      }
+      const tok = await ensurePublicToken(force);
       const h = { 'Content-Type': 'application/json' };
-      if (t) h['X-TubeMetrix-Token'] = t;
+      if (tok) h['X-TubeMetrix-Token'] = tok;
       return h;
     };
     let resp = await fetch(`${API_BASE}/fetch-transcript`, {
       method: 'POST',
-      headers: buildHeaders(tok),
+      headers: await getHdrs(false),
       body: JSON.stringify(payload),
     });
     if (resp.status === 401) {
-      tok = await ensurePublicToken(true);
       resp = await fetch(`${API_BASE}/fetch-transcript`, {
         method: 'POST',
-        headers: buildHeaders(tok),
+        headers: await getHdrs(true),
         body: JSON.stringify(payload),
       });
     }

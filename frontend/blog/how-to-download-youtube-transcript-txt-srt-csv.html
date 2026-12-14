@@ -102,6 +102,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css?v=10.9">
   <link rel="stylesheet" href="/blog/blog.css?v=1.2">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     .tr-blog-launcher {
       background: linear-gradient(135deg, rgba(255, 0, 51, 0.08), rgba(0, 242, 254, 0.08));
@@ -170,6 +171,8 @@
         </nav>
       </div>
       <div class="nav-actions">
+        <div id="authNavContainer"></div>
+        <div id="langNavContainer" class="lang-nav-container"></div>
         <button class="theme-toggle-btn" id="themeToggleBtn" type="button" title="Switch Theme (Light / Dark)">
           <span class="theme-icon" id="themeIcon">☀️</span>
           <span class="theme-text" id="themeText">Light</span>
@@ -457,6 +460,8 @@ Do not invent numbers or quotes not present in the transcript.</pre>
       }
     }
   </script>
+  <script src="/cloud-backup.js?v=1.3"></script>
+  <script src="/auth.js?v=6.1"></script>
   <script src="/maintenance.js?v=4.1"></script>
   <script src="/translator.js?v=1.0"></script>
 </body>
