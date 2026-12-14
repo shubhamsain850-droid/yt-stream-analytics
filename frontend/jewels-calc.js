@@ -427,7 +427,7 @@
 
     if (window.TubeMetrixAuth) {
       if (typeof window.TubeMetrixAuth.authorizeRun === 'function') {
-        const ok = await window.TubeMetrixAuth.authorizeRun(1, { mode: 'single', credits: 1 });
+        const ok = await window.TubeMetrixAuth.authorizeRun(1, { mode: 'single', credits: 1, checkOnly: true });
         updateJewelsSingleCostBar();
         if (!ok) return;
       } else if (typeof window.TubeMetrixAuth.checkQuota === 'function') {
@@ -492,6 +492,14 @@
         const errorMsg = resData.message || 'Live chat replay was not found or is disabled for this stream.';
         showError('Live Chat Replay Unavailable', errorMsg);
         return;
+      }
+
+      if (window.TubeMetrixAuth && typeof window.TubeMetrixAuth.authorizeRun === 'function') {
+        const charged = await window.TubeMetrixAuth.authorizeRun(1, { mode: 'single', credits: 1 });
+        updateJewelsSingleCostBar();
+        if (!charged) {
+          return;
+        }
       }
 
       let finalTitle = resData.title || `Live Stream [${vid}]`;
@@ -596,7 +604,7 @@
       if (formatBadge) {
         formatBadge.style.display = 'inline-block';
         formatBadge.className = 'pill-badge pill-purple';
-        formatBadge.textContent = 'Vertical Stream Gifts';
+        formatBadge.textContent = 'Virtual Items & Jewels';
       }
       if (zeroNotice) zeroNotice.style.display = 'none';
       if (giftsSection) giftsSection.style.display = 'block';

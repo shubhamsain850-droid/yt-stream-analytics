@@ -2031,13 +2031,10 @@ async function startProcessing(urls, label = null, options = {}) {
   const isResume = Boolean(options?.isResume);
   const isCreditMeteredBatch = (mode === 'batch' || mode === 'channel');
 
-  // Server-Verified Auth, Weekly Single Quota & Credits Gatekeeper
+  // Server-Verified Auth, Weekly Single Quota & Credits Gatekeeper (Check-only upfront; deducts per confirmed stream)
   if (window.TubeMetrixAuth) {
     if (typeof window.TubeMetrixAuth.authorizeRun === 'function') {
-      // Single mode charges upfront (preserving 2–3/wk free quota); Batch/Channel checks >= 1 credit then claims 1 credit per stream
-      const preflightOk = isCreditMeteredBatch
-        ? await window.TubeMetrixAuth.authorizeRun(1, { mode, credits: 1, checkOnly: true })
-        : await window.TubeMetrixAuth.authorizeRun(urls.length, { mode, credits: urls.length });
+      const preflightOk = await window.TubeMetrixAuth.authorizeRun(1, { mode, credits: 1, checkOnly: true });
       if (!preflightOk) {
         return;
       }
@@ -2122,15 +2119,18 @@ async function startProcessing(urls, label = null, options = {}) {
         uniqueChatters: new Set()
       };
 
-  // Shared state + atomic task/credit dispatch mutex across concurrent workers
+  // Shared state + atomic task dispatch & post-success quota claim mutex across concurrent workers
   let nextTaskIndex = 0;
   let completedThisRun = 0;
   let hasShownFirstResult = resultsAccumulator.streams.length > 0;
   let taskDispatchLock = Promise.resolve();
+  let deductionLock = Promise.resolve();
+  let inFlightClaims = 0;
   let stopDispatching = false;
   let stopReason = '';
   const activeWorkerUrls = new Set();
   const completedUrlsInOrder = [...completedBeforeUrls];
+  const exhaustedUrls = [];
 
   function acquireNextAuthorizedTask() {
     const run = async () => {
@@ -2142,20 +2142,29 @@ async function startProcessing(urls, label = null, options = {}) {
       if (nextTaskIndex >= urls.length) {
         return null;
       }
-      const idx = nextTaskIndex;
-      if (isCreditMeteredBatch && window.TubeMetrixAuth?.authorizeRun) {
-        const ok = await window.TubeMetrixAuth.authorizeRun(1, {
-          mode,
-          credits: 1,
-          silent: true,
-        });
-        updateEarningsLiveCreditBar(true, `Claimed ${completedBeforeCount + idx + 1}/${totalPlanned}`);
-        if (!ok) {
+      if (isCreditMeteredBatch && window.TubeMetrixAuth) {
+        const liveBal = Number(window.TubeMetrixAuth.getCreditsBalance?.() ?? 0);
+        if (liveBal - inFlightClaims < 1) {
+          if (inFlightClaims > 0) {
+            return { wait: true };
+          }
+          stopDispatching = true;
+          stopReason = 'credits_exhausted';
+          return null;
+        }
+      } else if (!isCreditMeteredBatch && window.TubeMetrixAuth) {
+        const rem = Number(window.TubeMetrixAuth.getRemainingStreams?.() ?? 0);
+        if (rem - inFlightClaims < 1) {
+          if (inFlightClaims > 0) {
+            return { wait: true };
+          }
           stopDispatching = true;
           stopReason = 'credits_exhausted';
           return null;
         }
       }
+      const idx = nextTaskIndex;
+      inFlightClaims++;
       nextTaskIndex = idx + 1;
       activeWorkerUrls.add(urls[idx]);
       return { idx, url: urls[idx] };
@@ -2165,9 +2174,31 @@ async function startProcessing(urls, label = null, options = {}) {
     return chained;
   }
 
+  function claimConfirmedAuditQuota() {
+    const run = async () => {
+      if (!window.TubeMetrixAuth || typeof window.TubeMetrixAuth.authorizeRun !== 'function') {
+        return true;
+      }
+      const ok = await window.TubeMetrixAuth.authorizeRun(1, {
+        mode,
+        credits: 1,
+        silent: true,
+      });
+      if (isCreditMeteredBatch) {
+        updateEarningsLiveCreditBar(true, `Charged 1 CR for confirmed stream (${resultsAccumulator.streams.length + (ok ? 1 : 0)}/${totalPlanned})`);
+      }
+      return Boolean(ok);
+    };
+    const chained = deductionLock.then(run, run);
+    deductionLock = chained.catch(() => {});
+    return chained;
+  }
+
   async function processSingleUrl(url, taskIdx, workerId) {
     const vid = extractVideoId(url) || `VID_${completedBeforeCount + taskIdx + 1}`;
     const overallCompletedSoFar = completedBeforeCount + completedThisRun;
+    let claimReleased = false;
+    let skipCompletedPush = false;
 
     if (totalPlanned === 1) {
       startProgressSimulation(0, 1, vid);
@@ -2202,6 +2233,18 @@ async function startProcessing(urls, label = null, options = {}) {
       }
 
       if (resData.success && resData.data) {
+        const claimed = await claimConfirmedAuditQuota();
+        if (!claimReleased) {
+          inFlightClaims = Math.max(0, inFlightClaims - 1);
+          claimReleased = true;
+        }
+        if (!claimed) {
+          stopDispatching = true;
+          stopReason = 'credits_exhausted';
+          exhaustedUrls.push(url);
+          skipCompletedPush = true;
+          return;
+        }
         state.metrics.success++;
         const p = resData.data;
 
@@ -2315,15 +2358,18 @@ async function startProcessing(urls, label = null, options = {}) {
         reason: netErr?.message ? `Network error: ${netErr.message}` : 'Network timeout / server busy'
       });
     } finally {
-      activeWorkerUrls.delete(url);
-      completedUrlsInOrder.push(url);
-      completedThisRun++;
-      if (window.TubeMetrixAuth && typeof window.TubeMetrixAuth.incrementUsage === 'function') {
-        window.TubeMetrixAuth.incrementUsage(1);
+      if (!claimReleased) {
+        inFlightClaims = Math.max(0, inFlightClaims - 1);
+        claimReleased = true;
       }
-      updateMetricsDisplay();
+      activeWorkerUrls.delete(url);
+      if (!skipCompletedPush) {
+        completedUrlsInOrder.push(url);
+        completedThisRun++;
+        updateMetricsDisplay();
+      }
 
-      if (totalPlanned > 1) {
+      if (totalPlanned > 1 && !skipCompletedPush) {
         const totalDoneNow = completedBeforeCount + completedThisRun;
         const stepPct = Math.round((totalDoneNow / totalPlanned) * 100);
         elements.progressBarFill.style.width = `${stepPct}%`;
@@ -2334,7 +2380,7 @@ async function startProcessing(urls, label = null, options = {}) {
       }
 
       // Incremental power-cut/crash protection checkpoint after every completed stream
-      const remNow = [...Array.from(activeWorkerUrls), ...urls.slice(nextTaskIndex)];
+      const remNow = [...exhaustedUrls, ...Array.from(activeWorkerUrls), ...urls.slice(nextTaskIndex)];
       if (remNow.length > 0 && (isCreditMeteredBatch || window.TubeMetrixBackups?.isEligible?.())) {
         const incrementalCkpt = {
           mode,
@@ -2382,6 +2428,10 @@ async function startProcessing(urls, label = null, options = {}) {
       while (true) {
         const task = await acquireNextAuthorizedTask();
         if (!task) break;
+        if (task.wait) {
+          await new Promise(r => setTimeout(r, 250));
+          continue;
+        }
         await processSingleUrl(task.url, task.idx, workerId);
       }
     })();
@@ -2397,7 +2447,7 @@ async function startProcessing(urls, label = null, options = {}) {
   state.results = resultsAccumulator;
   updateEarningsLiveCreditBar(false);
 
-  const remainingUrls = stopReason ? urls.slice(nextTaskIndex) : [];
+  const remainingUrls = stopReason ? [...exhaustedUrls, ...urls.slice(nextTaskIndex)] : [];
   const completedUrlsTotal = [...completedUrlsInOrder];
 
   if (remainingUrls.length > 0) {
@@ -2597,11 +2647,14 @@ function renderAllResults(data) {
   });
 
   totalGrossInr = totalScInr + totalJewelsInr + totalMemInr;
-  const netTakeInr = totalGrossInr * 0.70;
+  // Jewels ($0.005/jewel via 2 Jewels = 1 Ruby) already represent creator net payout; apply ~70% share only to Super Chats & Memberships
+  const netTakeInr = (totalScInr + totalMemInr) * 0.70 + totalJewelsInr;
 
   // Update KPI Cards
   elements.kpiGrossTotal.textContent = formatCurrency(totalGrossInr);
-  elements.kpiNetTotal.textContent = `Net Creator Take (~70%): ${formatCurrency(netTakeInr)}`;
+  elements.kpiNetTotal.textContent = totalJewelsInr > 0
+    ? `Est. Net Creator (~70% SC/Mem + Jewels): ${formatCurrency(netTakeInr)}`
+    : `Est. Net Creator Take (~70%): ${formatCurrency(netTakeInr)}`;
   elements.kpiSuperchat.textContent = formatCurrency(totalScInr);
   elements.kpiSuperchatCount.textContent = `${data.superchats.length} Superchats recorded`;
   elements.kpiJewels.textContent = formatCurrency(totalJewelsInr);
@@ -2800,7 +2853,7 @@ function buildEarningsExcelHtml(r) {
     totalMem += s.membershipsInr;
     totalJewels += s.jewelsInr;
   });
-  const netTake = totalGross * 0.70;
+  const netTake = (totalSc + totalMem) * 0.70 + totalJewels;
   const dateStr = new Date().toISOString().replace('T', ' ').substring(0, 19);
 
   return `
@@ -2841,7 +2894,7 @@ function buildEarningsExcelHtml(r) {
       <tr><td colspan="7" class="section-banner">1. EXECUTIVE REVENUE OVERVIEW</td></tr>
       <tr><td colspan="2" class="kpi-label">Total Streams Audited</td><td colspan="2" class="kpi-val">${r.streams.length}</td><td colspan="3"></td></tr>
       <tr><td colspan="2" class="kpi-label">Gross Revenue (INR)</td><td colspan="2" class="kpi-val num">₹${totalGross.toFixed(2)}</td><td colspan="3"></td></tr>
-      <tr><td colspan="2" class="kpi-label">Net Creator Take (~70% INR)</td><td colspan="2" class="kpi-val num">₹${netTake.toFixed(2)}</td><td colspan="3"></td></tr>
+      <tr><td colspan="2" class="kpi-label">Est. Net Creator (~70% SC/Mem + Jewels)</td><td colspan="2" class="kpi-val num">₹${netTake.toFixed(2)}</td><td colspan="3"></td></tr>
       <tr><td colspan="2" class="kpi-label">Superchats & Stickers (INR)</td><td colspan="2" class="kpi-val num">₹${totalSc.toFixed(2)} (${r.superchats.length} transactions)</td><td colspan="3"></td></tr>
       <tr><td colspan="2" class="kpi-label">Channel Memberships (INR)</td><td colspan="2" class="kpi-val num">₹${totalMem.toFixed(2)} (${r.memberships.length} members)</td><td colspan="3"></td></tr>
       <tr><td colspan="2" class="kpi-label">YouTube Jewels (INR)</td><td colspan="2" class="kpi-val num">₹${totalJewels.toFixed(2)}</td><td colspan="3"></td></tr>
@@ -2918,18 +2971,18 @@ function buildEarningsWorkbook(r) {
     totalMem += s.membershipsInr;
     totalJewels += s.jewelsInr;
   });
-  const netTake = totalGross * 0.70;
+  const netTake = (totalSc + totalMem) * 0.70 + totalJewels;
   const dateStr = new Date().toISOString().replace('T', ' ').substring(0, 19);
 
   const wb = window.XLSX.utils.book_new();
   const overviewAoa = [
     ['TubeMetrix — YouTube Live Financial Audit Statement (Estimated)'],
-    [`Generated On: ${dateStr}`, 'Estimates ~70% net payout before taxes & App Store fees'],
+    [`Generated On: ${dateStr}`, 'Super Chats/Memberships ~70% net; Jewels at $0.005/Jewel creator payout'],
     [],
     ['Metric', 'Value'],
     ['Total Streams Audited', r.streams.length],
     ['Gross Revenue (INR)', Number(totalGross.toFixed(2))],
-    ['Estimated Net Creator Take (~70% INR)', Number(netTake.toFixed(2))],
+    ['Estimated Net Creator Take (INR)', Number(netTake.toFixed(2))],
     ['Superchats & Stickers (INR)', Number(totalSc.toFixed(2))],
     ['Superchat Transactions', r.superchats.length],
     ['Channel Memberships (INR)', Number(totalMem.toFixed(2))],
@@ -2971,20 +3024,21 @@ function buildEarningsWorkbook(r) {
       j.author || '',
       j.giftName || '',
       Number(j.quantity || 1),
-      Number(j.jewels || 0),
+      Number(j.totalJewels ?? j.jewels ?? 0),
       Number(parseFloat(j.inrValue || 0).toFixed(2)),
       j.streamId || '',
     ]);
   });
   window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.aoa_to_sheet(jwlAoa), 'YouTube Jewels');
 
-  const stAoa = [['Stream Title', 'Date', 'Superchats (INR)', 'Memberships (INR)', 'Total Gross (INR)', 'Video Link']];
+  const stAoa = [['Stream Title', 'Date', 'Superchats (INR)', 'Memberships (INR)', 'Jewels (INR)', 'Total Gross (INR)', 'Video Link']];
   (r.streams || []).forEach(st => {
     stAoa.push([
       st.title || '',
       st.date || '',
       Number((st.superchatsInr || 0).toFixed(2)),
       Number((st.membershipsInr || 0).toFixed(2)),
+      Number((st.jewelsInr || 0).toFixed(2)),
       Number((st.grossInr || 0).toFixed(2)),
       `https://www.youtube.com/watch?v=${st.vid}`,
     ]);
@@ -3018,7 +3072,7 @@ function buildEarningsNotepadText(r) {
     totalMem += s.membershipsInr;
     totalJewels += s.jewelsInr;
   });
-  const netTake = totalGross * 0.70;
+  const netTake = (totalSc + totalMem) * 0.70 + totalJewels;
   const dateStr = new Date().toISOString().replace('T', ' ').substring(0, 19);
 
   const W = 84;
@@ -3038,7 +3092,7 @@ function buildEarningsNotepadText(r) {
   lines.push(`Generated On       : ${dateStr}`);
   lines.push(`Total Streams      : ${r.streams.length}`);
   lines.push(`Total Gross        : Rs. ${totalGross.toFixed(2)} INR`);
-  lines.push(`Net Creator (70%)  : Rs. ${netTake.toFixed(2)} INR`);
+  lines.push(`Est. Net Creator   : Rs. ${netTake.toFixed(2)} INR`);
   lines.push(`Superchats Total   : Rs. ${totalSc.toFixed(2)} INR (${r.superchats.length} recorded)`);
   lines.push(`Memberships Total  : Rs. ${totalMem.toFixed(2)} INR (${r.memberships.length} members)`);
   lines.push(`YouTube Jewels     : Rs. ${totalJewels.toFixed(2)} INR (${r.jewels.length} gifts)`);

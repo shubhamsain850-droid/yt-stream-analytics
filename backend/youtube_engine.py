@@ -454,7 +454,7 @@ def parse_chat_json_lines(json_lines, video_id: str = "") -> dict:
             continue
 
     gross_inr = round(total_sc_inr + total_jewels_inr + total_mem_inr, 2)
-    net_inr = round(gross_inr * 0.70, 2)
+    net_inr = round((total_sc_inr + total_mem_inr) * 0.70 + total_jewels_inr, 2)
 
     return {
         "stream_id": video_id,
