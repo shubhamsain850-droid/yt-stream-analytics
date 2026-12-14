@@ -721,7 +721,7 @@
               <span class="pill-badge pill-green">$0.01/Ruby</span>
             </div>
             <div class="kpi-value" style="color: var(--text-muted);">₹0</div>
-            <span class="kpi-note">Exclusive to Shorts mobile live</span>
+            <span class="kpi-note">Vertical &amp; Horizontal live (YPP Virtual Items)</span>
           </div>
         `;
       }

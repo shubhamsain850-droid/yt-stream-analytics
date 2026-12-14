@@ -346,7 +346,7 @@ export async function onRequestPost({ request, env }) {
           creditsBalance: 0,
           user: null,
           quota,
-          message: 'Sign in with Google to unlock 3 free single-stream runs every week.',
+          message: 'Sign in with Google to unlock 15,000 free live chats, 2,000 comments, and 3 stream audits every week.',
         },
         403
       );

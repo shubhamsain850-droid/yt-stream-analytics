@@ -28,12 +28,12 @@ TubeMetrix is a dual-pillar YouTube data extraction and creator monetization pla
 - [Outscraper vs. TubeMetrix Comparison](https://tubemetrix.net/blog/outscraper-vs-tubemetrix-youtube-scraper)
 
 ## Pricing & Account Model (Clearly Separated Per Tool)
-- **Free Weekly Quota (Google Sign-In Required, No Credit Card):** **3 free single runs every week** — covering up to **5,000 live chat replay messages per run** (up to **15,000 live chats/week** across 3 runs using Resume/Continue) or up to **1,000 video comments per run**, plus single-stream revenue audits.
+- **Metered Free Weekly Quota (Google Sign-In Required, No Credit Card):** **15,000 live chat replay messages/week** (exact fetched count deducted across single streams), a separate **2,000 comments/week** pool across Videos, Shorts, and Community Posts, plus **3 single-stream earnings audits/week** on `/stream-earnings`.
 - **Pay-As-You-Go Prepaid Credits (From ₹49 / $2.99 USD for 10 Credits, Never Expire):** Zero monthly subscriptions. Credit rates are separated transparently per tool:
   - **Video & Shorts Comments Downloader:** `1 Credit = 1,000 Video Comments` (supports 100 to 50,000 comments/video).
   - **Live Chat Replay Downloader:** `1 Credit = 3,000 Live Chat Messages` (streams scale cleanly per 3,000-chat block).
-  - **Stream Earnings Revenue Audit (`/stream-earnings`):** `1 Credit = 1 Full Stream Revenue Audit` (analyzes unlimited Super Chats, Memberships & Jewels in one stream audit).
-  - **Volume Packs:** 200 Credits ($19.99), 500 Credits ($29), 1,000 Credits ($49) — all include **14-day Cloud Backups** & automatic Duplicate Guard.
+  - **Stream Earnings Revenue Audit (`/stream-earnings`):** `1 Credit = 1 Full Stream Audit` (analyzes unlimited Super Chats, Memberships & Jewels in one stream audit).
+  - **India & Global Packs:** Mini packs start at ₹49 (10 CR), ₹149 (35 CR), ₹499 (120 CR) / Global $2.99 (10 CR), $6.99 (30 CR); Volume packs: 200 CR ($19.99 / ₹799), 500 CR ($29 / ₹1,299), 1,000 CR ($49 / ₹1,799) — all include **14-day Cloud Backups** & automatic Duplicate Guard.
 
 ## Featured Research, Legal & Data-Journalism Guides
 - [TubeMetrix Blog Hub](https://tubemetrix.net/blog/)

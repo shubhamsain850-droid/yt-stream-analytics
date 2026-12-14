@@ -30,7 +30,7 @@
   <!-- Formula Banner -->
   <rect x="70" y="105" width="1060" height="120" rx="16" fill="url(#cardG)" stroke="#272c40"/>
   <text x="100" y="145" fill="#ffffff" font-family="sans-serif" font-size="22" font-weight="800">Official YouTube Gifts Formula: 2 Jewels = 1 Ruby = $0.01 USD (~₹0.87 INR)</text>
-  <text x="100" y="172" fill="#94a3b8" font-family="sans-serif" font-size="13">YouTube Live Stream Vertical Gifts · 100 Rubies = $1.00 USD Gross · Creator Receives 100% of Ruby Baseline Payout</text>
+  <text x="100" y="172" fill="#94a3b8" font-family="sans-serif" font-size="13">YouTube Live Stream Vertical &amp; Horizontal Gifts · 100 Rubies = $1.00 USD Gross · Creator Receives 100% of Ruby Baseline Payout</text>
 
   <!-- Interactive Dual Converter Cards -->
   <rect x="70" y="245" width="515" height="180" rx="14" fill="url(#cardG)" stroke="#262b3d"/>

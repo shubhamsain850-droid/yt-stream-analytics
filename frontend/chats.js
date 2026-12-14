@@ -3099,9 +3099,14 @@
 
           }));
 
-          const revealed = rawNew.slice(0, freeLeftNow);
+          let revealed = rawNew.slice(0, freeLeftNow);
+          let tailRemainder = rawNew.slice(freeLeftNow);
           if (revealed.length > 0 && window.TubeMetrixAuth?.authorizeRun) {
-            await window.TubeMetrixAuth.authorizeRun(revealed.length, { mode: authMode, count: revealed.length, silent: true });
+            const okFreeResume = await window.TubeMetrixAuth.authorizeRun(revealed.length, { mode: authMode, count: revealed.length, silent: true });
+            if (!okFreeResume) {
+              revealed = [];
+              tailRemainder = rawNew;
+            }
           }
 
           const merged = [...(ckpt.unlockedMessages || []), ...revealed].map((m, idx) => ({
@@ -3122,7 +3127,7 @@
 
           ckpt.unlockedMessages = merged;
 
-          ckpt.lockedTail = rawNew.slice(freeLeftNow);
+          ckpt.lockedTail = tailRemainder;
 
           ckpt.unlockedOnStream = merged.length;
 
@@ -3948,8 +3953,15 @@
               count: allowedInChunk,
               silent: true,
             });
-            if (!fOk && chunkIdx === 0) {
-              throw new Error('Quota verification failed before unlocking live chat messages.');
+            if (!fOk) {
+              if (chunkIdx === 0) {
+                throw new Error('Quota verification failed before unlocking live chat messages.');
+              }
+              lockedTail = chunkMsgs;
+              continuationToken = '';
+              hasServerMore = false;
+              keepFetching = false;
+              break;
             }
             const remFreeNow = window.TubeMetrixAuth?.getFreeLiveChatsRemaining?.() ?? 0;
             updateChatLiveCreditBar(true, `Metered Free Pool: ${remFreeNow.toLocaleString()} / 15,000 live chats left this week`);

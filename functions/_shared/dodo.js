@@ -87,7 +87,7 @@ export const CREDIT_PACKS = {
     unitLabel: '$0.23 / credit',
     minUsdCents: 500,
   },
-  // India INR Mini Packs (₹49 / 10 Streams • ₹149 / 30 Streams • ₹499 / 100 Streams)
+  // India INR Mini Packs (₹49 / 10 CR • ₹149 / 35 CR • ₹499 / 120 CR)
   in_10: {
     id: 'in_10',
     tier: 'mini_starter',
@@ -108,13 +108,13 @@ export const CREDIT_PACKS = {
     tierGroup: 'mini',
     market: 'INR',
     name: 'Creator Mini Pack (India)',
-    credits: 30,
-    chatsAllowance: 90000,
-    commentsAllowance: 30000,
-    streamsAllowance: 30,
+    credits: 35,
+    chatsAllowance: 105000,
+    commentsAllowance: 35000,
+    streamsAllowance: 35,
     inrRegular: 149,
     inrFirst: 149,
-    unitLabel: '₹4.97 / credit',
+    unitLabel: '₹4.26 / credit',
   },
   in_100: {
     id: 'in_100',
@@ -122,13 +122,13 @@ export const CREDIT_PACKS = {
     tierGroup: 'mini',
     market: 'INR',
     name: 'Agency Mini Pack (India)',
-    credits: 100,
-    chatsAllowance: 300000,
-    commentsAllowance: 100000,
-    streamsAllowance: 100,
+    credits: 120,
+    chatsAllowance: 360000,
+    commentsAllowance: 120000,
+    streamsAllowance: 120,
     inrRegular: 499,
     inrFirst: 499,
-    unitLabel: '₹4.99 / credit',
+    unitLabel: '₹4.16 / credit',
   },
   // India INR Volume Packs (₹799 / 200 Streams • ₹1,299 / 500 Streams • ₹1,799 / 1,000 Streams)
   in_200: {

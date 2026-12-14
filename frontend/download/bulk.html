@@ -194,14 +194,14 @@
       var auth = window.TubeMetrixAuth;
       if (!bar || !auth) return;
       if (!auth.isLoggedIn()) {
-        bar.innerHTML = '<span>🔒 <strong>Sign in with Google</strong> first — Multi-URL batches use pay-as-you-go Credits (3 single runs/wk stay free).</span><button type="button" class="micro-quota-action" onclick="TubeMetrixAuth.openAuthModal(\'Sign in to run bulk multi-URL exports\')">Sign in Free →</button>';
+        bar.innerHTML = '<span>🔒 <strong>Sign in with Google</strong> first — Multi-URL batches use pay-as-you-go Credits (15k chats &amp; 2k comments/wk stay free).</span><button type="button" class="micro-quota-action" onclick="TubeMetrixAuth.openAuthModal(\'Sign in to run bulk multi-URL exports\')">Sign in Free →</button>';
         return;
       }
       var cr = auth.getCreditsBalance ? auth.getCreditsBalance() : 0;
       if (cr > 0) {
         bar.innerHTML = '<span>💎 <strong>Batch Ready:</strong> <strong>' + cr + ' CR available</strong> (pause/resume supported, never expire).</span><button type="button" class="micro-quota-action" style="background:#0284c7;" onclick="TubeMetrixAuth.openCreditsModal(\'Top up Credits starting at ₹49 / $2.99\')">Add Credits</button>';
       } else {
-        bar.innerHTML = '<span>🎟️ <strong>Multi-URL Bulk runs require Credits</strong> (starting at ₹49 / $2.99; zero recurring fees). Single runs include 3/wk free.</span><button type="button" class="micro-quota-action" onclick="TubeMetrixAuth.openCreditsModal(\'Unlock bulk multi-URL queues starting at ₹49 / $2.99\')">Buy Batch Credits →</button>';
+        bar.innerHTML = '<span>🎟️ <strong>Multi-URL Bulk runs require Credits</strong> (starting at ₹49 / $2.99; zero recurring fees). Single runs include 15k live chats &amp; 2k comments/wk free.</span><button type="button" class="micro-quota-action" onclick="TubeMetrixAuth.openCreditsModal(\'Unlock bulk multi-URL queues starting at ₹49 / $2.99\')">Buy Batch Credits →</button>';
       }
     }
     window.refreshSingleQuotaBars = renderMicroQuota;

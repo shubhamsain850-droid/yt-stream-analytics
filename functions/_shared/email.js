@@ -75,9 +75,9 @@ export function buildWelcomeEmailHtml({ name, givenName, email }) {
                       <tr>
                         <td style="font-size: 22px; vertical-align: top; padding-right: 14px; line-height: 1;">🎁</td>
                         <td style="vertical-align: top;">
-                          <div style="font-size: 15px; font-weight: 700; color: #f8fafc; margin-bottom: 4px;">3 Free Single-Stream Audits Every Week</div>
+                          <div style="font-size: 15px; font-weight: 700; color: #f8fafc; margin-bottom: 4px;">15k Chats, 2k Comments &amp; 3 Audits Free Weekly</div>
                           <div style="font-size: 13px; line-height: 1.5; color: #94a3b8;">
-                            Audit any live stream replay or premier with full Super Chat, Membership, and Jewels gift breakdowns. Recharges automatically every Monday.
+                            Get 15,000 live chats/week, 2,000 video/Shorts/post comments/week, and 3 Super Chat &amp; Jewels stream audits every week. Resets every Monday.
                           </div>
                         </td>
                       </tr>
@@ -94,9 +94,9 @@ export function buildWelcomeEmailHtml({ name, givenName, email }) {
                       <tr>
                         <td style="font-size: 22px; vertical-align: top; padding-right: 14px; line-height: 1;">⚡</td>
                         <td style="vertical-align: top;">
-                          <div style="font-size: 15px; font-weight: 700; color: #fca5a5; margin-bottom: 4px;">Flat 1 Credit = 1 Full Stream (Zero Volume Penalties)</div>
+                          <div style="font-size: 15px; font-weight: 700; color: #fca5a5; margin-bottom: 4px;">Never-Expiring Credits (No Subscriptions)</div>
                           <div style="font-size: 13px; line-height: 1.5; color: #cbd5e1;">
-                            Audit whole channels or download massive 500,000+ live chat transcripts. 1 credit unlocks 100% of messages and revenue for that entire stream—no chat volume cuts or surprises.
+                            1 Credit = 3,000 Live Chats, 1,000 Video/Shorts/Post Comments, or 1 Full Stream Earnings Audit (unlimited Super Chats &amp; Jewels). Packs start at ₹49 / $2.99.
                           </div>
                         </td>
                       </tr>
@@ -198,8 +198,8 @@ export function buildWelcomeEmailText({ name, givenName, email }) {
 Thank you for joining TubeMetrix. Your creator account is now active and ready.
 
 What you get right away:
-- 🎁 3 Free Single Stream Audits Every Week: Audit any live stream replay or premier with full Super Chat, Membership, and Jewels gift breakdowns.
-- ⚡ Flat 1 Credit = 1 Full Stream: Audit full channel archives or export massive chat transcripts with zero volume penalties. 1 credit unlocks the complete stream.
+- 🎁 Free Weekly Pools: 15,000 Live Chats/week, 2,000 Video/Shorts/Post Comments/week, and 3 Stream Earnings Audits/week (resets Monday UTC).
+- ⚡ Never-Expiring Credits: 1 Credit = 3,000 Live Chats, 1,000 Comments, or 1 Full Stream Earnings Audit (packs start at ₹49 / $2.99).
 - 💎 YouTube Jewels & Rubies Gifts: Track modern viewer gifts across 30+ regional currencies (INR, USD, EUR, etc.).
 - 📊 Instant Data Exports: Clean CSV & JSON files ready for accounting, leaderboards, or sponsor reports.
 

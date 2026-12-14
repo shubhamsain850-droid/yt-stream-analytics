@@ -214,7 +214,7 @@
       var auth = window.TubeMetrixAuth;
       if (!bar || !auth) return;
       if (!auth.isLoggedIn()) {
-        bar.innerHTML = '<span>🔒 <strong>Sign in with Google</strong> first — Multi-stream playlists use pay-as-you-go Credits (3 single runs/wk stay free).</span><button type="button" class="micro-quota-action" onclick="TubeMetrixAuth.openAuthModal(\'Sign in to export playlist streams\')">Sign in Free →</button>';
+        bar.innerHTML = '<span>🔒 <strong>Sign in with Google</strong> first — Multi-stream playlists use pay-as-you-go Credits (15k chats &amp; 2k comments/wk stay free).</span><button type="button" class="micro-quota-action" onclick="TubeMetrixAuth.openAuthModal(\'Sign in to export playlist streams\')">Sign in Free →</button>';
         return;
       }
       var cr = auth.getCreditsBalance ? auth.getCreditsBalance() : 0;

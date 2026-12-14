@@ -78,9 +78,9 @@
             chatsAllowance: '600k Live Chats or 200k Comments or 200 Earnings Audits',
             symbol: '₹',
             amount: '799',
-            badge: '🇮🇳 2× VS ₹499',
-            sub: '₹4.00 / credit • 2× vs ₹499 pack',
-            desc: 'Double credits of ₹499: 6 Lakh Live Chats, 2 Lakh Comments, or 200 Earnings Audits.',
+            badge: '🇮🇳 SAVE 18%',
+            sub: '₹4.00 / credit • Beats ₹499 rate',
+            desc: 'Bulk value pack: 6 Lakh Live Chats, 2 Lakh Comments, or 200 Earnings Audits.',
             extra1: '✓ 1 CR = 3k Live Chats, 1k Comments, or 1 Audit',
             extra2: '✓ 14-Day Cloud Backups &amp; Export Suite',
           },
@@ -126,13 +126,13 @@
             packId: 'in_30',
             name: 'Creator Mini',
             ribbon: 'MOST POPULAR',
-            credits: 30,
-            chatsAllowance: '90k Live Chats or 30k Comments or 30 Earnings Audits',
+            credits: 35,
+            chatsAllowance: '105k Live Chats or 35k Comments or 35 Earnings Audits',
             symbol: '₹',
             amount: '149',
-            badge: '',
-            sub: '₹4.97 / credit • India UPI &amp; Cards',
-            desc: 'Starter value: 90,000 Live Chats, 30,000 Comments, or 30 Earnings Audits.',
+            badge: '🇮🇳 SAVE 13%',
+            sub: '₹4.26 / credit (30 + 5 Bonus) • UPI &amp; Cards',
+            desc: 'Creator bonus value: 1.05 Lakh Live Chats, 35,000 Comments, or 35 Earnings Audits.',
             extra1: '✓ Custom URL Batch &amp; Full Channel History',
             extra2: '✓ 14-Day Cloud Backups &amp; Never Expires',
           },
@@ -191,14 +191,14 @@
           mini: {
             packId: 'in_100',
             name: 'Agency Mini',
-            ribbon: '100K PACK',
-            credits: 100,
-            chatsAllowance: '300k Live Chats or 100k Comments or 100 Earnings Audits',
+            ribbon: '120 CR BONUS',
+            credits: 120,
+            chatsAllowance: '360k Live Chats or 120k Comments or 120 Earnings Audits',
             symbol: '₹',
             amount: '499',
-            badge: '',
-            sub: '₹4.99 / credit • India UPI &amp; Cards',
-            desc: 'Power pack: 3 Lakh Live Chats, 1 Lakh Comments, or 100 Earnings Audits.',
+            badge: '🇮🇳 SAVE 15%',
+            sub: '₹4.16 / credit (100 + 20 Bonus) • UPI &amp; Cards',
+            desc: 'Power bonus pack: 3.6 Lakh Live Chats, 1.2 Lakh Comments, or 120 Earnings Audits.',
             extra1: '✓ Parallel Batch Engine &amp; All Exports',
             extra2: '✓ 14-Day Cloud Backups &amp; Resume Checkpoints',
           },
@@ -380,8 +380,8 @@
       node.style.display = 'block';
       node.className = 'tm-india-promo-banner is-active';
       node.innerHTML = isMini
-        ? '🇮🇳 <strong>India UPI Mini Packs (10–100 Credits):</strong> Instant UPI from <strong>₹49</strong> (1 CR = 1 Stream, 3k Chats, or 1k Comments) — or switch to <strong>💎 Volume (₹799–₹1,799)</strong> above!'
-        : '🇮🇳 <strong>India UPI Volume Packs (200–1,000 Credits):</strong> Massive bulk savings from <strong>₹1.80 / credit</strong> (1 CR = 1 Stream, 3k Chats, or 1k Comments) — or switch to <strong>⚡ Mini (₹49–₹499)</strong> above!';
+        ? '🇮🇳 <strong>India UPI Mini Packs (10–120 Credits):</strong> Instant UPI from <strong>₹49</strong> (1 CR = 1 Audit, 3k Chats, or 1k Comments) — or switch to <strong>💎 Volume (₹799–₹1,799)</strong> above!'
+        : '🇮🇳 <strong>India UPI Volume Packs (200–1,000 Credits):</strong> Massive bulk savings from <strong>₹1.80 / credit</strong> (1 CR = 1 Audit, 3k Chats, or 1k Comments) — or switch to <strong>⚡ Mini (₹49–₹499)</strong> above!';
     });
 
     root.querySelectorAll('[data-tm-region-btn]').forEach((btn) => {
@@ -634,7 +634,7 @@
       const statusMsg =
         credits > 0
           ? `${credits} Credits Ready 💎`
-          : '3 Free Single Streams / Week Active';
+          : '15k Chats • 2k Comments • 3 Audits / Wk Free';
       showAuthToast(`Welcome back, ${firstName}! (${statusMsg})`);
     } catch {
       showAuthToast('Unable to reach auth server. Please check connection and retry.');
