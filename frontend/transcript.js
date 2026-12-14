@@ -245,6 +245,19 @@
     return data;
   }
 
+  async function callEdgeFallback(payload) {
+    const resp = await fetch('/api/youtube/transcript-edge', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok && !data.error) {
+      throw new Error(data.message || data.detail || `Edge fallback error (${resp.status}).`);
+    }
+    return data;
+  }
+
   async function callExtractApi(payload, retryCount = 1) {
     const getHdrs = async (forceRefresh = false) => {
       if (forceRefresh && window.TubeMetrixAuth?.authorizeRun) {
@@ -708,8 +721,30 @@
     showLoading('Checking available subtitle & transcript tracks on YouTube...');
 
     try {
-      const meta = await callPublicApi('/transcript-tracks', { url: vid });
+      let meta = null;
+      let renderErr = null;
+      try {
+        meta = await callPublicApi('/transcript-tracks', { url: vid });
+      } catch (err) {
+        renderErr = err;
+      }
+
       if (!meta || !meta.success || !Array.isArray(meta.available_tracks) || !meta.available_tracks.length) {
+        showLoading('Retrying caption track lookup via Cloudflare Edge...');
+        try {
+          const edgeMeta = await callEdgeFallback({ action: 'tracks', url: vid });
+          if (edgeMeta?.success && Array.isArray(edgeMeta.available_tracks) && edgeMeta.available_tracks.length) {
+            meta = edgeMeta;
+          } else if (edgeMeta?.error === 'YOUTUBE_BOT_BLOCKED' || !meta) {
+            meta = edgeMeta;
+          }
+        } catch {
+          // keep render response / error
+        }
+      }
+
+      if (!meta || !meta.success || !Array.isArray(meta.available_tracks) || !meta.available_tracks.length) {
+        if (renderErr && !meta) throw renderErr;
         showError(meta?.message || meta?.error || 'No captions or auto-generated transcripts were found for this video on YouTube.');
         return;
       }
@@ -802,7 +837,24 @@
         const payload = { url: vid };
         if (langKey) payload.language = langKey;
 
-        const res = await callExtractApi(payload);
+        let res = null;
+        try {
+          res = await callExtractApi(payload);
+        } catch {
+          res = null;
+        }
+        if (!res || !res.success || !Array.isArray(res.segments) || !res.segments.length) {
+          try {
+            const edgeRes = await callEdgeFallback({ action: 'fetch', url: vid, language: langKey || '' });
+            if (edgeRes?.success && Array.isArray(edgeRes.segments) && edgeRes.segments.length) {
+              res = edgeRes;
+            } else if (!res && edgeRes) {
+              res = edgeRes;
+            }
+          } catch {
+            // keep primary result
+          }
+        }
         if (!res || !res.success || !Array.isArray(res.segments) || !res.segments.length) {
           failedList.push(res?.message || res?.error || `${trackLabel}: empty captions`);
           continue;
