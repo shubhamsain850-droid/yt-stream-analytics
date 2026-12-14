@@ -163,7 +163,7 @@
 
     filteredComments: [],
 
-    activeCommSort: 'likes-desc',
+    activeCommSort: 'newest-first',
     excludeBotsFromLeaderboard: true,
     chatCurrentPage: 1,
     chatPageSize: 100,
@@ -311,6 +311,8 @@
     pasteCommentsBtn: document.getElementById('pasteCommentsBtn'),
 
     commentsLimitSelect: document.getElementById('commentsLimitSelect'),
+
+    commIncludeRepliesCheck: document.getElementById('commIncludeRepliesCheck'),
 
     startCommentsBtn: document.getElementById('startCommentsBtn'),
 
@@ -3097,8 +3099,9 @@
         try {
 
           const endpoint = isCommentsResume ? `${API_BASE}/fetch-comments` : `${API_BASE}/fetch-chat`;
+          const includeRepliesOpt = !el.commIncludeRepliesCheck || Boolean(el.commIncludeRepliesCheck.checked);
           const payload = isCommentsResume
-            ? { url: ckpt.streamId, max_comments: sliceCap, continuation_token: ckpt.continuationToken }
+            ? { url: ckpt.streamId, max_comments: sliceCap, continuation_token: ckpt.continuationToken, include_replies: includeRepliesOpt }
             : { url: ckpt.streamId, max_messages: sliceCap, continuation_token: ckpt.continuationToken };
 
           const res = await fetchJsonWithRetry(endpoint, payload);
@@ -3440,6 +3443,8 @@
             max_comments: reqMax,
 
             continuation_token: ckpt.continuationToken,
+
+            include_replies: !el.commIncludeRepliesCheck || Boolean(el.commIncludeRepliesCheck.checked),
 
           });
 
@@ -4529,6 +4534,7 @@
           const res = await fetchJsonWithRetry(`${API_BASE}/fetch-comments`, {
             url: vid,
             max_comments: perVideoLimit,
+            include_replies: !el.commIncludeRepliesCheck || Boolean(el.commIncludeRepliesCheck.checked),
           });
           if (res && res.success && Array.isArray(res.comments)) {
             const vTitle = res.title || `Video [${vid}]`;
@@ -5196,9 +5202,21 @@
 
         }
 
-        const ok = await window.TubeMetrixAuth.authorizeRun?.(neededCredits, { mode: 'comments', credits: neededCredits });
+        const ok = await window.TubeMetrixAuth.authorizeRun?.(1, { mode: 'comments', credits: 1, forceCredits: true, checkOnly: true });
 
         if (!ok) return;
+
+        const userBal = Number(window.TubeMetrixAuth?.getCreditsBalance?.() ?? neededCredits);
+
+        if (!Number.isFinite(userBal) || userBal < 1) {
+
+          await window.TubeMetrixAuth.authorizeRun?.(neededCredits, { mode: 'comments', credits: neededCredits, forceCredits: true, checkOnly: true });
+
+          return;
+
+        }
+
+        affordableLimit = Math.min(limit, userBal * 1000);
 
       } else if (typeof window.TubeMetrixAuth.authorizeRun === 'function') {
 
@@ -5286,6 +5304,8 @@
 
 
 
+      const includeRepliesOpt = !el.commIncludeRepliesCheck || Boolean(el.commIncludeRepliesCheck.checked);
+
       if (limit <= 10000) {
 
         const res = await fetchJsonWithRetry(`${API_BASE}/fetch-comments`, {
@@ -5293,6 +5313,8 @@
           url: vid,
 
           max_comments: affordableLimit,
+
+          include_replies: includeRepliesOpt,
 
         }, 1, { authMode: usingFreeComments ? 'comments_free' : 'comments' });
 
@@ -5324,7 +5346,7 @@
 
         let allowedCount = Math.min(fetchedComments.length, affordableLimit);
 
-        if (isFreeEligibleTier && allowedCount > 0 && window.TubeMetrixAuth && typeof window.TubeMetrixAuth.authorizeRun === 'function') {
+        if (allowedCount > 0 && window.TubeMetrixAuth && typeof window.TubeMetrixAuth.authorizeRun === 'function') {
 
           if (usingFreeComments) {
 
@@ -5341,9 +5363,10 @@
           } else {
 
             const actualCreditsUsed = Math.max(1, Math.ceil(allowedCount / 1000));
+            const commAuthMode = isFreeEligibleTier ? 'comments_free' : 'comments';
 
             const okDeduct = await window.TubeMetrixAuth.authorizeRun(actualCreditsUsed, {
-              mode: 'comments_free',
+              mode: commAuthMode,
               credits: actualCreditsUsed,
               forceCredits: true,
               silent: true,
@@ -5391,6 +5414,8 @@
 
         let userManuallyPausedComments = false;
 
+        let remainingPaidAllowance = 0;
+
         resElapsed = 0;
 
 
@@ -5406,7 +5431,7 @@
 
           const chunkLimit = Math.min(10000, affordableLimit - unlockedComments.length);
 
-          const payload = { url: vid, max_comments: chunkLimit };
+          const payload = { url: vid, max_comments: chunkLimit, include_replies: includeRepliesOpt };
 
           if (chunkIdx > 0 && nextToken) {
 
@@ -5468,6 +5493,52 @@
 
 
           let allowedInChunk = Math.min(chunkItems.length, Math.max(0, affordableLimit - unlockedComments.length));
+
+          if (allowedInChunk > remainingPaidAllowance && window.TubeMetrixAuth && typeof window.TubeMetrixAuth.authorizeRun === 'function') {
+
+            const overageItems = allowedInChunk - remainingPaidAllowance;
+
+            const chunkNeedCr = Math.ceil(overageItems / 1000);
+
+            let usedChunkCr = 0;
+
+            const okChunk = await window.TubeMetrixAuth.authorizeRun(chunkNeedCr, {
+              mode: 'comments',
+              credits: chunkNeedCr,
+              forceCredits: true,
+              silent: true,
+            });
+
+            if (okChunk) {
+
+              usedChunkCr = chunkNeedCr;
+
+            } else {
+
+              const balNow = Math.max(0, Math.floor(Number(window.TubeMetrixAuth?.getCreditsBalance?.() ?? 0)));
+
+              if (balNow > 0 && balNow < chunkNeedCr) {
+
+                const okPartial = await window.TubeMetrixAuth.authorizeRun(balNow, {
+                  mode: 'comments',
+                  credits: balNow,
+                  forceCredits: true,
+                  silent: true,
+                });
+
+                if (okPartial) usedChunkCr = balNow;
+
+              }
+
+            }
+
+            remainingPaidAllowance += usedChunkCr * 1000;
+
+            allowedInChunk = Math.min(allowedInChunk, remainingPaidAllowance);
+
+          }
+
+          remainingPaidAllowance = Math.max(0, remainingPaidAllowance - allowedInChunk);
 
 
 
@@ -7214,8 +7285,13 @@
     el.commentsTableBody.innerHTML = pageSlice.map(c => {
       const avatarHtml = c.author_avatar ? `<img src="${c.author_avatar}" class="comment-avatar" alt="${escapeHtml(c.author)}" loading="lazy">` : `<div class="comment-avatar-placeholder">👤</div>`;
       let badges = '';
+      if (c.parent_comment_id) badges += `<span class="comm-badge" style="background:rgba(56,189,248,0.14);color:#38bdf8;border:1px solid rgba(56,189,248,0.35);" title="Parent Comment ID: ${escapeHtml(c.parent_comment_id)}">↳ Reply</span> `;
       if (c.is_pinned) badges += `<span class="comm-badge pinned" title="Pinned by creator">📌 Pinned</span> `;
       if (c.is_hearted) badges += `<span class="comm-badge hearted" title="Hearted by creator">❤️ Heart</span> `;
+
+      const replyPrefix = c.parent_comment_id
+        ? `<div style="font-size:0.74rem;color:var(--text-muted);margin-bottom:2px;">↳ Reply to <code>${escapeHtml(String(c.parent_comment_id).slice(0, 14))}…</code></div>`
+        : '';
 
       return `
         <tr>
@@ -7235,7 +7311,7 @@
           <td>
             <span class="reply-badge">💬 ${c.reply_count}</span>
           </td>
-          <td class="comment-text-cell">${escapeHtml(c.text)}</td>
+          <td class="comment-text-cell">${replyPrefix}${escapeHtml(c.text)}</td>
           <td>${badges || '<span style="color:var(--text-muted); font-size:0.8rem;">-</span>'}</td>
         </tr>
       `;
@@ -7593,7 +7669,7 @@
   function buildCommAoa(commentsList, metaData) {
     const comms = Array.isArray(commentsList) ? commentsList : [];
     const fallbackTitle = (metaData && metaData.title) || '';
-    const rows = [['Count', 'Author', 'ChannelID', 'PublishedTime', 'Likes', 'Replies', 'IsPinned', 'IsHearted', 'Text', 'VideoTitle', 'VideoID']];
+    const rows = [['Count', 'Author', 'ChannelID', 'PublishedTime', 'Likes', 'Replies', 'ParentCommentID', 'IsPinned', 'IsHearted', 'Text', 'VideoTitle', 'VideoID']];
     comms.forEach((c) => {
       rows.push([
         c.idx,
@@ -7602,6 +7678,7 @@
         c.published_time || '',
         Number(c.likes || 0),
         Number(c.reply_count || 0),
+        c.parent_comment_id || '',
         Boolean(c.is_pinned),
         Boolean(c.is_hearted),
         c.text || '',
@@ -7842,7 +7919,7 @@
 
         <tr style="background:#cc0000; color:#fff; font-weight:bold;">
 
-          <th># Count</th><th>Author</th><th>Channel ID</th><th>Published</th><th>Likes</th><th>Replies</th><th>Is Pinned</th><th>Is Hearted</th><th>Comment Text</th><th>Video Title</th><th>Video ID</th>
+          <th># Count</th><th>Author</th><th>Channel ID</th><th>Published</th><th>Likes</th><th>Replies</th><th>Parent Comment ID</th><th>Is Pinned</th><th>Is Hearted</th><th>Comment Text</th><th>Video Title</th><th>Video ID</th>
 
         </tr>
 
@@ -7861,6 +7938,8 @@
             <td>${c.likes || 0}</td>
 
             <td>${c.reply_count || 0}</td>
+
+            <td>${escapeHtml(c.parent_comment_id || '')}</td>
 
             <td>${c.is_pinned ? 'Yes' : 'No'}</td>
 
@@ -7931,6 +8010,7 @@
     comms.forEach(c => {
 
       const flags = [];
+      if (c.parent_comment_id) flags.push(`↳ Reply to ${c.parent_comment_id}`);
       if (c.is_pinned) flags.push('📌 Pinned');
       if (c.is_hearted) flags.push('❤️ Heart');
       const flagSuffix = flags.length ? ` [${flags.join(' | ')}]` : '';
@@ -7969,7 +8049,7 @@
 
     const fallbackTitle = (metaData && metaData.title) || '';
 
-    const csv = ['Count,Author,ChannelID,PublishedTime,Likes,Replies,IsPinned,IsHearted,Text,VideoTitle,VideoID'];
+    const csv = ['Count,Author,ChannelID,PublishedTime,Likes,Replies,ParentCommentID,IsPinned,IsHearted,Text,VideoTitle,VideoID'];
 
     comms.forEach(c => {
 
@@ -7986,6 +8066,8 @@
         c.likes || 0,
 
         c.reply_count || 0,
+
+        `"${String(c.parent_comment_id || '').replace(/"/g, '""')}"`,
 
         c.is_pinned ? 'true' : 'false',
 

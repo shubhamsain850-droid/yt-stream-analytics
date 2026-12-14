@@ -160,6 +160,7 @@ class FetchCommentsRequest(BaseModel):
     url: str
     max_comments: Optional[int] = 300
     continuation_token: Optional[str] = None
+    include_replies: Optional[bool] = False
 
 class ChannelStreamsRequest(BaseModel):
     channel_url: str
@@ -449,9 +450,20 @@ def fetch_comments_endpoint(
     ticket_max = int(ticket.get("maxItems") or 0) if ticket else 0
     if ticket_max > 0:
         max_c = min(max_c, ticket_max)
+    include_replies = bool(req.include_replies)
     if target_kind == "community_post":
-        return fetch_community_post_comments(target_id, max_comments=max_c, continuation_token=req.continuation_token)
-    return fetch_video_comments(target_id, max_comments=max_c, continuation_token=req.continuation_token)
+        return fetch_community_post_comments(
+            target_id,
+            max_comments=max_c,
+            continuation_token=req.continuation_token,
+            include_replies=include_replies,
+        )
+    return fetch_video_comments(
+        target_id,
+        max_comments=max_c,
+        continuation_token=req.continuation_token,
+        include_replies=include_replies,
+    )
 
 
 @router.post("/upload-json")
