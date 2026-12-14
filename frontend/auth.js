@@ -1089,8 +1089,8 @@
 
       if (res.status === 503 || res.data?.setupRequired) {
         setCheckoutStatus(
-          'Credit pack checkout is wired for Dodo Payments — Product IDs & API keys are pending final activation.',
-          false
+          'Checkout is temporarily unavailable. Please try again in a few moments or contact support@tubemetrix.net.',
+          true
         );
       } else {
         setCheckoutStatus(res.data?.error || 'Could not start checkout. Please try again.', true);

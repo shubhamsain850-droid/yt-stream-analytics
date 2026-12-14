@@ -91,7 +91,7 @@ export async function onRequestPost({ request, env }) {
           indiaFirstPurchase,
           country: countryCode,
           message:
-            'Dodo Payments checkout is ready on backend, waiting for Credit Pack Product IDs & API Key configuration.',
+            'Checkout is temporarily unavailable. Please try again shortly or contact support@tubemetrix.net.',
         },
         503
       );
