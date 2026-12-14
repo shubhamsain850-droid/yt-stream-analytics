@@ -24,19 +24,26 @@
 
 
 
-  async function fetchJsonWithRetry(url, payload, maxRetries = 1) {
+  async function fetchJsonWithRetry(url, payload, maxRetries = 1, options = {}) {
 
+    const scope = options?.scope || 'extract';
+    const authMode = options?.authMode || '';
     let lastErr = null;
+    let refreshedAuth = false;
 
     for (let attempt = 0; attempt <= maxRetries; attempt++) {
 
       try {
 
+        const hdrs = window.TubeMetrixAuth?.getRenderHeaders
+          ? await window.TubeMetrixAuth.getRenderHeaders(scope)
+          : { 'Content-Type': 'application/json' };
+
         const resp = await fetch(url, {
 
           method: 'POST',
 
-          headers: { 'Content-Type': 'application/json' },
+          headers: hdrs,
 
           body: JSON.stringify(payload),
 
@@ -45,6 +52,18 @@
         });
 
         if (!resp.ok) {
+
+          if (resp.status === 401 && !refreshedAuth && window.TubeMetrixAuth) {
+            refreshedAuth = true;
+            if (scope === 'public' && window.TubeMetrixAuth.ensurePublicRenderToken) {
+              await window.TubeMetrixAuth.ensurePublicRenderToken(true);
+              continue;
+            }
+            if (authMode && window.TubeMetrixAuth.authorizeRun) {
+              const rOk = await window.TubeMetrixAuth.authorizeRun(1, { mode: authMode, credits: 1, checkOnly: true, silent: true });
+              if (rOk) continue;
+            }
+          }
 
           if (attempt < maxRetries && [429, 502, 503, 504].includes(resp.status)) {
 
@@ -1210,7 +1229,7 @@
       const res = await fetchJsonWithRetry(`${API_BASE}/playlist-videos`, {
         playlist_url: rawPlaylistUrl,
         max_results: MAX_CUSTOM_URLS - state.multiUrlQueue.length,
-      });
+      }, 1, { scope: 'public' });
       if (!res || !res.success || !Array.isArray(res.videos)) {
         throw new Error(res?.detail || res?.error || 'Could not expand playlist (make sure playlist is public and backend is synced).');
       }
@@ -3388,6 +3407,16 @@
 
       const maxSlice = Math.min(100000, bal * perCreditUnitResume);
 
+      if (window.TubeMetrixAuth?.authorizeRun) {
+        await window.TubeMetrixAuth.authorizeRun(1, {
+          mode: isComments ? 'comments' : 'live_chat',
+          credits: 1,
+          forceCredits: true,
+          checkOnly: true,
+          silent: true,
+        });
+      }
+
       setChatRunningFlag(true);
 
       setProgress(25, `Unlocking Next ${isComments ? 'Comments' : 'Live Chat'} Chunk...`, `Streaming next up to ${maxSlice.toLocaleString()} items via cursor...`);
@@ -3919,7 +3948,17 @@
           payload.continuation_token = nextToken;
         }
 
-        const res = await fetchJsonWithRetry(`${API_BASE}/fetch-chat`, payload);
+        if (chunkIdx > 0 && window.TubeMetrixAuth && !window.TubeMetrixAuth.getRenderToken?.()) {
+          await window.TubeMetrixAuth.authorizeRun?.(1, {
+            mode: 'live_chat',
+            credits: 1,
+            forceCredits: paidByCredits,
+            checkOnly: true,
+            silent: true,
+          });
+        }
+
+        const res = await fetchJsonWithRetry(`${API_BASE}/fetch-chat`, payload, 1, { authMode: 'live_chat' });
 
         if (!res.success || !res.data) {
           if (chunkIdx === 0) {
@@ -4294,11 +4333,15 @@
 
     try {
 
+      const chanHeaders = window.TubeMetrixAuth?.getRenderHeaders
+        ? await window.TubeMetrixAuth.getRenderHeaders('extract')
+        : { 'Content-Type': 'application/json' };
+
       const cResp = await fetch(`${API_BASE}/channel-streams`, {
 
         method: 'POST',
 
-        headers: { 'Content-Type': 'application/json' },
+        headers: chanHeaders,
 
         body: JSON.stringify({
 
@@ -5249,9 +5292,9 @@
 
           url: vid,
 
-          max_comments: limit,
+          max_comments: affordableLimit,
 
-        });
+        }, 1, { authMode: usingFreeComments ? 'comments_free' : 'comments' });
 
         stopChatProgressHeartbeat();
 
@@ -5371,7 +5414,18 @@
 
           }
 
-          const res = await fetchJsonWithRetry(`${API_BASE}/fetch-comments`, payload);
+          if (chunkIdx > 0 && window.TubeMetrixAuth && !window.TubeMetrixAuth.getRenderToken?.()) {
+            await window.TubeMetrixAuth.authorizeRun?.(1, {
+              mode: usingFreeComments ? 'comments_free' : 'comments',
+              credits: 1,
+              checkOnly: true,
+              silent: true,
+            });
+          }
+
+          const res = await fetchJsonWithRetry(`${API_BASE}/fetch-comments`, payload, 1, {
+            authMode: usingFreeComments ? 'comments_free' : 'comments',
+          });
 
           if (!res.success) {
 

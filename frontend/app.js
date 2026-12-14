@@ -925,9 +925,12 @@ function setupChannelMode() {
     }
 
     try {
+      const chanHeaders = window.TubeMetrixAuth?.getRenderHeaders
+        ? await window.TubeMetrixAuth.getRenderHeaders('extract')
+        : { 'Content-Type': 'application/json' };
       const resp = await fetch(`${API_BASE}/channel-streams`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: chanHeaders,
         body: JSON.stringify({
           channel_url: channel,
           from_date: fromDate,
@@ -1164,9 +1167,12 @@ function setupMultiMode() {
       btn.innerHTML = '<span>⏳ Importing Playlist...</span>';
     }
     try {
+      const plHeaders = window.TubeMetrixAuth?.getRenderHeaders
+        ? await window.TubeMetrixAuth.getRenderHeaders('public')
+        : { 'Content-Type': 'application/json' };
       const r = await fetch(`${API_BASE}/playlist-videos`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: plHeaders,
         body: JSON.stringify({ playlist_url: rawPlaylistUrl, max_results: MAX_MULTI_STREAMS - state.multiUrlQueue.length }),
       });
       const res = await r.json();
@@ -2211,9 +2217,15 @@ async function startProcessing(urls, label = null, options = {}) {
       let resData = null;
       for (let attempt = 0; attempt <= 1; attempt++) {
         try {
+          if (window.TubeMetrixAuth && !window.TubeMetrixAuth.getRenderToken?.()) {
+            await window.TubeMetrixAuth.authorizeRun?.(1, { mode, credits: 1, checkOnly: true, silent: true });
+          }
+          const earnHeaders = window.TubeMetrixAuth?.getRenderHeaders
+            ? await window.TubeMetrixAuth.getRenderHeaders('extract')
+            : { 'Content-Type': 'application/json' };
           resp = await fetch(`${API_BASE}/analyze-stream`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: earnHeaders,
             body: JSON.stringify({ url: url }),
             signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(85000) : undefined
           });

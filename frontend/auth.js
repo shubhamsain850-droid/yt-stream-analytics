@@ -449,9 +449,82 @@
     configured: false,
   };
   let lastRunAuth = null;
+  let currentRenderToken = null;
+  let currentRenderTokenExp = 0;
+  let currentPublicToken = null;
+  let currentPublicTokenExp = 0;
   let sessionReady = false;
   let sessionSyncPromise = null;
   let pendingCheckoutPack = null;
+
+  function decodeTicketExpMs(tok) {
+    if (!tok || typeof tok !== 'string') return 0;
+    const parts = tok.split('.');
+    if (parts.length !== 2) return 0;
+    try {
+      let b64 = parts[0].replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      const obj = JSON.parse(atob(b64));
+      return Number(obj?.exp || 0) * 1000;
+    } catch {
+      return Date.now() + 300000;
+    }
+  }
+
+  function storeRenderTicket(tok, scope = 'extract') {
+    if (!tok || typeof tok !== 'string') return;
+    const expMs = decodeTicketExpMs(tok);
+    if (scope === 'public') {
+      currentPublicToken = tok;
+      currentPublicTokenExp = expMs;
+    } else {
+      currentRenderToken = tok;
+      currentRenderTokenExp = expMs;
+    }
+  }
+
+  function getValidExtractToken() {
+    if (!currentRenderToken) return null;
+    if (currentRenderTokenExp && Date.now() > currentRenderTokenExp - 15000) {
+      currentRenderToken = null;
+      currentRenderTokenExp = 0;
+      return null;
+    }
+    return currentRenderToken;
+  }
+
+  async function ensurePublicRenderToken(forceRefresh = false) {
+    const extractTok = getValidExtractToken();
+    if (extractTok) return extractTok;
+    if (!forceRefresh && currentPublicToken && Date.now() < currentPublicTokenExp - 15000) {
+      return currentPublicToken;
+    }
+    try {
+      const resp = await fetch('/api/quota/public-token', {
+        method: 'GET',
+        credentials: 'include',
+        headers: { Accept: 'application/json' },
+      });
+      if (resp.ok) {
+        const data = await resp.json();
+        if (data?.renderToken) {
+          storeRenderTicket(data.renderToken, 'public');
+          return data.renderToken;
+        }
+      }
+    } catch { }
+    return null;
+  }
+
+  async function getRenderHeaders(scope = 'extract', extra = {}) {
+    let tok = getValidExtractToken();
+    if (!tok && scope === 'public') {
+      tok = await ensurePublicRenderToken(false);
+    }
+    const headers = { 'Content-Type': 'application/json', ...extra };
+    if (tok) headers['X-TubeMetrix-Token'] = tok;
+    return headers;
+  }
 
   function purgeLegacyStorage() {
     try {
@@ -498,6 +571,10 @@
       }
     }
     const nextUid = currentUser?.id || null;
+    if (!nextUid) {
+      currentRenderToken = null;
+      currentRenderTokenExp = 0;
+    }
     const userChanged = prevUid !== nextUid || prevBroadcastUserId !== nextUid;
     prevBroadcastUserId = nextUid;
     if (payload.quota && typeof payload.quota === 'object') {
@@ -1289,6 +1366,9 @@
       });
 
       lastRunAuth = res.data || null;
+      if (res.data?.renderToken) {
+        storeRenderTicket(res.data.renderToken, 'extract');
+      }
       if (res.data) {
         applyServerState({ user: res.data.user, quota: res.data.quota });
       }
@@ -1470,6 +1550,9 @@
         }),
       });
       if (res.ok && res.data?.user) {
+        if (res.data?.renderToken) {
+          storeRenderTicket(res.data.renderToken, 'extract');
+        }
         applyServerState({ user: res.data.user, quota: res.data.quota });
         return res.data;
       }
@@ -1757,6 +1840,9 @@
     getFreeCommentsRemaining,
     getRemainingStreams,
     getLastRunAuth: () => (lastRunAuth ? { ...lastRunAuth } : null),
+    getRenderToken: getValidExtractToken,
+    ensurePublicRenderToken,
+    getRenderHeaders,
     settleChatVolumeCredits,
     unlockRemainingChatCredits,
     checkpoints: {

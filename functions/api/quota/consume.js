@@ -5,7 +5,23 @@ import {
   GUEST_LIFETIME_LIMIT,
   getWeekKeyUtc,
   jsonResponse,
+  signRenderTicket,
 } from '../../_shared/security.js';
+
+async function mintExtractTicket(env, { uid, mode, maxItems }) {
+  const secret = (env?.TUBEMETRIX_INTERNAL_SECRET || '').trim();
+  if (!secret) return null;
+  return signRenderTicket(
+    {
+      uid,
+      scope: 'extract',
+      mode,
+      maxItems,
+      ttlSec: 600,
+    },
+    secret
+  );
+}
 import {
   buildQuotaSnapshot,
   consumeGuestLifetimeQuota,
@@ -81,6 +97,12 @@ export async function onRequestPost({ request, env }) {
 
       if (checkOnly) {
         if (freeRem > 0 && !forceCredits) {
+          const maxFreeChunk = isLiveChat ? Math.min(10000, freeRem) : Math.min(FREE_COMMENTS_WEEKLY, freeRem);
+          const renderToken = await mintExtractTicket(env, {
+            uid: user.id,
+            mode,
+            maxItems: maxFreeChunk,
+          });
           return jsonResponse({
             allowed: true,
             reason: 'free',
@@ -89,9 +111,17 @@ export async function onRequestPost({ request, env }) {
             creditsDeducted: 0,
             user,
             quota: quotaBefore,
+            renderToken,
           });
         }
         if (user.creditsBalance >= creditsNeeded) {
+          const unitSize = isLiveChat ? 3000 : 1000;
+          const maxPaidSlice = Math.min(100000, Math.max(unitSize, user.creditsBalance * unitSize));
+          const renderToken = await mintExtractTicket(env, {
+            uid: user.id,
+            mode,
+            maxItems: maxPaidSlice,
+          });
           return jsonResponse({
             allowed: true,
             reason: 'credits_preview',
@@ -102,6 +132,7 @@ export async function onRequestPost({ request, env }) {
             creditsDeducted: 0,
             user,
             quota: quotaBefore,
+            renderToken,
           });
         }
         return jsonResponse(
@@ -129,6 +160,15 @@ export async function onRequestPost({ request, env }) {
           weeklyLimit
         );
         const quotaAfter = await buildQuotaSnapshot(env.DB, user, guestSubjectKey);
+        const remAfter = isLiveChat ? quotaAfter.chatsRemaining : quotaAfter.commentsRemaining;
+        const maxNext = remAfter > 0
+          ? (isLiveChat ? Math.min(10000, remAfter) : Math.min(FREE_COMMENTS_WEEKLY, remAfter))
+          : Math.min(100000, Math.max(1, (user.creditsBalance || 0) * (isLiveChat ? 3000 : 1000)));
+        const renderToken = await mintExtractTicket(env, {
+          uid: user.id,
+          mode,
+          maxItems: maxNext,
+        });
         return jsonResponse({
           allowed: true,
           reason: 'free',
@@ -137,6 +177,7 @@ export async function onRequestPost({ request, env }) {
           creditsDeducted: 0,
           user,
           quota: quotaAfter,
+          renderToken,
         });
       }
 
@@ -163,6 +204,12 @@ export async function onRequestPost({ request, env }) {
         );
       }
 
+      const unitSizePaid = isLiveChat ? 3000 : 1000;
+      const renderToken = await mintExtractTicket(env, {
+        uid: user.id,
+        mode,
+        maxItems: Math.min(100000, Math.max(unitSizePaid, (refreshedUser?.creditsBalance || creditsNeeded) * unitSizePaid)),
+      });
       return jsonResponse({
         allowed: true,
         reason: 'credits',
@@ -170,6 +217,7 @@ export async function onRequestPost({ request, env }) {
         creditsDeducted: creditRes.deducted,
         user: refreshedUser,
         quota: quotaAfter,
+        renderToken,
       });
     }
 
@@ -208,6 +256,13 @@ export async function onRequestPost({ request, env }) {
             403
           );
         }
+        const renderToken = await mintExtractTicket(env, {
+          uid: user.id,
+          mode,
+          maxItems: mode === 'comments'
+            ? Math.min(100000, Math.max(1000, (user.creditsBalance || 1) * 1000))
+            : 50000,
+        });
         return jsonResponse({
           allowed: true,
           reason: 'credits_preview',
@@ -216,6 +271,7 @@ export async function onRequestPost({ request, env }) {
           creditsDeducted: 0,
           user,
           quota,
+          renderToken,
         });
       }
 
@@ -247,6 +303,13 @@ export async function onRequestPost({ request, env }) {
         );
       }
 
+      const renderToken = await mintExtractTicket(env, {
+        uid: user.id,
+        mode,
+        maxItems: mode === 'comments'
+          ? Math.min(100000, Math.max(1000, creditsNeeded * 1000, (refreshedUser?.creditsBalance || 0) * 1000))
+          : 50000,
+      });
       return jsonResponse({
         allowed: true,
         reason: 'credits',
@@ -254,6 +317,7 @@ export async function onRequestPost({ request, env }) {
         creditsDeducted: deductRes.deducted,
         user: refreshedUser,
         quota,
+        renderToken,
       });
     }
 
@@ -291,6 +355,11 @@ export async function onRequestPost({ request, env }) {
             403
           );
         }
+        const renderToken = await mintExtractTicket(env, {
+          uid: user.id,
+          mode: 'single',
+          maxItems: 100000,
+        });
         return jsonResponse({
           allowed: true,
           reason: 'credits_preview',
@@ -299,6 +368,7 @@ export async function onRequestPost({ request, env }) {
           creditsDeducted: 0,
           user,
           quota,
+          renderToken,
         });
       }
       const deductRes = await consumeUserCredits(env.DB, user.id, creditsNeeded, {
@@ -321,6 +391,11 @@ export async function onRequestPost({ request, env }) {
           403
         );
       }
+      const renderToken = await mintExtractTicket(env, {
+        uid: user.id,
+        mode: 'single',
+        maxItems: 100000,
+      });
       return jsonResponse({
         allowed: true,
         reason: 'credits',
@@ -328,6 +403,7 @@ export async function onRequestPost({ request, env }) {
         creditsDeducted: deductRes.deducted,
         user: refreshedUser,
         quota,
+        renderToken,
       });
     }
 
@@ -371,6 +447,11 @@ export async function onRequestPost({ request, env }) {
           403
         );
       }
+      const renderToken = await mintExtractTicket(env, {
+        uid: user?.id || guestSubjectKey,
+        mode: 'single',
+        maxItems: 100000,
+      });
       return jsonResponse({
         allowed: true,
         reason: hasFree ? (isLoggedIn ? 'free' : 'guest') : 'credits_preview',
@@ -378,6 +459,7 @@ export async function onRequestPost({ request, env }) {
         creditsDeducted: 0,
         user,
         quota,
+        renderToken,
       });
     }
 
@@ -395,6 +477,11 @@ export async function onRequestPost({ request, env }) {
     };
 
     if (freeResult.allowed) {
+      const renderToken = await mintExtractTicket(env, {
+        uid: user?.id || guestSubjectKey,
+        mode: 'single',
+        maxItems: 100000,
+      });
       return jsonResponse({
         allowed: true,
         reason: isLoggedIn ? 'free' : 'guest',
@@ -402,6 +489,7 @@ export async function onRequestPost({ request, env }) {
         creditsDeducted: 0,
         user,
         quota: freeQuota,
+        renderToken,
       });
     }
 
@@ -442,6 +530,11 @@ export async function onRequestPost({ request, env }) {
       );
     }
 
+    const renderToken = await mintExtractTicket(env, {
+      uid: user.id,
+      mode: 'single',
+      maxItems: 100000,
+    });
     return jsonResponse({
       allowed: true,
       reason: 'credits',
@@ -449,6 +542,7 @@ export async function onRequestPost({ request, env }) {
       creditsDeducted: creditRes.deducted,
       user: refreshedUser,
       quota: freeQuota,
+      renderToken,
     });
   } catch (err) {
     return jsonResponse({ error: err.message || 'Quota verification failed.' }, 500);

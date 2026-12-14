@@ -12,6 +12,32 @@
 
   const API_BASE = 'https://tubemetrix-ap.onrender.com/api/youtube';
 
+  async function fetchRevenueApi(endpoint, payload, timeoutMs = 15000) {
+    const getHdrs = async (forceRefresh = false) => {
+      if (forceRefresh && window.TubeMetrixAuth?.ensurePublicRenderToken) {
+        await window.TubeMetrixAuth.ensurePublicRenderToken(true);
+      }
+      return window.TubeMetrixAuth?.getRenderHeaders
+        ? await window.TubeMetrixAuth.getRenderHeaders('public')
+        : { 'Content-Type': 'application/json' };
+    };
+    let resp = await fetch(`${API_BASE}${endpoint}`, {
+      method: 'POST',
+      headers: await getHdrs(false),
+      body: JSON.stringify(payload),
+      signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(timeoutMs) : undefined,
+    });
+    if (resp.status === 401 && window.TubeMetrixAuth?.ensurePublicRenderToken) {
+      resp = await fetch(`${API_BASE}${endpoint}`, {
+        method: 'POST',
+        headers: await getHdrs(true),
+        body: JSON.stringify(payload),
+        signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(timeoutMs) : undefined,
+      });
+    }
+    return resp;
+  }
+
   const CURRENCY_MAP = {
     INR: { symbol: '₹', rate: 86.85, decimals: 0 },
     USD: { symbol: '$', rate: 1.0, decimals: 0 },
@@ -488,12 +514,7 @@
 
     try {
       let channels = [];
-      const resp = await fetch(`${API_BASE}/search-channels`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query: searchTarget, max_results: 12 }),
-        signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined
-      });
+      const resp = await fetchRevenueApi('/search-channels', { query: searchTarget, max_results: 12 }, 15000);
 
       if (resp.ok) {
         const res = await resp.json();
@@ -628,12 +649,7 @@
 
     try {
       let channels = [];
-      const resp = await fetch(`${API_BASE}/search-channels`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query: searchTarget, max_results: 12 }),
-        signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined
-      });
+      const resp = await fetchRevenueApi('/search-channels', { query: searchTarget, max_results: 12 }, 15000);
 
       if (resp.ok) {
         const res = await resp.json();
@@ -966,12 +982,7 @@
 
     // Step 1: Direct lookup
     try {
-      const resp = await fetch(`${API_BASE}/channel-analytics`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ channel: cleanQ }),
-        signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(25000) : undefined
-      });
+      const resp = await fetchRevenueApi('/channel-analytics', { channel: cleanQ }, 25000);
 
       if (resp.ok) {
         const data = await resp.json();
@@ -985,11 +996,7 @@
 
     // Step 2: Fallback search if direct lookup fails (e.g. plain creator names like "MortaL")
     try {
-      const searchResp = await fetch(`${API_BASE}/search-channels`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query: cleanQ.replace(/^@/, ''), max_results: 8 })
-      });
+      const searchResp = await fetchRevenueApi('/search-channels', { query: cleanQ.replace(/^@/, ''), max_results: 8 }, 15000);
 
       if (searchResp.ok) {
         const searchData = await searchResp.json();
@@ -1002,12 +1009,7 @@
             const exact = valid.find(ch => ch.title && ch.title.toLowerCase() === cleanQ.toLowerCase());
             const target = exact ? exact.handle : valid[0].handle;
 
-            const retryResp = await fetch(`${API_BASE}/channel-analytics`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ channel: target }),
-              signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(25000) : undefined
-            });
+            const retryResp = await fetchRevenueApi('/channel-analytics', { channel: target }, 25000);
 
             if (retryResp.ok) {
               const retryData = await retryResp.json();

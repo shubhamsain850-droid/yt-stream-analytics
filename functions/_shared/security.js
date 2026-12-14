@@ -147,6 +147,26 @@ export async function signSessionToken({ uid, email }, secret) {
   return `${payloadB64}.${base64UrlEncode(sigBytes)}`;
 }
 
+export async function signRenderTicket(
+  { uid = 'anon', scope = 'extract', mode = 'single', maxItems = 10000, ttlSec = 600 },
+  secret
+) {
+  const cleanSecret = typeof secret === 'string' ? secret.trim() : '';
+  if (!cleanSecret) return null;
+  const nowSec = Math.floor(Date.now() / 1000);
+  const payload = {
+    uid: String(uid || 'anon'),
+    scope: scope === 'public' ? 'public' : 'extract',
+    mode: String(mode || 'single'),
+    maxItems: Math.max(1, Math.min(200000, Math.floor(Number(maxItems) || 10000))),
+    iat: nowSec,
+    exp: nowSec + Math.max(30, Math.floor(Number(ttlSec) || 600)),
+  };
+  const payloadB64 = base64UrlEncode(new TextEncoder().encode(JSON.stringify(payload)));
+  const sigBytes = await hmacSha256Bytes(cleanSecret, payloadB64);
+  return `${payloadB64}.${base64UrlEncode(sigBytes)}`;
+}
+
 export async function verifySessionToken(token, secret) {
   if (!token || !secret || typeof token !== 'string') return null;
   const parts = token.split('.');

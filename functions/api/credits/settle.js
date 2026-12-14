@@ -1,4 +1,4 @@
-import { jsonResponse } from '../../_shared/security.js';
+import { jsonResponse, signRenderTicket } from '../../_shared/security.js';
 import {
   buildQuotaSnapshot,
   consumeUserCredits,
@@ -47,6 +47,19 @@ export async function onRequestPost({ request, env }) {
 
     if (targetCredits === 0) {
       const quota = await buildQuotaSnapshot(env.DB, user, guestSubjectKey);
+      const secret = (env?.TUBEMETRIX_INTERNAL_SECRET || '').trim();
+      const renderToken = secret
+        ? await signRenderTicket(
+            {
+              uid: user.id,
+              scope: 'extract',
+              mode: kind === 'comments' ? 'comments' : 'live_chat',
+              maxItems: Math.min(100000, Math.max(unitSize, (user.creditsBalance || 0) * unitSize)),
+              ttlSec: 600,
+            },
+            secret
+          )
+        : null;
       return jsonResponse({
         ok: true,
         mode,
@@ -57,6 +70,7 @@ export async function onRequestPost({ request, env }) {
         creditsRemaining: user.creditsBalance || 0,
         user,
         quota,
+        renderToken,
       });
     }
 
@@ -68,6 +82,22 @@ export async function onRequestPost({ request, env }) {
 
     const refreshedUser = await resolveActiveUser(env.DB, user.id);
     const quota = await buildQuotaSnapshot(env.DB, refreshedUser, guestSubjectKey);
+    const secret = (env?.TUBEMETRIX_INTERNAL_SECRET || '').trim();
+    const renderToken = secret
+      ? await signRenderTicket(
+          {
+            uid: user.id,
+            scope: 'extract',
+            mode: kind === 'comments' ? 'comments' : 'live_chat',
+            maxItems: Math.min(
+              100000,
+              Math.max(unitSize, deductRes.deducted * unitSize, (refreshedUser?.creditsBalance || 0) * unitSize)
+            ),
+            ttlSec: 600,
+          },
+          secret
+        )
+      : null;
 
     return jsonResponse({
       ok: true,
@@ -79,6 +109,7 @@ export async function onRequestPost({ request, env }) {
       creditsRemaining: refreshedUser?.creditsBalance ?? deductRes.balance,
       user: refreshedUser,
       quota,
+      renderToken,
     });
   } catch (err) {
     return jsonResponse({ error: err.message || 'Credit settlement failed.' }, 500);

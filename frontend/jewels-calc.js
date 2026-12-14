@@ -469,9 +469,12 @@
     }, 1200);
 
     try {
+      const renderHeaders = window.TubeMetrixAuth?.getRenderHeaders
+        ? await window.TubeMetrixAuth.getRenderHeaders('extract')
+        : { 'Content-Type': 'application/json' };
       const resp = await fetch(API_ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: renderHeaders,
         body: JSON.stringify({ url: `https://www.youtube.com/watch?v=${vid}` }),
         signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(85000) : undefined
       });

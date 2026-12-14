@@ -3,14 +3,20 @@ FastAPI APIRouter for YouTube Live Stream Earning & Chat Analytics
 Can be plugged into ANY existing FastAPI app (e.g. kickcuttr main.py) with zero friction!
 """
 
-from fastapi import APIRouter, HTTPException, BackgroundTasks, UploadFile, File, Depends, Response
+from fastapi import APIRouter, HTTPException, BackgroundTasks, UploadFile, File, Depends, Response, Request
 from pydantic import BaseModel
 from typing import Optional, List
+from collections import deque
 import subprocess
 import tempfile
 import json
 import os
 import re
+import hmac
+import hashlib
+import base64
+import time
+import threading
 from pathlib import Path
 
 from youtube_engine import (
@@ -37,6 +43,106 @@ def anti_cache_headers(response: Response):
     response.headers["Expires"] = "0"
 
 router = APIRouter(dependencies=[Depends(anti_cache_headers)])
+
+_RATE_LOCK = threading.Lock()
+_RATE_BUCKETS: dict[str, deque] = {}
+
+
+def _get_client_ip(request: Request) -> str:
+    cf_ip = (request.headers.get("CF-Connecting-IP") or "").strip()
+    if cf_ip:
+        return cf_ip
+    xff = (request.headers.get("X-Forwarded-For") or "").strip()
+    if xff:
+        return xff.split(",")[0].strip()
+    return request.client.host if request.client else "unknown"
+
+
+def _enforce_rate_limit(bucket_key: str, max_requests: int = 60, window_sec: int = 60):
+    now = time.time()
+    cutoff = now - window_sec
+    with _RATE_LOCK:
+        dq = _RATE_BUCKETS.get(bucket_key)
+        if dq is None:
+            dq = deque()
+            _RATE_BUCKETS[bucket_key] = dq
+        while dq and dq[0] < cutoff:
+            dq.popleft()
+        if len(dq) >= max_requests:
+            raise HTTPException(
+                status_code=429,
+                detail="Rate limit exceeded. Please wait a few seconds and retry."
+            )
+        dq.append(now)
+        if len(_RATE_BUCKETS) > 5000:
+            stale = [k for k, v in _RATE_BUCKETS.items() if not v or v[-1] < cutoff]
+            for k in stale[:1000]:
+                _RATE_BUCKETS.pop(k, None)
+
+
+def _b64url_decode(val: str) -> bytes:
+    padded = val.replace("-", "+").replace("_", "/")
+    pad_len = (-len(padded)) % 4
+    if pad_len:
+        padded += "=" * pad_len
+    return base64.b64decode(padded)
+
+
+def _verify_render_ticket(request: Request, allowed_scopes: tuple[str, ...]) -> Optional[dict]:
+    secret = (os.environ.get("TUBEMETRIX_INTERNAL_SECRET") or "").strip()
+    ip = _get_client_ip(request)
+    is_extract_only = allowed_scopes == ("extract",)
+    _enforce_rate_limit(
+        f"{'extract' if is_extract_only else 'public'}:{ip}",
+        max_requests=60 if is_extract_only else 45,
+        window_sec=60,
+    )
+
+    if not secret:
+        # Transition mode when TUBEMETRIX_INTERNAL_SECRET is not yet set on Render
+        return None
+
+    token = (request.headers.get("X-TubeMetrix-Token") or "").strip()
+    if not token or "." not in token:
+        raise HTTPException(status_code=401, detail="Authorization token required.")
+
+    parts = token.split(".", 1)
+    if len(parts) != 2 or not parts[0] or not parts[1]:
+        raise HTTPException(status_code=401, detail="Invalid authorization token.")
+
+    payload_b64, sig_b64 = parts
+    try:
+        expected_sig = hmac.new(
+            secret.encode("utf-8"),
+            payload_b64.encode("utf-8"),
+            hashlib.sha256,
+        ).digest()
+        actual_sig = _b64url_decode(sig_b64)
+        if not hmac.compare_digest(expected_sig, actual_sig):
+            raise HTTPException(status_code=401, detail="Invalid token signature.")
+        payload = json.loads(_b64url_decode(payload_b64).decode("utf-8"))
+    except HTTPException:
+        raise
+    except Exception:
+        raise HTTPException(status_code=401, detail="Malformed authorization token.")
+
+    exp = int(payload.get("exp") or 0)
+    if exp + 30 < time.time():
+        raise HTTPException(status_code=401, detail="Authorization token expired.")
+
+    scope = str(payload.get("scope") or "")
+    if scope not in allowed_scopes:
+        raise HTTPException(status_code=403, detail="Insufficient token scope.")
+
+    return payload
+
+
+def require_extract_ticket(request: Request) -> Optional[dict]:
+    return _verify_render_ticket(request, ("extract",))
+
+
+def require_public_or_extract_ticket(request: Request) -> Optional[dict]:
+    return _verify_render_ticket(request, ("extract", "public"))
 
 # ─────────────────────────────────────────────
 # REQUEST MODELS
@@ -91,7 +197,10 @@ def yt_analytics_health():
     }
 
 @router.post("/channel-streams")
-def fetch_channel_streams_endpoint(req: ChannelStreamsRequest):
+def fetch_channel_streams_endpoint(
+    req: ChannelStreamsRequest,
+    ticket: Optional[dict] = Depends(require_extract_ticket),
+):
     """
     Fetch all live streams for a channel, filtered by optional date range.
     """
@@ -113,7 +222,10 @@ def fetch_channel_streams_endpoint(req: ChannelStreamsRequest):
 
 
 @router.post("/playlist-videos")
-def fetch_playlist_videos_endpoint(req: PlaylistVideosRequest):
+def fetch_playlist_videos_endpoint(
+    req: PlaylistVideosRequest,
+    ticket: Optional[dict] = Depends(require_public_or_extract_ticket),
+):
     """
     Expand a public YouTube Playlist URL (?list=PL...) into individual video/stream IDs cleanly.
     """
@@ -121,7 +233,8 @@ def fetch_playlist_videos_endpoint(req: PlaylistVideosRequest):
     if not raw or not extract_playlist_id(raw):
         raise HTTPException(status_code=400, detail="Valid YouTube Playlist URL or Playlist ID (?list=...) is required.")
 
-    res = get_playlist_videos(raw, max_results=req.max_results or 200)
+    capped_max = min(max(1, req.max_results or 200), 200)
+    res = get_playlist_videos(raw, max_results=capped_max)
     if not res.get("success"):
         raise HTTPException(status_code=400, detail=res.get("error", "Could not read playlist videos."))
     return res
@@ -223,7 +336,10 @@ def frozen_ytdlp_analyze_stream(vid: str, stream_title: Optional[str] = None, in
 
 
 @router.post("/analyze-stream")
-def analyze_stream_endpoint(req: AnalyzeStreamRequest):
+def analyze_stream_endpoint(
+    req: AnalyzeStreamRequest,
+    ticket: Optional[dict] = Depends(require_extract_ticket),
+):
     """
     Dual-Engine YouTube Live Stream Analyzer:
     1. Primary Engine: Ultra-Fast Direct InnerTube Replay Fetcher (100% in-memory, zero disk, 10-15s)
@@ -253,7 +369,10 @@ def analyze_stream_endpoint(req: AnalyzeStreamRequest):
 
 
 @router.post("/fetch-chat")
-def fetch_chat_endpoint(req: FetchChatRequest):
+def fetch_chat_endpoint(
+    req: FetchChatRequest,
+    ticket: Optional[dict] = Depends(require_extract_ticket),
+):
     """
     Downloads & extracts ALL live chat messages (normal chat, superchats, stickers, memberships, jewels)
     with usernames, timestamps, author badges, event highlights, and top chatters leaderboard.
@@ -268,6 +387,9 @@ def fetch_chat_endpoint(req: FetchChatRequest):
 
     # 1. Primary Engine: Ultra-Fast Direct InnerTube Streaming (100% in-memory, zero disk)
     max_msgs = min(max(1, req.max_messages), 1000000) if req.max_messages and req.max_messages > 0 else None
+    ticket_max = int(ticket.get("maxItems") or 0) if ticket else 0
+    if ticket_max > 0:
+        max_msgs = min(max_msgs, ticket_max) if max_msgs else ticket_max
     try:
         res = fetch_innertube_stream_data(
             vid,
@@ -302,7 +424,10 @@ def fetch_chat_endpoint(req: FetchChatRequest):
 
 
 @router.post("/fetch-comments")
-def fetch_comments_endpoint(req: FetchCommentsRequest):
+def fetch_comments_endpoint(
+    req: FetchCommentsRequest,
+    ticket: Optional[dict] = Depends(require_extract_ticket),
+):
     """
     Directly extracts comments from a YouTube video, Shorts, or Community Post URL/ID.
     Extracts comment text, author name, avatar, relative date, likes, and reply counts.
@@ -321,13 +446,19 @@ def fetch_comments_endpoint(req: FetchCommentsRequest):
         raise HTTPException(status_code=400, detail="Invalid YouTube Video, Shorts, or Community Post URL / ID.")
 
     max_c = min(max(1, req.max_comments or 300), 100000)
+    ticket_max = int(ticket.get("maxItems") or 0) if ticket else 0
+    if ticket_max > 0:
+        max_c = min(max_c, ticket_max)
     if target_kind == "community_post":
         return fetch_community_post_comments(target_id, max_comments=max_c, continuation_token=req.continuation_token)
     return fetch_video_comments(target_id, max_comments=max_c, continuation_token=req.continuation_token)
 
 
 @router.post("/upload-json")
-async def analyze_uploaded_json_endpoint(file: UploadFile = File(...)):
+async def analyze_uploaded_json_endpoint(
+    file: UploadFile = File(...),
+    ticket: Optional[dict] = Depends(require_public_or_extract_ticket),
+):
     """
     Upload a local .live_chat.json file directly to audit earnings instantly.
     """
@@ -347,7 +478,10 @@ async def analyze_uploaded_json_endpoint(file: UploadFile = File(...)):
 
 
 @router.post("/upload-chat-json")
-async def analyze_uploaded_chat_json_endpoint(file: UploadFile = File(...)):
+async def analyze_uploaded_chat_json_endpoint(
+    file: UploadFile = File(...),
+    ticket: Optional[dict] = Depends(require_public_or_extract_ticket),
+):
     """
     Upload a local .live_chat.json file to parse ALL chats and events instantly.
     """
@@ -367,7 +501,10 @@ async def analyze_uploaded_chat_json_endpoint(file: UploadFile = File(...)):
 
 
 @router.post("/video-metadata")
-def fetch_video_metadata_endpoint(req: VideoMetadataRequest):
+def fetch_video_metadata_endpoint(
+    req: VideoMetadataRequest,
+    ticket: Optional[dict] = Depends(require_public_or_extract_ticket),
+):
     """
     Extracts video duration, view count, format classification (Shorts vs Long-form),
     channel details, and auto-detects content niche for AdSense revenue calculation.
@@ -383,7 +520,10 @@ def fetch_video_metadata_endpoint(req: VideoMetadataRequest):
 
 
 @router.post("/channel-metadata")
-def fetch_channel_metadata_endpoint(req: ChannelMetadataRequest):
+def fetch_channel_metadata_endpoint(
+    req: ChannelMetadataRequest,
+    ticket: Optional[dict] = Depends(require_public_or_extract_ticket),
+):
     """
     Extracts channel subscribers, total lifetime views, total uploads, joined date,
     avatar, and auto-detects primary channel niche for AdSense revenue calculation.
@@ -399,7 +539,10 @@ def fetch_channel_metadata_endpoint(req: ChannelMetadataRequest):
 
 
 @router.get("/search-channels")
-def search_channels_get(q: str = ""):
+def search_channels_get(
+    q: str = "",
+    ticket: Optional[dict] = Depends(require_public_or_extract_ticket),
+):
     """
     Live YouTube channel search: finds matching creators with avatar, subscriber count, and handle.
     """
@@ -410,7 +553,10 @@ def search_channels_get(q: str = ""):
 
 
 @router.post("/search-channels")
-def search_channels_post(req: SearchChannelsRequest):
+def search_channels_post(
+    req: SearchChannelsRequest,
+    ticket: Optional[dict] = Depends(require_public_or_extract_ticket),
+):
     """
     Live YouTube channel search (POST body).
     """
@@ -421,7 +567,10 @@ def search_channels_post(req: SearchChannelsRequest):
 
 
 @router.get("/channel-analytics")
-def get_channel_analytics_get(channel: str = ""):
+def get_channel_analytics_get(
+    channel: str = "",
+    ticket: Optional[dict] = Depends(require_public_or_extract_ticket),
+):
     """
     Extracts complete SocialBlade-grade channel analytics:
     - Profile, SB Grade, Global Ranks
@@ -438,7 +587,10 @@ def get_channel_analytics_get(channel: str = ""):
 
 
 @router.post("/channel-analytics")
-def get_channel_analytics_post(req: ChannelAnalyticsRequest):
+def get_channel_analytics_post(
+    req: ChannelAnalyticsRequest,
+    ticket: Optional[dict] = Depends(require_public_or_extract_ticket),
+):
     """
     Extracts complete SocialBlade-grade channel analytics (POST body).
     """
