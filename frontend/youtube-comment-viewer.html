@@ -144,7 +144,7 @@
         <h2 style="font-size: 1.2rem; margin: 0 0 0.65rem;">Supported URLs, Free Limits &amp; Privacy</h2>
         <ul style="margin: 0; padding-left: 1.2rem; color: var(--text-secondary, #94a3b8); font-size: 0.9rem; line-height: 1.65;">
           <li><strong>Inputs Supported:</strong> Standard <code>youtube.com/watch?v=</code> videos, <code>youtube.com/shorts/</code> clips, <code>youtube.com/live/</code> archives, <code>youtube.com/post/Ugkx...</code> Community Posts, and video/post IDs.</li>
-          <li><strong>Weekly Free Quota:</strong> Signed-in Google accounts get <strong>3 free single runs per week</strong> (up to 1,000 video comments or 5,000 live chat messages per run). Paid Credit packs (from ₹49 / $2.99, never expire) load up to 50,000 comments or uncapped live replays at 1 CR per 1,000 comments or 3,000 live chats.</li>
+          <li><strong>Weekly Free Quota:</strong> Signed-in Google accounts get two separate weekly metered free pools: <strong>15,000 Free Live Chats/week</strong> and <strong>2,000 Free Video, Shorts &amp; Community Post Comments/week</strong> (plus 3 Earnings Audits/wk on <code>/stream-earnings</code>). Paid Credit packs (from ₹49 / $2.99, never expire) load up to 50,000 comments or uncapped live replays at 1 CR per 1,000 comments or 3,000 live chats.</li>
           <li><strong>Public Data Only:</strong> TubeMetrix reads publicly visible YouTube comment threads and live chat replays. Private, deleted, or chat-disabled broadcasts return transparent status counts and consume zero credits.</li>
           <li><strong>Clean Next Step:</strong> Once your slice is filtered, send it into an LLM workflow via our <a href="/analyze-with-ai" style="color: #00f2fe;">Analyze YouTube Comments With AI Workspace</a>.</li>
         </ul>
@@ -194,17 +194,18 @@
       var auth = window.TubeMetrixAuth;
       if (!bar || !auth) return;
       if (!auth.isLoggedIn()) {
-        bar.innerHTML = '<span>🔒 <strong>Sign in with Google</strong> for <strong>3 FREE weekly runs</strong> (view & filter up to 5k live chats or 1k comments/run).</span><button type="button" class="micro-quota-action" onclick="TubeMetrixAuth.openAuthModal(\'Sign in to open the interactive comment viewer free\')">Sign in Free →</button>';
+        bar.innerHTML = '<span>🔒 <strong>Sign in with Google</strong> for <strong>15,000 FREE Live Chats + 2,000 FREE Comments/wk</strong> (exact count deducted).</span><button type="button" class="micro-quota-action" onclick="TubeMetrixAuth.openAuthModal(\'Sign in for 15,000 free live chats + 2,000 free comments weekly\')">Sign in Free →</button>';
         return;
       }
-      var freeLeft = auth.getFreeWeeklyRemaining ? auth.getFreeWeeklyRemaining() : 0;
+      var chatsLeft = auth.getFreeLiveChatsRemaining ? auth.getFreeLiveChatsRemaining() : 0;
+      var commLeft = auth.getFreeCommentsRemaining ? auth.getFreeCommentsRemaining() : 0;
       var cr = auth.getCreditsBalance ? auth.getCreditsBalance() : 0;
-      if (freeLeft > 0) {
-        bar.innerHTML = '<span>✅ <strong>Free Viewer Ready:</strong> ' + freeLeft + '/3 free weekly runs remaining. Credits: <strong>' + cr + ' CR</strong>.</span><button type="button" class="micro-quota-action" style="background:#0284c7;" onclick="TubeMetrixAuth.openCreditsModal(\'Credits unlock uncapped 50k+ thread viewing & never expire\')">Top Up Credits</button>';
+      if (chatsLeft > 0 || commLeft > 0) {
+        bar.innerHTML = '<span>✅ <strong>Free Viewer Ready:</strong> ' + chatsLeft.toLocaleString() + '/15,000 chats &bull; ' + commLeft.toLocaleString() + '/2,000 comments left/wk. Credits: <strong>' + cr + ' CR</strong>.</span><button type="button" class="micro-quota-action" style="background:#0284c7;" onclick="TubeMetrixAuth.openCreditsModal(\'Credits unlock uncapped 50k+ thread viewing & never expire\')">Top Up Credits</button>';
       } else if (cr > 0) {
-        bar.innerHTML = '<span>💎 <strong>Account Ready:</strong> Weekly free quota used (3/3) • <strong>' + cr + ' CR available</strong> for uncapped viewing.</span><button type="button" class="micro-quota-action" style="background:#0284c7;" onclick="TubeMetrixAuth.openCreditsModal(\'Add lifetime Credits from ₹49 / $2.99\')">Buy Credits</button>';
+        bar.innerHTML = '<span>💎 <strong>Account Ready:</strong> Weekly free pools used • <strong>' + cr + ' CR available</strong> for uncapped viewing.</span><button type="button" class="micro-quota-action" style="background:#0284c7;" onclick="TubeMetrixAuth.openCreditsModal(\'Add lifetime Credits from ₹49 / $2.99\')">Buy Credits</button>';
       } else {
-        bar.innerHTML = '<span>🎟️ <strong>Weekly free runs finished (3/3).</strong> Buy lifetime Credits starting at ₹49 / $2.99 (zero subscriptions).</span><button type="button" class="micro-quota-action" onclick="TubeMetrixAuth.openCreditsModal(\'Unlock uncapped comment viewing from ₹49 / $2.99\')">Unlock Credits →</button>';
+        bar.innerHTML = '<span>🎟️ <strong>Weekly free pools finished.</strong> Buy lifetime Credits starting at ₹49 / $2.99 (zero subscriptions).</span><button type="button" class="micro-quota-action" onclick="TubeMetrixAuth.openCreditsModal(\'Unlock uncapped comment viewing from ₹49 / $2.99\')">Unlock Credits →</button>';
       }
     }
     window.refreshSingleQuotaBars = renderMicroQuota;
@@ -216,8 +217,8 @@
     });
   </script>
   <script src="/cloud-backup.js?v=1.3"></script>
-  <script src="/auth.js?v=5.8"></script>
-  <script src="/blog/blog-tools.js?v=1.1"></script>
+  <script src="/auth.js?v=6.1"></script>
+  <script src="/blog/blog-tools.js?v=1.2"></script>
   <script src="/maintenance.js?v=4.1"></script>
 </body>
 

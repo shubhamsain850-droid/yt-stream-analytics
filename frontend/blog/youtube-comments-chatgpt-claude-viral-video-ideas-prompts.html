@@ -59,7 +59,7 @@
         "@type": "FAQPage",
         "mainEntity": [
           {"@type": "Question", "name": "Which AI is better for analyzing large YouTube comment CSV exports: ChatGPT or Claude?", "acceptedAnswer": {"@type": "Answer", "text": "ChatGPT (GPT-4o / o3) with Code Interpreter excels at counting exact Likes, computing percentages in Python, and grouping quantitative themes on large Excel spreadsheets. Claude Sonnet excels at reading qualitative nuance, sarcasm, and Hinglish/multilingual phrasing directly from up to ~5,000 pasted comments."}},
-          {"@type": "Question", "name": "How many YouTube comments should I paste into ChatGPT or Claude at once?", "acceptedAnswer": {"@type": "Answer", "text": "Sort your exported CSV descending by Likes and upload the top 1,000 to 5,000 comments (after stripping single-emoji filler rows). TubeMetrix exports UTF-8 BOM CSV and Excel files cleanly with free weekly runs up to 5,000 live chats per run (15,000/week max across 3 runs) or 1,000 video comments per run."}},
+          {"@type": "Question", "name": "How many YouTube comments should I paste into ChatGPT or Claude at once?", "acceptedAnswer": {"@type": "Answer", "text": "Sort your exported CSV descending by Likes and upload the top 1,000 to 5,000 comments (after stripping single-emoji filler rows). TubeMetrix exports UTF-8 BOM CSV and Excel files cleanly with separate weekly metered pools of 15,000 free live chats and 2,000 free video/Shorts/post comments."}},
           {"@type": "Question", "name": "Can I feed live stream chat replays with Super Chats into AI prompts too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. TubeMetrix Live Chat CSVs preserve exact playback timestamps and Super Chat amounts alongside messages, letting ChatGPT pinpoint exact highlight clip timestamps and summarize what paid supporters ask for most."}}
         ]
       }
@@ -116,7 +116,7 @@
         <span class="blog-mini-tool-badge">UTF-8 BOM CSV Ready for LLMs</span>
       </div>
       <p class="blog-mini-tool-sub">
-        Paste any YouTube video or live replay URL below to export clean CSV/Excel rows (free weekly quota up to 5,000 live chats/run or 1,000 comments/run after Google Sign-In), then drop the file into the 5 AI prompts below.
+        Paste any YouTube video or live replay URL below to export clean CSV/Excel rows (15,000 free live chats/wk + 2,000 free comments/wk after Google Sign-In), then drop the file into the 5 AI prompts below.
       </p>
       <form class="blog-mini-form" onsubmit="return launchAiExport(event)">
         <input id="aiExportUrl" class="blog-mini-input" type="text" placeholder="Paste YouTube Video, Shorts, or Live Stream URL..." required>
@@ -338,7 +338,7 @@ Write 3 distinct 30-second spoken YouTube intro scripts for my upcoming video on
       <div class="inline-tool-cta">
         <div class="inline-tool-cta-text">
           <h4>Ready to Feed Clean Comments &amp; Live Chats Into AI?</h4>
-          <p>Sign in with Google for 3 free weekly exports (up to 5,000 live chats/run • 15k/wk max, or 1,000 comments/run). Paid packs start at $2.99 / ₹49.</p>
+          <p>Sign in with Google for 15,000 free live chats/week and 2,000 free comments/week (exact count deducted). Paid packs start at $2.99 / ₹49.</p>
         </div>
         <a href="/" class="inline-tool-btn">Launch Cloud Exporter →</a>
       </div>
@@ -360,7 +360,7 @@ Write 3 distinct 30-second spoken YouTube intro scripts for my upcoming video on
         </details>
         <details>
           <summary>How many YouTube comments or chats can I export for free on TubeMetrix?</summary>
-          <p>Google Sign-In unlocks <strong>3 free weekly runs</strong> covering up to <strong>5,000 live chat messages per run</strong> (up to <strong>15,000 total chats/week</strong> across 3 runs using "Continue Next 5,000") or up to <strong>1,000 video comments</strong> per run. Never-expiring bulk packs start at ₹49 / $2.99.</p>
+          <p>Google Sign-In unlocks <strong>15,000 free Live Chats/week</strong> (exact fetched chats deducted seamlessly on Single Stream) plus a separate <strong>2,000 free Video/Shorts/Post Comments/week</strong> pool. Never-expiring bulk packs start at ₹49 / $2.99.</p>
         </details>
         <details>
           <summary>Can I feed live stream chat replays with Super Chats into AI prompts?</summary>
@@ -421,8 +421,8 @@ Write 3 distinct 30-second spoken YouTube intro scripts for my upcoming video on
     }
   </script>
   <script src="/cloud-backup.js?v=1.3"></script>
-  <script src="/auth.js?v=5.8"></script>
-  <script src="/blog/blog-tools.js?v=1.1"></script>
+  <script src="/auth.js?v=6.1"></script>
+  <script src="/blog/blog-tools.js?v=1.2"></script>
   <script src="/maintenance.js?v=4.1"></script>
 </body>
 

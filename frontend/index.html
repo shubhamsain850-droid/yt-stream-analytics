@@ -83,7 +83,7 @@
   {"@context":"https://schema.org","@type":"WebApplication","name":"TubeMetrix — YouTube Comments & Live Chat Downloader","url":"https://tubemetrix.net/","description":"All-in-one YouTube comments downloader (Videos, Shorts & Community Posts), playlist/channel/bulk scraper, and live stream chat replay exporter with Super Chat, Membership & Jewels flags to real Excel (.xlsx), UTF-8 BOM CSV, TXT, and JSON.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"AggregateOffer","lowPrice":"0","highPrice":"49","priceCurrency":"USD"},"featureList":["YouTube Video, Shorts & Community Post Comments Downloader (Up to 50,000 Rows)","YouTube Live Chat Replay Downloader with Super Chats, Memberships & YouTube Jewels","In-Browser Comment & Chat Viewer with Bot Filter & Sort","Channel Date-Range Multi-Stream & Playlist Exporters","1,000-URL Custom Batch Queue","UTF-8 BOM CSV, Real Excel (.xlsx), JSON & TXT Export with IsPinned & IsHearted Columns"]}
   </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How to download YouTube live chat replay?","acceptedAnswer":{"@type":"Answer","text":"Paste your YouTube live stream URL into the Single Stream tab. TubeMetrix fetches the complete chat replay with timestamps, Super Chats, Memberships, and Jewels, then exports to Excel (.xlsx), CSV, TXT, or JSON instantly."}},{"@type":"Question","name":"Can I export YouTube video, Shorts, and Community Post comments to Excel or CSV?","acceptedAnswer":{"@type":"Answer","text":"Yes! TubeMetrix supports one-click export of all YouTube video, Shorts, and Community Post comments (youtube.com/post/Ugkx...) to real Excel (.xlsx), UTF-8 BOM CSV, TXT, and JSON. Use the Video & Post Comments tab right on this page."}},{"@type":"Question","name":"What are the free limits and credit rates for comments and live chat exports?","acceptedAnswer":{"@type":"Answer","text":"Google Sign-In grants 3 free weekly runs on Single Stream (up to 5,000 live chats each) and Video & Post Comments (up to 1,000 comments each). Custom URL Batch Export, Multi Live Chat Export, and high-volume runs use never-expiring prepaid Credits (from ₹49 / $2.99 for 10 CR: 1 Credit = 1,000 Comments, 3,000 Live Chats, or 1 Stream Audit on /stream-earnings)."}},{"@type":"Question","name":"How to filter Superchats from live chat logs?","acceptedAnswer":{"@type":"Answer","text":"After downloading, open the in-browser Chat Viewer and use the Event Type filter to show only Superchats. Set a minimum Superchat amount filter and sort by highest value."}},{"@type":"Question","name":"Does TubeMetrix work with YouTube Shorts and Community Post comments?","acceptedAnswer":{"@type":"Answer","text":"Yes, TubeMetrix downloads comments from YouTube Shorts, regular videos, Community Posts (/post/Ugkx...), and live stream replays. Simply paste the link into the Single Stream or Video & Post Comments tab."}}]}
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How to download YouTube live chat replay?","acceptedAnswer":{"@type":"Answer","text":"Paste your YouTube live stream URL into the Single Stream tab. TubeMetrix fetches the complete chat replay with timestamps, Super Chats, Memberships, and Jewels, then exports to Excel (.xlsx), CSV, TXT, or JSON instantly."}},{"@type":"Question","name":"Can I export YouTube video, Shorts, and Community Post comments to Excel or CSV?","acceptedAnswer":{"@type":"Answer","text":"Yes! TubeMetrix supports one-click export of all YouTube video, Shorts, and Community Post comments (youtube.com/post/Ugkx...) to real Excel (.xlsx), UTF-8 BOM CSV, TXT, and JSON. Use the Video & Post Comments tab right on this page."}},{"@type":"Question","name":"What are the free limits and credit rates for comments and live chat exports?","acceptedAnswer":{"@type":"Answer","text":"Google Sign-In grants two separate weekly metered free pools: 15,000 Free Live Chats/week on Single Stream and 2,000 Free Video, Shorts & Community Post Comments/week on Video & Post Comments (exact fetched counts are deducted). Plus 3 Free Stream Earnings Audits/week on /stream-earnings. Prepaid Credits (from ₹49 / $2.99 for 10 CR, never expire) unlock 3,000 Live Chats, 1,000 Comments, or 1 Earnings Audit per credit."}},{"@type":"Question","name":"How to filter Superchats from live chat logs?","acceptedAnswer":{"@type":"Answer","text":"After downloading, open the in-browser Chat Viewer and use the Event Type filter to show only Superchats. Set a minimum Superchat amount filter and sort by highest value."}},{"@type":"Question","name":"Does TubeMetrix work with YouTube Shorts and Community Post comments?","acceptedAnswer":{"@type":"Answer","text":"Yes, TubeMetrix downloads comments from YouTube Shorts, regular videos, Community Posts (/post/Ugkx...), and live stream replays sharing a dedicated 2,000 free weekly comments pool (or 1 CR per 1,000 comments). Simply paste the link into the Single Stream or Video & Post Comments tab."}}]}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -417,8 +417,8 @@
             <select id="commentsLimitSelect" class="limit-select">
               <option value="100">100 Comments (Fast)</option>
               <option value="500">500 Comments</option>
-              <option value="1000" selected>1,000 Comments (Free Weekly Run / 1 CR)</option>
-              <option value="2000">2,000 Comments (2 Credits)</option>
+              <option value="1000" selected>1,000 Comments (Free Pool Eligible / 1 CR)</option>
+              <option value="2000">2,000 Comments (Free Pool Max / 2 CR)</option>
               <option value="5000">5,000 Comments (5 Credits)</option>
               <option value="10000">10,000 Comments (10 Credits)</option>
               <option value="25000">25,000 Comments (25 Credits)</option>
@@ -980,7 +980,7 @@
         <div class="info-box">
           <div class="info-icon">💭</div>
           <h4>Video, Shorts &amp; Community Posts</h4>
-          <p>Download comments, <code>IsPinned</code> &amp; <code>IsHearted</code> flags (1,000 free/run) including <a href="/download/community" style="color: #00f2fe;">Community Post comments</a> or filter live in the <a href="/youtube-comment-viewer" style="color: #00f2fe;">Online Comment Viewer</a>.</p>
+          <p>Download comments, <code>IsPinned</code> &amp; <code>IsHearted</code> flags (2,000 free/week) including <a href="/download/community" style="color: #00f2fe;">Community Post comments</a> or filter live in the <a href="/youtube-comment-viewer" style="color: #00f2fe;">Online Comment Viewer</a>.</p>
         </div>
         <div class="info-box">
           <div class="info-icon">☁️</div>
@@ -992,13 +992,13 @@
       <div class="public-pricing-section" id="pricing" style="margin-top: 28px;" aria-label="TubeMetrix Credit Packs &amp; Free Limits">
         <div style="text-align: center;">
           <h2 style="font-size: 1.35rem; font-weight: 700; color: var(--text-primary); margin-bottom: 6px;">Simple Pay-As-You-Go Pricing — Zero Subscriptions</h2>
-          <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0;">Start with 3 Free Runs/week (Google Sign-In) or grab never-expiring Mini &amp; Volume credit packs from ₹49 / $2.99.</p>
+          <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0;">Start free with metered weekly allowances (15,000 Live Chats + 2,000 Comments/wk) or buy never-expiring credit packs from ₹49 / $2.99.</p>
 
-          <!-- Clear Per-Mode Free vs Credits Matrix + Typical Export Cost -->
+          <!-- Clear Per-Mode Free vs Credits Matrix + Direct Rates -->
           <div class="tm-pricing-matrix-wrap">
             <div class="tm-pricing-matrix-head">
-              <h3>What Every Export Costs (Free Tier vs. Prepaid Credits)</h3>
-              <span class="tm-pricing-matrix-sub">1 Credit = 1,000 Comments • 3,000 Live Chats • 1 Stream Earnings Audit</span>
+              <h3>What Every Export Costs (Metered Free Weekly Pools vs. Prepaid Credits)</h3>
+              <span class="tm-pricing-matrix-sub">1 Credit = 3,000 Live Chats • 1,000 Comments • 1 Earnings Audit</span>
             </div>
             <div class="table-responsive">
               <table class="data-table">
@@ -1006,39 +1006,39 @@
                   <tr>
                     <th>Tool / Mode</th>
                     <th>Free Weekly Quota (Google Sign-In)</th>
-                    <th>Typical Paid Export Cost</th>
+                    <th>Paid Credits Rate</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td><strong>Single Stream</strong> (Live Chat Replay)</td>
-                    <td><strong>3 Free Runs / week</strong> (up to 5,000 chats/run)</td>
-                    <td><strong>1 Credit</strong> per 3,000 live chats (most small streams = 1 CR)</td>
+                    <td><strong>15,000 Live Chats / week</strong> (exact fetched count deducted)</td>
+                    <td><strong>Up to 3,000 live chats per credit</strong> (e.g., 15,000 chats = 5 CR)</td>
                   </tr>
                   <tr>
                     <td><strong>Video &amp; Post Comments</strong> (Videos, Shorts, <code>/post/</code>)</td>
-                    <td><strong>3 Free Runs / week</strong> (up to 1,000 comments/run)</td>
-                    <td><strong>1 Credit</strong> per 1,000 comments (up to 50,000/run)</td>
+                    <td><strong>2,000 Comments / week</strong> (separate pool • exact count deducted)</td>
+                    <td><strong>Up to 1,000 comments per credit</strong> (up to 50,000/run)</td>
                   </tr>
                   <tr>
                     <td><strong>Custom URL Batch / Playlist (<code>?list=</code>)</strong></td>
                     <td>Paid Credits Only (No Free Quota)</td>
-                    <td><strong>~1 Credit</strong> per video/stream base (same rate per item)</td>
+                    <td><strong>1 Credit</strong> per 1,000 comments or 3,000 live chats per video</td>
                   </tr>
                   <tr>
                     <td><strong>Multi Live Chat Export</strong> (Channel Date Range)</td>
                     <td>Paid Credits Only (No Free Quota)</td>
-                    <td><strong>1 Credit</strong> per stream scan + chat volume (3k chats/CR)</td>
+                    <td><strong>1 Credit</strong> per stream scan + chat volume (3,000 chats/CR)</td>
                   </tr>
                   <tr>
                     <td><strong>Stream Earnings Audit</strong> (<a href="/stream-earnings" style="color:#38bdf8;">/stream-earnings</a>)</td>
-                    <td><strong>3 Free Audits / week</strong></td>
-                    <td><strong>1 Credit</strong> = 1 full stream audit (unlimited Super Chats &amp; Jewels)</td>
+                    <td><strong>3 Free Earnings Audits / week</strong></td>
+                    <td><strong>1 Credit</strong> per full stream audit (Super Chats, Memberships &amp; Jewels)</td>
                   </tr>
                 </tbody>
               </table>
             </div>
-            <p class="tm-pricing-matrix-foot">Your 3 Free Weekly Runs reset every 7 days and are shared across Single Stream, Video &amp; Post Comments, and Stream Earnings. Need zero risk? No quota or credit is charged if a stream has no live chat replay.</p>
+            <p class="tm-pricing-matrix-foot">Live Chat (15,000/wk) and Comments (2,000/wk) maintain separate weekly pools that reset every Monday — only exact messages/comments fetched are deducted. When a weekly pool hits 0, we pause cleanly and prompt you to Continue with Credits or Buy Credits (zero silent auto-charges).</p>
           </div>
 
           <div class="tm-pricing-controls-row">
@@ -1059,7 +1059,7 @@
           <div class="tm-free-strip-left">
             <span class="tm-free-strip-badge">MINI TRIAL • FROM ₹49 / $2.99</span>
             <div class="tm-free-strip-text" data-tm-mini-copy>
-              <strong>Quick Entry Pack: $2.99 for 10 Credits (India UPI: ₹49)</strong> — export up to 10 Videos (1k comments each), 30,000 Live Chats, or 10 Full Stream Audits. Never expires.
+              <strong>Quick Entry Pack: $2.99 for 10 Credits (India UPI: ₹49)</strong> — 30,000 Live Chats, or 10,000 Comments, or 10 Earnings Audits. Never expires.
             </div>
           </div>
           <button class="tm-free-strip-btn" type="button" data-tm-mini-cta onclick="window.TubeMetrixAuth && window.TubeMetrixAuth.startCheckout(window.TubeMetrixAuth.getPricingRegion() === 'INR' ? 'in_10' : 'usd_10')">⚡ Buy 10 Credits ($2.99)</button>
@@ -1078,11 +1078,11 @@
               <span class="price-period">/ one-time</span>
               <span class="price-inr" data-tm-pack-sub="credits_10">$0.10 per credit • Never expires</span>
             </div>
-            <p class="pricing-desc" data-tm-pack-desc="credits_10">200k Video/Post Comments, 600k Live Chats, or 200 Stream Audits.</p>
+            <p class="pricing-desc" data-tm-pack-desc="credits_10">Great for regular creators: 600k Live Chats, 200k Comments, or 200 Earnings Audits.</p>
             <ul class="pricing-features">
-              <li data-tm-pack-chats-bullet="credits_10">✓ <strong>200 Credits</strong> (= 200k Video/Post Comments • 600k Live Chats)</li>
-              <li data-tm-pack-extra1="credits_10">✓ Comments: 1 CR = 1,000 Comments • Live Chat: 1 CR = 3,000 Chats</li>
-              <li data-tm-pack-extra2="credits_10">✓ Works across /stream-earnings, Bulk &amp; Channel modes</li>
+              <li data-tm-pack-chats-bullet="credits_10">✓ <strong>200 Credits</strong> (= 600k Live Chats or 200k Comments or 200 Earnings Audits)</li>
+              <li data-tm-pack-extra1="credits_10">✓ 1 CR = 3k Live Chats, 1k Comments, or 1 Audit</li>
+              <li data-tm-pack-extra2="credits_10">✓ 14-Day Cloud Backups &amp; Export Suite</li>
             </ul>
             <button class="btn-checkout-plan" type="button" data-tm-pack-cta="credits_10" onclick="window.TubeMetrixAuth && window.TubeMetrixAuth.startCheckout(this.dataset.resolvedPack || 'credits_10')">Buy 200 Credits ($19.99)</button>
           </div>
@@ -1100,9 +1100,9 @@
               <span class="price-period">/ one-time</span>
               <span class="price-inr" data-tm-pack-sub="credits_30">$0.058 per credit (Save 42%) • Never expires</span>
             </div>
-            <p class="pricing-desc" data-tm-pack-desc="credits_30">500k Video/Post Comments, 1.5M Live Chats, or 500 Stream Audits.</p>
+            <p class="pricing-desc" data-tm-pack-desc="credits_30">Growth pack: 1.5M Live Chats, 500k Comments, or 500 Earnings Audits.</p>
             <ul class="pricing-features">
-              <li data-tm-pack-chats-bullet="credits_30">✓ <strong>500 Credits</strong> (= 500k Comments • 1.5M Live Chats • 500 Audits)</li>
+              <li data-tm-pack-chats-bullet="credits_30">✓ <strong>500 Credits</strong> (= 1.5M Live Chats or 500k Comments or 500 Earnings Audits)</li>
               <li data-tm-pack-extra1="credits_30">✓ Custom URL Batch &amp; Full Channel History</li>
               <li data-tm-pack-extra2="credits_30">✓ 14-Day Cloud Backups &amp; Resume Checkpoints</li>
             </ul>
@@ -1122,9 +1122,9 @@
               <span class="price-period">/ one-time</span>
               <span class="price-inr" data-tm-pack-sub="credits_100">$0.049 per credit (Save 51%) • Never expires</span>
             </div>
-            <p class="pricing-desc" data-tm-pack-desc="credits_100">1 Million Video/Post Comments, 3M Live Chats, or 1,000 Audits.</p>
+            <p class="pricing-desc" data-tm-pack-desc="credits_100">Agency volume: 3M Live Chats, 1M Comments, or 1,000 Earnings Audits.</p>
             <ul class="pricing-features">
-              <li data-tm-pack-chats-bullet="credits_100">✓ <strong>1,000 Credits</strong> (= 1M Comments • 3M Live Chats • 1,000 Audits)</li>
+              <li data-tm-pack-chats-bullet="credits_100">✓ <strong>1,000 Credits</strong> (= 3M Live Chats or 1M Comments or 1,000 Earnings Audits)</li>
               <li data-tm-pack-extra1="credits_100">✓ Bulk Parallel Batch Engine &amp; Exports</li>
               <li data-tm-pack-extra2="credits_100">✓ 14-Day Cloud Backups &amp; Parallel Batch</li>
             </ul>
@@ -1166,8 +1166,7 @@
               style="font-weight: 600; color: var(--text-primary); cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;">
               What are the free limits and credit rates for live chat &amp; comment exports? <span class="faq-icon">+</span></summary>
             <p style="margin-top: 10px; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6;"><strong>Single Stream</strong>
-              and <strong>Video &amp; Post Comments</strong> share <strong>3 Free Runs per week</strong> after Google Sign-In (up to 5,000 live chats or 1,000 video comments per run).
-              <strong>Custom URL Batch Export</strong> and <strong>Multi Live Chat Export</strong> use never-expiring prepaid Credits (packs start at ₹49 / $2.99 for 10 CR: typical 1k-comment video = 1 CR, up to 3,000 live chats = 1 CR, or 1 Stream Earnings Audit on <code>/stream-earnings</code> = 1 CR).</p>
+              (Live Chat) and <strong>Video &amp; Post Comments</strong> have separate weekly free pools after Google Sign-In: <strong>15,000 Free Live Chats/week</strong> and <strong>2,000 Free Comments/week</strong> across Videos, Shorts, and Community Posts (exact fetched counts are deducted). When a weekly pool finishes, TubeMetrix pauses cleanly so you can Continue with Credits or Buy Credits. Prepaid packs start at ₹49 / $2.99 for 10 CR (1 CR = up to 3,000 Live Chats, 1,000 Comments, or 1 Stream Earnings Audit on <code>/stream-earnings</code>).</p>
           </details>
           <details
             style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 18px;">
@@ -1185,7 +1184,7 @@
               style="font-weight: 600; color: var(--text-primary); cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;">
               Does TubeMetrix work with YouTube Shorts and Community Post comments? <span class="faq-icon">+</span></summary>
             <p style="margin-top: 10px; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6;">Yes!
-              TubeMetrix downloads comments from YouTube Shorts, regular long-form videos, Community Posts (<code>/post/Ugkx...</code>), and live stream replays.
+              TubeMetrix downloads comments from YouTube Shorts, regular long-form videos, Community Posts (<code>/post/Ugkx...</code>), and live stream replays sharing a dedicated 2,000 free comments/week pool (or 1 CR = 1,000 comments).
               Paste a Community Post URL anywhere (even on Single Stream) and it automatically switches to the <strong>Video &amp; Post Comments</strong> tab.</p>
           </details>
         </div>
@@ -1518,10 +1517,10 @@
     })();
   </script>
 
-  <script src="auth.js?v=6.0"></script>
+  <script src="auth.js?v=6.1"></script>
   <script src="cloud-backup.js?v=1.3"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/xlsx.full.min.js"></script>
-  <script src="chats.js?v=11.3"></script>
+  <script src="chats.js?v=11.4"></script>
   <script src="maintenance.js?v=4.1"></script>
   <script src="translator.js?v=1.0"></script>
 </body>

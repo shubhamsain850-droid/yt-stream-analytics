@@ -6,7 +6,9 @@
 export const GUEST_LIFETIME_LIMIT = 0;
 export const GUEST_WEEKLY_LIMIT = GUEST_LIFETIME_LIMIT;
 export const GUEST_LIFETIME_KEY = 'lifetime';
-export const FREE_WEEKLY_LIMIT = 3;
+export const FREE_WEEKLY_LIMIT = 3; // Stream Earnings Audits / week
+export const FREE_LIVE_CHATS_WEEKLY = 15000; // Metered Live Chat messages / week
+export const FREE_COMMENTS_WEEKLY = 2000; // Metered Video, Shorts & Community Post comments / week
 export const SESSION_COOKIE_NAME = 'tm_session';
 export const SESSION_TTL_SECONDS = 30 * 24 * 60 * 60; // 30 days
 

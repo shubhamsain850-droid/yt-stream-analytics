@@ -62,7 +62,7 @@
           {"@type": "Question", "name": "How do I avoid broken emojis and corrupted characters when opening a CSV in Excel?", "acceptedAnswer": {"@type": "Answer", "text": "Always export using UTF-8 with BOM encoding or use native .xlsx export formats. TubeMetrix automatically generates UTF-8 BOM CSV and real .xlsx files so emojis, Hindi, Japanese, and Korean scripts render cleanly in Microsoft Excel."}},
           {"@type": "Question", "name": "Can I export both regular comments and live stream chat replays?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. TubeMetrix features separate dedicated extraction engines for Video/Shorts comments (with likes and replies) and Live Stream Chat Replays (with playback timestamps and Super Chat amounts)."}},
           {"@type": "Question", "name": "How long does YouTube take to process a live chat replay after a stream ends?", "acceptedAnswer": {"@type": "Answer", "text": "YouTube generally takes between 30 minutes to 2 hours after ending a broadcast to publish the full chat replay chunks."}},
-          {"@type": "Question", "name": "Do I need a YouTube Data API v3 key to export chat logs?", "acceptedAnswer": {"@type": "Answer", "text": "No. In fact, the official YouTube Data API v3 has no historical live chat replay endpoint once a stream ends. TubeMetrix retrieves public replay continuations automatically after a quick Google Sign-In (3 free runs weekly)."}}
+          {"@type": "Question", "name": "Do I need a YouTube Data API v3 key to export chat logs?", "acceptedAnswer": {"@type": "Answer", "text": "No. In fact, the official YouTube Data API v3 has no historical live chat replay endpoint once a stream ends. TubeMetrix retrieves public replay continuations automatically after a quick Google Sign-In (15,000 free live chats weekly)."}}
         ]
       }
     ]
@@ -115,7 +115,7 @@
     <section class="blog-mini-tool" aria-label="Quick Live Chat and Comments Export Launcher">
       <div class="blog-mini-tool-header">
         <span class="blog-mini-tool-title">⚡ Quick Excel / CSV Export Launcher</span>
-        <span class="blog-mini-tool-badge">3 Free Runs / Week with Google Sign-In</span>
+        <span class="blog-mini-tool-badge">15,000 Free Live Chats / Week</span>
       </div>
       <p class="blog-mini-tool-sub">
         Paste any YouTube live stream replay, video, or Shorts link below to prefill the cloud exporter with timestamped Excel, UTF-8 BOM CSV, TXT, and JSON output.
@@ -325,7 +325,7 @@
         </details>
         <details>
           <summary>Do I need a YouTube Data API v3 key to export chat logs?</summary>
-          <p>No. In fact, the official Data API v3 does not expose historical live chat replays after streams finish. TubeMetrix handles cloud-side retrieval directly with 3 free weekly runs upon Google Sign-In.</p>
+          <p>No. In fact, the official Data API v3 does not expose historical live chat replays after streams finish. TubeMetrix handles cloud-side retrieval directly with 15,000 free live chats weekly upon Google Sign-In.</p>
         </details>
       </div>
     </article>
@@ -380,8 +380,8 @@
     }
   </script>
   <script src="/cloud-backup.js?v=1.3"></script>
-  <script src="/auth.js?v=5.8"></script>
-  <script src="/blog/blog-tools.js?v=1.1"></script>
+  <script src="/auth.js?v=6.1"></script>
+  <script src="/blog/blog-tools.js?v=1.2"></script>
   <script src="/maintenance.js?v=4.1"></script>
 </body>
 

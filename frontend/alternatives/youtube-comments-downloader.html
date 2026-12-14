@@ -113,7 +113,7 @@
             "name": "Can I test TubeMetrix for free before buying credits?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes! TubeMetrix provides 3 free single-stream audits or chat extractions every week when signed in with Google (no credit card required)."
+              "text": "Yes! TubeMetrix provides metered weekly free quotas when signed in with Google: 15,000 Free Live Chats/week and 2,000 Free Video, Shorts & Community Post Comments/week (plus 3 Stream Earnings Audits/week on /stream-earnings)."
             }
           }
         ]
@@ -260,7 +260,7 @@
             <tr style="border-bottom: 1px solid var(--border-color, #232733);">
               <td style="padding: 16px 20px; font-weight: 600; color: var(--text-primary);">Free Trial / Free Audits</td>
               <td style="padding: 16px 20px; font-weight: 700; color: #10b981; background: rgba(255,0,51,0.03); border-left: 2px solid #ff0033; border-right: 2px solid #ff0033;">
-                ✅ 3 Free runs/week (Google Sign-In, up to 5k live chats/run = 15k/wk)
+                ✅ 15,000 Live Chats + 2,000 Comments/wk Free (Google Sign-In • metered exact count)
               </td>
               <td style="padding: 16px 20px; color: var(--text-secondary);">Few test comments only</td>
             </tr>
@@ -441,20 +441,21 @@
       if (!bar || !auth) return;
       var loggedIn = auth.isLoggedIn && auth.isLoggedIn();
       var credits = auth.getCreditsBalance ? auth.getCreditsBalance() : 0;
-      var freeLeft = auth.getFreeWeeklyRemaining ? auth.getFreeWeeklyRemaining() : 0;
+      var chatsLeft = auth.getFreeLiveChatsRemaining ? auth.getFreeLiveChatsRemaining() : 0;
+      var commLeft = auth.getFreeCommentsRemaining ? auth.getFreeCommentsRemaining() : 0;
       var tone = '', title = '', sub = '', btn = '', act = 'buy';
       if (!loggedIn) {
         tone = 'is-warn';
-        title = '🔑 Sign In with Google — 3 Free Weekly Runs';
-        sub = 'Get 3 free runs/week (up to 5,000 live chats/run = 15,000/wk max, or 1,000 comments/run).';
+        title = '🔑 Sign In with Google — 15,000 Chats + 2,000 Comments Free/Wk';
+        sub = 'Metered weekly pools (exact fetched count deducted — never waste a full run on short clips!).';
         btn = '🔑 Sign In Free';
         act = 'auth';
-      } else if (freeLeft > 0) {
-        title = '✅ Free Quota Ready (' + freeLeft + '/3 weekly runs left)';
-        sub = 'Export up to 5,000 live chats or 1,000 video comments free right now.' + (credits > 0 ? ' Credits: ' + credits + ' CR.' : '');
+      } else if (chatsLeft > 0 || commLeft > 0) {
+        title = '✅ Free Pools Ready (' + chatsLeft.toLocaleString() + '/15,000 chats • ' + commLeft.toLocaleString() + '/2,000 comments left)';
+        sub = 'Export live chats or video/Shorts/post comments free right now.' + (credits > 0 ? ' Credits: ' + credits + ' CR.' : '');
       } else if (credits < 1) {
         tone = 'is-danger';
-        title = '⚠️ Weekly Free Limit Used (3/3) & 0 Credits Left';
+        title = '⚠️ Weekly Free Pools Used & 0 Credits Left';
         sub = 'Top up never-expiring Credits from ₹49 / $2.99 (10x cheaper than $29+ competitors).';
         btn = '💎 Buy Credits';
       } else {
@@ -467,8 +468,8 @@
       var b = document.getElementById('ytcdQuotaCtaBtn');
       if (b) {
         b.addEventListener('click', function () {
-          if (act === 'auth') auth.openAuthModal('Sign in with Google for 3 free weekly exports!');
-          else auth.openCreditsModal('Weekly free runs used (3/3). Buy never-expiring Credits from ₹49 / $2.99!');
+          if (act === 'auth') auth.openAuthModal('Sign in with Google for 15,000 free live chats + 2,000 free comments/wk!');
+          else auth.openCreditsModal('Weekly free pools used. Buy never-expiring Credits from ₹49 / $2.99!');
         });
       }
     }
@@ -481,8 +482,8 @@
     window.refreshSingleQuotaBars = updateYtcdQuotaBar;
   </script>
   <script src="/cloud-backup.js?v=1.3"></script>
-  <script src="/auth.js?v=5.8"></script>
-  <script src="/blog/blog-tools.js?v=1.1"></script>
+  <script src="/auth.js?v=6.1"></script>
+  <script src="/blog/blog-tools.js?v=1.2"></script>
   <script src="/maintenance.js?v=4.1"></script>
 </body>
 

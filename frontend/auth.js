@@ -13,6 +13,8 @@
 
   const GUEST_LIFETIME_LIMIT = 0;
   const FREE_WEEKLY_LIMIT = 3;
+  const FREE_LIVE_CHATS_WEEKLY = 15000;
+  const FREE_COMMENTS_WEEKLY = 2000;
   const FREE_CHAT_CHUNK_LIMIT = 5000;
   const CURRENCY_REGION_KEY = 'TubeMetrix_currency_region';
 
@@ -29,28 +31,28 @@
             name: 'Starter Pack',
             ribbon: '',
             credits: 200,
-            chatsAllowance: '200 Full Streams • 600k Live Chats • 200k Comments',
+            chatsAllowance: '600k Live Chats or 200k Comments or 200 Earnings Audits',
             symbol: '$',
             amount: '19.99',
             badge: '',
             sub: '$0.10 / credit • Never expires',
-            desc: 'Great for regular creators: 200 Stream Audits, 600k Live Chats, or 200k Comments.',
-            extra1: '✓ 1 CR = 1 Stream Audit (Unlimited Super Chats)',
-            extra2: '✓ 1 CR = 3,000 Live Chats or 1,000 Comments',
+            desc: 'Great for regular creators: 600k Live Chats, 200k Comments, or 200 Earnings Audits.',
+            extra1: '✓ 1 CR = 3k Live Chats, 1k Comments, or 1 Audit',
+            extra2: '✓ 14-Day Cloud Backups &amp; Export Suite',
           },
           mini: {
             packId: 'usd_10',
             name: 'Starter Mini',
             ribbon: '',
             credits: 10,
-            chatsAllowance: '10 Full Streams • 30k Live Chats • 10k Comments',
+            chatsAllowance: '30k Live Chats or 10k Comments or 10 Earnings Audits',
             symbol: '$',
             amount: '2.99',
             badge: '',
             sub: '$0.30 / credit • Quick trial pack',
-            desc: 'Quick entry pack: 10 Stream Audits, 30,000 Live Chats, or 10,000 Comments.',
-            extra1: '✓ 1 CR = 1 Stream Audit (Unlimited Super Chats)',
-            extra2: '✓ 1 CR = 3,000 Live Chats or 1,000 Comments',
+            desc: 'Quick entry pack: 30,000 Live Chats, 10,000 Comments, or 10 Earnings Audits.',
+            extra1: '✓ 1 CR = 3k Live Chats, 1k Comments, or 1 Audit',
+            extra2: '✓ 14-Day Cloud Backups &amp; Export Suite',
           },
         },
         INR: {
@@ -59,28 +61,28 @@
             name: 'Starter Mini',
             ribbon: '',
             credits: 10,
-            chatsAllowance: '10 Full Streams • 30k Live Chats • 10k Comments',
+            chatsAllowance: '30k Live Chats or 10k Comments or 10 Earnings Audits',
             symbol: '₹',
             amount: '49',
             badge: '',
             sub: '₹4.90 / credit • India UPI &amp; Cards',
-            desc: 'Quick entry pack: 10 Stream Audits, 30,000 Live Chats, or 10,000 Comments.',
-            extra1: '✓ 1 CR = 1 Stream Audit (Unlimited Super Chats)',
-            extra2: '✓ 1 CR = 3,000 Live Chats or 1,000 Comments',
+            desc: 'Quick entry pack: 30,000 Live Chats, 10,000 Comments, or 10 Earnings Audits.',
+            extra1: '✓ 1 CR = 3k Live Chats, 1k Comments, or 1 Audit',
+            extra2: '✓ 14-Day Cloud Backups &amp; Export Suite',
           },
           volume: {
             packId: 'in_200',
             name: 'Starter Volume',
             ribbon: '',
             credits: 200,
-            chatsAllowance: '200 Full Streams • 600k Live Chats • 200k Comments',
+            chatsAllowance: '600k Live Chats or 200k Comments or 200 Earnings Audits',
             symbol: '₹',
             amount: '799',
             badge: '🇮🇳 2× VS ₹499',
             sub: '₹4.00 / credit • 2× vs ₹499 pack',
-            desc: 'Double credits of ₹499: 200 Stream Audits, 6 Lakh Live Chats, or 2 Lakh Comments.',
-            extra1: '✓ 1 CR = 1 Stream Audit (Unlimited Super Chats)',
-            extra2: '✓ 1 CR = 3,000 Live Chats or 1,000 Comments',
+            desc: 'Double credits of ₹499: 6 Lakh Live Chats, 2 Lakh Comments, or 200 Earnings Audits.',
+            extra1: '✓ 1 CR = 3k Live Chats, 1k Comments, or 1 Audit',
+            extra2: '✓ 14-Day Cloud Backups &amp; Export Suite',
           },
         },
       },
@@ -95,12 +97,12 @@
             name: 'Growth Pack',
             ribbon: 'MOST POPULAR',
             credits: 500,
-            chatsAllowance: '500 Full Streams • 1.5M Live Chats • 500k Comments',
+            chatsAllowance: '1.5M Live Chats or 500k Comments or 500 Earnings Audits',
             symbol: '$',
             amount: '29',
             badge: '',
             sub: '$0.058 / credit (Save 42%) • Never expires',
-            desc: 'Growth pack: 500 Stream Audits, 1.5 Million Live Chats, or 500,000 Comments.',
+            desc: 'Growth pack: 1.5 Million Live Chats, 500,000 Comments, or 500 Earnings Audits.',
             extra1: '✓ Custom URL Batch &amp; Full Channel History',
             extra2: '✓ 14-Day Cloud Backups &amp; Resume Checkpoints',
           },
@@ -109,12 +111,12 @@
             name: 'Creator Mini',
             ribbon: 'POPULAR MINI',
             credits: 30,
-            chatsAllowance: '30 Full Streams • 90k Live Chats • 30k Comments',
+            chatsAllowance: '90k Live Chats or 30k Comments or 30 Earnings Audits',
             symbol: '$',
             amount: '6.99',
             badge: '',
             sub: '$0.23 / credit (Save 23%) • Never expires',
-            desc: 'Creator mini: 30 Stream Audits, 90,000 Live Chats, or 30,000 Comments.',
+            desc: 'Creator mini: 90,000 Live Chats, 30,000 Comments, or 30 Earnings Audits.',
             extra1: '✓ Custom URL Batch &amp; Full Channel History',
             extra2: '✓ 14-Day Cloud Backups &amp; Resume Checkpoints',
           },
@@ -125,26 +127,26 @@
             name: 'Creator Mini',
             ribbon: 'MOST POPULAR',
             credits: 30,
-            chatsAllowance: '30 Full Streams • 90k Live Chats • 30k Comments',
+            chatsAllowance: '90k Live Chats or 30k Comments or 30 Earnings Audits',
             symbol: '₹',
             amount: '149',
             badge: '',
             sub: '₹4.97 / credit • India UPI &amp; Cards',
-            desc: 'Starter value: 30 Stream Audits, 90,000 Live Chats, or 30,000 Comments.',
+            desc: 'Starter value: 90,000 Live Chats, 30,000 Comments, or 30 Earnings Audits.',
             extra1: '✓ Custom URL Batch &amp; Full Channel History',
-            extra2: '✓ 14-Day Cloud Backups + Never Expires',
+            extra2: '✓ 14-Day Cloud Backups &amp; Never Expires',
           },
           volume: {
             packId: 'in_500',
             name: 'Growth Volume',
             ribbon: 'MOST POPULAR',
             credits: 500,
-            chatsAllowance: '500 Full Streams • 1.5M Live Chats • 500k Comments',
+            chatsAllowance: '1.5M Live Chats or 500k Comments or 500 Earnings Audits',
             symbol: '₹',
             amount: '1,299',
             badge: '🇮🇳 SAVE 48%',
             sub: '₹2.60 / credit • Massive Creator Savings',
-            desc: 'Growth pack: 500 Stream Audits, 15 Lakh Live Chats, or 5 Lakh Comments.',
+            desc: 'Growth pack: 15 Lakh Live Chats, 5 Lakh Comments, or 500 Earnings Audits.',
             extra1: '✓ Custom URL Batch &amp; Full Channel History',
             extra2: '✓ 14-Day Cloud Backups &amp; Resume Checkpoints',
           },
@@ -161,12 +163,12 @@
             name: 'Agency Pack',
             ribbon: 'BEST VALUE',
             credits: 1000,
-            chatsAllowance: '1,000 Full Streams • 3M Live Chats • 1M Comments',
+            chatsAllowance: '3M Live Chats or 1M Comments or 1,000 Earnings Audits',
             symbol: '$',
             amount: '49',
             badge: '',
             sub: '$0.049 / credit (Save 51%) • Never expires',
-            desc: 'Agency volume: 1,000 Stream Audits, 3 Million Live Chats, or 1 Million Comments.',
+            desc: 'Agency volume: 3 Million Live Chats, 1 Million Comments, or 1,000 Earnings Audits.',
             extra1: '✓ Bulk Parallel Batch Engine &amp; Exports',
             extra2: '✓ 14-Day Cloud Backups &amp; Parallel Batch',
           },
@@ -175,14 +177,14 @@
             name: 'Starter Volume',
             ribbon: '6.6× UPGRADE',
             credits: 200,
-            chatsAllowance: '200 Full Streams • 600k Live Chats • 200k Comments',
+            chatsAllowance: '600k Live Chats or 200k Comments or 200 Earnings Audits',
             symbol: '$',
             amount: '19.99',
             badge: 'BEST UPGRADE',
             sub: '$0.10 / credit (Save 66% vs Mini)',
-            desc: 'Get 200 credits instead of 30 for only $13 more — 600k Live Chats or 200k Comments.',
-            extra1: '✓ 1 CR = 1 Stream Audit (Unlimited Super Chats)',
-            extra2: '✓ 14-Day Cloud Backups + All 4 Exports',
+            desc: 'Get 200 credits instead of 30 for only $13 more — 600k Live Chats, 200k Comments, or 200 Audits.',
+            extra1: '✓ 1 CR = 3k Live Chats, 1k Comments, or 1 Audit',
+            extra2: '✓ 14-Day Cloud Backups &amp; All 4 Exports',
           },
         },
         INR: {
@@ -191,12 +193,12 @@
             name: 'Agency Mini',
             ribbon: '100K PACK',
             credits: 100,
-            chatsAllowance: '100 Full Streams • 300k Live Chats • 100k Comments',
+            chatsAllowance: '300k Live Chats or 100k Comments or 100 Earnings Audits',
             symbol: '₹',
             amount: '499',
             badge: '',
             sub: '₹4.99 / credit • India UPI &amp; Cards',
-            desc: 'Power pack: 100 Stream Audits, 3 Lakh Live Chats, or 1 Lakh Comments.',
+            desc: 'Power pack: 3 Lakh Live Chats, 1 Lakh Comments, or 100 Earnings Audits.',
             extra1: '✓ Parallel Batch Engine &amp; All Exports',
             extra2: '✓ 14-Day Cloud Backups &amp; Resume Checkpoints',
           },
@@ -205,12 +207,12 @@
             name: 'Agency Volume',
             ribbon: 'BEST VALUE',
             credits: 1000,
-            chatsAllowance: '1,000 Full Streams • 3M Live Chats • 1M Comments',
+            chatsAllowance: '3M Live Chats or 1M Comments or 1,000 Earnings Audits',
             symbol: '₹',
             amount: '1,799',
             badge: '🇮🇳 ₹1.80 / CR',
             sub: '₹1.80 / credit (Save 64%) • Never expires',
-            desc: 'Massive 1,000 Stream Audits, 30 Lakh (3M) Live Chats, or 10 Lakh Comments volume.',
+            desc: 'Massive 30 Lakh (3M) Live Chats, 10 Lakh Comments, or 1,000 Earnings Audits volume.',
             extra1: '✓ Bulk Parallel Batch Engine &amp; Exports',
             extra2: '✓ 14-Day Cloud Backups &amp; Parallel Batch',
           },
@@ -394,8 +396,8 @@
 
     root.querySelectorAll('[data-tm-mini-copy]').forEach((node) => {
       node.innerHTML = isIndia
-        ? '<strong>Quick Entry Pack: ₹49 for 10 Credits (India UPI &amp; Cards)</strong> — export up to 10 Videos (1k comments each), 30,000 Live Chats, or 10 Full Stream Audits. Never expires.'
-        : '<strong>Quick Entry Pack: $2.99 for 10 Credits (India UPI: ₹49)</strong> — export up to 10 Videos (1k comments each), 30,000 Live Chats, or 10 Full Stream Audits. Never expires.';
+        ? '<strong>Quick Entry Pack: ₹49 for 10 Credits (India UPI &amp; Cards)</strong> — 30,000 Live Chats, or 10,000 Comments, or 10 Earnings Audits. Never expires.'
+        : '<strong>Quick Entry Pack: $2.99 for 10 Credits (India UPI: ₹49)</strong> — 30,000 Live Chats, or 10,000 Comments, or 10 Earnings Audits. Never expires.';
     });
   }
 
@@ -434,6 +436,12 @@
     userUsed: 0,
     guestLimit: GUEST_LIFETIME_LIMIT,
     freeLimit: FREE_WEEKLY_LIMIT,
+    chatsUsed: 0,
+    chatsLimit: FREE_LIVE_CHATS_WEEKLY,
+    chatsRemaining: 0,
+    commentsUsed: 0,
+    commentsLimit: FREE_COMMENTS_WEEKLY,
+    commentsRemaining: 0,
   };
   let pendingGuestExhaustedPrompt = false;
   let paymentMeta = {
@@ -675,7 +683,7 @@
             </svg>
             <span class="nav-backups-text">Backups</span>
           </button>
-          <span class="guest-quota-pill" title="Sign in with Google to get 3 free single-stream runs every week">3 Free/wk</span>
+          <span class="guest-quota-pill" title="Sign in with Google for 15,000 free Live Chats + 2,000 free Comments every week">15k+2k Free</span>
           <button class="btn-auth-signin" id="navSignInBtn" type="button" title="Sign in with Google">
             <svg class="google-icon" viewBox="0 0 24 24" width="16" height="16">
               <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -707,14 +715,18 @@
         signInBtn.addEventListener('click', () => {
           pendingCheckoutPack = null;
           openAuthModal(
-            'Sign in with Google to get 3 free single streams/week and top up never-expiring credits for bulk batches.'
+            'Sign in with Google for 15,000 free Live Chats & 2,000 free Comments every week (plus never-expiring credits).'
           );
         });
       }
     } else {
       const credits = Math.max(0, Number(currentUser.creditsBalance || 0));
       const used = Number(quotaState.userUsed || 0);
-      const pct = Math.min(100, Math.round((used / FREE_WEEKLY_LIMIT) * 100));
+      const chatsLeft = getFreeLiveChatsRemaining();
+      const commentsLeft = getFreeCommentsRemaining();
+      const auditsLeft = Math.max(0, FREE_WEEKLY_LIMIT - used);
+      const chatsPct = Math.min(100, Math.round(((FREE_LIVE_CHATS_WEEKLY - chatsLeft) / FREE_LIVE_CHATS_WEEKLY) * 100));
+      const commPct = Math.min(100, Math.round(((FREE_COMMENTS_WEEKLY - commentsLeft) / FREE_COMMENTS_WEEKLY) * 100));
       const safeName = escapeHtml(currentUser.name || 'Creator');
       const safeEmail = escapeHtml(currentUser.email || '');
       const rawAvatar =
@@ -760,17 +772,28 @@
                 <span class="tier-val ${credits > 0 ? 'text-gold' : 'text-cyan'}">💎 ${credits} Credits</span>
               </div>
               <div class="tier-breakdown-sub">
-                ${credits > 0 ? `${credits} Streams &bull; ${(credits * 3000).toLocaleString()} Chats &bull; ${(credits * 1000).toLocaleString()} Comments` : '0 Streams &bull; 0 Chats &bull; 0 Comments'}
+                ${credits > 0 ? `${(credits * 3000).toLocaleString()} Chats or ${(credits * 1000).toLocaleString()} Comments or ${credits} Audits` : '0 Chats &bull; 0 Comments &bull; 0 Audits'}
               </div>
             </div>
 
             <div class="user-quota-box">
               <div class="quota-row">
-                <span>Weekly Free (Single):</span>
-                <strong>${used} / ${FREE_WEEKLY_LIMIT} Used</strong>
+                <span>Free Live Chats/wk:</span>
+                <strong>${chatsLeft.toLocaleString()} / 15,000 left</strong>
               </div>
-              <div class="quota-bar-track">
-                <div class="quota-bar-fill" style="width: ${pct}%;"></div>
+              <div class="quota-bar-track" style="margin-bottom: 6px;">
+                <div class="quota-bar-fill" style="width: ${chatsPct}%;"></div>
+              </div>
+              <div class="quota-row">
+                <span>Free Comments/wk:</span>
+                <strong>${commentsLeft.toLocaleString()} / 2,000 left</strong>
+              </div>
+              <div class="quota-bar-track" style="margin-bottom: 6px;">
+                <div class="quota-bar-fill" style="width: ${commPct}%;"></div>
+              </div>
+              <div class="quota-row" style="font-size: 0.72rem; opacity: 0.85;">
+                <span>Earnings Audits/wk:</span>
+                <strong>${auditsLeft} / ${FREE_WEEKLY_LIMIT} left</strong>
               </div>
             </div>
 
@@ -903,7 +926,7 @@
     }
 
     const defaultSub =
-      "Sign in with Google to get 3 free single-stream runs every week (resets Monday) plus never-expiring credits!";
+      "Sign in with Google to get 15,000 free Live Chats + 2,000 free Video/Shorts/Post Comments + 3 Earnings Audits every week (resets Monday)!";
 
     backdrop.innerHTML = `
       <div class="tm-modal-card">
@@ -917,7 +940,7 @@
         <div class="tm-benefits-list">
           <div class="benefit-item">
             <span class="benefit-icon">🎁</span>
-            <span class="benefit-text"><strong>3 Free Single-Stream Fetches / Week</strong> (Up to 5,000 chats per run • 15,000/wk max • resets Monday)</span>
+            <span class="benefit-text"><strong>15,000 Free Live Chats + 2,000 Free Comments / Week</strong> (Plus 3 Earnings Audits/wk • resets Monday)</span>
           </div>
           <div class="benefit-item">
             <span class="benefit-icon">💎</span>
@@ -1251,6 +1274,7 @@
     );
     const checkOnly = Boolean(options?.checkOnly);
     const silent = Boolean(options?.silent);
+    const forceCredits = Boolean(options?.forceCredits);
 
     try {
       const res = await apiRequest('/api/quota/consume', {
@@ -1260,6 +1284,7 @@
           count,
           credits,
           checkOnly,
+          forceCredits,
         }),
       });
 
@@ -1288,9 +1313,13 @@
       if (reason === 'auth_required' || reason === 'guest_limit') {
         pendingGuestExhaustedPrompt = false;
         openAuthModal(
-          mode === 'channel' || mode === 'batch' || credits > 1
-            ? 'Bulk exports & high-volume runs require a Google account. Sign in to unlock 3 free single streams/week or buy never-expiring credit packs!'
-            : `Sign in with Google to unlock ${FREE_WEEKLY_LIMIT} free single-stream runs every week (no credit card required)!`
+          mode === 'channel' || mode === 'batch' || mode === 'comments' || credits > 1
+            ? 'Bulk & high-volume exports require a Google account. Sign in to unlock 15,000 free Live Chats + 2,000 free Comments/week or buy never-expiring credit packs!'
+            : mode === 'live_chat'
+              ? 'Sign in with Google for 15,000 free Live Chats every week (no credit card required)!'
+              : mode === 'comments_free'
+                ? 'Sign in with Google for 2,000 free Video, Shorts & Community Post comments every week!'
+                : `Sign in with Google to unlock ${FREE_WEEKLY_LIMIT} free stream earnings audits every week!`
         );
         return false;
       }
@@ -1300,8 +1329,13 @@
         const targetTier = needed > 100 ? 'volume' : null;
         const firstPrice = getPackDisplayPricing(CREDIT_PACK_CATALOG[0], targetTier);
         if (res.data?.freeExhausted) {
+          const exhaustedTitle = mode === 'live_chat'
+            ? `Weekly Free Live Chat Limit Reached (15,000/15,000 used)`
+            : mode === 'comments_free'
+              ? `Weekly Free Comments Limit Reached (2,000/2,000 used)`
+              : `Weekly Free Earnings Limit Reached (${FREE_WEEKLY_LIMIT}/${FREE_WEEKLY_LIMIT} used)`;
           openCreditsModal(
-            `Weekly Free Single Limit Reached (${FREE_WEEKLY_LIMIT}/${FREE_WEEKLY_LIMIT} used this week). You need ${needed} credit (balance: ${bal}). Grab ${firstPrice.credits} credits from ${firstPrice.symbol}${firstPrice.amount} — never expire!`,
+            `${exhaustedTitle}. You need ${needed} credit (balance: ${bal}). Grab ${firstPrice.credits} credits from ${firstPrice.symbol}${firstPrice.amount} — never expire!`,
             { neededCredits: needed }
           );
         } else {
@@ -1364,6 +1398,22 @@
   function getFreeWeeklyRemaining() {
     if (!currentUser) return 0;
     return Math.max(0, FREE_WEEKLY_LIMIT - Number(quotaState.userUsed || 0));
+  }
+
+  function getFreeLiveChatsRemaining() {
+    if (!currentUser) return 0;
+    if (quotaState.chatsRemaining !== undefined) {
+      return Math.max(0, Number(quotaState.chatsRemaining || 0));
+    }
+    return Math.max(0, FREE_LIVE_CHATS_WEEKLY - Number(quotaState.chatsUsed || 0));
+  }
+
+  function getFreeCommentsRemaining() {
+    if (!currentUser) return 0;
+    if (quotaState.commentsRemaining !== undefined) {
+      return Math.max(0, Number(quotaState.commentsRemaining || 0));
+    }
+    return Math.max(0, FREE_COMMENTS_WEEKLY - Number(quotaState.commentsUsed || 0));
   }
 
   function getRemainingStreams() {
@@ -1699,8 +1749,12 @@
           Number(currentUser.creditsBalance || 0) > 0)
       ),
     FREE_WEEKLY_LIMIT,
+    FREE_LIVE_CHATS_WEEKLY,
+    FREE_COMMENTS_WEEKLY,
     FREE_CHAT_CHUNK_LIMIT,
     getFreeWeeklyRemaining,
+    getFreeLiveChatsRemaining,
+    getFreeCommentsRemaining,
     getRemainingStreams,
     getLastRunAuth: () => (lastRunAuth ? { ...lastRunAuth } : null),
     settleChatVolumeCredits,

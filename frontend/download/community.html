@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>YouTube Community Post Comments Downloader — TubeMetrix</title>
-  <meta name="description" content="Download YouTube Community Post comments, polls &amp; replies (/post/Ugkx... or ?lb=) to real Excel (.xlsx), UTF-8 BOM CSV, TXT &amp; JSON. 3 free weekly runs." />
+  <meta name="description" content="Download YouTube Community Post comments, polls &amp; replies (/post/Ugkx... or ?lb=) to real Excel (.xlsx), UTF-8 BOM CSV, TXT &amp; JSON. 2,000 free comments/wk." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://tubemetrix.net/download/community" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -113,8 +113,8 @@
 
     <section class="micro-spec-grid" aria-label="Community Post Features">
       <div class="micro-spec-card">
-        <h3>⚡ Same Video Comments Quota</h3>
-        <p>Sign in with Google for <strong>3 free weekly runs</strong> (up to 1,000 post comments/run). Larger threads scale at <strong>1 Credit = 1,000 comments</strong> from ₹49 / $2.99.</p>
+        <h3>⚡ 2,000 Free Comments / Week</h3>
+        <p>Sign in with Google for <strong>2,000 free weekly comments</strong> shared across Videos, Shorts &amp; Community Posts (only actual fetched comments deducted). Larger threads scale at <strong>1 Credit = 1,000 comments</strong> from ₹49 / $2.99.</p>
       </div>
       <div class="micro-spec-card">
         <h3>🔗 Supported Post URLs</h3>
@@ -189,17 +189,17 @@
       var auth = window.TubeMetrixAuth;
       if (!bar || !auth) return;
       if (!auth.isLoggedIn()) {
-        bar.innerHTML = '<span>🔒 <strong>Sign in with Google</strong> for <strong>3 FREE weekly comment runs</strong> (up to 1,000 comments each).</span><button type="button" class="micro-quota-action" onclick="TubeMetrixAuth.openAuthModal(\'Sign in to export YouTube Community Post comments free\')">Sign in Free →</button>';
+        bar.innerHTML = '<span>🔒 <strong>Sign in with Google</strong> for <strong>2,000 FREE weekly comments</strong> across Videos, Shorts &amp; Community Posts.</span><button type="button" class="micro-quota-action" onclick="TubeMetrixAuth.openAuthModal(\'Sign in for 2,000 free weekly comments\')">Sign in Free →</button>';
         return;
       }
-      var freeLeft = auth.getFreeWeeklyRemaining ? auth.getFreeWeeklyRemaining() : 0;
+      var commLeft = auth.getFreeCommentsRemaining ? auth.getFreeCommentsRemaining() : 0;
       var cr = auth.getCreditsBalance ? auth.getCreditsBalance() : 0;
-      if (freeLeft > 0) {
-        bar.innerHTML = '<span>✅ <strong>Free Weekly Limit Active:</strong> ' + freeLeft + '/3 runs remaining (up to 1,000 comments/run). Credits: <strong>' + cr + ' CR</strong>.</span><button type="button" class="micro-quota-action" style="background:#0284c7;" onclick="TubeMetrixAuth.openCreditsModal(\'Credits unlock up to 50,000 comments per post (1 CR = 1,000)\')">Buy Credits</button>';
+      if (commLeft > 0) {
+        bar.innerHTML = '<span>✅ <strong>Free Comments Pool Ready:</strong> ' + commLeft.toLocaleString() + '/2,000 comments left this week. Credits: <strong>' + cr + ' CR</strong>.</span><button type="button" class="micro-quota-action" style="background:#0284c7;" onclick="TubeMetrixAuth.openCreditsModal(\'Credits unlock up to 50,000 comments per post (1 CR = 1,000)\')">Buy Credits</button>';
       } else if (cr > 0) {
-        bar.innerHTML = '<span>💎 <strong>Ready With Credits:</strong> Weekly free quota used (3/3) • <strong>' + cr + ' CR available</strong> (1 CR = 1,000 comments).</span><button type="button" class="micro-quota-action" style="background:#0284c7;" onclick="TubeMetrixAuth.openCreditsModal(\'Top up non-expiring Credits from ₹49 / $2.99\')">Top Up Credits</button>';
+        bar.innerHTML = '<span>💎 <strong>Ready With Credits:</strong> Weekly free comments used (2,000/2,000) • <strong>' + cr + ' CR available</strong> (1 CR = 1,000 comments).</span><button type="button" class="micro-quota-action" style="background:#0284c7;" onclick="TubeMetrixAuth.openCreditsModal(\'Top up non-expiring Credits from ₹49 / $2.99\')">Top Up Credits</button>';
       } else {
-        bar.innerHTML = '<span>🎟️ <strong>Weekly free limit used (3/3).</strong> Buy Credits starting at ₹49 / $2.99 (1 CR = 1,000 comments).</span><button type="button" class="micro-quota-action" onclick="TubeMetrixAuth.openCreditsModal(\'Unlock Community Post exports from ₹49 / $2.99\')">Buy Credits →</button>';
+        bar.innerHTML = '<span>🎟️ <strong>Weekly free comments used (2,000/2,000).</strong> Buy Credits starting at ₹49 / $2.99 (1 CR = 1,000 comments).</span><button type="button" class="micro-quota-action" onclick="TubeMetrixAuth.openCreditsModal(\'Unlock Community Post exports from ₹49 / $2.99\')">Buy Credits →</button>';
       }
     }
     window.refreshSingleQuotaBars = renderMicroQuota;
@@ -211,8 +211,8 @@
     });
   </script>
   <script src="/cloud-backup.js?v=1.3"></script>
-  <script src="/auth.js?v=5.8"></script>
-  <script src="/blog/blog-tools.js?v=1.1"></script>
+  <script src="/auth.js?v=6.1"></script>
+  <script src="/blog/blog-tools.js?v=1.2"></script>
   <script src="/maintenance.js?v=4.1"></script>
 </body>
 

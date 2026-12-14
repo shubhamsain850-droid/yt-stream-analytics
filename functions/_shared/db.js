@@ -3,6 +3,8 @@
  */
 
 import {
+  FREE_COMMENTS_WEEKLY,
+  FREE_LIVE_CHATS_WEEKLY,
   FREE_WEEKLY_LIMIT,
   GUEST_LIFETIME_KEY,
   GUEST_LIFETIME_LIMIT,
@@ -200,6 +202,61 @@ export async function consumeSubjectQuota(db, subjectKey, weekKey, amount, limit
   };
 }
 
+/**
+ * Atomically consumes up to `amount` metered units from a weekly quota pool (`limit`).
+ * If remaining < amount, clamps cleanly to remaining so partial final slices are never wasted or overcharged.
+ */
+export async function consumeMeteredQuota(db, subjectKey, weekKey, amount, limit) {
+  const count = Math.max(0, Math.floor(Number(amount) || 0));
+  const usedBefore = await getSubjectUsageCount(db, subjectKey, weekKey);
+  if (count === 0) {
+    return {
+      allowed: usedBefore < limit,
+      consumed: 0,
+      used: usedBefore,
+      limit,
+      remaining: Math.max(0, limit - usedBefore),
+    };
+  }
+  if (usedBefore >= limit) {
+    return {
+      allowed: false,
+      consumed: 0,
+      used: usedBefore,
+      limit,
+      remaining: 0,
+    };
+  }
+
+  const nowIso = new Date().toISOString();
+  await db
+    .prepare(
+      'INSERT OR IGNORE INTO daily_usage (subject_key, usage_date, used_count, updated_at) VALUES (?1, ?2, 0, ?3)'
+    )
+    .bind(subjectKey, weekKey, nowIso)
+    .run();
+
+  const updated = await db
+    .prepare(
+      `UPDATE daily_usage
+       SET used_count = MIN(?5, used_count + ?4), updated_at = ?3
+       WHERE subject_key = ?1 AND usage_date = ?2 AND used_count < ?5
+       RETURNING used_count`
+    )
+    .bind(subjectKey, weekKey, nowIso, count, limit)
+    .first();
+
+  const usedAfter = updated ? Number(updated.used_count || 0) : await getSubjectUsageCount(db, subjectKey, weekKey);
+  const consumed = Math.max(0, usedAfter - usedBefore);
+  return {
+    allowed: consumed > 0,
+    consumed,
+    used: usedAfter,
+    limit,
+    remaining: Math.max(0, limit - usedAfter),
+  };
+}
+
 export async function getGuestLifetimeUsageCount(db, guestSubjectKey) {
   const row = await db
     .prepare('SELECT COALESCE(SUM(used_count), 0) AS total_used FROM daily_usage WHERE subject_key = ?1')
@@ -283,10 +340,20 @@ export async function buildQuotaSnapshot(db, user, guestSubjectKey) {
       guestLimit: GUEST_LIFETIME_LIMIT,
       freeLimit: FREE_WEEKLY_LIMIT,
       remaining: Math.max(0, GUEST_LIFETIME_LIMIT - guestUsed),
+      chatsUsed: 0,
+      chatsLimit: FREE_LIVE_CHATS_WEEKLY,
+      chatsRemaining: 0,
+      commentsUsed: 0,
+      commentsLimit: FREE_COMMENTS_WEEKLY,
+      commentsRemaining: 0,
     };
   }
 
-  const userUsed = await getSubjectUsageCount(db, `user:${user.id}`, weekKey);
+  const [userUsed, chatsUsed, commentsUsed] = await Promise.all([
+    getSubjectUsageCount(db, `user:${user.id}`, weekKey),
+    getSubjectUsageCount(db, `user_chats:${user.id}`, weekKey),
+    getSubjectUsageCount(db, `user_comments:${user.id}`, weekKey),
+  ]);
   return {
     period: 'weekly',
     week: weekKey,
@@ -295,6 +362,12 @@ export async function buildQuotaSnapshot(db, user, guestSubjectKey) {
     guestLimit: GUEST_LIFETIME_LIMIT,
     freeLimit: FREE_WEEKLY_LIMIT,
     remaining: Math.max(0, FREE_WEEKLY_LIMIT - userUsed),
+    chatsUsed,
+    chatsLimit: FREE_LIVE_CHATS_WEEKLY,
+    chatsRemaining: Math.max(0, FREE_LIVE_CHATS_WEEKLY - chatsUsed),
+    commentsUsed,
+    commentsLimit: FREE_COMMENTS_WEEKLY,
+    commentsRemaining: Math.max(0, FREE_COMMENTS_WEEKLY - commentsUsed),
   };
 }
 

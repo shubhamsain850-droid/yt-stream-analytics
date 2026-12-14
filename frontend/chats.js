@@ -16,7 +16,9 @@
 
   const API_BASE = 'https://tubemetrix-ap.onrender.com/api/youtube';
 
-  const FREE_LIVE_CHAT_LIMIT = 5000;
+  const FREE_LIVE_CHAT_LIMIT = 15000;
+
+  const FREE_COMMENTS_LIMIT = 2000;
 
   const MAX_MULTI_STREAMS = 1000;
 
@@ -1583,44 +1585,46 @@
     if (!el.commentsCostPreviewBar || !el.commentsLimitSelect) return;
 
     const limit = parseInt(el.commentsLimitSelect.value, 10) || 1000;
-    const isHighVolume = limit > 1000;
+    const isFreeTierEligible = limit <= FREE_COMMENTS_LIMIT;
     const neededCredits = Math.max(1, Math.ceil(limit / 1000));
     const auth = window.TubeMetrixAuth;
     const loggedIn = auth?.isLoggedIn?.() || false;
     const credits = auth?.getCreditsBalance?.() ?? 0;
-    const freeLeft = auth?.getFreeWeeklyRemaining?.() ?? 0;
+    const freeLeft = auth?.getFreeCommentsRemaining?.() ?? 0;
 
-    if (!isHighVolume) {
-      if (freeLeft > 0) {
-        return renderChatPreflightBar(el.commentsCostPreviewBar, 'commentsPreflightBuyBtn', {
-          title: `✅ Free Quota Eligible (${freeLeft} weekly free run${freeLeft === 1 ? '' : 's'} left)`,
-          sub: `Up to ${limit.toLocaleString()} comments covered cleanly by your weekly allowance (0 Credits deducted).`
-        });
-      }
+    if (isFreeTierEligible) {
       if (!loggedIn) {
         return renderChatPreflightBar(el.commentsCostPreviewBar, 'commentsPreflightBuyBtn', {
           toneClass: 'is-warn',
-          title: `🔑 Sign In with Google — 3 Free Weekly Runs`,
-          sub: `Sign in free with Google to download up to ${limit.toLocaleString()} comments (3 free runs/week).`,
-          btnLabel: '🔑 Sign In Free (3/Wk)',
+          title: `🔑 Sign In with Google — 2,000 Free Comments / Week`,
+          sub: `Sign in free for 2,000 weekly Video, Shorts & Community Post comments — only actual fetched comments deduct from your pool.`,
+          btnLabel: '🔑 Sign In Free (2k/Wk)',
           btnAction: 'auth',
           neededCredits: 1,
-          modalSubtitle: `Sign in with Google to get 3 free single-stream runs every week (up to 1,000 comments each)!`
+          modalSubtitle: `Sign in with Google to get 2,000 free Video, Shorts & Community Post comments every week!`
         });
       }
-      if (credits < 1) {
+      if (freeLeft > 0) {
+        return renderChatPreflightBar(el.commentsCostPreviewBar, 'commentsPreflightBuyBtn', {
+          title: `✅ Free Comments Pool: ${freeLeft.toLocaleString()} / 2,000 left this week`,
+          sub: limit > freeLeft
+            ? `First ${freeLeft.toLocaleString()} comments are free; we pause & prompt before using Credits for extra comments.`
+            : `Up to ${limit.toLocaleString()} comments covered cleanly by your weekly free pool (exact fetched count deducted).`
+        });
+      }
+      if (credits < neededCredits) {
         return renderChatPreflightBar(el.commentsCostPreviewBar, 'commentsPreflightBuyBtn', {
           toneClass: 'is-danger',
-          title: `⚠️ Weekly Free Quota Used & 0 Credits Available (Needs 1 CR)`,
-          sub: `Top up 1 Credit (from ₹49 / $2.99) to download up to ${limit.toLocaleString()} video comments (1 CR = 1,000 comments).`,
+          title: `⚠️ Weekly Free Comments Used (2,000/2,000) & ${credits} CR Available (Needs ${neededCredits} CR)`,
+          sub: `Weekly free comments quota used. Top up Credits (1 CR = 1,000 comments • packs from ₹49 / $2.99) to continue.`,
           btnLabel: '💎 Recharge Credits',
-          neededCredits: 1,
-          modalSubtitle: `Recharge Credits (₹49 / $2.99 packs) — 1 Credit = 1,000 Comments.`
+          neededCredits: neededCredits,
+          modalSubtitle: `Weekly free comments limit reached (2,000/wk). Recharge Credits — 1 Credit = 1,000 Comments.`
         });
       }
       return renderChatPreflightBar(el.commentsCostPreviewBar, 'commentsPreflightBuyBtn', {
-        title: `✅ Ready: 1 CR • ${credits} CR Available`,
-        sub: `Weekly free quota used; this extraction uses 1 Credit cleanly (up to 1,000 comments).`
+        title: `⚠️ Weekly Free Comments Limit Used — Uses up to ${neededCredits} CR (${credits} CR Available)`,
+        sub: `All 2,000 weekly free comments used. Continuing uses Credits (1 CR = 1,000 comments, zero charge if 0 comments).`
       });
     }
 
@@ -1659,38 +1663,38 @@
     const auth = window.TubeMetrixAuth;
     const loggedIn = auth?.isLoggedIn?.() || false;
     const credits = auth?.getCreditsBalance?.() ?? 0;
-    const freeLeft = auth?.getFreeWeeklyRemaining?.() ?? 0;
+    const freeLeft = auth?.getFreeLiveChatsRemaining?.() ?? 0;
 
     if (!loggedIn) {
       return renderChatPreflightBar(el.singleChatCostBar, 'singleChatPreflightBtn', {
         toneClass: 'is-warn',
-        title: `🔑 Sign In with Google — 3 Free Weekly Runs`,
-        sub: `Sign in free with Google for 3 single-stream fetches/week (up to 5,000 live chats each • 15,000/wk max).`,
-        btnLabel: '🔑 Sign In Free (3/Wk)',
+        title: `🔑 Sign In with Google — 15,000 Free Live Chats / Week`,
+        sub: `Exact metered free quota: only fetched live chats are deducted (separate from 2,000/wk Video & Post comments).`,
+        btnLabel: '🔑 Sign In Free (15k/Wk)',
         btnAction: 'auth',
         neededCredits: 1,
-        modalSubtitle: `Sign in with Google to get 3 free single-stream runs every week (up to 5,000 chats per run)!`
+        modalSubtitle: `Sign in with Google for 15,000 free Live Chats + 2,000 free Comments every week!`
       });
     }
     if (freeLeft > 0) {
       return renderChatPreflightBar(el.singleChatCostBar, 'singleChatPreflightBtn', {
-        title: `✅ Free Quota Ready (${freeLeft}/3 weekly runs left)`,
-        sub: `Fetches up to 5,000 live chats per run (15,000 max across 3 free runs) — 0 Credits deducted.`
+        title: `✅ Free Live Chat Pool Ready: ${freeLeft.toLocaleString()} / 15,000 left this week`,
+        sub: `Deducts only actual messages fetched — if a stream exceeds ${freeLeft.toLocaleString()} chats, we pause & ask before using Credits.`
       });
     }
     if (credits < 1) {
       return renderChatPreflightBar(el.singleChatCostBar, 'singleChatPreflightBtn', {
         toneClass: 'is-danger',
-        title: `⚠️ Weekly Free Limit Used (3/3) & 0 Credits Available`,
-        sub: `Free weekly limit exhausted. Top up never-expiring Credits (1 CR = 3,000 Live Chats • ₹49 / $2.99 packs) to continue.`,
+        title: `⚠️ Weekly Free Live Chats Used (15,000/15,000) & 0 CR Available`,
+        sub: `Weekly free limit reached. Top up never-expiring Credits (1 CR = 3,000 Live Chats • ₹49 / $2.99 packs) to continue.`,
         btnLabel: '💎 Buy Credits',
         neededCredits: 1,
-        modalSubtitle: `Weekly free limit reached (3/3 used). Top up Credits — 1 Credit = 3,000 Live Chats (packs never expire)!`
+        modalSubtitle: `Weekly free live chat limit reached (15,000/15,000 used). Top up Credits — 1 Credit = 3,000 Live Chats!`
       });
     }
     return renderChatPreflightBar(el.singleChatCostBar, 'singleChatPreflightBtn', {
-      title: `✅ Ready: 1 CR Base • ${credits} CR Available`,
-      sub: `Weekly free quota used (3/3). Credits unlock 3,000 live chats per Credit up to the full stream.`
+      title: `⚠️ Weekly Free Limit Used — Continuing Uses Credits (${credits} CR Available)`,
+      sub: `All 15,000 weekly free chats used. Continuing unlocks 3,000 chats per Credit (0 CR deducted if no live chat replay exists).`
     });
   }
 
@@ -1991,15 +1995,15 @@
 
     const bal = auth.getCreditsBalance?.() ?? 0;
 
-    const freeLeft = auth.getFreeWeeklyRemaining?.() ?? 0;
+    const isComments = ckpt.kind === 'comments_overflow';
+
+    const freeLeft = isComments
+      ? (auth.getFreeCommentsRemaining?.() ?? 0)
+      : (auth.getFreeLiveChatsRemaining?.() ?? 0);
 
     if (bal > 0) return;
 
     if (ckpt.pauseReason !== 'credits_exhausted' && freeLeft > 0) return;
-
-
-
-    const isComments = ckpt.kind === 'comments_overflow';
 
     const perCreditUnit = isComments ? 1000 : 3000;
 
@@ -2577,9 +2581,11 @@
 
     const bal = window.TubeMetrixAuth?.getCreditsBalance ? window.TubeMetrixAuth.getCreditsBalance() : 0;
 
-    const freeLeft = window.TubeMetrixAuth?.getFreeWeeklyRemaining ? window.TubeMetrixAuth.getFreeWeeklyRemaining() : 0;
-
     const isComments = ckpt.kind === 'comments_overflow';
+
+    const freeLeft = isComments
+      ? (window.TubeMetrixAuth?.getFreeCommentsRemaining ? window.TubeMetrixAuth.getFreeCommentsRemaining() : 0)
+      : (window.TubeMetrixAuth?.getFreeLiveChatsRemaining ? window.TubeMetrixAuth.getFreeLiveChatsRemaining() : 0);
 
     const perCreditUnit = isComments ? 1000 : 3000;
 
@@ -2595,7 +2601,7 @@
 
     const unitRuleDesc = isComments ? '1 Credit = 1,000 Comments' : '1 Credit = 3,000 Live Chats';
 
-    const canContinueFree = Boolean(!isComments && !hasRemainingStreams && !hasLockedTail && hasContinuation && ckpt.pauseReason === 'free_limit' && freeLeft > 0);
+    const canContinueFree = Boolean(!hasRemainingStreams && !hasLockedTail && hasContinuation && ckpt.pauseReason === 'free_limit' && freeLeft > 0);
 
 
 
@@ -2621,37 +2627,49 @@
 
         : `Stopped cleanly at your available credit balance without wasting extra scraping time. Add credits or click Resume to continue.`;
 
+    } else if (canContinueFree) {
+
+      headline = `⏸ Paused — ${(ckpt.unlockedOnStream || 0).toLocaleString()} ${isComments ? 'Comments' : 'Live Chats'} Unlocked (${freeLeft.toLocaleString()} Free Left)`;
+
+      subtext = `You still have ${freeLeft.toLocaleString()} free ${unitNoun} remaining in this week's pool. Click Resume to continue without spending Credits.`;
+
+    } else if (ckpt.pauseReason === 'free_limit' && freeLeft === 0) {
+
+      const limitStr = isComments ? '2,000/wk Comments' : '15,000/wk Live Chats';
+
+      headline = `⚠️ Weekly Free Limit Reached (${limitStr}) — ${(ckpt.unlockedOnStream || 0).toLocaleString()} ${isComments ? 'Comments' : 'Chats'} Unlocked`;
+
+      subtext = bal >= 1
+
+        ? `Your weekly free quota is exhausted. You have ${bal} CR available — click "Continue with Credits" (${unitRuleDesc}) to extract the remaining ${unitNoun}, or dismiss to export what you have below.`
+
+        : `Your weekly free quota is exhausted (${limitStr} used). Buy Credits (${unitRuleDesc}, packs from ₹49 / $2.99) to continue unlocking, or export your saved ${unitNoun} below.`;
+
     } else if (hasLockedTail) {
 
       headline = `🔒 Credit Limit Reached — Showing ${ckpt.unlockedOnStream?.toLocaleString() || 0} of ${ckpt.lockedStreamTotal?.toLocaleString() || 0} ${isComments ? 'Comments' : 'Chats'}`;
 
       subtext = `${lockedCount.toLocaleString()} extra ${unitNoun} are safely held and need up to ${creditsForLocked} Credit(s) to unlock & export (${unitRuleDesc}).`;
 
-    } else if (canContinueFree) {
-
-      headline = `⏸ Free Limit Reached — ${(ckpt.unlockedOnStream || 0).toLocaleString()} Live Chats Exported (${FREE_LIVE_CHAT_LIMIT.toLocaleString()} / Run Max)`;
-
-      subtext = `Stopped cleanly at ${FREE_LIVE_CHAT_LIMIT.toLocaleString()} chats for this free run so giant streams stay fast. Continue next up to ${FREE_LIVE_CHAT_LIMIT.toLocaleString()} chats using 1 more free run (${freeLeft}/3 remaining this week • ${(freeLeft * FREE_LIVE_CHAT_LIMIT).toLocaleString()} free chats left), or buy Credits to unlock the full stream.`;
-
     } else if (hasContinuation) {
 
-      const capTag = (!isComments && freeLeft === 0 && bal < 1)
+      const capTag = (freeLeft === 0 && bal < 1)
 
-        ? 'Weekly Free Limit Exhausted (15,000 Max)'
+        ? (isComments ? 'Weekly Free Limit Reached (2,000/wk)' : 'Weekly Free Limit Reached (15,000/wk)')
 
         : ckpt.pauseReason === 'free_limit'
 
-          ? 'Free Tier Limit Reached'
+          ? 'Weekly Free Limit Reached'
 
           : 'Credit Limit Reached';
 
       headline = `🔒 ${capTag} — Showing ${(ckpt.unlockedOnStream || 0).toLocaleString()} ${isComments ? 'Comments' : 'Chats'} (More Available)`;
 
-      subtext = (!isComments && freeLeft === 0 && bal < 1)
+      subtext = (freeLeft === 0 && bal < 1)
 
-        ? `All 3/3 free weekly runs (up to ${FREE_LIVE_CHAT_LIMIT.toLocaleString()} chats per run • 15,000 total) used. Top up never-expiring Credits (1 CR = 3,000 Live Chats) to continue without losing progress.`
+        ? `Your weekly free allowance is finished. Top up never-expiring Credits (${unitRuleDesc}) to continue without losing progress.`
 
-        : `Stopped early at your current allowance so zero extra ${unitNoun} were wasted. Buy credits or click Unlock Next Chunk to continue seamlessly.`;
+        : `Stopped cleanly at your current allowance so zero extra ${unitNoun} were wasted. Click Continue with Credits or Buy Credits to proceed.`;
 
     } else {
 
@@ -2675,11 +2693,15 @@
 
     } else if (canContinueFree) {
 
-      primaryLabel = `▶ Continue Next ${FREE_LIVE_CHAT_LIMIT.toLocaleString()} Chats (1 Free Run • ${freeLeft}/3 Left)`;
+      primaryLabel = `▶ Continue with Free Quota (${freeLeft.toLocaleString()} Left)`;
 
     } else if (bal < 1) {
 
       primaryLabel = '💎 Buy Credits to Continue';
+
+    } else if (ckpt.pauseReason === 'free_limit' && freeLeft === 0) {
+
+      primaryLabel = `💎 Continue with Credits (${bal} CR Available)`;
 
     } else if (hasLockedTail && creditsForLocked > bal) {
 
@@ -3003,17 +3025,17 @@
 
     let bal = window.TubeMetrixAuth.getCreditsBalance();
 
-    const freeLeftNow = window.TubeMetrixAuth?.getFreeWeeklyRemaining?.() ?? 0;
-
     const isCommentsResume = ckpt.kind === 'comments_overflow';
+
+    const freeLeftNow = isCommentsResume
+      ? (window.TubeMetrixAuth?.getFreeCommentsRemaining?.() ?? 0)
+      : (window.TubeMetrixAuth?.getFreeLiveChatsRemaining?.() ?? 0);
 
     const perCreditUnitResume = isCommentsResume ? 1000 : 3000;
 
     const canUseFreeContinuation = Boolean(
 
-      !isCommentsResume &&
-
-        (!Array.isArray(ckpt.lockedTail) || ckpt.lockedTail.length === 0) &&
+      (!Array.isArray(ckpt.lockedTail) || ckpt.lockedTail.length === 0) &&
 
         (!Array.isArray(ckpt.remainingVids) || ckpt.remainingVids.length === 0) &&
 
@@ -3031,7 +3053,8 @@
 
     if (canUseFreeContinuation) {
 
-      const runAuthOk = await window.TubeMetrixAuth.authorizeRun?.(1, { mode: 'single', credits: 1 });
+      const authMode = isCommentsResume ? 'comments_free' : 'live_chat';
+      const runAuthOk = await window.TubeMetrixAuth.authorizeRun?.(1, { mode: authMode, credits: 1, checkOnly: true });
 
       if (!runAuthOk) {
 
@@ -3043,33 +3066,32 @@
 
       const runAuth = window.TubeMetrixAuth?.getLastRunAuth?.();
 
-      const paidFreeCont = runAuth?.reason !== 'credits';
+      const paidFreeCont = runAuth?.reason !== 'credits' && runAuth?.reason !== 'credits_preview';
 
       if (paidFreeCont) {
 
+        const sliceCap = Math.min(freeLeftNow, 10000);
         setChatRunningFlag(true);
 
-        setProgress(25, `Fetching Next ${FREE_LIVE_CHAT_LIMIT.toLocaleString()} Chats...`, `Streaming next up to ${FREE_LIVE_CHAT_LIMIT.toLocaleString()} live chat messages via continuation...`);
+        setProgress(25, `Fetching Next Free ${isCommentsResume ? 'Comments' : 'Chats'} (Up to ${sliceCap.toLocaleString()})...`, `Streaming remaining weekly free allowance without spending Credits...`);
 
         try {
 
-          const res = await fetchJsonWithRetry(`${API_BASE}/fetch-chat`, {
+          const endpoint = isCommentsResume ? `${API_BASE}/fetch-comments` : `${API_BASE}/fetch-chat`;
+          const payload = isCommentsResume
+            ? { url: ckpt.streamId, max_comments: sliceCap, continuation_token: ckpt.continuationToken }
+            : { url: ckpt.streamId, max_messages: sliceCap, continuation_token: ckpt.continuationToken };
 
-            url: ckpt.streamId,
+          const res = await fetchJsonWithRetry(endpoint, payload);
 
-            max_messages: FREE_LIVE_CHAT_LIMIT,
+          if (!res.success || (!isCommentsResume && !res.data)) {
 
-            continuation_token: ckpt.continuationToken,
-
-          });
-
-          if (!res.success || !res.data) {
-
-            throw new Error(res.message || 'Could not continue stream extraction.');
+            throw new Error(res.message || res.error || 'Could not continue stream extraction.');
 
           }
 
-          const rawNew = (res.data.messages || []).map((m) => ({
+          const rawItems = isCommentsResume ? (res.comments || []) : (res.data.messages || []);
+          const rawNew = rawItems.map((m) => ({
 
             ...m,
 
@@ -3077,7 +3099,10 @@
 
           }));
 
-          const revealed = rawNew.slice(0, FREE_LIVE_CHAT_LIMIT);
+          const revealed = rawNew.slice(0, freeLeftNow);
+          if (revealed.length > 0 && window.TubeMetrixAuth?.authorizeRun) {
+            await window.TubeMetrixAuth.authorizeRun(revealed.length, { mode: authMode, count: revealed.length, silent: true });
+          }
 
           const merged = [...(ckpt.unlockedMessages || []), ...revealed].map((m, idx) => ({
 
@@ -3087,7 +3112,9 @@
 
           }));
 
-          const nextFreeLeft = window.TubeMetrixAuth?.getFreeWeeklyRemaining?.() ?? 0;
+          const nextFreeLeft = isCommentsResume
+            ? (window.TubeMetrixAuth?.getFreeCommentsRemaining?.() ?? 0)
+            : (window.TubeMetrixAuth?.getFreeLiveChatsRemaining?.() ?? 0);
 
           bal = window.TubeMetrixAuth.getCreditsBalance();
 
@@ -3095,17 +3122,18 @@
 
           ckpt.unlockedMessages = merged;
 
-          ckpt.lockedTail = [];
+          ckpt.lockedTail = rawNew.slice(freeLeftNow);
 
           ckpt.unlockedOnStream = merged.length;
 
           ckpt.continuationToken = res.continuation_token || '';
 
-          ckpt.hasMoreOnServer = Boolean(res.has_more && res.continuation_token);
+          ckpt.hasMoreOnServer = Boolean(ckpt.lockedTail.length === 0 && res.has_more && res.continuation_token);
 
-          ckpt.pauseReason = nextFreeLeft > 0 ? 'free_limit' : 'credits_exhausted';
+          ckpt.pauseReason = 'free_limit';
 
-          if (!ckpt.hasMoreOnServer) {
+          const stillHasMore = ckpt.lockedTail.length > 0 || ckpt.hasMoreOnServer;
+          if (!stillHasMore) {
 
             await clearChatCheckpoint();
 
@@ -3119,9 +3147,13 @@
 
           hideProgress();
 
-          const midReport = aggregateMessagesIntoStats(merged, ckpt.streamId || 'stream_chat');
-
-          renderLiveChatReport(midReport, ckpt.title || 'Live Chat Report');
+          if (isCommentsResume) {
+            const midCommReport = buildCommentsStatsFromList(merged, ckpt.streamId, ckpt.title);
+            renderCommentsReport(midCommReport);
+          } else {
+            const midReport = aggregateMessagesIntoStats(merged, ckpt.streamId || 'stream_chat');
+            renderLiveChatReport(midReport, ckpt.title || 'Live Chat Report');
+          }
 
           updateViewerSessionButton();
 
@@ -3129,7 +3161,7 @@
 
           window.refreshSingleQuotaBars?.();
 
-          if (ckpt.hasMoreOnServer && nextFreeLeft === 0 && bal === 0) {
+          if (stillHasMore && nextFreeLeft === 0 && bal === 0) {
 
             maybeAutoOpenRechargeModal(ckpt);
 
@@ -3190,6 +3222,8 @@
         unlockedCount: ckpt.unlockedOnStream || 0,
 
         creditsNeeded,
+
+        kind: isCommentsResume ? 'comments' : 'chats',
 
       });
 
@@ -3398,6 +3432,8 @@
               unlockedCount: 0,
 
               creditsNeeded: needCr,
+
+              kind: 'comments',
 
               silent: true,
 
@@ -3785,11 +3821,11 @@
 
       if (typeof window.TubeMetrixAuth.authorizeRun === 'function') {
 
-        if (!(await window.TubeMetrixAuth.authorizeRun(1, { mode: 'single', credits: 1, checkOnly: true }))) return;
+        if (!(await window.TubeMetrixAuth.authorizeRun(1, { mode: 'live_chat', credits: 1, checkOnly: true }))) return;
 
       } else if (typeof window.TubeMetrixAuth.checkQuota === 'function') {
 
-        if (!window.TubeMetrixAuth.checkQuota(1, { mode: 'single' })) return;
+        if (!window.TubeMetrixAuth.checkQuota(1, { mode: 'live_chat' })) return;
 
       }
 
@@ -3797,7 +3833,8 @@
 
     const runAuth = window.TubeMetrixAuth?.getLastRunAuth ? window.TubeMetrixAuth.getLastRunAuth() : null;
 
-    let paidByCredits = runAuth?.reason === 'credits';
+    let paidByCredits = runAuth?.reason === 'credits' || runAuth?.reason === 'credits_preview';
+    const startedWithFreePool = !paidByCredits && (window.TubeMetrixAuth?.getFreeLiveChatsRemaining?.() ?? 0) > 0;
 
     const runBackupId = `chat_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
 
@@ -3823,17 +3860,20 @@
 
     try {
 
-      setProgress(25, `Extracting Live Chat Replay...`, 'Streaming in-memory chat replay chunks (auto-using Free Quota & Credits cleanly)...');
+      setProgress(25, `Extracting Live Chat Replay...`, startedWithFreePool
+        ? 'Streaming live chat replay & deducting only exact messages from your 15,000/wk free pool...'
+        : 'Streaming live chat replay cleanly with Credits (1 CR = 3,000 chats)...');
 
-      const initialCovered = paidByCredits ? 3000 : FREE_LIVE_CHAT_LIMIT;
-      const freeLeftBeforeChunk = window.TubeMetrixAuth?.getFreeWeeklyRemaining?.() ?? 0;
+      const freeLeftBeforeChunk = window.TubeMetrixAuth?.getFreeLiveChatsRemaining?.() ?? 0;
       const remBalAfterBase = window.TubeMetrixAuth?.getCreditsBalance?.() ?? 0;
-      const maxFetch = window.TubeMetrixAuth
-        ? (Math.min(200000, (freeLeftBeforeChunk * FREE_LIVE_CHAT_LIMIT) + (remBalAfterBase * 3000)) || initialCovered)
-        : FREE_LIVE_CHAT_LIMIT;
+      const maxFetch = startedWithFreePool
+        ? Math.min(FREE_LIVE_CHAT_LIMIT, Math.max(1, freeLeftBeforeChunk))
+        : (window.TubeMetrixAuth ? Math.min(200000, Math.max(3000, remBalAfterBase * 3000)) : FREE_LIVE_CHAT_LIMIT);
 
-      if (maxFetch > initialCovered) {
-        updateChatLiveCreditBar(true, 'Continuous extraction active • Free runs & Credits auto-apply without stopping');
+      if (startedWithFreePool) {
+        updateChatLiveCreditBar(true, `Metered Free Pool: ${freeLeftBeforeChunk.toLocaleString()} / 15,000 live chats left this week`);
+      } else if (maxFetch > 3000) {
+        updateChatLiveCreditBar(true, 'Continuous credit extraction active • 1 CR per 3,000 live chats');
       }
 
       startChatProgressHeartbeat(25, 88, [
@@ -3899,48 +3939,60 @@
           break;
         }
 
-        // Deduct first run quota ONLY after verifying live chat messages actually exist (zero wasted runs!)
-        if (chunkIdx === 0 && remainingAllowance === 0) {
-          if (window.TubeMetrixAuth && typeof window.TubeMetrixAuth.authorizeRun === 'function') {
-            const baseOk = await window.TubeMetrixAuth.authorizeRun(1, { mode: 'single', credits: 1, silent: true });
-            if (!baseOk) {
+        let allowedInChunk = 0;
+        if (startedWithFreePool) {
+          allowedInChunk = Math.min(chunkMsgs.length, Math.max(0, maxFetch - unlockedMessages.length));
+          if (allowedInChunk > 0 && window.TubeMetrixAuth && typeof window.TubeMetrixAuth.authorizeRun === 'function') {
+            const fOk = await window.TubeMetrixAuth.authorizeRun(allowedInChunk, {
+              mode: 'live_chat',
+              count: allowedInChunk,
+              silent: true,
+            });
+            if (!fOk && chunkIdx === 0) {
               throw new Error('Quota verification failed before unlocking live chat messages.');
             }
-            const baseReason = window.TubeMetrixAuth?.getLastRunAuth?.()?.reason;
-            if (baseReason === 'credits') paidByCredits = true;
-            remainingAllowance += (baseReason === 'credits') ? 3000 : FREE_LIVE_CHAT_LIMIT;
-          } else {
-            remainingAllowance = FREE_LIVE_CHAT_LIMIT;
+            const remFreeNow = window.TubeMetrixAuth?.getFreeLiveChatsRemaining?.() ?? 0;
+            updateChatLiveCreditBar(true, `Metered Free Pool: ${remFreeNow.toLocaleString()} / 15,000 live chats left this week`);
           }
-        }
+        } else {
+          // Paid Credits path: deduct 1 CR ONLY after confirming live chat exists on chunk 0
+          if (chunkIdx === 0 && remainingAllowance === 0) {
+            if (window.TubeMetrixAuth && typeof window.TubeMetrixAuth.authorizeRun === 'function') {
+              const baseOk = await window.TubeMetrixAuth.authorizeRun(1, {
+                mode: 'live_chat',
+                credits: 1,
+                forceCredits: true,
+                silent: true,
+              });
+              if (!baseOk) {
+                throw new Error('Quota verification failed before unlocking live chat messages.');
+              }
+              paidByCredits = true;
+              remainingAllowance += 3000;
+            } else {
+              remainingAllowance = 3000;
+            }
+          }
 
-        // Auto-apply remaining Free Weekly Runs first, then Paid Credits seamlessly (zero interruption)
-        while (chunkMsgs.length > remainingAllowance && (window.TubeMetrixAuth?.getFreeWeeklyRemaining?.() ?? 0) > 0 && window.TubeMetrixAuth?.authorizeRun) {
-          const fOk = await window.TubeMetrixAuth.authorizeRun(1, { mode: 'single', credits: 1, silent: true });
-          if (!fOk) break;
-          const rReason = window.TubeMetrixAuth?.getLastRunAuth?.()?.reason;
-          remainingAllowance += (rReason === 'credits') ? 3000 : FREE_LIVE_CHAT_LIMIT;
-          updateChatLiveCreditBar(true, `Auto-applied weekly allowance • ${(unlockedMessages.length + remainingAllowance).toLocaleString()} chat capacity`);
-        }
+          while (chunkMsgs.length > remainingAllowance && (window.TubeMetrixAuth?.getCreditsBalance?.() ?? 0) > 0 && window.TubeMetrixAuth?.unlockRemainingChatCredits) {
+            const uncovered = chunkMsgs.length - remainingAllowance;
+            const needCr = Math.ceil(uncovered / 3000);
+            const uRes = await window.TubeMetrixAuth.unlockRemainingChatCredits({
+              streamId: vid,
+              totalMessages: unlockedMessages.length + chunkMsgs.length,
+              unlockedCount: unlockedMessages.length + remainingAllowance,
+              creditsNeeded: needCr,
+              silent: true,
+            });
+            const added = Number(uRes?.addedMessageAllowance || (uRes?.deducted || 0) * 3000);
+            if (added <= 0) break;
+            remainingAllowance += added;
+            updateChatLiveCreditBar(true, `Credits unlocked seamlessly • ${(unlockedMessages.length + remainingAllowance).toLocaleString()} chat capacity`);
+          }
 
-        while (chunkMsgs.length > remainingAllowance && (window.TubeMetrixAuth?.getCreditsBalance?.() ?? 0) > 0 && window.TubeMetrixAuth?.unlockRemainingChatCredits) {
-          const uncovered = chunkMsgs.length - remainingAllowance;
-          const needCr = Math.ceil(uncovered / 3000);
-          const uRes = await window.TubeMetrixAuth.unlockRemainingChatCredits({
-            streamId: vid,
-            totalMessages: unlockedMessages.length + chunkMsgs.length,
-            unlockedCount: unlockedMessages.length + remainingAllowance,
-            creditsNeeded: needCr,
-            silent: true,
-          });
-          const added = Number(uRes?.addedMessageAllowance || (uRes?.deducted || 0) * 3000);
-          if (added <= 0) break;
-          remainingAllowance += added;
-          updateChatLiveCreditBar(true, `Auto-unlocked seamlessly • ${(unlockedMessages.length + remainingAllowance).toLocaleString()} chat capacity`);
+          allowedInChunk = Math.min(chunkMsgs.length, remainingAllowance);
+          remainingAllowance = Math.max(0, remainingAllowance - allowedInChunk);
         }
-
-        const allowedInChunk = Math.min(chunkMsgs.length, remainingAllowance);
-        remainingAllowance = Math.max(0, remainingAllowance - allowedInChunk);
 
         const baseOffset = unlockedMessages.length;
         const chunkUnlocked = chunkMsgs.slice(0, allowedInChunk).map((m, idx) => ({
@@ -3954,7 +4006,9 @@
         nextToken = res.continuation_token || '';
         continuationToken = lockedTail.length === 0 && res.has_more && nextToken ? nextToken : '';
         hasServerMore = Boolean(continuationToken);
-        const canContinueMore = (window.TubeMetrixAuth?.getFreeWeeklyRemaining?.() ?? 0) > 0 || (window.TubeMetrixAuth?.getCreditsBalance?.() ?? 0) > 0 || remainingAllowance > 0;
+        const canContinueMore = startedWithFreePool
+          ? ((window.TubeMetrixAuth?.getFreeLiveChatsRemaining?.() ?? 0) > 0 && unlockedMessages.length < maxFetch)
+          : ((window.TubeMetrixAuth?.getCreditsBalance?.() ?? 0) > 0 || remainingAllowance > 0);
         keepFetching = Boolean(!activeChatPauseRequested && hasServerMore && lockedTail.length === 0 && canContinueMore);
         chunkIdx++;
 
@@ -4015,7 +4069,7 @@
           };
       visibleReport.title = streamTitle;
 
-      const freeLeftAfter = window.TubeMetrixAuth?.getFreeWeeklyRemaining?.() ?? 0;
+      const freeLeftAfter = window.TubeMetrixAuth?.getFreeLiveChatsRemaining?.() ?? 0;
       const balAfterRun = window.TubeMetrixAuth?.getCreditsBalance?.() ?? remBalAfterBase;
       const ckptSnapshot = {
         kind: 'single_overflow',
@@ -4032,7 +4086,7 @@
         remainingVids: [],
         completedVids: [vid],
         totalPlannedStreams: 1,
-        pauseReason: userManuallyPaused ? 'manual' : ((freeLeftAfter === 0 && balAfterRun === 0) ? 'credits_exhausted' : 'free_limit'),
+        pauseReason: userManuallyPaused ? 'manual' : (startedWithFreePool ? 'free_limit' : 'credits_exhausted'),
       };
 
       if (isPausedCapped) {
@@ -4062,6 +4116,8 @@
         hideProgress();
         renderLiveChatReport(visibleReport, streamTitle);
         updateViewerSessionButton();
+        renderChatLimitAndResumeBanners();
+        window.refreshSingleQuotaBars?.();
         if (!userManuallyPaused && isPausedCapped && freeLeftAfter === 0 && balAfterRun === 0) {
           maybeAutoOpenRechargeModal(currentChatCheckpoint);
         }
@@ -5059,15 +5115,19 @@
 
     const limit = parseInt(el.commentsLimitSelect.value, 10) || 1000;
 
-    const isHighVolume = limit > 1000;
+    const isFreeEligibleTier = limit <= FREE_COMMENTS_LIMIT;
 
     const neededCredits = Math.max(1, Math.ceil(limit / 1000));
+
+    let usingFreeComments = false;
+
+    let affordableLimit = limit;
 
     if (window.TubeMetrixAuth) {
 
       if (window.TubeMetrixAuth.whenReady) await window.TubeMetrixAuth.whenReady();
 
-      if (isHighVolume) {
+      if (!isFreeEligibleTier) {
 
         if (!window.TubeMetrixAuth.isLoggedIn?.()) {
 
@@ -5087,7 +5147,19 @@
 
       } else if (typeof window.TubeMetrixAuth.authorizeRun === 'function') {
 
-        if (!(await window.TubeMetrixAuth.authorizeRun(1, { mode: 'single', credits: 1, checkOnly: true }))) return;
+        if (!(await window.TubeMetrixAuth.authorizeRun(1, { mode: 'comments_free', credits: neededCredits, checkOnly: true }))) return;
+
+        const cAuthReason = window.TubeMetrixAuth?.getLastRunAuth?.()?.reason;
+
+        if (cAuthReason === 'free') {
+
+          usingFreeComments = true;
+
+          const freeCommLeft = window.TubeMetrixAuth?.getFreeCommentsRemaining?.() ?? limit;
+
+          affordableLimit = Math.min(limit, Math.max(1, freeCommLeft));
+
+        }
 
       } else if (typeof window.TubeMetrixAuth.checkQuota === 'function') {
 
@@ -5098,8 +5170,6 @@
     }
 
 
-
-    const affordableLimit = limit;
 
     const runBackupId = `comm_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
 
@@ -5161,13 +5231,13 @@
 
 
 
-      if (affordableLimit <= 10000) {
+      if (limit <= 10000) {
 
         const res = await fetchJsonWithRetry(`${API_BASE}/fetch-comments`, {
 
           url: vid,
 
-          max_comments: affordableLimit,
+          max_comments: limit,
 
         });
 
@@ -5197,13 +5267,36 @@
 
         }));
 
-        if (!isHighVolume && fetchedComments.length > 0 && window.TubeMetrixAuth && typeof window.TubeMetrixAuth.authorizeRun === 'function') {
+        let allowedCount = Math.min(fetchedComments.length, affordableLimit);
 
-          const okDeduct = await window.TubeMetrixAuth.authorizeRun(1, { mode: 'single', credits: 1, silent: true });
+        if (isFreeEligibleTier && allowedCount > 0 && window.TubeMetrixAuth && typeof window.TubeMetrixAuth.authorizeRun === 'function') {
 
-          if (!okDeduct) {
+          if (usingFreeComments) {
 
-            throw new Error('Quota verification failed before unlocking comments.');
+            const okFree = await window.TubeMetrixAuth.authorizeRun(allowedCount, {
+              mode: 'comments_free',
+              count: allowedCount,
+              silent: true,
+            });
+
+            if (!okFree) {
+              throw new Error('Quota verification failed before unlocking comments.');
+            }
+
+          } else {
+
+            const actualCreditsUsed = Math.max(1, Math.ceil(allowedCount / 1000));
+
+            const okDeduct = await window.TubeMetrixAuth.authorizeRun(actualCreditsUsed, {
+              mode: 'comments_free',
+              credits: actualCreditsUsed,
+              forceCredits: true,
+              silent: true,
+            });
+
+            if (!okDeduct) {
+              throw new Error('Credit verification failed before unlocking comments.');
+            }
 
           }
 
@@ -5212,12 +5305,6 @@
         lastResObj = res;
 
         resElapsed = res.elapsed_sec || 1.5;
-
-
-
-        let allowedCount = Math.min(fetchedComments.length, affordableLimit);
-
-
 
         unlockedComments = fetchedComments.slice(0, allowedCount);
 
@@ -5462,7 +5549,9 @@
 
         totalPlannedStreams: 1,
 
-        pauseReason: (typeof userManuallyPausedComments !== 'undefined' && userManuallyPausedComments) ? 'manual' : 'credits_exhausted',
+        pauseReason: (typeof userManuallyPausedComments !== 'undefined' && userManuallyPausedComments)
+          ? 'manual'
+          : (usingFreeComments ? 'free_limit' : 'credits_exhausted'),
 
       };
 
@@ -5528,9 +5617,13 @@
 
         renderChatLimitAndResumeBanners();
 
+        window.refreshSingleQuotaBars?.();
+
         const balAfterComm = window.TubeMetrixAuth?.getCreditsBalance?.() ?? 0;
 
-        if (isHighVolume && isPausedCapped && balAfterComm === 0 && ckptSnapshot.pauseReason !== 'manual') {
+        const freeCommAfter = window.TubeMetrixAuth?.getFreeCommentsRemaining?.() ?? 0;
+
+        if (isPausedCapped && balAfterComm === 0 && freeCommAfter === 0 && ckptSnapshot.pauseReason !== 'manual') {
 
           maybeAutoOpenRechargeModal(currentChatCheckpoint);
 
@@ -5568,7 +5661,7 @@
 
         }
 
-        if (!isHighVolume) {
+        if (isFreeEligibleTier) {
 
           setTimeout(() => window.TubeMetrixAuth?.maybePromptGuestUpgrade?.(), 650);
 

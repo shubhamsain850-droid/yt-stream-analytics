@@ -60,7 +60,7 @@
         "mainEntity": [
           {"@type": "Question", "name": "Can the official YouTube Data API v3 fetch Community Post comments?", "acceptedAnswer": {"@type": "Answer", "text": "No. YouTube Data API v3 exposes commentThreads.list for videos and channels but has no official endpoint for Community Posts (/post/Ugkx...). TubeMetrix handles Community Post links natively in the browser."}},
           {"@type": "Question", "name": "What URL formats work for YouTube Community Post extraction?", "acceptedAnswer": {"@type": "Answer", "text": "Paste any direct post link such as youtube.com/post/Ugkx..., legacy channel community?lb=Ugkx... links, or the standalone 36-character Ugkx... post ID."}},
-          {"@type": "Question", "name": "How much does exporting Community Post comments cost on TubeMetrix?", "acceptedAnswer": {"@type": "Answer", "text": "It uses the exact same pricing as Video Comments: 3 free weekly single runs (up to 1,000 comments each) after Google Sign-In, and 1 Credit per 1,000 comments (packs from ₹49 / $2.99, up to 50,000 comments/run, never expire)."}}
+          {"@type": "Question", "name": "How much does exporting Community Post comments cost on TubeMetrix?", "acceptedAnswer": {"@type": "Answer", "text": "It shares your 2,000 free weekly Video, Shorts & Community Post comments pool after Google Sign-In (exact fetched count deducted), then scales at 1 Credit per 1,000 comments (packs from ₹49 / $2.99, up to 50,000 comments/run, never expire)."}}
         ]
       }
     ]
@@ -113,7 +113,7 @@
     <section class="blog-mini-tool" aria-label="Export Community Post Comments Now">
       <div class="blog-mini-tool-header">
         <span class="blog-mini-tool-title">📝 Extract Community Post Comments Right Now</span>
-        <span class="blog-mini-tool-badge">3/wk Free (1,000 Comments) • Up to 50k w/ Credits</span>
+        <span class="blog-mini-tool-badge">2,000 Comments Free/wk • Up to 50k w/ Credits</span>
       </div>
       <p class="blog-mini-tool-sub">
         Paste any direct YouTube Community Post URL (<code>youtube.com/post/Ugkx...</code> or <code>?lb=Ugkx...</code>) below to download real Excel (<code>.xlsx</code>), UTF-8 BOM CSV, TXT, and JSON immediately.
@@ -199,7 +199,7 @@
 
       <h2 id="step-by-step">3. Step-by-Step: Export Community Post Comments to Excel (.xlsx) &amp; CSV</h2>
       <ol>
-        <li><strong>Open Video &amp; Post Comments Mode:</strong> Visit <a href="/download/community" style="color: #00f2fe;">/download/community</a> or open <a href="/?mode=comments" style="color: #00f2fe;">TubeMetrix Video &amp; Post Comments</a> and sign in with Google to activate your <strong>3 free weekly runs</strong>.</li>
+        <li><strong>Open Video &amp; Post Comments Mode:</strong> Visit <a href="/download/community" style="color: #00f2fe;">/download/community</a> or open <a href="/?mode=comments" style="color: #00f2fe;">TubeMetrix Video &amp; Post Comments</a> and sign in with Google to activate your <strong>2,000 free weekly comments</strong> pool.</li>
         <li><strong>Paste the <code>/post/Ugkx...</code> URL &amp; Choose Limit:</strong> Pick <code>100</code>, <code>500</code>, or <code>1,000</code> comments for a free weekly run, or select <code>2,000</code> up to <code>50,000</code> comments when using prepaid Credits (<code>1 CR = 1,000 comments</code>).</li>
         <li><strong>Inspect &amp; Sort Online:</strong> Preview extracted threads sorted by <em>Most Liked First</em>, <em>Most Replies</em>, or keyword inside our <a href="/youtube-comment-viewer" style="color: #00f2fe;">Interactive Comment Viewer</a> before saving.</li>
         <li><strong>Download 4 Formats in One Click:</strong> Click <strong>Excel (<code>.xlsx</code>)</strong>, <strong>CSV (UTF-8 BOM)</strong>, <strong>Notepad (<code>.txt</code>)</strong>, or <strong>JSON</strong> with zero extra format upcharges.</li>
@@ -259,7 +259,7 @@ print(top_consensus[["Author", "Likes", "Replies", "Text"]].to_string(index=Fals
         Community Post extraction follows the exact same transparent billing rules as <a href="/?mode=comments" style="color: #00f2fe;">Video &amp; Shorts Comments</a>:
       </p>
       <ul>
-        <li><strong>3 Free Runs / Week (Google Sign-In):</strong> Extract up to <strong>1,000 Community Post comments per run</strong> (or up to 5,000 live chats per run) every week without adding a payment card.</li>
+        <li><strong>2,000 Free Comments / Week (Google Sign-In):</strong> Metered across Videos, Shorts, and Community Posts — only exact fetched comments are deducted (plus 15,000 free live chats/week separately).</li>
         <li><strong>Pay-As-You-Go Credits (From ₹49 / $2.99):</strong> Need 2,000 to 50,000 replies from a massive viral poll? Every <strong>1 Credit = 1,000 Comments</strong>, credits <strong>never expire</strong>, and any paid run saves automatically to your <strong>14-day Cloud Backup Vault</strong> with duplicate-fetch protection.</li>
         <li><strong>Compare Vendors:</strong> Check why <a href="/alternatives/exportcomments" style="color: #00f2fe;">ExportComments</a> caps free trials at 100 rows while <a href="/blog/youtube-data-api-v3-10000-quota-limit-alternatives" style="color: #00f2fe;">YouTube Data API v3</a> lacks Community Post comment endpoints altogether.</li>
       </ul>
@@ -311,7 +311,7 @@ print(top_consensus[["Author", "Likes", "Replies", "Text"]].to_string(index=Fals
       <div class="inline-tool-cta">
         <div class="inline-tool-cta-text">
           <h4>Download Any YouTube Community Post Thread Now</h4>
-          <p>Paste a <code>/post/Ugkx...</code> URL and export clean <code>.xlsx</code> or UTF-8 BOM CSV with 3 free weekly runs.</p>
+          <p>Paste a <code>/post/Ugkx...</code> URL and export clean <code>.xlsx</code> or UTF-8 BOM CSV with your 2,000 free weekly comments pool.</p>
         </div>
         <a href="/download/community" class="inline-tool-btn">Open Community Post Downloader →</a>
       </div>
@@ -337,7 +337,7 @@ print(top_consensus[["Author", "Likes", "Replies", "Text"]].to_string(index=Fals
         </details>
         <details>
           <summary>Do Community Post exports share the exact same 1,000-comment credit rate as videos?</summary>
-          <p>Yes—signed-in accounts get 3 free single runs weekly (up to 1,000 comments per run), and high-volume pulls up to 50,000 comments deduct 1 Credit per 1,000 comments using never-expiring credit packs starting at ₹49 / $2.99.</p>
+          <p>Yes—signed-in accounts get 2,000 free comments/week (exact count deducted across Videos, Shorts & Community Posts), and high-volume pulls up to 50,000 comments deduct 1 Credit per 1,000 comments using never-expiring credit packs starting at ₹49 / $2.99.</p>
         </details>
       </div>
     </article>
@@ -391,8 +391,8 @@ print(top_consensus[["Author", "Likes", "Replies", "Text"]].to_string(index=Fals
     }
   </script>
   <script src="/cloud-backup.js?v=1.3"></script>
-  <script src="/auth.js?v=5.8"></script>
-  <script src="/blog/blog-tools.js?v=1.1"></script>
+  <script src="/auth.js?v=6.1"></script>
+  <script src="/blog/blog-tools.js?v=1.2"></script>
   <script src="/maintenance.js?v=4.1"></script>
   <script src="/translator.js?v=1.0"></script>
 </body>

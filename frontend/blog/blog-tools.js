@@ -16,24 +16,25 @@
 
     var auth = window.TubeMetrixAuth;
     if (!auth) {
-      bar.innerHTML = '<span>⚡ <strong>3 Free Weekly Runs</strong> with Google Sign-In (up to 5,000 live chats or 1,000 comments/run).</span><a href="/" class="blog-quota-cta">Open Tool →</a>';
+      bar.innerHTML = '<span>⚡ <strong>15,000 Free Live Chats + 2,000 Free Comments/wk</strong> with Google Sign-In.</span><a href="/" class="blog-quota-cta">Open Tool →</a>';
       return;
     }
 
     if (!auth.isLoggedIn || !auth.isLoggedIn()) {
-      bar.innerHTML = '<span>🔒 <strong>Sign in with Google</strong> for <strong>3 FREE weekly runs</strong> (5k live chats / 1k comments per run) — or grab lifetime packs from ₹49 / $2.99.</span><button type="button" class="blog-quota-cta" onclick="TubeMetrixAuth.openAuthModal(\'Sign in to activate 3 free weekly TubeMetrix runs\')">Sign in Free →</button>';
+      bar.innerHTML = '<span>🔒 <strong>Sign in with Google</strong> for <strong>15,000 FREE live chats + 2,000 FREE comments/week</strong> (exact count deducted) — or lifetime packs from ₹49 / $2.99.</span><button type="button" class="blog-quota-cta" onclick="TubeMetrixAuth.openAuthModal(\'Sign in for 15,000 free live chats + 2,000 free comments weekly\')">Sign in Free →</button>';
       return;
     }
 
-    var freeLeft = auth.getFreeWeeklyRemaining ? auth.getFreeWeeklyRemaining() : 0;
+    var chatsLeft = auth.getFreeLiveChatsRemaining ? auth.getFreeLiveChatsRemaining() : 0;
+    var commLeft = auth.getFreeCommentsRemaining ? auth.getFreeCommentsRemaining() : 0;
     var cr = auth.getCreditsBalance ? auth.getCreditsBalance() : 0;
 
-    if (freeLeft > 0) {
-      bar.innerHTML = '<span>✅ <strong>Free Quota Ready:</strong> ' + freeLeft + '/3 free runs left this week (max 5k live chats / 1k comments). Paid Credits: <strong>' + cr + ' CR</strong>.</span><button type="button" class="blog-quota-cta secondary" onclick="TubeMetrixAuth.openCreditsModal(\'Credits never expire and unlock full uncapped streams & bulk channels\')">Top Up Credits</button>';
+    if (chatsLeft > 0 || commLeft > 0) {
+      bar.innerHTML = '<span>✅ <strong>Free Pools Ready:</strong> ' + chatsLeft.toLocaleString() + '/15,000 chats &bull; ' + commLeft.toLocaleString() + '/2,000 comments left this week. Credits: <strong>' + cr + ' CR</strong>.</span><button type="button" class="blog-quota-cta secondary" onclick="TubeMetrixAuth.openCreditsModal(\'Credits never expire: 1 CR = 3,000 live chats or 1,000 comments\')">Top Up Credits</button>';
     } else if (cr > 0) {
-      bar.innerHTML = '<span>💎 <strong>Account Ready:</strong> Weekly free quota used (3/3) • <strong>' + cr + ' CR Available</strong> (never expire).</span><button type="button" class="blog-quota-cta secondary" onclick="TubeMetrixAuth.openCreditsModal(\'Add more lifetime Credits from ₹49 / $2.99\')">Buy Credits</button>';
+      bar.innerHTML = '<span>💎 <strong>Account Ready:</strong> Weekly free pools used • <strong>' + cr + ' CR Available</strong> (never expire).</span><button type="button" class="blog-quota-cta secondary" onclick="TubeMetrixAuth.openCreditsModal(\'Add more lifetime Credits from ₹49 / $2.99\')">Buy Credits</button>';
     } else {
-      bar.innerHTML = '<span>🎟️ <strong>Weekly free quota used (3/3).</strong> Unlock non-expiring Credit packs starting at ₹49 / $2.99 (zero subscriptions).</span><button type="button" class="blog-quota-cta" onclick="TubeMetrixAuth.openCreditsModal(\'Unlock instant Credit packs starting at ₹49 / $2.99\')">Buy Credits →</button>';
+      bar.innerHTML = '<span>🎟️ <strong>Weekly free quota used.</strong> Unlock non-expiring Credit packs starting at ₹49 / $2.99 (zero subscriptions).</span><button type="button" class="blog-quota-cta" onclick="TubeMetrixAuth.openCreditsModal(\'Unlock instant Credit packs starting at ₹49 / $2.99\')">Buy Credits →</button>';
     }
   }
 

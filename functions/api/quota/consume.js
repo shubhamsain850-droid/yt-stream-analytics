@@ -1,4 +1,6 @@
 import {
+  FREE_COMMENTS_WEEKLY,
+  FREE_LIVE_CHATS_WEEKLY,
   FREE_WEEKLY_LIMIT,
   GUEST_LIFETIME_LIMIT,
   getWeekKeyUtc,
@@ -7,6 +9,7 @@ import {
 import {
   buildQuotaSnapshot,
   consumeGuestLifetimeQuota,
+  consumeMeteredQuota,
   consumeSubjectQuota,
   consumeUserCredits,
   resolveActiveUser,
@@ -27,19 +30,148 @@ export async function onRequestPost({ request, env }) {
     const rawMode = String(body?.mode || '').trim().toLowerCase();
     const requireProLegacy = Boolean(body?.requirePro);
     const mode =
-      rawMode === 'channel' || rawMode === 'batch' || rawMode === 'comments' || rawMode === 'single'
+      rawMode === 'channel' ||
+      rawMode === 'batch' ||
+      rawMode === 'comments' ||
+      rawMode === 'live_chat' ||
+      rawMode === 'comments_free' ||
+      rawMode === 'single'
         ? rawMode
         : requireProLegacy
           ? 'channel'
           : 'single';
 
+    const maxCap = mode === 'live_chat' || mode === 'comments_free' ? 50000 : 2000;
     const rawCount = Number(body?.count ?? 1);
-    const count = Number.isFinite(rawCount) ? Math.max(0, Math.min(2000, Math.floor(rawCount))) : 1;
+    const count = Number.isFinite(rawCount) ? Math.max(0, Math.min(maxCap, Math.floor(rawCount))) : 1;
     const rawCredits = Number(body?.credits ?? Math.max(1, count));
     const creditsNeeded = Number.isFinite(rawCredits)
       ? Math.max(1, Math.min(2000, Math.floor(rawCredits)))
       : Math.max(1, count || 1);
     const checkOnly = Boolean(body?.checkOnly);
+    const forceCredits = Boolean(body?.forceCredits);
+
+    // ── Metered Free Weekly Pools: 15,000 Live Chats/wk & 2,000 Comments/wk ──
+    if (mode === 'live_chat' || mode === 'comments_free') {
+      const weekKey = getWeekKeyUtc();
+      const isLiveChat = mode === 'live_chat';
+      const subjectPrefix = isLiveChat ? 'user_chats' : 'user_comments';
+      const weeklyLimit = isLiveChat ? FREE_LIVE_CHATS_WEEKLY : FREE_COMMENTS_WEEKLY;
+
+      if (!user) {
+        const quota = await buildQuotaSnapshot(env.DB, null, guestSubjectKey);
+        return jsonResponse(
+          {
+            allowed: false,
+            reason: 'auth_required',
+            mode,
+            creditsNeeded,
+            user: null,
+            quota,
+            message: isLiveChat
+              ? 'Sign in with Google for 15,000 free live chats per week.'
+              : 'Sign in with Google for 2,000 free video, Shorts & Community Post comments per week.',
+          },
+          403
+        );
+      }
+
+      const quotaBefore = await buildQuotaSnapshot(env.DB, user, guestSubjectKey);
+      const freeRem = isLiveChat ? quotaBefore.chatsRemaining : quotaBefore.commentsRemaining;
+
+      if (checkOnly) {
+        if (freeRem > 0 && !forceCredits) {
+          return jsonResponse({
+            allowed: true,
+            reason: 'free',
+            mode,
+            freeRemaining: freeRem,
+            creditsDeducted: 0,
+            user,
+            quota: quotaBefore,
+          });
+        }
+        if (user.creditsBalance >= creditsNeeded) {
+          return jsonResponse({
+            allowed: true,
+            reason: 'credits_preview',
+            mode,
+            freeExhausted: true,
+            freeRemaining: freeRem,
+            creditsNeeded,
+            creditsDeducted: 0,
+            user,
+            quota: quotaBefore,
+          });
+        }
+        return jsonResponse(
+          {
+            allowed: false,
+            reason: 'credits_required',
+            mode,
+            freeExhausted: true,
+            freeRemaining: freeRem,
+            creditsNeeded,
+            creditsBalance: user.creditsBalance,
+            user,
+            quota: quotaBefore,
+          },
+          403
+        );
+      }
+
+      if (freeRem > 0 && !forceCredits) {
+        const meteredRes = await consumeMeteredQuota(
+          env.DB,
+          `${subjectPrefix}:${user.id}`,
+          weekKey,
+          count,
+          weeklyLimit
+        );
+        const quotaAfter = await buildQuotaSnapshot(env.DB, user, guestSubjectKey);
+        return jsonResponse({
+          allowed: true,
+          reason: 'free',
+          mode,
+          itemsDeducted: meteredRes.consumed,
+          creditsDeducted: 0,
+          user,
+          quota: quotaAfter,
+        });
+      }
+
+      const creditRes = await consumeUserCredits(env.DB, user.id, creditsNeeded, {
+        reason: isLiveChat ? 'live_chat_after_free' : 'comments_after_free',
+        meta: { count, creditsNeeded },
+      });
+      const refreshedUser = await resolveActiveUser(env.DB, user.id);
+      const quotaAfter = await buildQuotaSnapshot(env.DB, refreshedUser, guestSubjectKey);
+
+      if (!creditRes.allowed) {
+        return jsonResponse(
+          {
+            allowed: false,
+            reason: 'credits_required',
+            mode,
+            freeExhausted: true,
+            creditsNeeded,
+            creditsBalance: creditRes.balance,
+            user: refreshedUser,
+            quota: quotaAfter,
+          },
+          403
+        );
+      }
+
+      return jsonResponse({
+        allowed: true,
+        reason: 'credits',
+        mode,
+        creditsDeducted: creditRes.deducted,
+        user: refreshedUser,
+        quota: quotaAfter,
+      });
+    }
 
     // ── Mode B/C/High-Volume Comments: Credits-Only, ZERO Weekly Free ──
     if (mode === 'channel' || mode === 'batch' || mode === 'comments') {

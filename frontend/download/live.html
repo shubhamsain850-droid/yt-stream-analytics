@@ -97,7 +97,7 @@
     <section class="blog-mini-tool" aria-label="Live Chat Downloader">
       <div class="blog-mini-tool-header">
         <span class="blog-mini-tool-title">🔴 Paste YouTube Live Stream URL or Video ID</span>
-        <span class="blog-mini-tool-badge">Up to 5,000 Chats / Free Run</span>
+        <span class="blog-mini-tool-badge">15,000 Free Live Chats / Week</span>
       </div>
       <form class="blog-mini-form" onsubmit="return launchLiveDownloader(event)">
         <input id="liveUrlInput" class="blog-mini-input" type="text" placeholder="https://www.youtube.com/live/..." required>
@@ -110,8 +110,8 @@
 
     <section class="micro-spec-grid" aria-label="Live Chat Highlights">
       <div class="micro-spec-card">
-        <h3>⚡ 3 Free Weekly Runs</h3>
-        <p>Sign in with Google for 3 free runs per week — up to 5,000 live chats each (15,000/wk max). Need a full 5-hour marathon? Use Credits from ₹49 / $2.99.</p>
+        <h3>⚡ 15,000 Free Live Chats / Week</h3>
+        <p>Sign in with Google for 15,000 free live chats per week — only actual fetched messages are deducted from your pool (separate from 2,000/wk Video/Post Comments). Need a giant marathon? Use Credits from ₹49 / $2.99.</p>
       </div>
       <div class="micro-spec-card">
         <h3>💎 Super Chats &amp; 208 Jewels</h3>
@@ -138,7 +138,7 @@
         <h2 style="font-size: 1.2rem; margin: 0 0 0.65rem;">Troubleshooting Missing Replays &amp; Credit Rates</h2>
         <ul style="margin: 0; padding-left: 1.2rem; color: var(--text-secondary, #94a3b8); font-size: 0.9rem; line-height: 1.65;">
           <li><strong>Why some ended streams have no replay:</strong> YouTube disables chat replay when a creator turns off live chat replay in YouTube Studio, trims a stream immediately after ending, or sets the archive to Members-Only/Private. Unavailable streams automatically skip credit deduction.</li>
-          <li><strong>Free Tier vs. Paid Credits:</strong> Google Sign-In grants 3 free weekly runs (up to 5,000 live chats per run, max 15,000 chats/week). Paid packs (from ₹49 / $2.99, never expire) unlock 3,000 live chats per Credit for marathon 4–12 hour replays, with automatic pause/resume checkpoints and 14-day Cloud Backups.</li>
+          <li><strong>Free Tier vs. Paid Credits:</strong> Google Sign-In grants a metered <strong>15,000 Free Live Chats/week</strong> pool (only exact fetched messages are deducted, separate from 2,000/wk Video/Post Comments). Paid packs (from ₹49 / $2.99, never expire) unlock 3,000 live chats per Credit for marathon 4–12 hour replays, with automatic pause/resume checkpoints and 14-day Cloud Backups.</li>
           <li><strong>Learn More:</strong> Follow our <a href="/blog/how-to-export-youtube-live-chat-comments-to-excel" style="color: #00f2fe;">Step-by-Step Live Chat to Excel Guide</a> or open the <a href="/youtube-jewels-calculator" style="color: #00f2fe;">208-Gift Jewels Calculator</a>.</li>
         </ul>
       </div>
@@ -186,17 +186,17 @@
       var auth = window.TubeMetrixAuth;
       if (!bar || !auth) return;
       if (!auth.isLoggedIn()) {
-        bar.innerHTML = '<span>🔒 <strong>Sign in with Google</strong> for <strong>3 FREE live chat runs/week</strong> (up to 5,000 messages each).</span><button type="button" class="micro-quota-action" onclick="TubeMetrixAuth.openAuthModal(\'Sign in to get 3 free weekly live chat runs\')">Sign in Free →</button>';
+        bar.innerHTML = '<span>🔒 <strong>Sign in with Google</strong> for <strong>15,000 FREE Live Chats/week</strong> (exact fetched count deducted).</span><button type="button" class="micro-quota-action" onclick="TubeMetrixAuth.openAuthModal(\'Sign in for 15,000 free live chats weekly\')">Sign in Free →</button>';
         return;
       }
-      var freeLeft = auth.getFreeWeeklyRemaining ? auth.getFreeWeeklyRemaining() : 0;
+      var chatsLeft = auth.getFreeLiveChatsRemaining ? auth.getFreeLiveChatsRemaining() : 0;
       var cr = auth.getCreditsBalance ? auth.getCreditsBalance() : 0;
-      if (freeLeft > 0) {
-        bar.innerHTML = '<span>✅ <strong>Free Weekly Limit Active:</strong> ' + freeLeft + '/3 runs remaining (up to 5,000 chats/run). Credits: <strong>' + cr + ' CR</strong>.</span><button type="button" class="micro-quota-action" style="background:#0284c7;" onclick="TubeMetrixAuth.openCreditsModal(\'Credits unlock unlimited replay length beyond 5,000 messages\')">Unlock Full Streams</button>';
+      if (chatsLeft > 0) {
+        bar.innerHTML = '<span>✅ <strong>Free Live Chat Pool Ready:</strong> ' + chatsLeft.toLocaleString() + '/15,000 chats left this week. Credits: <strong>' + cr + ' CR</strong>.</span><button type="button" class="micro-quota-action" style="background:#0284c7;" onclick="TubeMetrixAuth.openCreditsModal(\'Credits unlock unlimited replay length beyond 15,000 messages\')">Unlock Full Streams</button>';
       } else if (cr > 0) {
-        bar.innerHTML = '<span>💎 <strong>Ready With Credits:</strong> Weekly free quota used (3/3). <strong>' + cr + ' CR available</strong> for full live stream extraction.</span><button type="button" class="micro-quota-action" style="background:#0284c7;" onclick="TubeMetrixAuth.openCreditsModal(\'Top up non-expiring Credits from ₹49 / $2.99\')">Buy Credits</button>';
+        bar.innerHTML = '<span>💎 <strong>Ready With Credits:</strong> Weekly free chats used (15,000/15,000) • <strong>' + cr + ' CR available</strong> (1 CR = 3,000 chats).</span><button type="button" class="micro-quota-action" style="background:#0284c7;" onclick="TubeMetrixAuth.openCreditsModal(\'Top up non-expiring Credits from ₹49 / $2.99\')">Buy Credits</button>';
       } else {
-        bar.innerHTML = '<span>🎟️ <strong>Weekly free limit used (3/3).</strong> Buy Credits starting at ₹49 / $2.99 to continue extracting streams.</span><button type="button" class="micro-quota-action" onclick="TubeMetrixAuth.openCreditsModal(\'Buy non-expiring Credit packs starting at ₹49 / $2.99\')">Buy Credits →</button>';
+        bar.innerHTML = '<span>🎟️ <strong>Weekly free live chats used (15,000/15,000).</strong> Buy Credits starting at ₹49 / $2.99 to continue.</span><button type="button" class="micro-quota-action" onclick="TubeMetrixAuth.openCreditsModal(\'Buy non-expiring Credit packs starting at ₹49 / $2.99\')">Buy Credits →</button>';
       }
     }
     window.refreshSingleQuotaBars = renderMicroQuota;
@@ -208,8 +208,8 @@
     });
   </script>
   <script src="/cloud-backup.js?v=1.3"></script>
-  <script src="/auth.js?v=5.8"></script>
-  <script src="/blog/blog-tools.js?v=1.1"></script>
+  <script src="/auth.js?v=6.1"></script>
+  <script src="/blog/blog-tools.js?v=1.2"></script>
   <script src="/maintenance.js?v=4.1"></script>
 </body>
 
