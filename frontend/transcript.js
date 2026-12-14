@@ -1,18 +1,18 @@
 /**
- * TubeMetrix — YouTube Video & Shorts Transcript Downloader
- * 100% Free Unlimited • No Sign-In • No Credit Deductions
+ * TubeMetrix — YouTube Video & Shorts Transcript Downloader (Option 1 Word-Pool Model)
+ * Weekly Free Quota: 15,000 Transcript Words / Week (Google Sign-In required).
+ * Prepaid Credits: 1 Credit = 15,000 Transcript Words (never expire, billed post-fetch on exact word count).
  * Supports Plain TXT, Timestamped TXT, SRT, VTT, Excel (.xlsx), CSV (UTF-8 BOM) & JSON.
  */
 (() => {
   'use strict';
 
   const API_BASE = 'https://tubemetrix-ap.onrender.com/api/youtube';
-  const PUBLIC_TOKEN_ENDPOINT = '/api/quota/public-token';
+  const WORDS_PER_CREDIT = 15000;
+  const FREE_WORDS_WEEKLY = 15000;
 
   const state = {
     theme: localStorage.getItem('TubeMetrix_theme') || localStorage.getItem('theme') || 'dark',
-    publicToken: null,
-    publicTokenExp: 0,
     transcriptData: null,
     viewMode: 'timestamps', // 'timestamps' | 'paragraph'
     searchQuery: '',
@@ -30,6 +30,9 @@
     fetchBtn: document.getElementById('startTranscriptBtn'),
     langSelect: document.getElementById('transcriptLangSelect'),
     langWrap: document.getElementById('transcriptLangWrap'),
+
+    quotaBanner: document.getElementById('transcriptQuotaBanner'),
+    unlockBanner: document.getElementById('trUnlockBanner'),
 
     statusCard: document.getElementById('transcriptStatusCard'),
     statusText: document.getElementById('transcriptStatusText'),
@@ -122,56 +125,91 @@
     return clean || videoId || 'transcript';
   }
 
-  async function ensurePublicToken(force = false) {
-    if (window.TubeMetrixAuth?.ensurePublicRenderToken) {
-      try {
-        const authTok = await window.TubeMetrixAuth.ensurePublicRenderToken(force);
-        if (authTok) return authTok;
-      } catch { }
-    }
-    if (!force && state.publicToken && Date.now() < state.publicTokenExp) {
-      return state.publicToken;
-    }
-    try {
-      const resp = await fetch(PUBLIC_TOKEN_ENDPOINT, {
-        method: 'GET',
-        credentials: 'include',
-        headers: { Accept: 'application/json' },
+  function renderQuotaBanner() {
+    if (!el.quotaBanner) return;
+    const auth = window.TubeMetrixAuth;
+    if (!auth) return;
+
+    if (!auth.isLoggedIn?.()) {
+      el.quotaBanner.innerHTML = `
+        <span>🔒 <strong>Google Sign-In Required:</strong> Sign in free for <strong>${FREE_WORDS_WEEKLY.toLocaleString()} Free Transcript Words / Week</strong> (all 7 export formats • exact word count deducted). Then <strong>1 Credit = ${WORDS_PER_CREDIT.toLocaleString()} Words</strong>.</span>
+        <button type="button" class="tr-quota-cta" id="trSignInBannerBtn">Sign In Free (15k Words/Wk) →</button>
+      `;
+      document.getElementById('trSignInBannerBtn')?.addEventListener('click', () => {
+        auth.openAuthModal?.(`Sign in with Google for ${FREE_WORDS_WEEKLY.toLocaleString()} free transcript words per week!`);
       });
-      if (resp.ok) {
-        const ct = String(resp.headers.get('content-type') || '');
-        if (ct.includes('application/json')) {
-          const data = await resp.json();
-          if (data?.renderToken) {
-            state.publicToken = data.renderToken;
-            state.publicTokenExp = Date.now() + ((Number(data.ttlSec || 300) - 25) * 1000);
-            return state.publicToken;
-          }
-        }
-      }
-    } catch { }
-    return null;
+      return;
+    }
+
+    const freeWords = auth.getFreeTranscriptWordsRemaining ? auth.getFreeTranscriptWordsRemaining() : FREE_WORDS_WEEKLY;
+    const cr = auth.getCreditsBalance ? auth.getCreditsBalance() : 0;
+
+    if (freeWords > 0) {
+      el.quotaBanner.innerHTML = `
+        <span>✅ <strong>Free Pool Active:</strong> <strong>${freeWords.toLocaleString()} / ${FREE_WORDS_WEEKLY.toLocaleString()}</strong> words left this week &bull; 💎 <strong>${cr} CR</strong> available (1 CR = ${WORDS_PER_CREDIT.toLocaleString()} words)</span>
+        <button type="button" class="tr-quota-cta secondary" id="trBuyCrBannerBtn">Buy Credits (From ₹49 / $2.99)</button>
+      `;
+    } else if (cr > 0) {
+      el.quotaBanner.innerHTML = `
+        <span>💎 <strong>Credits Mode Ready:</strong> Weekly free pool used &bull; <strong>${cr} CR Available</strong> (up to ${(cr * WORDS_PER_CREDIT).toLocaleString()} transcript words • 0 CR on failed runs)</span>
+        <button type="button" class="tr-quota-cta secondary" id="trBuyCrBannerBtn">Top Up Credits</button>
+      `;
+    } else {
+      el.quotaBanner.innerHTML = `
+        <span>🎟️ <strong>Weekly ${FREE_WORDS_WEEKLY.toLocaleString()} Free Words Used (Resets Monday).</strong> Buy never-expiring credits from ₹49 / $2.99 (<strong>1 CR = ${WORDS_PER_CREDIT.toLocaleString()} words</strong>).</span>
+        <button type="button" class="tr-quota-cta" id="trBuyCrBannerBtn">Buy Credits →</button>
+      `;
+    }
+
+    document.getElementById('trBuyCrBannerBtn')?.addEventListener('click', () => {
+      auth.openCreditsModal?.(`1 Credit = ${WORDS_PER_CREDIT.toLocaleString()} Transcript Words (never expire). Packs start at ₹49 / $2.99.`);
+    });
+  }
+
+  function renderUnlockBanner(data) {
+    if (!el.unlockBanner) return;
+    if (!data || !data.has_more || !data.locked_words) {
+      el.unlockBanner.style.display = 'none';
+      el.unlockBanner.innerHTML = '';
+      return;
+    }
+
+    const totalAvail = Number(data.total_words_available || (data.word_count + data.locked_words));
+    const neededCr = Math.max(1, Math.ceil(totalAvail / WORDS_PER_CREDIT));
+    const bal = window.TubeMetrixAuth?.getCreditsBalance?.() ?? 0;
+
+    el.unlockBanner.style.display = 'flex';
+    el.unlockBanner.innerHTML = `
+      <div>
+        <strong>🔒 Partial Transcript Unlocked (${Number(data.word_count || 0).toLocaleString()} of ${totalAvail.toLocaleString()} words)</strong>
+        <div style="font-size:0.84rem;color:var(--text-secondary);margin-top:2px;">
+          Your weekly free allowance ended at ${Number(data.word_count || 0).toLocaleString()} words. Unlock all ${totalAvail.toLocaleString()} words (${Number(data.locked_words || 0).toLocaleString()} locked) for <strong>${neededCr} Credit${neededCr > 1 ? 's' : ''}</strong> (Balance: ${bal} CR).
+        </div>
+      </div>
+      <button type="button" class="tr-quota-cta" id="trUnlockFullBtn">🔓 Unlock Full Transcript (${neededCr} CR) →</button>
+    `;
+
+    document.getElementById('trUnlockFullBtn')?.addEventListener('click', () => {
+      runExtraction(data.selected_track_key || '', { forceCredits: true });
+    });
   }
 
   async function callTranscriptApi(payload, retryCount = 1) {
-    const getHdrs = async (force = false) => {
-      if (window.TubeMetrixAuth?.getRenderHeaders) {
-        if (force && window.TubeMetrixAuth?.ensurePublicRenderToken) {
-          await window.TubeMetrixAuth.ensurePublicRenderToken(true);
-        }
-        return await window.TubeMetrixAuth.getRenderHeaders('public');
+    const getHdrs = async (forceRefresh = false) => {
+      if (forceRefresh && window.TubeMetrixAuth?.authorizeRun) {
+        await window.TubeMetrixAuth.authorizeRun(1, { mode: 'transcript', credits: 1, checkOnly: true, silent: true });
       }
-      const tok = await ensurePublicToken(force);
-      const h = { 'Content-Type': 'application/json' };
-      if (tok) h['X-TubeMetrix-Token'] = tok;
-      return h;
+      return window.TubeMetrixAuth?.getRenderHeaders
+        ? await window.TubeMetrixAuth.getRenderHeaders('extract')
+        : { 'Content-Type': 'application/json' };
     };
+
     let resp = await fetch(`${API_BASE}/fetch-transcript`, {
       method: 'POST',
       headers: await getHdrs(false),
       body: JSON.stringify(payload),
     });
-    if (resp.status === 401) {
+    if (resp.status === 401 && retryCount > 0) {
       resp = await fetch(`${API_BASE}/fetch-transcript`, {
         method: 'POST',
         headers: await getHdrs(true),
@@ -322,7 +360,9 @@
     }
 
     renderLanguageSelect(data);
+    renderUnlockBanner(data);
     renderTranscriptBody();
+    renderQuotaBanner();
     if (el.resultsSection) {
       el.resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -343,7 +383,7 @@
       `Channel: ${d.channel || ''}`,
       `Video URL: https://www.youtube.com/watch?v=${d.video_id}`,
       `Language: ${d.selected_language_name || d.selected_language} (${d.is_auto_generated ? 'Auto-Generated' : 'Manual'})`,
-      `Exported by: TubeMetrix.net (100% Free Unlimited Transcript Downloader)`,
+      `Exported by: TubeMetrix.net (15,000 Words/Wk Free • 1 CR = 15,000 Words)`,
       '================================================================================',
       '',
     ];
@@ -467,14 +507,38 @@
     setTimeout(() => { btn.innerHTML = orig; }, 1600);
   }
 
-  async function runExtraction(overrideLang = '') {
+  async function runExtraction(overrideLang = '', opts = {}) {
     if (state.isLoading) return;
+    const forceCredits = Boolean(opts?.forceCredits);
     const raw = el.urlInput?.value?.trim() || '';
     const vid = extractVideoId(raw);
     if (!vid) {
       showError('Please paste a valid YouTube Video or Shorts URL (or 11-character video ID).');
       el.urlInput?.focus();
       return;
+    }
+
+    // 1. Auth & Quota Preflight (checkOnly: true -> 0 deduction before YouTube confirms captions)
+    let authReason = 'free';
+    if (window.TubeMetrixAuth) {
+      if (window.TubeMetrixAuth.whenReady) await window.TubeMetrixAuth.whenReady();
+      if (!window.TubeMetrixAuth.isLoggedIn?.()) {
+        window.TubeMetrixAuth.openAuthModal?.(
+          `Sign in with Google to get ${FREE_WORDS_WEEKLY.toLocaleString()} Free Transcript Words every week (TXT, SRT, VTT, Excel & CSV included).`
+        );
+        return;
+      }
+      const ok = await window.TubeMetrixAuth.authorizeRun?.(1, {
+        mode: 'transcript',
+        credits: 1,
+        forceCredits,
+        checkOnly: true,
+      });
+      if (!ok) {
+        renderQuotaBanner();
+        return;
+      }
+      authReason = window.TubeMetrixAuth?.getLastRunAuth?.()?.reason || 'free';
     }
 
     state.isLoading = true;
@@ -484,11 +548,41 @@
     try {
       const payload = { url: vid };
       if (overrideLang) payload.language = overrideLang;
+
       const res = await callTranscriptApi(payload);
-      if (!res || !res.success) {
-        showError(res?.message || res?.error || 'This video does not expose public captions or subtitles on YouTube.');
+      if (!res || !res.success || !Array.isArray(res.segments) || !res.segments.length) {
+        showError(res?.message || res?.error || 'This video does not expose public captions or subtitles on YouTube (0 words charged).');
+        renderQuotaBanner();
         return;
       }
+
+      // 2. Post-Fetch Exact Word Settlement (0 deducted if YouTube failed or returned empty captions)
+      const fetchedWords = Math.max(1, Number(res.word_count || 0));
+      if (window.TubeMetrixAuth?.authorizeRun) {
+        if (authReason === 'free' && !forceCredits) {
+          const okDeduct = await window.TubeMetrixAuth.authorizeRun(fetchedWords, {
+            mode: 'transcript',
+            count: fetchedWords,
+            silent: true,
+          });
+          if (!okDeduct) {
+            throw new Error('Could not verify weekly transcript word quota.');
+          }
+        } else {
+          const needCr = Math.max(1, Math.ceil(fetchedWords / WORDS_PER_CREDIT));
+          const okCr = await window.TubeMetrixAuth.authorizeRun(fetchedWords, {
+            mode: 'transcript',
+            count: fetchedWords,
+            credits: needCr,
+            forceCredits: true,
+            silent: true,
+          });
+          if (!okCr) {
+            throw new Error('Could not settle transcript credits.');
+          }
+        }
+      }
+
       hideLoading();
       renderResults(res);
     } catch (err) {
@@ -505,6 +599,8 @@
         applyTheme(state.theme === 'dark' ? 'light' : 'dark');
       });
     }
+
+    window.addEventListener('tubemetrix:auth-updated', renderQuotaBanner);
 
     if (el.pasteBtn) {
       el.pasteBtn.addEventListener('click', async () => {
@@ -629,17 +725,22 @@
     });
   }
 
-  function initFromQuery() {
+  async function init() {
+    applyTheme(state.theme);
+    wireEvents();
+    if (window.TubeMetrixAuth?.whenReady) {
+      await window.TubeMetrixAuth.whenReady();
+    }
+    renderQuotaBanner();
     const params = new URLSearchParams(window.location.search);
     const qUrl = params.get('url') || params.get('v') || '';
     if (qUrl && el.urlInput) {
       el.urlInput.value = qUrl;
-      runExtraction();
+      if (window.TubeMetrixAuth?.isLoggedIn?.()) {
+        runExtraction();
+      }
     }
   }
 
-  applyTheme(state.theme);
-  wireEvents();
-  ensurePublicToken(false);
-  initFromQuery();
+  init();
 })();

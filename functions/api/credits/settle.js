@@ -26,8 +26,8 @@ export async function onRequestPost({ request, env }) {
     }
 
     const mode = body?.mode === 'unlock' ? 'unlock' : 'volume';
-    const kind = body?.kind === 'comments' ? 'comments' : 'chats';
-    const unitSize = kind === 'comments' ? 1000 : CREDIT_UNIT_MESSAGES; // 1,000 for comments, 3,000 for live chats
+    const kind = body?.kind === 'comments' ? 'comments' : body?.kind === 'transcript' ? 'transcript' : 'chats';
+    const unitSize = kind === 'transcript' ? 15000 : (kind === 'comments' ? 1000 : CREDIT_UNIT_MESSAGES);
     const totalMessages = Math.max(0, Math.floor(Number(body?.totalMessages || 0)));
     const unlockedCount = Math.max(0, Math.floor(Number(body?.unlockedCount || 0)));
     const streamId = typeof body?.streamId === 'string' ? body.streamId.slice(0, 32) : '';
@@ -53,8 +53,8 @@ export async function onRequestPost({ request, env }) {
             {
               uid: user.id,
               scope: 'extract',
-              mode: kind === 'comments' ? 'comments' : 'live_chat',
-              maxItems: Math.min(100000, Math.max(unitSize, (user.creditsBalance || 0) * unitSize)),
+              mode: kind === 'transcript' ? 'transcript' : (kind === 'comments' ? 'comments' : 'live_chat'),
+              maxItems: Math.min(kind === 'transcript' ? 300000 : 100000, Math.max(unitSize, (user.creditsBalance || 0) * unitSize)),
               ttlSec: 600,
             },
             secret
@@ -88,9 +88,9 @@ export async function onRequestPost({ request, env }) {
           {
             uid: user.id,
             scope: 'extract',
-            mode: kind === 'comments' ? 'comments' : 'live_chat',
+            mode: kind === 'transcript' ? 'transcript' : (kind === 'comments' ? 'comments' : 'live_chat'),
             maxItems: Math.min(
-              100000,
+              kind === 'transcript' ? 300000 : 100000,
               Math.max(unitSize, deductRes.deducted * unitSize, (refreshedUser?.creditsBalance || 0) * unitSize)
             ),
             ttlSec: 600,

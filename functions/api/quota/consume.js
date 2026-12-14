@@ -1,8 +1,10 @@
 import {
   FREE_COMMENTS_WEEKLY,
   FREE_LIVE_CHATS_WEEKLY,
+  FREE_TRANSCRIPT_WORDS_WEEKLY,
   FREE_WEEKLY_LIMIT,
   GUEST_LIFETIME_LIMIT,
+  TRANSCRIPT_WORDS_PER_CREDIT,
   getWeekKeyUtc,
   jsonResponse,
   signRenderTicket,
@@ -51,13 +53,16 @@ export async function onRequestPost({ request, env }) {
       rawMode === 'comments' ||
       rawMode === 'live_chat' ||
       rawMode === 'comments_free' ||
+      rawMode === 'transcript' ||
       rawMode === 'single'
         ? rawMode
         : requireProLegacy
           ? 'channel'
           : 'single';
 
-    const maxCap = mode === 'live_chat' || mode === 'comments_free' ? 50000 : 2000;
+    const maxCap = mode === 'transcript'
+      ? 300000
+      : (mode === 'live_chat' || mode === 'comments_free' ? 50000 : 2000);
     const rawCount = Number(body?.count ?? 1);
     const count = Number.isFinite(rawCount) ? Math.max(0, Math.min(maxCap, Math.floor(rawCount))) : 1;
     const rawCredits = Number(body?.credits ?? Math.max(1, count));
@@ -67,12 +72,43 @@ export async function onRequestPost({ request, env }) {
     const checkOnly = Boolean(body?.checkOnly);
     const forceCredits = Boolean(body?.forceCredits);
 
-    // ── Metered Free Weekly Pools: 15,000 Live Chats/wk & 2,000 Comments/wk ──
-    if (mode === 'live_chat' || mode === 'comments_free') {
+    // ── Metered Free Weekly Pools: 15k Live Chats/wk • 2k Comments/wk • 15k Transcript Words/wk ──
+    const POOL_CFG = {
+      live_chat: {
+        prefix: 'user_chats',
+        weeklyLimit: FREE_LIVE_CHATS_WEEKLY,
+        unitSize: 3000,
+        maxFreeChunk: 10000,
+        maxPaidCap: 100000,
+        creditReason: 'live_chat_after_free',
+        quotaField: 'chatsRemaining',
+        authMsg: 'Sign in with Google for 15,000 free live chats per week.',
+      },
+      comments_free: {
+        prefix: 'user_comments',
+        weeklyLimit: FREE_COMMENTS_WEEKLY,
+        unitSize: 1000,
+        maxFreeChunk: FREE_COMMENTS_WEEKLY,
+        maxPaidCap: 100000,
+        creditReason: 'comments_after_free',
+        quotaField: 'commentsRemaining',
+        authMsg: 'Sign in with Google for 2,000 free video, Shorts & Community Post comments per week.',
+      },
+      transcript: {
+        prefix: 'user_transcripts',
+        weeklyLimit: FREE_TRANSCRIPT_WORDS_WEEKLY,
+        unitSize: TRANSCRIPT_WORDS_PER_CREDIT,
+        maxFreeChunk: FREE_TRANSCRIPT_WORDS_WEEKLY,
+        maxPaidCap: 300000,
+        creditReason: 'transcript_words_after_free',
+        quotaField: 'transcriptRemaining',
+        authMsg: 'Sign in with Google for 15,000 free transcript words per week.',
+      },
+    };
+
+    if (POOL_CFG[mode]) {
+      const cfg = POOL_CFG[mode];
       const weekKey = getWeekKeyUtc();
-      const isLiveChat = mode === 'live_chat';
-      const subjectPrefix = isLiveChat ? 'user_chats' : 'user_comments';
-      const weeklyLimit = isLiveChat ? FREE_LIVE_CHATS_WEEKLY : FREE_COMMENTS_WEEKLY;
 
       if (!user) {
         const quota = await buildQuotaSnapshot(env.DB, null, guestSubjectKey);
@@ -84,20 +120,18 @@ export async function onRequestPost({ request, env }) {
             creditsNeeded,
             user: null,
             quota,
-            message: isLiveChat
-              ? 'Sign in with Google for 15,000 free live chats per week.'
-              : 'Sign in with Google for 2,000 free video, Shorts & Community Post comments per week.',
+            message: cfg.authMsg,
           },
           403
         );
       }
 
       const quotaBefore = await buildQuotaSnapshot(env.DB, user, guestSubjectKey);
-      const freeRem = isLiveChat ? quotaBefore.chatsRemaining : quotaBefore.commentsRemaining;
+      const freeRem = Number(quotaBefore[cfg.quotaField] || 0);
 
       if (checkOnly) {
         if (freeRem > 0 && !forceCredits) {
-          const maxFreeChunk = isLiveChat ? Math.min(10000, freeRem) : Math.min(FREE_COMMENTS_WEEKLY, freeRem);
+          const maxFreeChunk = Math.min(cfg.maxFreeChunk, freeRem);
           const renderToken = await mintExtractTicket(env, {
             uid: user.id,
             mode,
@@ -115,8 +149,7 @@ export async function onRequestPost({ request, env }) {
           });
         }
         if (user.creditsBalance >= creditsNeeded) {
-          const unitSize = isLiveChat ? 3000 : 1000;
-          const maxPaidSlice = Math.min(100000, Math.max(unitSize, user.creditsBalance * unitSize));
+          const maxPaidSlice = Math.min(cfg.maxPaidCap, Math.max(cfg.unitSize, user.creditsBalance * cfg.unitSize));
           const renderToken = await mintExtractTicket(env, {
             uid: user.id,
             mode,
@@ -154,16 +187,16 @@ export async function onRequestPost({ request, env }) {
       if (freeRem > 0 && !forceCredits) {
         const meteredRes = await consumeMeteredQuota(
           env.DB,
-          `${subjectPrefix}:${user.id}`,
+          `${cfg.prefix}:${user.id}`,
           weekKey,
           count,
-          weeklyLimit
+          cfg.weeklyLimit
         );
         const quotaAfter = await buildQuotaSnapshot(env.DB, user, guestSubjectKey);
-        const remAfter = isLiveChat ? quotaAfter.chatsRemaining : quotaAfter.commentsRemaining;
+        const remAfter = Number(quotaAfter[cfg.quotaField] || 0);
         const maxNext = remAfter > 0
-          ? (isLiveChat ? Math.min(10000, remAfter) : Math.min(FREE_COMMENTS_WEEKLY, remAfter))
-          : Math.min(100000, Math.max(1, (user.creditsBalance || 0) * (isLiveChat ? 3000 : 1000)));
+          ? Math.min(cfg.maxFreeChunk, remAfter)
+          : Math.min(cfg.maxPaidCap, Math.max(1, (user.creditsBalance || 0) * cfg.unitSize));
         const renderToken = await mintExtractTicket(env, {
           uid: user.id,
           mode,
@@ -182,7 +215,7 @@ export async function onRequestPost({ request, env }) {
       }
 
       const creditRes = await consumeUserCredits(env.DB, user.id, creditsNeeded, {
-        reason: isLiveChat ? 'live_chat_after_free' : 'comments_after_free',
+        reason: cfg.creditReason,
         meta: { count, creditsNeeded },
       });
       const refreshedUser = await resolveActiveUser(env.DB, user.id);
@@ -204,11 +237,10 @@ export async function onRequestPost({ request, env }) {
         );
       }
 
-      const unitSizePaid = isLiveChat ? 3000 : 1000;
       const renderToken = await mintExtractTicket(env, {
         uid: user.id,
         mode,
-        maxItems: Math.min(100000, Math.max(unitSizePaid, (refreshedUser?.creditsBalance || creditsNeeded) * unitSizePaid)),
+        maxItems: Math.min(cfg.maxPaidCap, Math.max(cfg.unitSize, (refreshedUser?.creditsBalance || creditsNeeded) * cfg.unitSize)),
       });
       return jsonResponse({
         allowed: true,

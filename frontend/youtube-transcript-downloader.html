@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>YouTube Transcript Downloader — Free TXT, SRT, VTT &amp; CSV</title>
-  <meta name="description" content="Download YouTube video &amp; Shorts transcripts free without login or limits. Export TXT, timestamps, SRT, VTT, Excel (.xlsx), UTF-8 BOM CSV &amp; JSON fast." />
+  <meta name="description" content="Download YouTube video &amp; Shorts transcripts (15,000 words/week free with Google Sign-In). Export TXT, timestamps, SRT, VTT, Excel (.xlsx), CSV &amp; JSON." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://tubemetrix.net/youtube-transcript-downloader" />
   <script>
@@ -23,7 +23,7 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="YouTube Transcript Downloader — Free TXT, SRT, VTT, Excel &amp; CSV | TubeMetrix" />
-  <meta property="og:description" content="Extract any YouTube video or Shorts transcript in seconds with zero limits or login. Copy cleanly or export TXT, SRT, VTT, XLSX, CSV &amp; JSON." />
+  <meta property="og:description" content="Extract YouTube video &amp; Shorts transcripts (15,000 words/wk free with Google Sign-In, then 1 Credit = 15,000 words) to TXT, SRT, VTT, XLSX, CSV &amp; JSON." />
   <meta property="og:url" content="https://tubemetrix.net/youtube-transcript-downloader" />
   <meta property="og:site_name" content="TubeMetrix" />
   <meta property="og:image" content="https://tubemetrix.net/assets/screenshots/tubemetrix-transcript-formats.jpg" />
@@ -36,12 +36,13 @@
         "@type": "WebApplication",
         "name": "TubeMetrix YouTube Transcript Downloader",
         "url": "https://tubemetrix.net/youtube-transcript-downloader",
-        "description": "Free unlimited YouTube video and Shorts transcript downloader exporting Plain TXT, Timestamped TXT, SRT, VTT, Excel (.xlsx), UTF-8 BOM CSV, and JSON without login or limits.",
+        "description": "YouTube video and Shorts transcript downloader with 15,000 free words weekly via Google Sign-In and never-expiring pay-as-you-go credits (1 CR = 15,000 words). Exports TXT, SRT, VTT, Excel (.xlsx), CSV, and JSON.",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Any",
         "offers": {
-          "@type": "Offer",
-          "price": "0",
+          "@type": "AggregateOffer",
+          "lowPrice": "0",
+          "highPrice": "49",
           "priceCurrency": "USD"
         }
       },
@@ -57,10 +58,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is TubeMetrix YouTube Transcript Downloader free without limits or login?",
+            "name": "How does the free quota and credit pricing work for YouTube Transcripts?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The YouTube Transcript Downloader works completely free without signing in, without credits, and without weekly extraction caps for standard public videos and Shorts."
+              "text": "Signing in with Google unlocks a separate 15,000 Transcript Words / Week free pool (all 7 formats included, exact words deducted). After the weekly pool or for long multi-hour podcasts, 1 Credit unlocks up to 15,000 words using never-expiring credit packs starting at ₹49 / $2.99."
             }
           },
           {
@@ -186,6 +187,57 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+    }
+    .tr-quota-banner {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.87rem;
+    }
+    [data-theme="light"] .tr-quota-banner {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+    .tr-unlock-banner {
+      display: none;
+      margin-bottom: 1rem;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 0, 51, 0.08);
+      border: 1px solid rgba(255, 0, 51, 0.32);
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .tr-quota-cta {
+      background: #ff0033;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 38px;
+    }
+    .tr-quota-cta.secondary {
+      background: rgba(0, 242, 254, 0.14);
+      color: #00f2fe;
+      border: 1px solid rgba(0, 242, 254, 0.35);
+    }
+    [data-theme="light"] .tr-quota-cta.secondary {
+      background: #e0f2fe;
+      color: #0369a1;
+      border-color: #7dd3fc;
     }
     .tr-status-banner {
       display: none;
@@ -533,7 +585,7 @@
 
   <main class="tr-shell">
     <section class="tr-hero">
-      <div class="tr-hero-pill">✨ 100% Free Unlimited • No Sign-In Required • No API Key</div>
+      <div class="tr-hero-pill">✨ 15,000 Free Transcript Words / Week (Google Sign-In) • 1 Credit = 15,000 Words</div>
       <h1>YouTube Video &amp; Shorts Transcript Downloader</h1>
       <p>
         Extract clean captions and transcripts from any public YouTube video, Shorts, or live archive in seconds. Copy cleanly or download Plain TXT, Timestamped TXT, SRT, VTT, Excel (.xlsx), UTF-8 BOM CSV, and JSON.
@@ -570,6 +622,10 @@
           <label for="transcriptLangSelect" class="limit-label" style="margin:0;">Caption Track:</label>
           <select id="transcriptLangSelect" class="limit-select"></select>
         </div>
+      </div>
+
+      <div class="tr-quota-banner" id="transcriptQuotaBanner">
+        <span>Loading your weekly transcript allowance &amp; credit balance...</span>
       </div>
     </section>
 
@@ -612,7 +668,7 @@
       </div>
 
       <div class="tr-toolbar">
-        <div class="tr-toolbar-title">Copy or Export in Any Format (Instant • Unlimited Free)</div>
+        <div class="tr-toolbar-title">Copy or Export in Any Format (All 7 Formats Included)</div>
         <div class="tr-btn-grid">
           <button type="button" class="tr-fmt-btn accent" id="trCopyPlainBtn">📋 Copy Plain Text</button>
           <button type="button" class="tr-fmt-btn accent" id="trCopyTimestampsBtn">🕒 Copy With Timestamps</button>
@@ -625,6 +681,8 @@
           <button type="button" class="tr-fmt-btn" id="trDlJsonBtn">{ } JSON</button>
         </div>
       </div>
+
+      <div class="tr-unlock-banner" id="trUnlockBanner" role="region" aria-label="Unlock Full Transcript"></div>
 
       <div class="tr-reader-card">
         <div class="tr-reader-controls">
@@ -710,8 +768,8 @@
         <h2>Frequently Asked Questions</h2>
 
         <div class="tr-faq-item">
-          <h3>Is this YouTube Transcript Downloader free without limits or login?</h3>
-          <p>Yes. You do not need to create an account, sign in with Google, or spend credits to extract and download YouTube video or Shorts transcripts.</p>
+          <h3>How does the free weekly quota and credit system work?</h3>
+          <p>Sign in with Google for <strong>15,000 Free Transcript Words every week</strong> (roughly 1.5–2 hours of spoken YouTube content across all 7 formats — exact words fetched are deducted). After your weekly free pool resets Monday, or for full multi-hour podcasts, <strong>1 Credit = 15,000 Transcript Words</strong> using never-expiring packs from ₹49 / $2.99. Empty or no-caption videos deduct 0 words and 0 credits.</p>
         </div>
 
         <div class="tr-faq-item">
@@ -736,7 +794,7 @@
     <div class="footer-container">
       <div class="footer-brand-col">
         <div class="logo-text" style="font-size: 1.15rem; font-weight: 800;">Tube<span style="color: var(--accent-red, #ff0033);">Metrix</span></div>
-        <p class="footer-desc">YouTube creator utility suite by RedFire Corporation: free unlimited transcript exports, comment extraction, live chat archives &amp; stream analytics.</p>
+        <p class="footer-desc">YouTube creator utility suite by RedFire Corporation: transcript exports (15,000 words/wk free), comment extraction, live chat archives &amp; stream analytics.</p>
       </div>
       <div class="footer-links-group">
         <div class="footer-link-col">
@@ -761,9 +819,9 @@
     </div>
   </footer>
 
-  <script src="/auth.js?v=6.1"></script>
+  <script src="/auth.js?v=6.2"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/xlsx.full.min.js"></script>
-  <script src="/transcript.js?v=1.1"></script>
+  <script src="/transcript.js?v=1.2"></script>
   <script src="/maintenance.js?v=4.1"></script>
   <script src="/translator.js?v=1.0"></script>
 </body>

@@ -15,6 +15,8 @@
   const FREE_WEEKLY_LIMIT = 3;
   const FREE_LIVE_CHATS_WEEKLY = 15000;
   const FREE_COMMENTS_WEEKLY = 2000;
+  const FREE_TRANSCRIPT_WORDS_WEEKLY = 15000;
+  const TRANSCRIPT_WORDS_PER_CREDIT = 15000;
   const FREE_CHAT_CHUNK_LIMIT = 5000;
   const CURRENCY_REGION_KEY = 'TubeMetrix_currency_region';
 
@@ -442,6 +444,9 @@
     commentsUsed: 0,
     commentsLimit: FREE_COMMENTS_WEEKLY,
     commentsRemaining: 0,
+    transcriptUsed: 0,
+    transcriptLimit: FREE_TRANSCRIPT_WORDS_WEEKLY,
+    transcriptRemaining: 0,
   };
   let pendingGuestExhaustedPrompt = false;
   let paymentMeta = {
@@ -760,7 +765,7 @@
             </svg>
             <span class="nav-backups-text">Backups</span>
           </button>
-          <span class="guest-quota-pill" title="Sign in with Google for 15,000 free Live Chats + 2,000 free Comments every week">15k+2k Free</span>
+          <span class="guest-quota-pill" title="Sign in with Google for 15k Live Chats + 2k Comments + 15k Transcript Words every week">Free Weekly Quota</span>
           <button class="btn-auth-signin" id="navSignInBtn" type="button" title="Sign in with Google">
             <svg class="google-icon" viewBox="0 0 24 24" width="16" height="16">
               <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -792,7 +797,7 @@
         signInBtn.addEventListener('click', () => {
           pendingCheckoutPack = null;
           openAuthModal(
-            'Sign in with Google for 15,000 free Live Chats & 2,000 free Comments every week (plus never-expiring credits).'
+            'Sign in with Google for 15,000 Live Chats, 2,000 Comments & 15,000 Transcript Words free every week (plus never-expiring credits).'
           );
         });
       }
@@ -801,9 +806,11 @@
       const used = Number(quotaState.userUsed || 0);
       const chatsLeft = getFreeLiveChatsRemaining();
       const commentsLeft = getFreeCommentsRemaining();
+      const transcriptLeft = getFreeTranscriptWordsRemaining();
       const auditsLeft = Math.max(0, FREE_WEEKLY_LIMIT - used);
       const chatsPct = Math.min(100, Math.round(((FREE_LIVE_CHATS_WEEKLY - chatsLeft) / FREE_LIVE_CHATS_WEEKLY) * 100));
       const commPct = Math.min(100, Math.round(((FREE_COMMENTS_WEEKLY - commentsLeft) / FREE_COMMENTS_WEEKLY) * 100));
+      const trPct = Math.min(100, Math.round(((FREE_TRANSCRIPT_WORDS_WEEKLY - transcriptLeft) / FREE_TRANSCRIPT_WORDS_WEEKLY) * 100));
       const safeName = escapeHtml(currentUser.name || 'Creator');
       const safeEmail = escapeHtml(currentUser.email || '');
       const rawAvatar =
@@ -849,7 +856,7 @@
                 <span class="tier-val ${credits > 0 ? 'text-gold' : 'text-cyan'}">💎 ${credits} Credits</span>
               </div>
               <div class="tier-breakdown-sub">
-                ${credits > 0 ? `${(credits * 3000).toLocaleString()} Chats or ${(credits * 1000).toLocaleString()} Comments or ${credits} Audits` : '0 Chats &bull; 0 Comments &bull; 0 Audits'}
+                ${credits > 0 ? `${(credits * 3000).toLocaleString()} Chats, ${(credits * 1000).toLocaleString()} Comments, or ${(credits * TRANSCRIPT_WORDS_PER_CREDIT).toLocaleString()} Transcript Words` : '0 Chats &bull; 0 Comments &bull; 0 Words'}
               </div>
             </div>
 
@@ -867,6 +874,13 @@
               </div>
               <div class="quota-bar-track" style="margin-bottom: 6px;">
                 <div class="quota-bar-fill" style="width: ${commPct}%;"></div>
+              </div>
+              <div class="quota-row">
+                <span>Free Transcripts/wk:</span>
+                <strong>${transcriptLeft.toLocaleString()} / 15,000 words</strong>
+              </div>
+              <div class="quota-bar-track" style="margin-bottom: 6px;">
+                <div class="quota-bar-fill" style="width: ${trPct}%;"></div>
               </div>
               <div class="quota-row" style="font-size: 0.72rem; opacity: 0.85;">
                 <span>Earnings Audits/wk:</span>
@@ -1003,7 +1017,7 @@
     }
 
     const defaultSub =
-      "Sign in with Google to get 15,000 free Live Chats + 2,000 free Video/Shorts/Post Comments + 3 Earnings Audits every week (resets Monday)!";
+      "Sign in with Google to get 15,000 Live Chats + 2,000 Comments + 15,000 Transcript Words + 3 Earnings Audits free every week (resets Monday)!";
 
     backdrop.innerHTML = `
       <div class="tm-modal-card">
@@ -1017,7 +1031,7 @@
         <div class="tm-benefits-list">
           <div class="benefit-item">
             <span class="benefit-icon">🎁</span>
-            <span class="benefit-text"><strong>15,000 Free Live Chats + 2,000 Free Comments / Week</strong> (Plus 3 Earnings Audits/wk • resets Monday)</span>
+            <span class="benefit-text"><strong>15k Live Chats + 2k Comments + 15k Transcript Words / Week</strong> (Plus 3 Earnings Audits/wk • resets Monday)</span>
           </div>
           <div class="benefit-item">
             <span class="benefit-icon">💎</span>
@@ -1394,12 +1408,14 @@
         pendingGuestExhaustedPrompt = false;
         openAuthModal(
           mode === 'channel' || mode === 'batch' || mode === 'comments' || credits > 1
-            ? 'Bulk & high-volume exports require a Google account. Sign in to unlock 15,000 free Live Chats + 2,000 free Comments/week or buy never-expiring credit packs!'
+            ? 'Bulk & high-volume exports require a Google account. Sign in to unlock weekly free quotas (15k Chats, 2k Comments, 15k Transcript Words) or buy never-expiring credit packs!'
             : mode === 'live_chat'
               ? 'Sign in with Google for 15,000 free Live Chats every week (no credit card required)!'
               : mode === 'comments_free'
                 ? 'Sign in with Google for 2,000 free Video, Shorts & Community Post comments every week!'
-                : `Sign in with Google to unlock ${FREE_WEEKLY_LIMIT} free stream earnings audits every week!`
+                : mode === 'transcript'
+                  ? 'Sign in with Google for 15,000 free Transcript Words every week (SRT, VTT, TXT, Excel & CSV included)!'
+                  : `Sign in with Google to unlock ${FREE_WEEKLY_LIMIT} free stream earnings audits every week!`
         );
         return false;
       }
@@ -1413,7 +1429,9 @@
             ? `Weekly Free Live Chat Limit Reached (15,000/15,000 used)`
             : mode === 'comments_free'
               ? `Weekly Free Comments Limit Reached (2,000/2,000 used)`
-              : `Weekly Free Earnings Limit Reached (${FREE_WEEKLY_LIMIT}/${FREE_WEEKLY_LIMIT} used)`;
+              : mode === 'transcript'
+                ? `Weekly Free Transcript Words Limit Reached (15,000/15,000 used)`
+                : `Weekly Free Earnings Limit Reached (${FREE_WEEKLY_LIMIT}/${FREE_WEEKLY_LIMIT} used)`;
           openCreditsModal(
             `${exhaustedTitle}. You need ${needed} credit (balance: ${bal}). Grab ${firstPrice.credits} credits from ${firstPrice.symbol}${firstPrice.amount} — never expire!`,
             { neededCredits: needed }
@@ -1494,6 +1512,14 @@
       return Math.max(0, Number(quotaState.commentsRemaining || 0));
     }
     return Math.max(0, FREE_COMMENTS_WEEKLY - Number(quotaState.commentsUsed || 0));
+  }
+
+  function getFreeTranscriptWordsRemaining() {
+    if (!currentUser) return 0;
+    if (quotaState.transcriptRemaining !== undefined) {
+      return Math.max(0, Number(quotaState.transcriptRemaining || 0));
+    }
+    return Math.max(0, FREE_TRANSCRIPT_WORDS_WEEKLY - Number(quotaState.transcriptUsed || 0));
   }
 
   function getRemainingStreams() {
@@ -1834,10 +1860,13 @@
     FREE_WEEKLY_LIMIT,
     FREE_LIVE_CHATS_WEEKLY,
     FREE_COMMENTS_WEEKLY,
+    FREE_TRANSCRIPT_WORDS_WEEKLY,
+    TRANSCRIPT_WORDS_PER_CREDIT,
     FREE_CHAT_CHUNK_LIMIT,
     getFreeWeeklyRemaining,
     getFreeLiveChatsRemaining,
     getFreeCommentsRemaining,
+    getFreeTranscriptWordsRemaining,
     getRemainingStreams,
     getLastRunAuth: () => (lastRunAuth ? { ...lastRunAuth } : null),
     getRenderToken: getValidExtractToken,

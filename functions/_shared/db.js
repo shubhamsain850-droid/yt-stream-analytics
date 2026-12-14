@@ -5,6 +5,7 @@
 import {
   FREE_COMMENTS_WEEKLY,
   FREE_LIVE_CHATS_WEEKLY,
+  FREE_TRANSCRIPT_WORDS_WEEKLY,
   FREE_WEEKLY_LIMIT,
   GUEST_LIFETIME_KEY,
   GUEST_LIFETIME_LIMIT,
@@ -346,13 +347,17 @@ export async function buildQuotaSnapshot(db, user, guestSubjectKey) {
       commentsUsed: 0,
       commentsLimit: FREE_COMMENTS_WEEKLY,
       commentsRemaining: 0,
+      transcriptUsed: 0,
+      transcriptLimit: FREE_TRANSCRIPT_WORDS_WEEKLY,
+      transcriptRemaining: 0,
     };
   }
 
-  const [userUsed, chatsUsed, commentsUsed] = await Promise.all([
+  const [userUsed, chatsUsed, commentsUsed, transcriptUsed] = await Promise.all([
     getSubjectUsageCount(db, `user:${user.id}`, weekKey),
     getSubjectUsageCount(db, `user_chats:${user.id}`, weekKey),
     getSubjectUsageCount(db, `user_comments:${user.id}`, weekKey),
+    getSubjectUsageCount(db, `user_transcripts:${user.id}`, weekKey),
   ]);
   return {
     period: 'weekly',
@@ -368,6 +373,9 @@ export async function buildQuotaSnapshot(db, user, guestSubjectKey) {
     commentsUsed,
     commentsLimit: FREE_COMMENTS_WEEKLY,
     commentsRemaining: Math.max(0, FREE_COMMENTS_WEEKLY - commentsUsed),
+    transcriptUsed,
+    transcriptLimit: FREE_TRANSCRIPT_WORDS_WEEKLY,
+    transcriptRemaining: Math.max(0, FREE_TRANSCRIPT_WORDS_WEEKLY - transcriptUsed),
   };
 }
 

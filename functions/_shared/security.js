@@ -9,6 +9,8 @@ export const GUEST_LIFETIME_KEY = 'lifetime';
 export const FREE_WEEKLY_LIMIT = 3; // Stream Earnings Audits / week
 export const FREE_LIVE_CHATS_WEEKLY = 15000; // Metered Live Chat messages / week
 export const FREE_COMMENTS_WEEKLY = 2000; // Metered Video, Shorts & Community Post comments / week
+export const FREE_TRANSCRIPT_WORDS_WEEKLY = 15000; // Metered Video Transcript words / week
+export const TRANSCRIPT_WORDS_PER_CREDIT = 15000; // 1 Credit = 15,000 Transcript words
 export const SESSION_COOKIE_NAME = 'tm_session';
 export const SESSION_TTL_SECONDS = 30 * 24 * 60 * 60; // 30 days
 

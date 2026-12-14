@@ -47,7 +47,7 @@ TubeMetrix is a specialized YouTube creator finance auditor and audience data ex
 
 ### Core Workspaces & Extractors
 - `https://tubemetrix.net/` — Primary All-in-One YouTube Comments & Live Chat Downloader (Video, Shorts, Community Posts & Replay)
-- `https://tubemetrix.net/youtube-transcript-downloader` — 100% Free Unlimited YouTube Video & Shorts Transcript Downloader (No Sign-In, No Credits — exports Plain TXT, Timestamped TXT, SRT, VTT, Excel `.xlsx`, UTF-8 BOM CSV & JSON)
+- `https://tubemetrix.net/youtube-transcript-downloader` — YouTube Video & Shorts Transcript Downloader (15,000 Words/Wk Free with Google Sign-In, then `1 Credit = 15,000 Words` — exports Plain TXT, Timestamped TXT, SRT, VTT, Excel `.xlsx`, UTF-8 BOM CSV & JSON)
 - `https://tubemetrix.net/stream-earnings` — Live Stream Super Chat, Jewels & Membership Earnings Calculator
 - `https://tubemetrix.net/youtube-jewels-calculator` — Interactive 208-Gift YouTube Jewels & Rubies Converter (INR & USD)
 - `https://tubemetrix.net/revenue` — Channel Statistics, Velocity & Revenue Estimator
