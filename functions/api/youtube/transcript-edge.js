@@ -450,6 +450,39 @@ export async function onRequestPost({ request, env }) {
     }
   }
 
+  const oracleUrl = String(env?.ORACLE_TRANSCRIPT_URL || '').trim().replace(/\/+$/, '');
+  const oracleKey = String(env?.ORACLE_TRANSCRIPT_KEY || '').trim();
+  if (oracleUrl) {
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 38000);
+      const rOci = await fetch(`${oracleUrl}/transcript`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(oracleKey ? { 'X-TM-Oracle-Key': oracleKey } : {}),
+        },
+        body: JSON.stringify({
+          action,
+          url: videoId,
+          language: body?.language || '',
+          translate_to: body?.translate_to || '',
+          max_words: Number(body?.max_words || 0),
+        }),
+        signal: ctrl.signal,
+      });
+      clearTimeout(timer);
+      if (rOci.ok) {
+        const oData = await rOci.json().catch(() => null);
+        if (oData && (oData.success || oData.error === 'NO_CAPTIONS_AVAILABLE')) {
+          return jsonResponse(oData);
+        }
+      }
+    } catch {
+      // Fallback transparently to Cloudflare Edge 6-client cascade below
+    }
+  }
+
   const info = await queryPlayerTracks(videoId);
   const rawTracks = info.captionTracks || [];
   if (!rawTracks.length) {

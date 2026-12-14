@@ -722,29 +722,28 @@
 
     try {
       let meta = null;
-      let renderErr = null;
+      let edgeErr = null;
       try {
-        meta = await callPublicApi('/transcript-tracks', { url: vid });
+        meta = await callEdgeFallback({ action: 'tracks', url: vid });
       } catch (err) {
-        renderErr = err;
+        edgeErr = err;
       }
 
       if (!meta || !meta.success || !Array.isArray(meta.available_tracks) || !meta.available_tracks.length) {
-        showLoading('Retrying caption track lookup via Cloudflare Edge...');
         try {
-          const edgeMeta = await callEdgeFallback({ action: 'tracks', url: vid });
-          if (edgeMeta?.success && Array.isArray(edgeMeta.available_tracks) && edgeMeta.available_tracks.length) {
-            meta = edgeMeta;
-          } else if (edgeMeta?.error === 'YOUTUBE_BOT_BLOCKED' || !meta) {
-            meta = edgeMeta;
+          const renderMeta = await callPublicApi('/transcript-tracks', { url: vid });
+          if (renderMeta?.success && Array.isArray(renderMeta.available_tracks) && renderMeta.available_tracks.length) {
+            meta = renderMeta;
+          } else if (!meta && renderMeta) {
+            meta = renderMeta;
           }
-        } catch {
-          // keep render response / error
+        } catch (err2) {
+          if (!meta && !edgeErr) edgeErr = err2;
         }
       }
 
       if (!meta || !meta.success || !Array.isArray(meta.available_tracks) || !meta.available_tracks.length) {
-        if (renderErr && !meta) throw renderErr;
+        if (edgeErr && !meta) throw edgeErr;
         showError(meta?.message || meta?.error || 'No captions or auto-generated transcripts were found for this video on YouTube.');
         return;
       }
@@ -839,20 +838,20 @@
 
         let res = null;
         try {
-          res = await callExtractApi(payload);
+          res = await callEdgeFallback({ action: 'fetch', url: vid, language: langKey || '' });
         } catch {
           res = null;
         }
         if (!res || !res.success || !Array.isArray(res.segments) || !res.segments.length) {
           try {
-            const edgeRes = await callEdgeFallback({ action: 'fetch', url: vid, language: langKey || '' });
-            if (edgeRes?.success && Array.isArray(edgeRes.segments) && edgeRes.segments.length) {
-              res = edgeRes;
-            } else if (!res && edgeRes) {
-              res = edgeRes;
+            const renderRes = await callExtractApi(payload);
+            if (renderRes?.success && Array.isArray(renderRes.segments) && renderRes.segments.length) {
+              res = renderRes;
+            } else if (!res && renderRes) {
+              res = renderRes;
             }
           } catch {
-            // keep primary result
+            // keep edge result
           }
         }
         if (!res || !res.success || !Array.isArray(res.segments) || !res.segments.length) {
